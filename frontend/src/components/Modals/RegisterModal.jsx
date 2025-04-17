@@ -8,6 +8,7 @@ function RegisterModal({onClose}) {
                 <h2>Create an Account</h2>
                 <form className='register-form'>
                     <input type='text' placeholder='Username' required />
+                    <input type='email' placeholder='Email' required />
                     <input type='password' placeholder='Password' required />
                     <input type='password' placeholder='Confirm password' required />
                     <button type='submit'>Register</button>

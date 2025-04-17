@@ -1,9 +1,9 @@
 import './Frontpage.css'
-import InfoBox from './components/InfoBox'
-import Scene from './components/Scene';
+import InfoBox from '../components/InfoBox'
+import Scene from '../components/Scene';
 import { useEffect, useState } from 'react';
-import RegisterModal from './components/RegisterModal';
-
+import RegisterModal from '../components/Modals/RegisterModal';
+import LoginModal from '../components/Modals/LoginModal';
 const TOTAL_SECTIONS = 5;
 
 function Frontpage() {
@@ -11,6 +11,7 @@ function Frontpage() {
   const [currentPage, setCurrentPage] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
+  const [showLogin, setShowLogin] = useState(false);
 
   useEffect(() => {
     const handleWheel = (e) => {
@@ -47,6 +48,15 @@ function Frontpage() {
 
   return (
     <>
+      <div className="frontpage-header">
+    <div className="header-content">
+      <h1 className="logo">Match Me</h1>
+      <div className="header-buttons">
+        <button className="header-btn" onClick={() => setShowRegister(true)}>Register</button>
+        <button className="header-btn" onClick={() => setShowLogin(true)}>Login</button>
+      </div>
+    </div>
+  </div>
 
       
 <Scene    earthVisible={currentPage === 3}
@@ -97,6 +107,7 @@ function Frontpage() {
       
     </div>
     {showRegister && <RegisterModal onClose={() => setShowRegister(false)} />} {/* 👈 Modal render */}
+    {showLogin && <LoginModal onClose={() => setShowLogin(false)} />} {/* 👈 Modal render */}
     </>
   );
 }
