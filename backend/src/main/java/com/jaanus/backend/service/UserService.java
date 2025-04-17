@@ -1,0 +1,7 @@
+package com.jaanus.backend.service;
+
+import com.jaanus.backend.model.User;
+
+public interface UserService {
+    User registerUser(String email, String username, String rawPassword);
+}
