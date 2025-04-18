@@ -38,40 +38,10 @@ function RegisterModal({ onClose }) {
             <div className='modal-content' onClick={(e) => e.stopPropagation()}>
                 <button className='modal-close' onClick={onClose}>X</button>
                 <h2>Create an Account</h2>
-                <form className='register-form' onSubmit={handleSubmit}>
-
-                    <input
-                        type='text'
-                        placeholder='Username'
-                        value={username}
-                        onChange={(e) => setUsername(e.target.value)}
-                        required
-                    />
-
-                    <input
-                        type='email'
-                        placeholder='Email'
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        required
-                    />
-
-                    <input
-                        type="password"
-                        placeholder="Password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        required
-                    />
-
-                    <input
-                        type="password"
-                        placeholder="Confirm Password"
-                        value={confirmPassword}
-                        onChange={(e) => setConfirmPassword(e.target.value)}
-                        required
-                    />
-
+                <form className='register-form'>
+                    <input type='text' placeholder='Username' required />
+                    <input type='password' placeholder='Password' required />
+                    <input type='password' placeholder='Confirm password' required />
                     <button type='submit'>Register</button>
 
                     {message && <p>{message}</p>}
