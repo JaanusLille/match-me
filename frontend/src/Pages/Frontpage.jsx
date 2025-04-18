@@ -1,8 +1,8 @@
 import './Frontpage.css'
-import InfoBox from './components/InfoBox'
-import Scene from './components/Scene';
+import InfoBox from '../components/InfoBox'
+import Scene from '../components/Scene';
 import { useEffect, useState } from 'react';
-import RegisterModal from './components/RegisterModal';
+import RegisterModal from '../components/RegisterModal';
 
 const TOTAL_SECTIONS = 5;
 
