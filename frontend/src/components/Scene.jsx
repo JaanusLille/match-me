@@ -3,10 +3,10 @@ import { Canvas, useLoader, useThree, useFrame } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { Suspense } from 'react';
 import * as THREE from 'three';
-import Heart from './Heart';
-import Ball from './Ball';
-import Pencils from './Pencils';
-import Text from './Text';
+import Heart from './ThreejsComponents/Heart';
+import Ball from './ThreejsComponents/Ball';
+import Pencils from './ThreejsComponents/Pencils';
+import Text from './ThreejsComponents/Text';
 
 
 
