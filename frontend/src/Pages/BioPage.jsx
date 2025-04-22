@@ -1,0 +1,103 @@
+import './Pages.css'
+
+import { useEffect, useState } from 'react';
+import Selector from '../components/UiComponents/Selector';
+
+const allInterests = [
+  "Music", "Sports", "Coding", "Traveling", "Photography", "Gaming", "Art",
+  "Reading", "Writing", "Cooking", "Fitness", "Movies", "Hiking", "Tech",
+  "Dancing", "Gardening", "Fashion", "Design", "Podcasting", "Meditation"
+];
+
+const allPersonalities = [
+  "Introverted", "Extroverted", "Optimistic", "Pessimistic", "Adventurous",
+  "Creative", "Analytical", "Empathetic", "Assertive", "Calm",
+  "Curious", "Loyal", "Independent", "Ambitious", "Humorous",
+  "Organized", "Spontaneous", "Thoughtful", "Resilient", "Open-minded"
+];
+
+const allLocations = [
+  "Estonia", "Australia", "Canada"
+];
+const allPurposes = [
+  "Relationship", "Work", "Hobby"
+];
+
+function BioPage() {
+    const [interests, setInterests] = useState([]);
+    const [personalities, setPersonalities] = useState([]);
+    const [locations, setLocations] = useState([]);
+    const [purpose, setPurpose] = useState([]);
+    useEffect(() => {
+      document.body.classList.add('bio-mode');
+      return () => {
+        document.body.classList.remove('bio-mode');
+      };
+    }, []);
+    
+    return (
+      <>
+        <div className="frontpage-header">
+          <div className="header-content">
+            <h1 className="logo">Match Me</h1>
+            <div className="header-buttons">
+
+            </div>
+          </div>
+        </div>
+  
+        <div
+          style={{
+            maxWidth: '90vw',
+            margin: '0 auto',
+            padding: '2rem',
+            position: 'relative',
+            zIndex: 1,
+          }}
+        >
+          <h1 style={{ textAlign: 'center', marginBottom: '2rem' }}>Welcome to Match Me</h1>
+          <p style={{ textAlign: 'center', fontSize: '1.2rem' }}>
+            We are here to help you find your perfect match!
+          </p>
+  
+          <div style={{ maxWidth: '600px', margin: '2rem auto' }}>
+            <h2 style={{ textAlign: 'center' }}>Select Your Purpose of Use</h2>
+            <Selector 
+              options={allPurposes}
+              selectedValues={purpose}
+              onChange={setPurpose}
+              maxSelection={1}
+            />
+          </div>
+
+          <div style={{ maxWidth: '600px', margin: '2rem auto' }}>
+            <h2 style={{ textAlign: 'center' }}>Select Your Interests</h2>
+            <Selector 
+              options={allInterests}
+              selectedValues={interests}
+              onChange={setInterests}
+            />
+          </div>
+          <div style={{ maxWidth: '600px', margin: '2rem auto' }}>
+            <h2 style={{ textAlign: 'center' }}>Select Your Personalities</h2>
+            <Selector 
+              options={allPersonalities}
+              selectedValues={personalities}
+              onChange={setPersonalities}
+            />
+          </div>
+          <div style={{ maxWidth: '600px', margin: '2rem auto' }}>
+            <h2 style={{ textAlign: 'center' }}>Select Your Location</h2>
+            <Selector 
+              options={allLocations}
+              selectedValues={locations}
+              onChange={setLocations}
+              maxSelection={1}
+            />
+          </div>
+        </div>
+      </>
+    );
+  }
+
+export default BioPage;
