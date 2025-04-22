@@ -12,8 +12,8 @@ public class PurposeOfUse {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToMany(mappedBy = "purpose")
-    private Set<User> users = new HashSet<>();
+    // @ManyToMany(mappedBy = "purpose")
+    // private Set<User> users = new HashSet<>();
 
     public PurposeOfUse() {
     }
@@ -22,11 +22,11 @@ public class PurposeOfUse {
         return id;
     }
 
-    public Set<User> getUsers() {
-        return users;
-    }
+    // public Set<User> getUsers() {
+    // return users;
+    // }
 
-    public void setUsers(Set<User> users) {
-        this.users = users;
-    }
+    // public void setUsers(Set<User> users) {
+    // this.users = users;
+    // }
 }
