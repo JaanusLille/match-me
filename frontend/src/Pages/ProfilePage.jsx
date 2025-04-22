@@ -22,6 +22,9 @@ import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
                 <div className="header-content">
                 <h1 className="logo">Match Me</h1>
                 <div className="header-buttons">
+                <button className="header-btn" onClick={() => setShowLogin(true)}>Your Profile</button>
+                <button className="header-btn" onClick={() => setShowLogin(true)}>Connections</button>
+                <button className="header-btn" onClick={() => setShowLogin(true)}>Chats</button>
                     <button className="header-btn" onClick={() => setShowLogin(true)}>Login out</button>
                 </div>
                 </div>
@@ -31,19 +34,15 @@ import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
           <ProfilePicture imageUrl={user.profilePicture} size={120} />
         </div>
         <div>
-            <h2>User Profile</h2>
             <ProfileDataBlock header="Your Purpose of Use:" items={user.purposeOfUse} />
         </div>
         <div>
-            <h2>User Profile</h2>
             <ProfileDataBlock header="Your Interests:" items={user.interests} />
         </div>
         <div>
-            <h2>User Profile</h2>
-            <ProfileDataBlock header="Your Personalities:" items={user.personalities} />
+            <ProfileDataBlock header="Your Personalities(mood actually):" items={user.personalities} />
         </div>
         <div>
-            <h2>User Profile</h2>
             <ProfileDataBlock header="Your Location:" items={user.location} />
         </div>
             </>
