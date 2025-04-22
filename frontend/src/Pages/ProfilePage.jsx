@@ -1,5 +1,6 @@
 import './Pages.css'
 import ProfilePicture from '../components/UiComponents/ProfilePicture';
+import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
 
 
     
@@ -7,7 +8,13 @@ import ProfilePicture from '../components/UiComponents/ProfilePicture';
         const user = {
             name: "Mr.X",
             ProfilePicture: null,
+            purposeOfUse: ["Relationship"],
+            interests: ["Reading", "Hiking", "Gaming", "Music", "Photography"],
+            personalities: ["Happy :)", "Less Happier", "OK", "Sad", "Very F Sad :("],
+            location: ["Some Wonderland"],
         };
+
+        
 
         return (
             <>
@@ -22,6 +29,22 @@ import ProfilePicture from '../components/UiComponents/ProfilePicture';
             <div>
           <h2>{user.name}'s Profile</h2>
           <ProfilePicture imageUrl={user.profilePicture} size={120} />
+        </div>
+        <div>
+            <h2>User Profile</h2>
+            <ProfileDataBlock header="Your Purpose of Use:" items={user.purposeOfUse} />
+        </div>
+        <div>
+            <h2>User Profile</h2>
+            <ProfileDataBlock header="Your Interests:" items={user.interests} />
+        </div>
+        <div>
+            <h2>User Profile</h2>
+            <ProfileDataBlock header="Your Personalities:" items={user.personalities} />
+        </div>
+        <div>
+            <h2>User Profile</h2>
+            <ProfileDataBlock header="Your Location:" items={user.location} />
         </div>
             </>
         )
