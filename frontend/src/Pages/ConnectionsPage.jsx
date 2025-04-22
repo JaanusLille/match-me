@@ -4,5 +4,5 @@ import TextListBlock from "./TextListBlock";
 
 const ConnectionsPage = () => {
     const [connections, setConnections] = useState([])
-    //comst [loading, setLoading] =useState(true)
+    const [loading, setLoading] =useState(true)
 }
