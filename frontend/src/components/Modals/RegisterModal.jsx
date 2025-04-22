@@ -1,17 +1,70 @@
+import { useState } from 'react';
 import './RegisterModal.css';
+import { registerUser } from '../../api/api';
 
 function RegisterModal({onClose}) {
+    const [formData, setFormData] = useState({
+        username: '',
+        email: '',
+        password: '',
+        confirmPassword: '',
+    });
+
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
+
+    const handleChange = (e) => {
+        setFormData(prev => ({
+            ...prev,
+            [e.target.name]: e.target.value
+        }));
+    };
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        if (formData.password !== formData.confirmPassword) {
+            setError("Passwords do not match");
+            return;
+        }
+
+        setLoading(true);
+        setError('');
+
+        try {
+            await registerUser({
+                username: formData.username,
+                email: formData.email,
+                password: formData.password
+            });
+
+            alert("Registration successful!");
+            onClose();
+        }   catch(err) {
+            setError(err.message);
+        } finally{
+            setLoading(false);
+        }
+    }
     return(
         <div className='modal-overlay' onClick={onClose}>
             <div className='modal-content' onClick={(e) => e.stopPropagation()}>
                 <button className='modal-close' onClick={onClose}>X</button>
                 <h2>Create an Account</h2>
-                <form className='register-form'>
-                    <input type='text' placeholder='Username' required />
-                    <input type='email' placeholder='Email' required />
-                    <input type='password' placeholder='Password' required />
-                    <input type='password' placeholder='Confirm password' required />
-                    <button type='submit'>Register</button>
+                <form className='register-form' onSubmit={handleSubmit}>
+                    <input  type='text' name='username' placeholder='Username'
+                            value={formData.username} onChange={handleChange} required />
+                    <input  type='email' name='email' placeholder='Email'
+                            value={formData.email} onChange={handleChange} required />
+                    <input  type='password' name='password' placeholder='Password'
+                            value={formData.password} onChange={handleChange} required />
+                    <input  type='password' name='confirmPassword' placeholder='Confirm password'
+                            value={formData.confirmPassword} onChange={handleChange} required />
+                    {error && <div className="error-text">{error}</div>} {/* 👈 Show it here */}
+                    <button type='submit' disabled = {loading}>
+                            {loading ? 'Registering...' : 'Register'}
+                    </button>
+
                 </form>
             </div>
         </div>

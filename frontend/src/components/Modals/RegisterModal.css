@@ -62,3 +62,9 @@
   from { transform: scale(0.95); }
   to { transform: scale(1); }
 }
+
+.error-text {
+  color: red;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
