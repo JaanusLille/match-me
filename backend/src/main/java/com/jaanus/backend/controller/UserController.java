@@ -1,10 +1,11 @@
-// package main.java.com.jaanus.backend.controller;
 package com.jaanus.backend.controller;
 
-// import com.jaanus.backend.model.User;
+import com.jaanus.backend.dto.LoginRequest;
 import com.jaanus.backend.service.UserService;
+
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,23 +22,38 @@ public class UserController {
     }
 
     // -----------------------------------------------------------------------------------
-    // THIS ENDPOINT IS HERE, BECAUSE IT RETURNS THE USER REGISTRATION DATA TO POSTMAN
-    // YOU MAY USE IT FOR TESTING: 
-    // 
+    // USER-REGISTER ENDPOINT 1
+    // THIS ENDPOINT IS HERE, BECAUSE IT RETURNS THE USER REGISTRATION DATA TO
+    // POSTMAN
+    // YOU MAY USE IT FOR TESTING
+
     // @PostMapping("/register")
     // public User register(@RequestBody RegisterRequest request) {
     // return userService.registerUser(request.getEmail(), request.getUsername(),
     // request.getPassword());
     // }
+
     // -----------------------------------------------------------------------------------
 
     // -----------------------------------------------------------------------------------
-    // LATER THHIS ENDPOINT WILL ALSO INCLUDE THE JWT:
+    // USER-REGISTER ENDPOINT 2
+
     @PostMapping("/register")
-    public ResponseEntity<String> register(@RequestBody RegisterRequest request) {
-        userService.registerUser(request.getEmail(), request.getUsername(), request.getPassword());
-        return ResponseEntity.status(HttpStatus.CREATED).body("Registration successful");
+    public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
+        String jwt = userService.registerUser(request.getEmail(), request.getUsername(), request.getPassword());
+        return ResponseEntity.ok(Map.of("token", jwt));
     }
+
+    // -----------------------------------------------------------------------------------
+    // USER-LOGIN ENDPOINT
+
+    @PostMapping("/login")
+    public ResponseEntity<?> login(@RequestBody LoginRequest request) {
+        String jwt = userService.loginUser(request.getEmail(), request.getPassword());
+        return ResponseEntity.ok(Map.of("token", jwt));
+    }
+
+    // -----------------------------------------------------------------------------------
     // -----------------------------------------------------------------------------------
 
     // DTO class for the request payload

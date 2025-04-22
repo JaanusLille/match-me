@@ -1,11 +1,8 @@
 package com.jaanus.backend.service;
-import com.jaanus.backend.dto.LoginRequest;
-import com.jaanus.backend.model.User;
 
 public interface UserService {
-    User registerUser(String email, String username, String rawPassword);
-    User loginUser(LoginRequest loginRequest);
-
+    String registerUser(String email, String username, String rawPassword);
+    String loginUser(String email, String password);
 }
 
 

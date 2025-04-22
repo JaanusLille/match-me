@@ -26,7 +26,14 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(UsernameAndEmailAlreadyExistException.class)
-    public ResponseEntity<Map<String, String>> handleUsernameExists(UsernameAndEmailAlreadyExistException ex) {
+    public ResponseEntity<Map<String, String>> handleUsernameOrEmailExists(UsernameAndEmailAlreadyExistException ex) {
+        Map<String, String> error = new HashMap<>();
+        error.put("error", ex.getMessage());
+        return new ResponseEntity<>(error, HttpStatus.CONFLICT); // 409
+    }
+
+    @ExceptionHandler(InvalidEmailOrPassword.class)
+    public ResponseEntity<Map<String, String>> handleInvalidEmailOrPassword(InvalidEmailOrPassword ex) {
         Map<String, String> error = new HashMap<>();
         error.put("error", ex.getMessage());
         return new ResponseEntity<>(error, HttpStatus.CONFLICT); // 409
