@@ -1,6 +1,6 @@
 package com.jaanus.backend.repository;
 
-import com.jaanus.backend.model.User;
+import com.jaanus.backend.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.Optional;
 

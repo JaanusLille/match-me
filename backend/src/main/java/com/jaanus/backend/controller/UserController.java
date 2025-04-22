@@ -32,7 +32,7 @@ public class UserController {
     // -----------------------------------------------------------------------------------
 
     // -----------------------------------------------------------------------------------
-    // LATER THHIS ENDPOINT WILL ALSO INCLUDE THE JWT:
+    // LATER THIS ENDPOINT WILL ALSO INCLUDE THE JWT:
     @PostMapping("/register")
     public ResponseEntity<String> register(@RequestBody RegisterRequest request) {
         userService.registerUser(request.getEmail(), request.getUsername(), request.getPassword());
