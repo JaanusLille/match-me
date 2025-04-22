@@ -27,34 +27,22 @@ public class User {
     private String passwordHash;
 
     @ManyToMany
-    @JoinTable(
-            name = "user_interest",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "interest_id")
-    )
+    @JoinTable(name = "user_interest", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "interest_id"))
     private Set<Interest> interests = new HashSet<>();
 
     @ManyToMany
-    @JoinTable(
-            name = "user_personality",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "personality_id")
-    )
+    @JoinTable(name = "user_personality", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "personality_id"))
     private Set<Personality> personality = new HashSet<>();
 
     @ManyToMany
-    @JoinTable(
-            name = "user_location",
-            joinColumns = @JoinColumn(name = "user_id"),
-            inverseJoinColumns = @JoinColumn(name = "location_id")
-    )
+    @JoinTable(name = "user_location", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "location_id"))
     private Set<Location> location = new HashSet<>();
 
     @OneToMany(mappedBy = "sender")
     private List<ChatLog> sentMessages;
 
-    @ManyToMany(mappedBy = "participants")
-    private Set<ChatRoom> chatRooms = new HashSet<>();
+    // @ManyToMany(mappedBy = "participants")
+    // private Set<ChatRoom> chatRooms = new HashSet<>();
 
     @OneToMany(mappedBy = "user1")
     private List<Connection> outgoingConnections;
@@ -66,7 +54,8 @@ public class User {
     private UserPresence presence; // If you decide to use this
 
     // Constructors
-    public User() {}
+    public User() {
+    }
 
     public User(String email, String username, String passwordHash) {
         this.email = email;
