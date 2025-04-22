@@ -1,5 +1,7 @@
 package com.jaanus.backend.dto;
 
+// I feel like this should be renamed or moved elsewhere sometime
+
 public class LoginRequest {
     private String email;
     private String password;

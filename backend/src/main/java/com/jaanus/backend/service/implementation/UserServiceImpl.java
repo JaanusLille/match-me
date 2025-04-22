@@ -1,6 +1,6 @@
 package com.jaanus.backend.service.implementation;
 
-import com.jaanus.backend.model.User;
+import com.jaanus.backend.entity.User;
 import com.jaanus.backend.repository.UserRepository;
 import com.jaanus.backend.security.JwtUtil;
 import com.jaanus.backend.service.UserService;
