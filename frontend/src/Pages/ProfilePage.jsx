@@ -29,22 +29,24 @@ import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
                 </div>
                 </div>
             </div>
-            <div>
-          <h2>{user.name}'s Profile</h2>
-          <ProfilePicture imageUrl={user.profilePicture} size={120} />
-        </div>
-        <div>
+            <div className="profile-header">
+            <h2>{user.name}'s Profile</h2>
+            <ProfilePicture imageUrl={user.profilePicture} size={120} />
+            </div>
+            <div className="profile-grid">
+            <div className="profile-section">
             <ProfileDataBlock header="Your Purpose of Use:" items={user.purposeOfUse} />
-        </div>
-        <div>
-            <ProfileDataBlock header="Your Interests:" items={user.interests} />
-        </div>
-        <div>
-            <ProfileDataBlock header="Your Personalities(mood actually):" items={user.personalities} />
-        </div>
-        <div>
+            </div>
+            <div className="profile-section">
             <ProfileDataBlock header="Your Location:" items={user.location} />
-        </div>
+            </div>
+            <div className="profile-section">
+            <ProfileDataBlock header="Your Personalities (mood actually):" items={user.personalities} />
+            </div>
+            <div className="profile-section">
+            <ProfileDataBlock header="Your Interests:" items={user.interests} />
+            </div>
+            </div>
             </>
         )
     }

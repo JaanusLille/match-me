@@ -28,12 +28,6 @@ function BioPage() {
     const [personalities, setPersonalities] = useState([]);
     const [locations, setLocations] = useState([]);
     const [purpose, setPurpose] = useState([]);
-    useEffect(() => {
-      document.body.classList.add('bio-mode');
-      return () => {
-        document.body.classList.remove('bio-mode');
-      };
-    }, []);
     
     return (
       <>

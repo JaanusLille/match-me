@@ -6,14 +6,16 @@
   
   body {
     font-family: sans-serif;
-    background-color: transparent;
+    background-color: grey;
+    padding-top: 60px;
     min-height: 100vh;
     width: 100vw;
     overflow-y: scroll;
   }
   
-  body.bio-mode {
-    padding-top: 60px;
+  body.front-mode {
+    padding-top: 0px;
+    background-color: transparent;
   }
   
   #root {
@@ -90,3 +92,66 @@ body::-webkit-scrollbar {
     .header-btn:hover {
       background-color: #1ea956;
     }
+
+    /* Profile Section */
+    .profile-header {
+      background-color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+        border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  border: 2px dashed #ffb3c1; /* Add this for layout visualization */
+    }
+    
+    .profile-header h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    
+    .profile-header img {
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ff4d6d;
+    }
+
+h2 {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 2rem;
+}
+
+/* ProfileDataBlock Styling */
+.profile-section {
+  background-color: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  border: 2px dashed #ffb3c1; /* Add this for layout visualization */
+}
+
+.profile-section h4 {
+  color: #ff4d6d;
+}
+
+.profile-section ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+}
+
+.profile-section li {
+  margin-bottom: 0.5rem;
+  line-height: 1.6;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columns */
+  gap: 2rem; /* spacing between blocks */
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 1rem;
+  border: 2px solid #ffa3b1; /* Optional: border around the entire grid */
+}
