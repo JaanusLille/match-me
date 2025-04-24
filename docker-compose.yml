@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+    db:
+        image: postgres:16-alpine # Using the official image directly is common
+        container_name: postgres-db
+        environment:
+            POSTGRES_USER: postgres # Using default postgres user for simplicity here
+            POSTGRES_PASSWORD: root # Remember to use a strong password in production!
+            POSTGRES_DB: test # Using the database name from your backend config
+        ports:
+            - "5432:5432"
+        volumes:
+            - db_data:/var/lib/postgresql/data/
+        networks:
+            - app-network
+
+    backend:
+        build: ./backend
+        container_name: springboot-app
+        ports:
+            - "8080:8080"
+        environment:
+            SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/test
+            SPRING_DATASOURCE_USERNAME: postgres
+            SPRING_DATASOURCE_PASSWORD: root
+        depends_on:
+            - db
+        networks:
+            - app-network
+
+    frontend:
+        build: ./frontend
+        container_name: vite-app
+        ports:
+            - "3000:3000"
+        environment:
+            VITE_API_BASE_URL: "http://localhost:8080" # Or "http://backend:8080" for internal communication
+        depends_on:
+            - backend
+        networks:
+            - app-network
+        # Optional: If you want to map frontend files for live development (use with caution in production)
+        # volumes:
+        #   - ./frontend:/app
+        #   - /app/node_modules
+
+networks:
+    app-network:
+        driver: bridge
+
+volumes:
+    db_data:
