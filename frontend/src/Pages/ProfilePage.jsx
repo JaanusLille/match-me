@@ -6,13 +6,19 @@ import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
     
     const ProfilePage = () => {
         const user = {
-            name: "Mr.X",
+            name: "Mr. Uneven Odds",
             ProfilePicture: null,
             purposeOfUse: ["Relationship"],
-            interests: ["Reading", "Hiking", "Gaming", "Music", "Photography"],
-            personalities: ["Happy :)", "Less Happier", "OK", "Sad", "Very F Sad :("],
-            location: ["Some Wonderland"],
+            interests: ["Reading", "Dancing", "Yelling", "Music", "Being Scotish"],
+            personalities: ["Happy", "Selfless", "Dull", "Insane", "Eccentric"],
+            location: ["Some Wonderland, but not SCOTLAND!"],
+            aboutMe: ["I am the King of Scotland"],
         };
+
+        const handleChangeClick = () => {
+            console.log("Change clicked!");
+            // navigate to settings or open a modal
+          };
 
         
 
@@ -21,6 +27,7 @@ import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
             <div className="frontpage-header">
                 <div className="header-content">
                 <h1 className="logo">Match Me</h1>
+                <div className="header-buttons-wrapper">
                 <div className="header-buttons">
                 <button className="header-btn" onClick={() => setShowLogin(true)}>Your Profile</button>
                 <button className="header-btn" onClick={() => setShowLogin(true)}>Connections</button>
@@ -28,23 +35,35 @@ import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
                     <button className="header-btn" onClick={() => setShowLogin(true)}>Login out</button>
                 </div>
                 </div>
+                </div>
+            </div>
+            <div className='profile-header-grid'>
+            <div className="profile-header">
+            <h2>{user.name}</h2>
+                <ProfilePicture imageUrl={user.ProfilePicture} size={120} />
             </div>
             <div className="profile-header">
-            <h2>{user.name}'s Profile</h2>
-            <ProfilePicture imageUrl={user.profilePicture} size={120} />
+                <ProfileDataBlock header="About Me" items={user.aboutMe} />
+            </div>
+            <div className="profile-header">
+                <div className="button-wrapper">
+                <button className="dataBlock-btn" onClick={handleChangeClick}>Edit Your Biography</button>
+                </div> 
+            </div>
+            
             </div>
             <div className="profile-grid">
             <div className="profile-section">
-            <ProfileDataBlock header="Your Purpose of Use:" items={user.purposeOfUse} />
+                <ProfileDataBlock header="Purpose of Use" items={user.purposeOfUse} />
             </div>
             <div className="profile-section">
-            <ProfileDataBlock header="Your Location:" items={user.location} />
+                <ProfileDataBlock header="Location" items={user.location} />
             </div>
             <div className="profile-section">
-            <ProfileDataBlock header="Your Personalities (mood actually):" items={user.personalities} />
+                <ProfileDataBlock header="Personalities" items={user.personalities} />
             </div>
             <div className="profile-section">
-            <ProfileDataBlock header="Your Interests:" items={user.interests} />
+                <ProfileDataBlock header="Interests" items={user.interests} />
             </div>
             </div>
             </>
