@@ -47,6 +47,12 @@ function Frontpage() {
     };
   }, [currentPage, isAnimating]);
 
+  useEffect(() => {
+    document.body.classList.add('front-mode');
+    return () => {
+      document.body.classList.remove('front-mode');
+    };
+  }, []);
   return (
     <>
 
