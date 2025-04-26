@@ -6,9 +6,9 @@ import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
     
     const ProfilePage2 = () => {
         const user = {
-            name: "Mr. Uneven Odds",
+            name: "Mr. X",
             ProfilePicture: null,
-            purposeOfUse: ["Relationship"],
+            purposeOfUse: ["Work"],
             interests: ["Reading", "Dancing", "Yelling", "Music", "Being Scotish"],
             personalities: ["Happy", "Selfless", "Dull", "Insane", "Eccentric"],
             location: ["Some Wonderland, but not SCOTLAND!"],
@@ -37,32 +37,30 @@ import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
                 </div>
                 </div>
             </div>
-            <div className='profile-header-grid2'>
-            <div className="profile-header2">
+            <div className='profile-grid2'>
+            <div className="profile-section2 profilePic">
             <h2>{user.name}</h2>
                 <ProfilePicture imageUrl={user.ProfilePicture} size={120} />
             </div>
-            <div className="profile-header2">
+            <div className="profile-section2 aboutMe">
                 <ProfileDataBlock header="About Me" items={user.aboutMe} />
             </div>
-            <div className="profile-header2">
+            <div className="profile-section2 editButton">
                 <div className="button-wrapper2">
-                <button className="dataBlock-btn2" onClick={handleChangeClick}>Edit Your Biography</button>
+                <button className="dataBlock-btn2" onClick={handleChangeClick}>Edit Biography</button>
                 </div> 
             </div>
             
-            </div>
-            <div className="profile-grid2">
-            <div className="profile-section2">
+            <div className="profile-section2 pou">
                 <ProfileDataBlock header="Purpose of Use" items={user.purposeOfUse} />
             </div>
-            <div className="profile-section2">
+            <div className="profile-section2 loc">
                 <ProfileDataBlock header="Location" items={user.location} />
             </div>
-            <div className="profile-section2">
+            <div className="profile-section2 per">
                 <ProfileDataBlock header="Personalities" items={user.personalities} />
             </div>
-            <div className="profile-section2">
+            <div className="profile-section2 int">
                 <ProfileDataBlock header="Interests" items={user.interests} />
             </div>
             </div>
