@@ -24,6 +24,7 @@ import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
 
         return (
             <>
+
             <div className="frontpage-header2">
                 <div className="header-content2">
                 <h1 className="logo2">Match Me</h1>
@@ -37,6 +38,7 @@ import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
                 </div>
                 </div>
             </div>
+            <div class="grid-container">
             <div className='profile-grid2'>
             <div className="profile-section2 profilePic">
             <h2>{user.name}</h2>
@@ -45,11 +47,7 @@ import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
             <div className="profile-section2 aboutMe">
                 <ProfileDataBlock header="About Me" items={user.aboutMe} />
             </div>
-            <div className="profile-section2 editButton">
-                <div className="button-wrapper2">
-                <button className="dataBlock-btn2" onClick={handleChangeClick}>Edit Biography</button>
-                </div> 
-            </div>
+
             
             <div className="profile-section2 pou">
                 <ProfileDataBlock header="Purpose of Use" items={user.purposeOfUse} />
@@ -62,6 +60,14 @@ import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
             </div>
             <div className="profile-section2 int">
                 <ProfileDataBlock header="Interests" items={user.interests} />
+            </div>
+            </div>
+            <div className='button-container'>
+            <div className="profile-section2 editButton">
+                <div className="button-wrapper2">
+                <button className="dataBlock-btn2" onClick={handleChangeClick}>Edit Biography</button>
+                </div> 
+            </div>
             </div>
             </div>
             </>
