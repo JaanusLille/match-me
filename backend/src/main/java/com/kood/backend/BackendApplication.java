@@ -1,5 +1,5 @@
 // package main.java.com.jaanus.backend.service;
-package com.jaanus.backend;
+package com.kood.backend;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

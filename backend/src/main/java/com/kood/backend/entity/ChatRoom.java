@@ -1,4 +1,4 @@
-package com.jaanus.backend.entity;
+package com.kood.backend.entity;
 
 import java.time.LocalDateTime;
 import java.util.List;

@@ -1,18 +1,19 @@
 // package main.java.com.jaanus.backend.service.implementation;
-package com.jaanus.backend.service.implementation;
+package com.kood.backend.service.implementation;
 
-import com.jaanus.backend.entity.User;
-import com.jaanus.backend.repository.UserRepository;
-import com.jaanus.backend.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCrypt;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
-import com.jaanus.backend.dto.LoginRequest;
-import com.jaanus.backend.exceptions.EmailAlreadyExistsException;
-import com.jaanus.backend.exceptions.UsernameAlreadyExistsException;
-import com.jaanus.backend.exceptions.UsernameAndEmailAlreadyExistException;
+
+import com.kood.backend.dto.LoginRequest;
+import com.kood.backend.entity.User;
+import com.kood.backend.exceptions.EmailAlreadyExistsException;
+import com.kood.backend.exceptions.UsernameAlreadyExistsException;
+import com.kood.backend.exceptions.UsernameAndEmailAlreadyExistException;
+import com.kood.backend.repository.UserRepository;
+import com.kood.backend.service.UserService;
 
 @Service
 public class UserServiceImpl implements UserService {

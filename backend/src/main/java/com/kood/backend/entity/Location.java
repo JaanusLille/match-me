@@ -1,4 +1,4 @@
-package com.jaanus.backend.entity;
+package com.kood.backend.entity;
 
 import jakarta.persistence.*;
 

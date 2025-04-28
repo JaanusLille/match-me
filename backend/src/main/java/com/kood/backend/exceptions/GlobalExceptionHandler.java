@@ -1,4 +1,4 @@
-package com.jaanus.backend.exceptions;
+package com.kood.backend.exceptions;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

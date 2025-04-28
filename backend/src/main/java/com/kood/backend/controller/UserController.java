@@ -1,12 +1,12 @@
 // package main.java.com.jaanus.backend.controller;
-package com.jaanus.backend.controller;
+package com.kood.backend.controller;
 
-// import com.jaanus.backend.model.User;
-import com.jaanus.backend.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import com.kood.backend.service.UserService;
 
 @RestController
 @RequestMapping("/api/users")

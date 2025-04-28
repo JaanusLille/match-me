@@ -1,4 +1,4 @@
-package com.jaanus.backend.exceptions;
+package com.kood.backend.exceptions;
 
 public class UsernameAlreadyExistsException extends RuntimeException {
     public UsernameAlreadyExistsException(String message) {

@@ -1,6 +1,6 @@
-package com.jaanus.backend.service;
-import com.jaanus.backend.dto.LoginRequest;
-import com.jaanus.backend.entity.User;
+package com.kood.backend.service;
+import com.kood.backend.dto.LoginRequest;
+import com.kood.backend.entity.User;
 
 public interface UserService {
     User registerUser(String email, String username, String rawPassword);

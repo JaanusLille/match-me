@@ -1,4 +1,4 @@
-package com.jaanus.backend.exceptions;
+package com.kood.backend.exceptions;
 
 public class EmailAlreadyExistsException extends RuntimeException {
     public EmailAlreadyExistsException(String message) {

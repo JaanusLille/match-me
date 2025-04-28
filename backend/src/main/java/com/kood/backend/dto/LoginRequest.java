@@ -1,4 +1,4 @@
-package com.jaanus.backend.dto;
+package com.kood.backend.dto;
 
 // I feel like this should be renamed or moved elsewhere sometime
 
