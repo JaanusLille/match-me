@@ -6,6 +6,7 @@ import Frontpage from './Pages/Frontpage.jsx'
 import BioPage from './Pages/BioPage.jsx'
 import ProfilePage from './Pages/ProfilePage.jsx'
 import ConnectionsPage from './Pages/ConnectionsPage.jsx'
+import ProfilePage2 from './Pages/ProfilePage2.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -14,6 +15,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/" element={<Frontpage />} />
         <Route path="/bio" element={<BioPage />} />
         <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/profile2" element={<ProfilePage2 />} />
         <Route path="/connections" element={<ConnectionsPage />} />
       </Routes>
     </BrowserRouter>
