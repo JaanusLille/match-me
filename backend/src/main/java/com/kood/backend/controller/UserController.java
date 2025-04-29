@@ -1,10 +1,16 @@
 // package main.java.com.jaanus.backend.controller;
 package com.kood.backend.controller;
 
+import java.util.Map;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.kood.backend.dto.RegisterRequest;
+import com.kood.backend.exceptions.EmailAlreadyExistsException;
+import com.kood.backend.exceptions.UsernameAlreadyExistsException;
+import com.kood.backend.exceptions.UsernameAndEmailAlreadyExistException;
 import com.kood.backend.service.UserService;
 
 @RestController
@@ -33,40 +39,23 @@ public class UserController {
     // -----------------------------------------------------------------------------------
     // LATER THIS ENDPOINT WILL ALSO INCLUDE THE JWT:
     @PostMapping("/register")
-    public ResponseEntity<String> register(@RequestBody RegisterRequest request) {
-        userService.registerUser(request.getEmail(), request.getUsername(), request.getPassword());
-        return ResponseEntity.status(HttpStatus.CREATED).body("Registration successful");
-    }
-    // -----------------------------------------------------------------------------------
-
-    // DTO class for the request payload
-    public static class RegisterRequest {
-        private String email;
-        private String username;
-        private String password;
-
-        public String getEmail() {
-            return email;
-        }
-
-        public void setEmail(String email) {
-            this.email = email;
-        }
-
-        public String getUsername() {
-            return username;
-        }
-
-        public void setUsername(String username) {
-            this.username = username;
-        }
-
-        public String getPassword() {
-            return password;
-        }
-
-        public void setPassword(String password) {
-            this.password = password;
+    public ResponseEntity<?> register(@RequestBody RegisterRequest request) {
+        System.err.println(request);
+        try {
+            userService.registerUser(request.getEmail(), request.getUsername(), request.getPassword());
+            return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("message", "Registration successful"));
+        } catch (UsernameAlreadyExistsException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", e.getMessage()));
+        } catch (EmailAlreadyExistsException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", e.getMessage()));
+        } catch (UsernameAndEmailAlreadyExistException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", e.getMessage()));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("error", e.getMessage()));
+        } catch (Exception e) {
+            // Log the unexpected error
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "Registration failed due to an unexpected error"));
         }
     }
 }
