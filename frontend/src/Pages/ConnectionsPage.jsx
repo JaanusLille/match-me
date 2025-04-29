@@ -95,7 +95,7 @@ const ConnectionsPage = () => {
       </div>
 
       <div>
-        <h2>Your Possible Connections</h2>
+        {/* <h2>Your Possible Connections</h2> */}
         <div style={{ display: "grid", gap: "1rem" }}>
           {connections.map((user) => (
             <div
@@ -121,11 +121,22 @@ const ConnectionsPage = () => {
 
       <div className="grid-container">
         <div className="ids-container">
-        <RecommendationGrid recommendations={recommendations} />
-          <div className="reject-btns">
-
+          <RecommendationGrid recommendations={recommendations} />
+          <div class="x-buttons-grid">
+            <button>X</button>
+            <button>X</button>
+            <button>X</button>
+            <button>X</button>
+            <button>X</button>
+            <button>X</button>
+            <button>X</button>
+            <button>X</button>
+            <button>X</button>
+            <button>X</button>
           </div>
         </div>
+
+
 
             <div className='profile-grid2'>
             <div className="profile-section2 profilePic">

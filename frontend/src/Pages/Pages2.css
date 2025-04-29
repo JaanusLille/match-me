@@ -32,13 +32,6 @@ body {
   overflow-x: hidden; /* Optional: prevent horizontal scroll */
 }
 
-/* Sidebar */
-.sidebar {
-  height: 100vh;
-  width: 250px;
-  overflow-y: auto;
-  pointer-events: none;
-}
 
 .frontpage-header2 {
     position: fixed;
@@ -218,6 +211,8 @@ body {
     gap: 3rem;
     width: 100%;
     min-height: 90vh;
+
+    border: 2px solid red;
   }
 
   .button-container {
@@ -311,26 +306,51 @@ body {
   connections page */
 
   .ids-container {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    background: green;
+    width: 45%;
+    display: grid;
+    background: transparent;
+    grid-template-columns: 1fr auto;
+    margin-top: 3%;
+    /* border: 3px solid black; */
   }
 
   .recommendation-grid {
     display: grid;
-    grid-template-columns: repeat(1, 1fr);
-    margin-top: 10%;
-    gap: 1.5rem;
-    background-color: blue;
+    padding: 2%;
+    gap: 1rem;
+    /* border: 3px solid pink; */
   }
 
   .user-card {
     display: flex;
-    background: red;
+    background: linear-gradient(180deg, #6e8efb, #6f5096);
+    color: white;
     align-items: center;
-    gap: 1rem;
+    margin: 2px;
     padding: 0.6rem;
     border-radius: 10px;
+    border: 1px solid black;
+  }
+
+  .x-buttons-grid {
+    display: grid;
+    grid-template-rows: repeat(10, 1fr);
+    align-items: center;
+    justify-items: center;
+    /* border: 5px solid black; */
+  }
+
+  .x-buttons-grid button {
+    background-color: #ff5e5e;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    color: black;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .x-buttons-grid button:hover {
+    background-color: #e04848;
   }
