@@ -1,7 +1,6 @@
 // package main.java.com.jaanus.backend.controller;
 package com.kood.backend.controller;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,15 +14,15 @@ public class UserController {
 
     private final UserService userService;
 
-    @Autowired
     public UserController(UserService userService) {
         this.userService = userService;
     }
 
     // -----------------------------------------------------------------------------------
-    // THIS ENDPOINT IS HERE, BECAUSE IT RETURNS THE USER REGISTRATION DATA TO POSTMAN
-    // YOU MAY USE IT FOR TESTING: 
-    // 
+    // THIS ENDPOINT IS HERE, BECAUSE IT RETURNS THE USER REGISTRATION DATA TO
+    // POSTMAN
+    // YOU MAY USE IT FOR TESTING:
+    //
     // @PostMapping("/register")
     // public User register(@RequestBody RegisterRequest request) {
     // return userService.registerUser(request.getEmail(), request.getUsername(),
