@@ -2,9 +2,6 @@ package com.kood.backend.entity;
 
 import jakarta.persistence.*;
 
-import java.util.HashSet;
-import java.util.Set;
-
 @Entity
 public class PurposeOfUse {
 
@@ -15,8 +12,8 @@ public class PurposeOfUse {
     // @ManyToMany(mappedBy = "purpose")
     // private Set<User> users = new HashSet<>();
 
-    public PurposeOfUse() {
-    }
+    // public PurposeOfUse() {
+    // }
 
     public Long getId() {
         return id;

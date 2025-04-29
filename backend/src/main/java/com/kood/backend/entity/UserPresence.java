@@ -1,7 +1,6 @@
 package com.kood.backend.entity;
 
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
 
 @Entity
 public class UserPresence {
@@ -11,11 +10,11 @@ public class UserPresence {
     @JoinColumn(name = "user_id")
     private User user;
 
-    private boolean isOnline;
+    // private boolean isOnline;
 
-    private LocalDateTime lastSeen;
+    // private LocalDateTime lastSeen;
 
-    private boolean isTyping;
+    // private boolean isTyping;
 
     // Getters and setters
 }
