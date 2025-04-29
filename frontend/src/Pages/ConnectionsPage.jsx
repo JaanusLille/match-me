@@ -6,9 +6,6 @@ import RecommendationGrid from "../components/ThreejsComponents/CombinedComponen
 
 const ConnectionsPage = () => {
 
-
-
-
     const [connections, setConnections] = useState([])
     const [loading, setLoading] =useState(true)
 
