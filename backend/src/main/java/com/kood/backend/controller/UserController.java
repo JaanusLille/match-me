@@ -9,7 +9,7 @@ import com.kood.backend.service.UserService;
 
 @RestController
 @RequestMapping("/api/users")
-@CrossOrigin(origins = "http://localhost:5173") // Allow frontend dev server
+@CrossOrigin(origins = "http://localhost:3000") // Allow frontend dev server
 public class UserController {
 
     private final UserService userService;

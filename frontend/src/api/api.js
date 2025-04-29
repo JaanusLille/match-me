@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:5173/api/users/register';
+const API_BASE_URL = 'http://localhost:3000/api/users';
 
 export async function registerUser(userData) {
     const response = await fetch(`${API_BASE_URL}/register`, {
