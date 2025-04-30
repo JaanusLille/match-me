@@ -16,3 +16,20 @@ export async function registerUser(userData) {
 
     return response.json();
 }
+
+export async function loginUser(credentials) {
+    const response = await fetch(`${API_BASE_URL}login`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(credentials),
+    });
+
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Login failed');
+    }
+
+    return response.json(); // e.g. { token: '...', user: {...} }
+}
