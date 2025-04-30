@@ -2,10 +2,6 @@ package com.kood.backend.entity;
 
 import jakarta.persistence.*;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-
 @Entity
 @Table(name = "users")
 public class User {
@@ -17,8 +13,8 @@ public class User {
     @Column(unique = true, nullable = false)
     private String email;
 
-    @Column(nullable = false)
-    private Integer age;
+    // @Column(nullable = false)
+    // private Integer age;
 
     @Column(unique = true, nullable = false)
     private String username;
@@ -26,32 +22,35 @@ public class User {
     @Column(nullable = false)
     private String passwordHash;
 
-    @ManyToMany
-    @JoinTable(name = "user_interest", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "interest_id"))
-    private Set<Interest> interests = new HashSet<>();
+    // @ManyToMany
+    // @JoinTable(name = "user_interest", joinColumns = @JoinColumn(name =
+    // "user_id"), inverseJoinColumns = @JoinColumn(name = "interest_id"))
+    // private Set<Interest> interests = new HashSet<>();
 
-    @ManyToMany
-    @JoinTable(name = "user_personality", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "personality_id"))
-    private Set<Personality> personality = new HashSet<>();
+    // @ManyToMany
+    // @JoinTable(name = "user_personality", joinColumns = @JoinColumn(name =
+    // "user_id"), inverseJoinColumns = @JoinColumn(name = "personality_id"))
+    // private Set<Personality> personality = new HashSet<>();
 
-    @ManyToMany
-    @JoinTable(name = "user_location", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "location_id"))
-    private Set<Location> location = new HashSet<>();
+    // @ManyToMany
+    // @JoinTable(name = "user_location", joinColumns = @JoinColumn(name =
+    // "user_id"), inverseJoinColumns = @JoinColumn(name = "location_id"))
+    // private Set<Location> location = new HashSet<>();
 
-    @OneToMany(mappedBy = "sender")
-    private List<ChatLog> sentMessages;
+    // @OneToMany(mappedBy = "sender")
+    // private List<ChatLog> sentMessages;
 
     // @ManyToMany(mappedBy = "participants")
     // private Set<ChatRoom> chatRooms = new HashSet<>();
 
-    @OneToMany(mappedBy = "user1")
-    private List<Connection> outgoingConnections;
+    // @OneToMany(mappedBy = "user1")
+    // private List<Connection> outgoingConnections;
 
-    @OneToMany(mappedBy = "user2")
-    private List<Connection> incomingConnections;
+    // @OneToMany(mappedBy = "user2")
+    // private List<Connection> incomingConnections;
 
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
-    private UserPresence presence; // If you decide to use this
+    // @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    // private UserPresence presence; // If you decide to use this
 
     // Constructors
     public User() {

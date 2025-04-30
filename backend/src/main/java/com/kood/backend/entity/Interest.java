@@ -1,8 +1,6 @@
 package com.kood.backend.entity;
 
 import jakarta.persistence.*;
-import java.util.HashSet;
-import java.util.Set;
 
 @Entity
 public class Interest {
@@ -14,8 +12,8 @@ public class Interest {
     @Column(unique = true) // Ensures each interest topic is unique
     private String name;
 
-    @ManyToMany(mappedBy = "interests")
-    private Set<User> users = new HashSet<>();
+    // @ManyToMany(mappedBy = "interests")
+    // private Set<User> users = new HashSet<>();
 
     public Long getId() {
         return id;
@@ -29,11 +27,11 @@ public class Interest {
         this.name = name;
     }
 
-    public Set<User> getUsers() {
-        return users;
-    }
+    // public Set<User> getUsers() {
+    // return users;
+    // }
 
-    public void setUsers(Set<User> users) {
-        this.users = users;
-    }
+    // public void setUsers(Set<User> users) {
+    // this.users = users;
+    // }
 }

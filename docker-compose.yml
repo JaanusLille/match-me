@@ -1,35 +1,39 @@
-version: '3.8'
-
 services:
-    db:
-        image: postgres:16-alpine # Using the official image directly is common
-        container_name: postgres-db
-        environment:
-            POSTGRES_USER: postgres # Using default postgres user for simplicity here
-            POSTGRES_PASSWORD: root # Remember to use a strong password in production!
-            POSTGRES_DB: test # Using the database name from your backend config
-        ports:
-            - "5432:5432"
-        volumes:
-            - db_data:/var/lib/postgresql/data/
-        networks:
-            - app-network
+  db:
+    image: postgres:16-alpine
+    container_name: postgres-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: match-me
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data/
+    networks:
+      - app-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
-    backend:
-        build: ./backend
-        container_name: springboot-app
-        ports:
-            - "8080:8080"
-        environment:
-            SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/test
-            SPRING_DATASOURCE_USERNAME: postgres
-            SPRING_DATASOURCE_PASSWORD: root
-        depends_on:
-            - db
-        networks:
-            - app-network
+  backend:
+    build: ./backend
+    container_name: springboot-app
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/match-me
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: root
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - app-network
 
-    frontend:
+  frontend:
         build: ./frontend
         container_name: vite-app
         ports:

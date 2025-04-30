@@ -1,7 +1,6 @@
 package com.kood.backend.entity;
 
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
 
 @Entity
 public class ChatLog {
@@ -10,66 +9,66 @@ public class ChatLog {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "sender_id", nullable = false)
-    private User sender;
+    // @ManyToOne
+    // @JoinColumn(name = "sender_id", nullable = false)
+    // private User sender;
 
-    @ManyToOne
-    @JoinColumn(name = "chat_room_id", nullable = false)
-    private ChatRoom chatRoom;
+    // @ManyToOne
+    // @JoinColumn(name = "chat_room_id", nullable = false)
+    // private ChatRoom chatRoom;
 
-    @Lob
-    @Column(nullable = false)
-    private String content;
+    // @Lob
+    // @Column(nullable = false)
+    // private String content;
 
-    private LocalDateTime timestamp;
+    // private LocalDateTime timestamp;
 
-    // Constructors
-    public ChatLog() {
-        this.timestamp = LocalDateTime.now();
-    }
+    // // Constructors
+    // public ChatLog() {
+    // this.timestamp = LocalDateTime.now();
+    // }
 
-    public ChatLog(User sender, ChatRoom chatRoom, String content) {
-        this.sender = sender;
-        this.chatRoom = chatRoom;
-        this.content = content;
-        this.timestamp = LocalDateTime.now();
-    }
+    // public ChatLog(User sender, ChatRoom chatRoom, String content) {
+    // this.sender = sender;
+    // this.chatRoom = chatRoom;
+    // this.content = content;
+    // this.timestamp = LocalDateTime.now();
+    // }
 
     // Getters and setters
     public Long getId() {
         return id;
     }
 
-    public User getSender() {
-        return sender;
-    }
+    // public User getSender() {
+    // return sender;
+    // }
 
-    public void setSender(User sender) {
-        this.sender = sender;
-    }
+    // public void setSender(User sender) {
+    // this.sender = sender;
+    // }
 
-    public ChatRoom getChatRoom() {
-        return chatRoom;
-    }
+    // public ChatRoom getChatRoom() {
+    // return chatRoom;
+    // }
 
-    public void setChatRoom(ChatRoom chatRoom) {
-        this.chatRoom = chatRoom;
-    }
+    // public void setChatRoom(ChatRoom chatRoom) {
+    // this.chatRoom = chatRoom;
+    // }
 
-    public String getContent() {
-        return content;
-    }
+    // public String getContent() {
+    // return content;
+    // }
 
-    public void setContent(String content) {
-        this.content = content;
-    }
+    // public void setContent(String content) {
+    // this.content = content;
+    // }
 
-    public LocalDateTime getTimestamp() {
-        return timestamp;
-    }
+    // public LocalDateTime getTimestamp() {
+    // return timestamp;
+    // }
 
-    public void setTimestamp(LocalDateTime timestamp) {
-        this.timestamp = timestamp;
-    }
+    // public void setTimestamp(LocalDateTime timestamp) {
+    // this.timestamp = timestamp;
+    // }
 }
