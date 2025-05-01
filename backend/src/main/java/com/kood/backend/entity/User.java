@@ -1,5 +1,9 @@
 package com.kood.backend.entity;
 
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -13,8 +17,10 @@ public class User {
     @Column(unique = true, nullable = false)
     private String email;
 
-    // @Column(nullable = false)
-    // private Integer age;
+    @Column(name = "age", columnDefinition = "INTEGER DEFAULT 21")
+    // at the moment this only applies to all previous entries, not new ones as far
+    // as I can tell, ideally it should apply immediately upon creation
+    private Integer age;
 
     @Column(unique = true, nullable = false)
     private String username;
@@ -22,35 +28,33 @@ public class User {
     @Column(nullable = false)
     private String passwordHash;
 
-    // @ManyToMany
-    // @JoinTable(name = "user_interest", joinColumns = @JoinColumn(name =
-    // "user_id"), inverseJoinColumns = @JoinColumn(name = "interest_id"))
-    // private Set<Interest> interests = new HashSet<>();
+    @ManyToMany
+    @JoinTable(name = "user_personality", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "personality_id"))
+    private Set<Personality> personality = new HashSet<>();
 
-    // @ManyToMany
-    // @JoinTable(name = "user_personality", joinColumns = @JoinColumn(name =
-    // "user_id"), inverseJoinColumns = @JoinColumn(name = "personality_id"))
-    // private Set<Personality> personality = new HashSet<>();
+    @ManyToMany
+    @JoinTable(name = "user_location", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "location_id"))
+    private Set<Location> location = new HashSet<>();
 
-    // @ManyToMany
-    // @JoinTable(name = "user_location", joinColumns = @JoinColumn(name =
-    // "user_id"), inverseJoinColumns = @JoinColumn(name = "location_id"))
-    // private Set<Location> location = new HashSet<>();
+    @ManyToMany
+    @JoinTable(name = "user_interest", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "interest_id"))
+    private Set<Interest> interests = new HashSet<>();
 
-    // @OneToMany(mappedBy = "sender")
-    // private List<ChatLog> sentMessages;
+    @ManyToMany
+    @JoinTable(name = "user_purpose", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "purpose_id"))
+    private Set<PurposeOfUse> purpose = new HashSet<>();
 
-    // @ManyToMany(mappedBy = "participants")
-    // private Set<ChatRoom> chatRooms = new HashSet<>();
+    @OneToMany(mappedBy = "sender")
+    private List<ChatLog> sentMessages;
 
-    // @OneToMany(mappedBy = "user1")
-    // private List<Connection> outgoingConnections;
+    @OneToMany(mappedBy = "user1")
+    private List<Connection> outgoingConnections;
 
-    // @OneToMany(mappedBy = "user2")
-    // private List<Connection> incomingConnections;
+    @OneToMany(mappedBy = "user2")
+    private List<Connection> incomingConnections;
 
-    // @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
-    // private UserPresence presence; // If you decide to use this
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    private UserPresence presence; // This need checking, how to actually implement
 
     // Constructors
     public User() {

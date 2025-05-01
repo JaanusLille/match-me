@@ -1,5 +1,7 @@
 package com.kood.backend.entity;
 
+import java.time.LocalDateTime;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -9,31 +11,31 @@ public class ChatLog {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // @ManyToOne
-    // @JoinColumn(name = "sender_id", nullable = false)
-    // private User sender;
+    @ManyToOne
+    @JoinColumn(name = "sender_id", nullable = false)
+    private User sender;
 
-    // @ManyToOne
-    // @JoinColumn(name = "chat_room_id", nullable = false)
-    // private ChatRoom chatRoom;
+    @ManyToOne
+    @JoinColumn(name = "chat_room_id", nullable = false)
+    private ChatRoom chatRoom;
 
-    // @Lob
-    // @Column(nullable = false)
-    // private String content;
+    @Lob
+    @Column(nullable = false)
+    private String content;
 
-    // private LocalDateTime timestamp;
+    private LocalDateTime timestamp;
 
-    // // Constructors
-    // public ChatLog() {
-    // this.timestamp = LocalDateTime.now();
-    // }
+    // Constructors
+    public ChatLog() {
+        this.timestamp = LocalDateTime.now();
+    }
 
-    // public ChatLog(User sender, ChatRoom chatRoom, String content) {
-    // this.sender = sender;
-    // this.chatRoom = chatRoom;
-    // this.content = content;
-    // this.timestamp = LocalDateTime.now();
-    // }
+    public ChatLog(User sender, ChatRoom chatRoom, String content) {
+        this.sender = sender;
+        this.chatRoom = chatRoom;
+        this.content = content;
+        this.timestamp = LocalDateTime.now();
+    }
 
     // Getters and setters
     public Long getId() {

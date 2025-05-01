@@ -1,5 +1,8 @@
 package com.kood.backend.entity;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import jakarta.persistence.*;
 
 @Entity
@@ -9,8 +12,8 @@ public class Location {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // @ManyToMany(mappedBy = "location")
-    // private Set<User> users = new HashSet<>();
+    @ManyToMany(mappedBy = "location")
+    private Set<User> users = new HashSet<>();
 
     public Location() {
     }
@@ -19,11 +22,11 @@ public class Location {
         return id;
     }
 
-    // public Set<User> getUsers() {
-    // return users;
-    // }
+    public Set<User> getUsers() {
+        return users;
+    }
 
-    // public void setUsers(Set<User> users) {
-    // this.users = users;
-    // }
+    public void setUsers(Set<User> users) {
+        this.users = users;
+    }
 }
