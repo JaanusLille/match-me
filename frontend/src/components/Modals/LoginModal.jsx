@@ -28,8 +28,8 @@ function LoginModal({onClose}) {
                 <button className='modal-close' onClick={onClose}>X</button>
                 <h2>Log in to Your Account</h2>
                 <form className='register-form' onSubmit={handleLogin}>
-                    <input type='text' placeholder='Username' value={username} onChange={(e) = setUsername(e.target.value)} required />
-                    <input type='password' placeholder='Password' value={password} onChange={(e) = setPassword(e.target.value)} required  />
+                    <input type='text' placeholder='Username' value={username} onChange={(e) => setUsername(e.target.value)} required />
+                    <input type='password' placeholder='Password' value={password} onChange={(e) => setPassword(e.target.value)} required  />
                     <button type='submit'>Login</button>
                 </form>
             </div>
