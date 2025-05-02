@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import './RegisterModal.css';
-import { loginUser } from '../api/api.js';
+import { loginUser } from '../../api/api';
 
 function LoginModal({onClose}) {
     const [username, setUsername] = useState('');
