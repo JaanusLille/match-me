@@ -1,0 +1,13 @@
+.page-grid {
+    display: grid;
+    grid-template-columns: 1fr 4fr;
+    min-width: 100vw;
+    min-height: 90vh;
+    border: 1px solid blue;
+    padding: 16px;
+  }
+
+  .page-grid > div {
+    border: 1px solid red;
+    padding: 8px;
+  }
