@@ -45,6 +45,9 @@ public class AuthTokenFilter extends OncePerRequestFilter {
 
                 SecurityContextHolder.getContext()
                         .setAuthentication(authentication);
+                logger.info("JWT Token is valid for user: " + username);
+            } else {
+                logger.error("Invalid JWT or it has expired");
             }
         } catch (Exception e) {
             logger.error("Cannot set user authentication: {}", e);

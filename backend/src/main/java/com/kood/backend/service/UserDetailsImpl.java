@@ -10,6 +10,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.kood.backend.entity.User;
 
 public class UserDetailsImpl implements UserDetails {
+    // Bridge between User entity and Spring Security's expectations
     private static final long serialVersionUID = 1L;
 
     private Long id;
@@ -21,14 +22,14 @@ public class UserDetailsImpl implements UserDetails {
 
     public UserDetailsImpl(Long id, String username, String password) {
         this.id = id;
-        this.username = username;
+        this.username = username; // This is actually the email
         this.password = password;
 
     }
 
     public static UserDetailsImpl build(User user) {
 
-        return new UserDetailsImpl(user.getId(), user.getUsername(), user.getPasswordHash());
+        return new UserDetailsImpl(user.getId(), user.getEmail(), user.getPasswordHash());
     }
 
     public Long getId() {
@@ -51,7 +52,7 @@ public class UserDetailsImpl implements UserDetails {
 
     @Override
     public String getUsername() {
-        return username;
+        return username; // Return email as username for spring security
     }
 
     @Override

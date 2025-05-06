@@ -32,18 +32,21 @@ public class SecurityConfiguration {
     @Autowired
     private AuthEntryPointJwt unauthorizedHandler;
 
-    private static final String[] WHITE_LIST_URL = { "/signin", "/signup", "/user-dashboard" };
+    private static final String[] WHITE_LIST_URL = { "/api/auth/**" };
+    // These are the endpoints that are
+    // accessible by anyone (** means every endpoint in auth route)
+    // If you want to add any other paths they must be the complete path, otherwise
+    // spring will block it
 
     @Bean
     public AuthTokenFilter authenticationJwtTokenFilter() {
         return new AuthTokenFilter();
     }
 
-    // Data Access Object = DAO
     @Bean
     public DaoAuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
-
+        // DAO = Data Access Object
         authProvider.setUserDetailsService(userDetailsService);
         authProvider.setPasswordEncoder(passwordEncoder());
 

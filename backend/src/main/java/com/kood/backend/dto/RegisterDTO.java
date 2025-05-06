@@ -1,6 +1,6 @@
 package com.kood.backend.dto;
 
-public class RegisterRequest {
+public class RegisterDTO {
     private String email;
     private String username;
     private String password;
