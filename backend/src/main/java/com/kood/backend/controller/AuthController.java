@@ -5,8 +5,8 @@ import com.kood.backend.dto.RegisterDTO;
 import com.kood.backend.exceptions.EmailAlreadyExistsException;
 import com.kood.backend.exceptions.UsernameAlreadyExistsException;
 import com.kood.backend.exceptions.UsernameAndEmailAlreadyExistException;
-import com.security.UserDetailsImpl;
-import com.security.jwtconfig.JwtUtils;
+import com.kood.backend.security.UserDetailsImpl;
+import com.kood.backend.security.jwtconfig.JwtUtils;
 import com.kood.backend.service.AuthService;
 
 import jakarta.validation.Valid;
