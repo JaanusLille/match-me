@@ -1,12 +1,12 @@
 package com.kood.backend.controller;
 
-import com.kood.backend.jwtconfig.JwtUtils;
 import com.kood.backend.dto.LoginDTO;
 import com.kood.backend.dto.RegisterDTO;
 import com.kood.backend.exceptions.EmailAlreadyExistsException;
 import com.kood.backend.exceptions.UsernameAlreadyExistsException;
 import com.kood.backend.exceptions.UsernameAndEmailAlreadyExistException;
-import com.kood.backend.service.UserDetailsImpl;
+import com.security.UserDetailsImpl;
+import com.security.jwtconfig.JwtUtils;
 import com.kood.backend.service.AuthService;
 
 import jakarta.validation.Valid;

@@ -1,4 +1,4 @@
-package com.kood.backend.jwtconfig;
+package com.security.jwtconfig;
 
 import java.io.IOException;
 
@@ -13,7 +13,7 @@ import org.springframework.security.web.authentication.WebAuthenticationDetailsS
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
-import com.kood.backend.service.UserDetailsServiceImpl;
+import com.security.UserDetailsServiceImpl;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
