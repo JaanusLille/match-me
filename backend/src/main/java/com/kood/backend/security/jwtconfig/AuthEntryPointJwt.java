@@ -1,4 +1,4 @@
-package com.security.jwtconfig;
+package com.kood.backend.security.jwtconfig;
 
 import java.io.IOException;
 import java.util.HashMap;

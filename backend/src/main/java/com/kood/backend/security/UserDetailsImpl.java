@@ -1,4 +1,4 @@
-package com.security;
+package com.kood.backend.security;
 
 import java.util.Collection;
 import java.util.Objects;

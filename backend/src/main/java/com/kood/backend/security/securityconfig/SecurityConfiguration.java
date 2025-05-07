@@ -1,4 +1,4 @@
-package com.security.securityconfig;
+package com.kood.backend.security.securityconfig;
 
 import static org.springframework.security.config.http.SessionCreationPolicy.STATELESS;
 
@@ -19,8 +19,8 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.servlet.handler.HandlerMappingIntrospector;
 
-import com.security.jwtconfig.AuthEntryPointJwt;
-import com.security.jwtconfig.AuthTokenFilter;
+import com.kood.backend.security.jwtconfig.AuthEntryPointJwt;
+import com.kood.backend.security.jwtconfig.AuthTokenFilter;
 
 @Configuration
 @EnableWebSecurity

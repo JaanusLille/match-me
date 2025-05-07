@@ -1,4 +1,4 @@
-package com.security.jwtconfig;
+package com.kood.backend.security.jwtconfig;
 
 import java.util.Date;
 
@@ -10,7 +10,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
-import com.security.UserDetailsImpl;
+import com.kood.backend.security.UserDetailsImpl;
 
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
