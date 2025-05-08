@@ -4,8 +4,14 @@ import java.util.HashSet;
 import java.util.Set;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
+@Getter
+@Setter
+@NoArgsConstructor
 public class Personality {
 
     @Id
@@ -15,18 +21,4 @@ public class Personality {
     @ManyToMany(mappedBy = "personality")
     private Set<User> users = new HashSet<>();
 
-    public Personality() {
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public Set<User> getUsers() {
-        return users;
-    }
-
-    public void setUsers(Set<User> users) {
-        this.users = users;
-    }
 }

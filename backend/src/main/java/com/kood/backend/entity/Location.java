@@ -4,8 +4,14 @@ import java.util.HashSet;
 import java.util.Set;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
+@Getter
+@Setter
+@NoArgsConstructor
 public class Location {
 
     @Id
@@ -15,18 +21,4 @@ public class Location {
     @ManyToMany(mappedBy = "location")
     private Set<User> users = new HashSet<>();
 
-    public Location() {
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public Set<User> getUsers() {
-        return users;
-    }
-
-    public void setUsers(Set<User> users) {
-        this.users = users;
-    }
 }

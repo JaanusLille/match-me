@@ -5,8 +5,14 @@ import java.util.List;
 import java.util.Set;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
+@Getter
+@Setter
+@NoArgsConstructor
 @Table(name = "users")
 public class User {
 
@@ -17,7 +23,7 @@ public class User {
     @Column(unique = true, nullable = false)
     private String email;
 
-    @Column(name = "age", columnDefinition = "INTEGER DEFAULT 21")
+    @Column(name = "age")
     // at the moment this only applies to all previous entries, not new ones as far
     // as I can tell, ideally it should apply immediately upon creation
     private Integer age;
@@ -30,7 +36,7 @@ public class User {
 
     @ManyToMany
     @JoinTable(name = "user_personality", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "personality_id"))
-    private Set<Personality> personality = new HashSet<>();
+    private Set<Personality> personalities = new HashSet<>();
 
     @ManyToMany
     @JoinTable(name = "user_location", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "location_id"))
@@ -56,43 +62,9 @@ public class User {
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private UserPresence presence; // This need checking, how to actually implement
 
-    // Constructors
-    public User() {
-    }
-
     public User(String email, String username, String passwordHash) {
         this.email = email;
         this.username = username;
-        this.passwordHash = passwordHash;
-    }
-
-    // Getters and setters
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
-    }
-
-    public String getUsername() {
-        return username;
-    }
-
-    public void setUsername(String username) {
-        this.username = username;
-    }
-
-    public String getPasswordHash() {
-        return passwordHash;
-    }
-
-    public void setPasswordHash(String passwordHash) {
         this.passwordHash = passwordHash;
     }
 }

@@ -14,4 +14,8 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
+    // public User updateUserDetails(UserDTO UserData) {
+
+    // }
+
 }
