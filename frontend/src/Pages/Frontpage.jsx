@@ -13,6 +13,7 @@ function Frontpage() {
   const [isAnimating, setIsAnimating] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
+  const user = null;
 
   useEffect(() => {
     const handleWheel = (e) => {
@@ -58,11 +59,22 @@ function Frontpage() {
 
 <div className="frontpage-header">
     <div className="header-content">
-      <h1 className="logo">Match Me</h1>
-      <div className="header-buttons">
-        <button className="header-btn" onClick={() => setShowRegister(true)}>Register</button>
-        <button className="header-btn" onClick={() => setShowLogin(true)}>Login</button>
+      <div className="logo-container">
+      <h1>Match ME</h1>
       </div>
+      <div className="header-buttons">
+  {user ? (
+    <div className="user-info">
+      <img src={user.profilePic} alt="Profile" className="profile-pic" />
+      <span className="user-name">{user.name}</span>
+    </div>
+  ) : ( //below is used is when user is not logged in
+    <>
+      <button className="header-btn" onClick={() => setShowRegister(true)}>Register</button>
+      <button className="header-btn" onClick={() => setShowLogin(true)}>Login</button>
+    </>
+  )}
+</div>
     </div>
   </div>
       
