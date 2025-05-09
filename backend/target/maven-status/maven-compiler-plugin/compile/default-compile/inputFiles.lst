@@ -3,6 +3,7 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/controller/UserController.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/dto/LoginDTO.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/dto/RegisterDTO.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/dto/UserDTO.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/ChatLog.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/ChatRoom.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/Connection.java
@@ -17,6 +18,7 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/GlobalExceptionHandler.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/UsernameAlreadyExistsException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/UsernameAndEmailAlreadyExistException.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/UserMapper.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/UserRepository.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/security/UserDetailsImpl.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/security/UserDetailsServiceImpl.java

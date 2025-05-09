@@ -22,6 +22,12 @@ public class UserController {
     // business logic, all authentication will go under Auth (JWT and security)
     // This endpoint will return the authenticated user's details (for testing the
     // JWT token)
+    // @PutMapping("/updateUserTEST")
+    // public String updateUserDetails(@AuthenticationPrincipal UserDetails
+    // userDetails) {
+
+    // }
+
     @GetMapping("/me")
     public String getUserDetails(@AuthenticationPrincipal UserDetails userDetails) {
         return "Authenticated user: " + userDetails.getUsername();
