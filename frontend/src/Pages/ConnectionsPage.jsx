@@ -1,8 +1,8 @@
 import React, { useCallback, useEffect, useState } from "react";  
 import ProfilePicture from "../components/UiComponents/ProfilePicture";
 import ProfileDataBlock from "../components/UiComponents/ProfileDataBlock";
-import './Pages2.css'
-import RecommendationGrid from "../components/ThreejsComponents/CombinedComponents/RecommendationGrid";
+import './PagesCSS/Pages2.css'
+import RecommendationGrid from "../components/Modals/CombinedComponents/RecommendationGrid";
 
 const ConnectionsPage = () => {
 

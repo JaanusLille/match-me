@@ -1,7 +1,7 @@
 import React, {useEffect, useState} from "react";
 import ChatBox from "../components/UiComponents/ChatBox";
-import './ChatPage.css'
-import RecommendationGrid from "../components/ThreejsComponents/CombinedComponents/RecommendationGrid";
+import './PagesCSS/ChatPage.css';
+import RecommendationGrid from "../components/Modals/CombinedComponents/RecommendationGrid";
 
 
 const ChatPage = () => {

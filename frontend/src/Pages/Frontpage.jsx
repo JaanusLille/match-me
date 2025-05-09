@@ -1,9 +1,13 @@
-import './Pages.css'
+
+import './PagesCSS/Pages.css'
+import './PagesCSS/headerCSS.css'
+
 import InfoBox from '../components/UiComponents/InfoBox'
 import Scene from '../components/Scene';
 import { useEffect, useState } from 'react';
 import RegisterModal from '../components/Modals/RegisterModal';
 import LoginModal from '../components/Modals/LoginModal';
+import ProfilePicture from "../components/UiComponents/ProfilePicture";
 
 const TOTAL_SECTIONS = 5;
 
@@ -13,7 +17,12 @@ function Frontpage() {
   const [isAnimating, setIsAnimating] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
-  const user = null;
+  const [showNavLinks, setShowNavLinks] = useState(false);
+  //const user = null;
+  const user = {
+    name: "John Doe",
+    profilePic: ""
+  };
 
   useEffect(() => {
     const handleWheel = (e) => {
@@ -63,12 +72,20 @@ function Frontpage() {
       <h1>Match ME</h1>
       </div>
       <div className="header-buttons">
+  {/* Hamburger menu icon */}
+  <div className="hamburger" onClick={() => setShowNavLinks(!showNavLinks)}>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+
   {user ? (
     <div className="user-info">
-      <img src={user.profilePic} alt="Profile" className="profile-pic" />
+      <ProfilePicture imageUrl={user.profilePicture} size={40} />
       <span className="user-name">{user.name}</span>
     </div>
-  ) : ( //below is used is when user is not logged in
+  ) : (
     <>
       <button className="header-btn" onClick={() => setShowRegister(true)}>Register</button>
       <button className="header-btn" onClick={() => setShowLogin(true)}>Login</button>
@@ -77,6 +94,16 @@ function Frontpage() {
 </div>
     </div>
   </div>
+  {showNavLinks && (
+  <div className="nav-links-window">
+    <ul>
+      <li><a href="profile">Profile</a></li>
+      <li><a href="chat">Chat</a></li>
+      <li><a href="connections">Connections</a></li>
+      <li><a href="loginout">Login out</a></li>
+    </ul>
+  </div>
+)}
       
 <Scene    earthVisible={currentPage === 3}
           heartVisible={currentPage === 0}

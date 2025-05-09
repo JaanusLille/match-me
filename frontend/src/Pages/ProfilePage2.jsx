@@ -1,6 +1,8 @@
-import './Pages2.css'
+import './PagesCSS/Pages2.css'
+import './PagesCSS/headerCSS.css'
 import ProfilePicture from '../components/UiComponents/ProfilePicture';
 import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
+import { useEffect, useState } from 'react';
 
 
     
@@ -15,6 +17,7 @@ import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
             aboutMe: ["I am the King of Scotland"],
         };
 
+         const [showNavLinks, setShowNavLinks] = useState(false);
         const handleChangeClick = () => {
             console.log("Change clicked!");
             // navigate to settings or open a modal
@@ -25,19 +28,44 @@ import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
         return (
             <>
 
-            <div className="frontpage-header2">
-                <div className="header-content2">
-                <h1 className="logo2">Match Me</h1>
-                <div className="header-buttons-wrapper2">
-                <div className="header-buttons2">
-                <button className="header-btn2" onClick={() => setShowLogin(true)}>Your Profile</button>
-                <button className="header-btn2" onClick={() => setShowLogin(true)}>Connections</button>
-                <button className="header-btn2" onClick={() => setShowLogin(true)}>Chats</button>
-                    <button className="header-btn2" onClick={() => setShowLogin(true)}>Login out</button>
-                </div>
-                </div>
-                </div>
+        <div className="frontpage-header">
+            <div className="header-content">
+            <div className="logo-container">
+            <h1>Match ME</h1>
             </div>
+            <div className="header-buttons">
+        {/* Hamburger menu icon */}
+        <div className="hamburger" onClick={() => setShowNavLinks(!showNavLinks)}>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+
+        {user ? (
+            <div className="user-info">
+            <ProfilePicture imageUrl={user.profilePicture} size={40} />
+            <span className="user-name">{user.name}</span>
+            </div>
+        ) : (
+            <>
+            <button className="header-btn" onClick={() => setShowRegister(true)}>Register</button>
+            <button className="header-btn" onClick={() => setShowLogin(true)}>Login</button>
+            </>
+        )}
+        </div>
+            </div>
+        </div>
+        {showNavLinks && (
+        <div className="nav-links-window">
+            <ul>
+            <li><a href="profile">Profile</a></li>
+            <li><a href="chat">Chat</a></li>
+            <li><a href="connections">Connections</a></li>
+            <li><a href="loginout">Login out</a></li>
+            </ul>
+        </div>
+        )}
             <div class="grid-container">
             <div className='profile-grid2'>
             <div className="profile-section2 profilePic">

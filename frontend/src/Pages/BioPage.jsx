@@ -1,4 +1,4 @@
-import './Pages.css'
+import './PagesCSS/Pages.css'
 
 import { useEffect, useState } from 'react';
 import Selector from '../components/UiComponents/Selector';
