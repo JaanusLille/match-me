@@ -22,7 +22,6 @@ public class UserDTO {
     // Builder for other DTOs that might have more fields for ease of use?
     // Seems neat to use
     // Putting here only the fields that the user themselves can update
-    @NotBlank(message = "ID is required")
     private Long id;
 
     @NotNull

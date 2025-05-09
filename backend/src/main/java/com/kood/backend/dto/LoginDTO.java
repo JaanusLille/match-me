@@ -10,8 +10,6 @@ import lombok.Data;
 public class LoginDTO {
     // Builder for other DTOs that might have more fields for ease of use?
     // Seems neat to use
-
-    @NotBlank(message = "ID is required")
     private Long id;
 
     @NotBlank(message = "Email is required")

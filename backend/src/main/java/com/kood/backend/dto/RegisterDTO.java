@@ -10,7 +10,7 @@ import lombok.Setter;
 @AllArgsConstructor
 public class RegisterDTO {
 
-    @NotBlank(message = "ID is required")
+    @NotBlank(message = "id is required")
     private Long id;
 
     @NotBlank(message = "Email is required")
@@ -22,7 +22,4 @@ public class RegisterDTO {
     @NotBlank(message = "Password is required")
     private String password;
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
 }

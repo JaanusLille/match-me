@@ -43,10 +43,6 @@ public class AuthService {
         User user = userRepository.findByEmail(loginRequest.getEmail())
                 .orElseThrow(() -> new EmailNotFoundException("Invalid email or the e-mail does not exist"));
 
-        if (user == null) {
-            throw new RuntimeException("User not found.");
-        }
-
         boolean passwordMatches = passwordEncoder.matches(loginRequest.getPassword(), user.getPasswordHash());
         if (!passwordMatches) {
             throw new RuntimeException("Invalid password.");
