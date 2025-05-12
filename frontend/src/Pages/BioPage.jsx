@@ -2,6 +2,13 @@ import './PagesCSS/Pages.css'
 
 import { useEffect, useState } from 'react';
 import Selector from '../components/UiComponents/Selector';
+import Header from '../components/UiComponents/CombinedComponents/Header';
+import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
+
+const user = {
+  name: "Mr. X",
+  ProfilePicture: null,
+};
 
 const allInterests = [
   "Music", "Sports", "Coding", "Traveling", "Photography", "Gaming", "Art",
@@ -28,17 +35,13 @@ function BioPage() {
     const [personalities, setPersonalities] = useState([]);
     const [locations, setLocations] = useState([]);
     const [purpose, setPurpose] = useState([]);
+    const [showNavLinks, setShowNavLinks] = useState(false);
     
     return (
       <>
-        <div className="frontpage-header">
-          <div className="header-content">
-            <h1 className="logo">Match Me</h1>
-            <div className="header-buttons">
-
-            </div>
-          </div>
-        </div>
+        <Header user={user}
+        onToggleNavLinks={() => setShowNavLinks(prev => !prev)} />
+        {showNavLinks && (<NavLinksWindow/>)}
   
         <div
           style={{

@@ -5,6 +5,7 @@ import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
 import { useEffect, useState } from 'react';
 import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
 import Header from '../components/UiComponents/CombinedComponents/Header';
+import { Link } from 'react-router-dom';
 
 
     
@@ -59,9 +60,11 @@ import Header from '../components/UiComponents/CombinedComponents/Header';
             </div>
             <div className='button-container'>
             <div className="profile-section2 editButton">
-                <div className="button-wrapper2">
-                <button className="dataBlock-btn2" onClick={handleChangeClick}>Edit Biography</button>
-                </div> 
+            <div className="button-wrapper2">
+                <Link to="/bio" className="dataBlock-btn2">
+                    Edit Biography
+                </Link>
+                </div>
             </div>
             </div>
             </div>
