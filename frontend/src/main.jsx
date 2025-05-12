@@ -4,7 +4,6 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import './index.css'
 import Frontpage from './Pages/Frontpage.jsx'
 import BioPage from './Pages/BioPage.jsx'
-
 import ConnectionsPage from './Pages/ConnectionsPage.jsx'
 import ProfilePage2 from './Pages/ProfilePage2.jsx'
 import ChatPage from './Pages/ChatPage.jsx'

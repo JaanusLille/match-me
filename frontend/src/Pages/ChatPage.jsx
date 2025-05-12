@@ -1,12 +1,24 @@
 import React, {useEffect, useState} from "react";
 import ChatBox from "../components/UiComponents/ChatBox";
 import './PagesCSS/ChatPage.css';
-import RecommendationGrid from "../components/Modals/CombinedComponents/RecommendationGrid";
+import RecommendationGrid from "../components/UiComponents/CombinedComponents/RecommendationGrid";
+import Header from "../components/UiComponents/CombinedComponents/Header";
+import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
 
 
 const ChatPage = () => {
 
     const [connections, setConnections] = useState([])
+    const [showNavLinks, setShowNavLinks] = useState(false);
+    const user = {
+        name: "Mr. X",
+        ProfilePicture: null,
+        purposeOfUse: ["Work"],
+        interests: ["Reading", "Dancing", "Yelling", "Music", "Being Scotish"],
+        personalities: ["Happy", "Selfless", "Dull", "Insane", "Eccentric"],
+        location: ["Some Wonderland, but not SCOTLAND!"],
+        aboutMe: ["I am the King of Scotland"],
+    };
 
     const recommendations = [
         { id: 1, name: "Alice Johnson", profilePicture: "" },
@@ -23,19 +35,9 @@ const ChatPage = () => {
 
     return (
         <>
-        <div className="frontpage-header2">
-        <div className="header-content2">
-        <h1 className="logo2">Match Me</h1>
-        <div className="header-buttons-wrapper2">
-        <div className="header-buttons2">
-        <button className="header-btn2" onClick={() => setShowLogin(true)}>Your Profile</button>
-        <button className="header-btn2" onClick={() => setShowLogin(true)}>Connections</button>
-        <button className="header-btn2" onClick={() => setShowLogin(true)}>Chats</button>
-            <button className="header-btn2" onClick={() => setShowLogin(true)}>Login out</button>
-        </div>
-        </div>
-        </div>
-        </div>
+         <Header user ={user}
+        onToggleNavLinks={() => setShowNavLinks(prev => !prev)} />
+        {showNavLinks && (<NavLinksWindow/>)}
         <div className="page-grid">
             <div>
             <RecommendationGrid recommendations={recommendations} />

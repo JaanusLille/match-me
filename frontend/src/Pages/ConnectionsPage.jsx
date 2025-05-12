@@ -2,12 +2,15 @@ import React, { useCallback, useEffect, useState } from "react";
 import ProfilePicture from "../components/UiComponents/ProfilePicture";
 import ProfileDataBlock from "../components/UiComponents/ProfileDataBlock";
 import './PagesCSS/Pages2.css'
-import RecommendationGrid from "../components/Modals/CombinedComponents/RecommendationGrid";
+import RecommendationGrid from "../components/UiComponents/CombinedComponents/RecommendationGrid";
+import Header from "../components/UiComponents/CombinedComponents/Header";
+import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
 
 const ConnectionsPage = () => {
 
     const [connections, setConnections] = useState([])
     const [loading, setLoading] =useState(true)
+    const [showNavLinks, setShowNavLinks] = useState(false);
 
     const recommendations = [
       { id: 1, name: "Alice Johnson", profilePicture: "" },
@@ -77,20 +80,9 @@ const ConnectionsPage = () => {
   
     return (
       <>
-      <div className="frontpage-header2">
-      <div className="header-content2">
-      <h1 className="logo2">Match Me</h1>
-      <div className="header-buttons-wrapper2">
-      <div className="header-buttons2">
-      <button className="header-btn2" onClick={() => setShowLogin(true)}>Your Profile</button>
-      <button className="header-btn2" onClick={() => setShowLogin(true)}>Connections</button>
-      <button className="header-btn2" onClick={() => setShowLogin(true)}>Chats</button>
-          <button className="header-btn2" onClick={() => setShowLogin(true)}>Login out</button>
-      </div>
-      </div>
-      </div>
-      </div>
-
+      <Header user ={user}
+        onToggleNavLinks={() => setShowNavLinks(prev => !prev)} />
+        {showNavLinks && (<NavLinksWindow/>)}
       <div>
         {/* <h2>Your Possible Connections</h2> */}
         <div style={{ display: "grid", gap: "1rem" }}>

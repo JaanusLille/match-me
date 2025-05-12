@@ -3,6 +3,8 @@ import './PagesCSS/headerCSS.css'
 import ProfilePicture from '../components/UiComponents/ProfilePicture';
 import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
 import { useEffect, useState } from 'react';
+import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
+import Header from '../components/UiComponents/CombinedComponents/Header';
 
 
     
@@ -28,45 +30,10 @@ import { useEffect, useState } from 'react';
         return (
             <>
 
-        <div className="frontpage-header">
-            <div className="header-content">
-            <div className="logo-container">
-            <h1>Match ME</h1>
-            </div>
-            <div className="header-buttons">
-        {/* Hamburger menu icon */}
-        <div className="hamburger" onClick={() => setShowNavLinks(!showNavLinks)}>
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-
-
-        {user ? (
-            <div className="user-info">
-            <ProfilePicture imageUrl={user.profilePicture} size={40} />
-            <span className="user-name">{user.name}</span>
-            </div>
-        ) : (
-            <>
-            <button className="header-btn" onClick={() => setShowRegister(true)}>Register</button>
-            <button className="header-btn" onClick={() => setShowLogin(true)}>Login</button>
-            </>
-        )}
-        </div>
-            </div>
-        </div>
-        {showNavLinks && (
-        <div className="nav-links-window">
-            <ul>
-            <li><a href="profile">Profile</a></li>
-            <li><a href="chat">Chat</a></li>
-            <li><a href="connections">Connections</a></li>
-            <li><a href="loginout">Login out</a></li>
-            </ul>
-        </div>
-        )}
-            <div class="grid-container">
+        <Header user ={user}
+        onToggleNavLinks={() => setShowNavLinks(prev => !prev)} />
+        {showNavLinks && (<NavLinksWindow/>)}
+            <div className="grid-container">
             <div className='profile-grid2'>
             <div className="profile-section2 profilePic">
             <h2>{user.name}</h2>

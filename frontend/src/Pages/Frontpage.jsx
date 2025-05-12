@@ -7,7 +7,8 @@ import Scene from '../components/Scene';
 import { useEffect, useState } from 'react';
 import RegisterModal from '../components/Modals/RegisterModal';
 import LoginModal from '../components/Modals/LoginModal';
-import ProfilePicture from "../components/UiComponents/ProfilePicture";
+import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
+import FrontPageHeader from '../components/UiComponents/CombinedComponents/FrontPageHeader';
 
 const TOTAL_SECTIONS = 5;
 
@@ -66,44 +67,13 @@ function Frontpage() {
   return (
     <>
 
-<div className="frontpage-header">
-    <div className="header-content">
-      <div className="logo-container">
-      <h1>Match ME</h1>
-      </div>
-      <div className="header-buttons">
-  {/* Hamburger menu icon */}
-  <div className="hamburger" onClick={() => setShowNavLinks(!showNavLinks)}>
-    <span></span>
-    <span></span>
-    <span></span>
-  </div>
-
-
-  {user ? (
-    <div className="user-info">
-      <ProfilePicture imageUrl={user.profilePicture} size={40} />
-      <span className="user-name">{user.name}</span>
-    </div>
-  ) : (
-    <>
-      <button className="header-btn" onClick={() => setShowRegister(true)}>Register</button>
-      <button className="header-btn" onClick={() => setShowLogin(true)}>Login</button>
-    </>
-  )}
-</div>
-    </div>
-  </div>
-  {showNavLinks && (
-  <div className="nav-links-window">
-    <ul>
-      <li><a href="profile">Profile</a></li>
-      <li><a href="chat">Chat</a></li>
-      <li><a href="connections">Connections</a></li>
-      <li><a href="loginout">Login out</a></li>
-    </ul>
-  </div>
-)}
+      <FrontPageHeader
+        user={user}
+        onRegisterClick={() => setShowRegister(true)}
+        onLoginClick={() => setShowLogin(true)}
+        onToggleNavLinks={() => setShowNavLinks(prev => !prev)}
+      />
+  {showNavLinks && ( <NavLinksWindow/> )}
       
 <Scene    earthVisible={currentPage === 3}
           heartVisible={currentPage === 0}

@@ -1,5 +1,5 @@
 import React from "react";  
-import UserCard from "../../UiComponents/UserCard";
+import UserCard from "../UserCard";
 
 const RecommendationGrid = ({ recommendations}) => {
     return (

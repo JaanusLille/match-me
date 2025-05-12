@@ -5,7 +5,8 @@
     border: 1px solid #ccc;
     border-radius: 12px;
     overflow: hidden;
-    background-color: #fff;
+    color: #DCDDDE;
+    background-color: #383A40;
   }
   
   .chatbox-messages {
@@ -32,8 +33,8 @@
   
   .chat-message.bot {
     align-self: flex-start;
-    background-color: #f1f1f1;
-    color: #333;
+    background-color: #40444B;
+    color: #DCDDDE;
   }
   
   .chatbox-input {
