@@ -36,6 +36,39 @@ function BioPage() {
     const [locations, setLocations] = useState([]);
     const [purpose, setPurpose] = useState([]);
     const [showNavLinks, setShowNavLinks] = useState(false);
+
+    const handleSubmit = async () => {
+      const data = {
+        interests,
+        personalities,
+        locations,
+        purpose,
+      };
+
+      try {
+        const response = await fetch(`backend endpoint url`, {
+          method: 'POST',
+          headers: {
+            'Content-Type' : 'application/json',
+          },
+          body: JSON.stringify(data),
+        });
+
+        if(response.ok) {
+          const result = await response.json();
+          console.log('Success', result);
+        } else {
+          console.error('Error:', response.statusText);
+          // Handle errors here
+        }
+      } catch (error) {
+        console.error('Error:', error);
+        // Handle errors here
+      
+      }  
+    }
+
+
     
     return (
       <>
@@ -92,6 +125,8 @@ function BioPage() {
               maxSelection={1}
             />
           </div>
+
+        {/* button here */}
         </div>
       </>
     );

@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import './RegisterModal.css';
 import { loginUser } from '../../api/api';
+import { useNavigate } from 'react-router-dom';
 
 function LoginModal({onClose}) {
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
+    const navigate = useNavigate();
+    
 
         const handleLogin = async (e) => {
             e.preventDefault();
@@ -17,6 +20,7 @@ function LoginModal({onClose}) {
                 
                 console.log('Login success:', data);
                 onClose();
+                navigate('/profile');
             } catch (err) {
                 alert(err.message);
             }

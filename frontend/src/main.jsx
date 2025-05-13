@@ -7,17 +7,19 @@ import BioPage from './Pages/BioPage.jsx'
 import ConnectionsPage from './Pages/ConnectionsPage.jsx'
 import ProfilePage2 from './Pages/ProfilePage2.jsx'
 import ChatPage from './Pages/ChatPage.jsx'
+import ProtectedRoute from './components/SecurityComponents/ProtectedRoute.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Frontpage />} />
+        {/* <Route element={<ProtectedRoute />}> */}
         <Route path="/bio" element={<BioPage />} />
-       
         <Route path="/profile" element={<ProfilePage2 />} />
         <Route path="/connections" element={<ConnectionsPage />} />
         <Route path='/chat' element={<ChatPage />} />
+        {/* </Route> */}
       </Routes>
     </BrowserRouter>
   </StrictMode>,
