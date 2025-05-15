@@ -37,6 +37,14 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.OK).body("Successfully updated user data");
     }
 
+    @PutMapping("/updateEntityTEST")
+    public ResponseEntity<Object> updateEntityDetails(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @RequestBody UserDTO userData) {
+        userService.updateUserDetails(userDetails, userData);
+        return ResponseEntity.status(HttpStatus.OK).body("Successfully updated entity data");
+    }
+
     @GetMapping("/me")
     public ResponseEntity<Object> getUserDetails(@AuthenticationPrincipal UserDetails userDetails) {
         return ResponseEntity.status(HttpStatus.OK).body("Authenticated user: " + userDetails.getUsername());

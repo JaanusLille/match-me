@@ -1,12 +1,17 @@
 package com.kood.backend.dto;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
+import com.kood.backend.entity.ChatMessage;
+import com.kood.backend.entity.Connection;
 import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.Location;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.PurposeOfUse;
+import com.kood.backend.entity.UserActivity;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -34,7 +39,9 @@ public class UserDTO {
     @NotBlank(message = "Password is required")
     private String passwordHash;
 
-    @Builder.Default // This sets a default value of newHashSet incase it isnt called when building,
+    private Integer age;
+
+    @Builder.Default // This sets a default value of newHashSet incase it isn't called when building,
                      // IF you do not use Builder.default then, if it is missing it will be null
     private Set<Personality> personalities = new HashSet<>();
 
@@ -46,4 +53,16 @@ public class UserDTO {
 
     @Builder.Default
     private Set<PurposeOfUse> purpose = new HashSet<>();
+
+    @Builder.Default
+    private List<ChatMessage> sentMessages = new ArrayList<>();
+
+    @Builder.Default
+    private List<Connection> outgoingConnections = new ArrayList<>();
+
+    @Builder.Default
+    private List<Connection> incomingConnections = new ArrayList<>();
+
+    @Builder.Default
+    private UserActivity activity = new UserActivity();
 }

@@ -86,9 +86,8 @@ public class SecurityConfiguration {
                 // This aligns with RESTful principles.
                 .authenticationProvider(authenticationProvider())
                 .addFilterBefore(authenticationJwtTokenFilter(), UsernamePasswordAuthenticationFilter.class);
-        // You tell Spring:
-        // "Run my AuthTokenFilter before the built-in
-        // UsernamePasswordAuthenticationFilter"
+        // Run AuthTokenFilter before the built-in
+        // UsernamePasswordAuthenticationFilter
         // Why? Because:
         // Your filter checks for JWTs and sets the authentication context.
         // If a JWT is valid, it effectively logs in the user for the current request.

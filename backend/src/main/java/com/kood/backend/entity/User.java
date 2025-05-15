@@ -4,6 +4,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -64,16 +66,18 @@ public class User {
     @JoinTable(name = "user_purpose", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "purpose_id"))
     private Set<PurposeOfUse> purpose = new HashSet<>();
 
-    @OneToMany(mappedBy = "sender")
-    private List<ChatLog> sentMessages;
+    @OneToMany(mappedBy = "senderUsername")
+    private List<ChatMessage> sentMessages;
 
-    @OneToMany(mappedBy = "user1")
+    @JsonIgnore
+    @OneToMany(mappedBy = "user1") // , cascade = CascadeType.PERSIST
     private List<Connection> outgoingConnections;
 
-    @OneToMany(mappedBy = "user2")
+    @JsonIgnore
+    @OneToMany(mappedBy = "user2") // , cascade = CascadeType.PERSIST
     private List<Connection> incomingConnections;
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
-    private UserPresence presence; // This need checking, how to actually implement
+    private UserActivity activity; // This need checking, how to actually implement
 
 }
