@@ -1,37 +1,3 @@
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-body {
-  font-family: sans-serif;
-  background: linear-gradient(205deg, #3f2d55, #6e8efb);
-  padding-top: 60px;
-  min-height: 100vh;
-  width: 100vw;
-  overflow-y: scroll;
-}
-
-body.front-mode {
-  padding-top: 0;
-  background: transparent;
-}
-
-#root {
-  width: 100%;
-}
-
-/* Hide Scrollbar */
-body::-webkit-scrollbar {
-  display: none;
-}
-
-body {
-  scrollbar-width: none; /* Firefox */
-  overflow-x: hidden; /* Optional: prevent horizontal scroll */
-}
-
 
 .frontpage-header2 {
     position: fixed;

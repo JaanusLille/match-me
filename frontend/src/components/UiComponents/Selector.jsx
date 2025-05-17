@@ -1,8 +1,7 @@
 import React, { useState } from 'react';
+import './Selector.css';
 
-//import './InterSelector.css';
-
-const Selector = ({ options, selectedValues = [], onChange, maxSelection = 5 }) => {
+const Selector = ({ options, selectedValues = [], onChange, maxSelection = 5, searchFor = "item", header = "'header' is empty" }) => {
     const [searchTerm, setSearchTerm] = useState('');
 
     const handleSelect = (interest) => {
@@ -22,60 +21,41 @@ const Selector = ({ options, selectedValues = [], onChange, maxSelection = 5 }) 
         !selectedValues.includes(option)
     );
 
-    return (    
-        <div>
-            <div style = {{marginBottom: '1rem'}}>
+    return (
+        <div className="selector-container">
+            <h2 style={{ textAlign: 'center' }}>{header}</h2>
+            <div className="selector-search">
                 <input
                     type="text"
-                    placeholder="Search interests..."
+                    placeholder={`Search ${searchFor}...`}
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    style={{ padding: '0.5rem', width: '100%', boxSizing: 'border-box' }}
                 />
-                </div>
-
-                <div style={{ marginBottom: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
-                    {selectedValues.map((interest, index) => (
-                        <span key={index} style={{
-                            background: '#007bff',
-                            padding: '0.3rem 0.6rem',
-                            borderRadius: '1rem',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                        }}>
-                        {interest}
-                        <button 
-                            onClick={() => handleRemove(interest)} 
-                            style={{ 
-                                marginLeft: '0.5rem',
-                                background: 'transparent',
-                                border: 'none',
-                                cursor: 'pointer'
-                            }}
-                        >
-                            &times;
-                        </button>
-                    </span>
-                ))}
             </div>
+
+
+
             {filteredOptions.length > 0 && (
-                <ul style={{ listStyle: 'none', padding: 0, maxHeight: '150px', overflowY: 'auto' }}>
+                <ul className="selector-options">
                     {filteredOptions.map((option, index) => (
-                        <li 
-                            key={index} 
-                            onClick={() => handleSelect(option)} 
-                            style={{ 
-                                padding: '0.5rem',
-                                borderBottom: '1px solid #ddd',
-                                cursor: 'pointer' 
-                            }}
-                        >
+                        <li key={index} onClick={() => handleSelect(option)}>
                             {option}
                         </li>
                     ))}
                 </ul>
             )}
+                        <div className="selector-selected">
+                {selectedValues.map((interest, index) => (
+                    <span key={index} className="selector-tag">
+                        {interest}
+                        <button onClick={() => handleRemove(interest)} className="selector-remove">
+                            &times;
+                        </button>
+                    </span>
+                ))}
+            </div>
         </div>
     );
 };
+
 export default Selector;

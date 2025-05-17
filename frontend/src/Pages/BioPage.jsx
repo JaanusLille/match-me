@@ -1,9 +1,11 @@
 import './PagesCSS/Pages.css'
+import './PagesCSS/BioPage.css'
 
 import { useEffect, useState } from 'react';
 import Selector from '../components/UiComponents/Selector';
 import Header from '../components/UiComponents/CombinedComponents/Header';
 import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
+import Button from '../components/UiComponents/Button';
 
 const user = {
   name: "Mr. X",
@@ -76,57 +78,50 @@ function BioPage() {
         onToggleNavLinks={() => setShowNavLinks(prev => !prev)} />
         {showNavLinks && (<NavLinksWindow/>)}
   
-        <div
-          style={{
-            maxWidth: '90vw',
-            margin: '0 auto',
-            padding: '2rem',
-            position: 'relative',
-            zIndex: 1,
-          }}
-        >
-          <h1 style={{ textAlign: 'center', marginBottom: '2rem' }}>Welcome to Match Me</h1>
-          <p style={{ textAlign: 'center', fontSize: '1.2rem' }}>
-            We are here to help you find your perfect match!
-          </p>
-  
-          <div style={{ maxWidth: '600px', margin: '2rem auto' }}>
-            <h2 style={{ textAlign: 'center' }}>Select Your Purpose of Use</h2>
+
+        <div className='biopage-grid'>
+          <div className='selector-purposes' >
             <Selector 
+              header='Select Your Purpose of Use'
               options={allPurposes}
               selectedValues={purpose}
               onChange={setPurpose}
               maxSelection={1}
+              searchFor='purpose'
             />
           </div>
 
-          <div style={{ maxWidth: '600px', margin: '2rem auto' }}>
-            <h2 style={{ textAlign: 'center' }}>Select Your Interests</h2>
+          <div className='selector-interests' >
             <Selector 
+              header='Select Your Interests'
               options={allInterests}
               selectedValues={interests}
               onChange={setInterests}
+              searchFor='interests'
             />
           </div>
-          <div style={{ maxWidth: '600px', margin: '2rem auto' }}>
-            <h2 style={{ textAlign: 'center' }}>Select Your Personalities</h2>
+          <div className='selector-personalities' >
             <Selector 
+            header='Select Your Personalities'
               options={allPersonalities}
               selectedValues={personalities}
               onChange={setPersonalities}
+              searchFor='personalities'
             />
           </div>
-          <div style={{ maxWidth: '600px', margin: '2rem auto' }}>
-            <h2 style={{ textAlign: 'center' }}>Select Your Location</h2>
+          <div className='selector-locations' >
             <Selector 
+              header='Select Your Location'
               options={allLocations}
               selectedValues={locations}
               onChange={setLocations}
               maxSelection={1}
+              searchFor='location'
             />
           </div>
 
         {/* button here */}
+        <Button onClick={handleSubmit} text={'SUBMIT'} className="selector-submit"/>
         </div>
       </>
     );

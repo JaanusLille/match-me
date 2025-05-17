@@ -1,9 +1,13 @@
 import React, { Children } from 'react';
 
-const Button = ({ onClick, children, style }) => {
+const Button = ({ onClick, children,text, className }) => {
     return (
-        <button onClick={onClick} style={{padding: '0.5rem 1rem', ...style }}>
-            {children}
+        <button
+        onClick={onClick}
+        className={className}
+        >
+        {text}
+        {children}
         </button>
     );
 };
