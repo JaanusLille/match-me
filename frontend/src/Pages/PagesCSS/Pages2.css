@@ -42,7 +42,7 @@
     font-weight: 500;
     position: relative;
     transition: all 0.2s;
-    background-color: #6d09df;
+    background-color: rgba(0, 0, 0, 0.3);
 
     z-index: 1; /* Ensure button content stays on top */
   }
@@ -79,9 +79,9 @@
     background-image: conic-gradient(
       from var(--angle),
       transparent 1%,
-      rgb(225, 0, 255),
+      rgb(0, 255, 47),
       rgb(25, 2, 155),
-      rgb(15, 149, 202)
+      rgb(253, 253, 253)
     );
     -webkit-mask: 
       linear-gradient(#fff 0 0) content-box, 
@@ -115,14 +115,14 @@
   
   .header-btn2:hover,
   .dataBlock-btn2:hover {
-    background-color: #990512;
-    box-shadow: 0 0 15px rgba(225, 0, 255, 1),
+    background-color: white;
+    box-shadow: 0 0 15px rgba(0, 255, 47, 1),
     0 0 30px rgba(25, 2, 155, 1),
     0 0 45px rgba(15, 149, 202, 1);
   }
 
   .dataBlock-btn2:hover {
-    box-shadow: 0 0 35px rgba(225, 0, 255, 1),
+    box-shadow: 0 0 35px rgba(0, 255, 47, 1),
     0 0 60px rgba(25, 2, 155, 1),
     0 0 85px rgba(15, 149, 202, 1);
   
@@ -149,11 +149,11 @@
     height: 80vh;
     margin-left: 5%;
     padding: 2.5rem; 
-    background: linear-gradient(180deg, #6e8efb, #6f5096);
-    border: 2px solid #834ce9;
+    background: transparent;
+    /* border: 2px solid #834ce9;
     border-left: 5px solid #834ce9;
     border-radius: 50px;
-    box-shadow: 30px 30px 10px rgba(0, 0, 0, 0.25);
+    box-shadow: 30px 30px 10px rgba(0, 0, 0, 0.25); */
   }
   .profile-grid2 > * { 
     display: flex;
@@ -161,12 +161,13 @@
     justify-content: center;
     font-size: large;
     font-weight: bold;
-    color: rgb(254, 223, 255);
-    box-shadow: 5px 2px 10px rgba(0, 0, 0, 1.05);
+    color: #000000;
+    box-shadow: 1px 2px 10px rgba(0, 0, 0, 1.05);
     /* border: 2px solid black; */
     padding: 2rem; 
-    border-radius: 10px;
-    border-left: 5px solid #834ce9; /* or any color you like for the lines */
+    background: linear-gradient(170deg, #FF6B6B, #FFD93D);
+    border-radius: 50px;
+    border-bottom: 5px solid black; /* or any color you like for the lines */
   }
 
   .grid-container {
@@ -184,7 +185,7 @@
     display: grid;
     grid-template-rows: repeat(3, 1fr);
     grid-template-columns: repeat(3, 1fr);
-    background: linear-gradient(180deg, #6e8efb, #6f5096);
+    background: linear-gradient(170deg, #FF6B6B, #FFD93D);
     gap: 2rem;
     width: 20vw;
     height: 30vh;
@@ -192,10 +193,10 @@
     margin-top: 15%;
     margin-right: 5%;
     padding: 2.5rem; 
-    border: 2px solid #834ce9;
-    border-left: 5px solid #834ce9;
+    
+    border-bottom: 5px solid black;
     border-radius: 50px;
-    box-shadow: 30px 30px 10px rgba(0, 0, 0, 0.25);
+    box-shadow: 1px 2px 10px rgba(0, 0, 0, 1.05);
   }
   .button-container > * {
     display: flex;
@@ -212,7 +213,7 @@
   }
 
   .profilePic {
-    border-top-left-radius: 50px;
+    
     grid-row: 1 / 7;
     grid-column: 1 / 4; 
     display: flex;
@@ -238,7 +239,7 @@
   }
 
   .loc {
-    border-bottom-left-radius: 50px;
+    
     grid-row: 7 / 11;
     grid-column: 1 / 4; 
     ul {
@@ -247,13 +248,13 @@
   }
 
   .per {
-    border-top-right-radius: 50px;
+    
     grid-row: 1 / 6;
     grid-column: 7 / 11;
   }
 
   .int {
-    border-bottom-right-radius: 50px;
+    
     grid-row: 6 / 11;
     grid-column: 7 / 11; 
   }
