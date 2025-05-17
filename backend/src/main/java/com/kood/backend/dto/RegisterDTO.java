@@ -10,7 +10,6 @@ import lombok.Setter;
 @AllArgsConstructor
 public class RegisterDTO {
 
-    @NotBlank(message = "id is required")
     private Long id;
 
     @NotBlank(message = "Email is required")

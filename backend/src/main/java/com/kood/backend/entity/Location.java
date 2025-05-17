@@ -20,6 +20,8 @@ public class Location {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    String createdAt;
+
     @ManyToMany(mappedBy = "location")
     private Set<User> users = new HashSet<>();
 

@@ -6,4 +6,6 @@ import com.kood.backend.entity.PurposeOfUse;
 
 public interface PurposeOfUseRepository extends JpaRepository<PurposeOfUse, Long> {
 
+    boolean existsByPurpose(String purpose);
+
 }

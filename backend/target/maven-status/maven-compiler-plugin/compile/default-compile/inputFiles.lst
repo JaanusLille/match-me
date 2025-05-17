@@ -2,6 +2,7 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/controller/AuthController.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/controller/UserController.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/dto/LoginDTO.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/dto/PurposeOfUseDTO.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/dto/RegisterDTO.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/dto/UserDTO.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/ChatMessage.java
@@ -12,11 +13,15 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/PurposeOfUse.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/User.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/UserActivity.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/BadRequestException.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/DuplicateResourceException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/EmailAlreadyExistsException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/EmailNotFoundException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/GlobalExceptionHandler.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/NotFoundException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/UsernameAlreadyExistsException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/UsernameAndEmailAlreadyExistException.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/PurposeOfUseMapper.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/UserMapper.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/ChatMessageRepository.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/ConnectionRepository.java
