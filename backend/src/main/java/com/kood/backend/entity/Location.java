@@ -20,6 +20,9 @@ public class Location {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    private String location; // this is just a placeholder, it will change depending on what format geodata
+                             // needs
+
     String createdAt;
 
     @ManyToMany(mappedBy = "location")

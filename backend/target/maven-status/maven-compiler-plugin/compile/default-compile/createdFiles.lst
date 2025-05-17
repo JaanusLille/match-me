@@ -7,7 +7,6 @@ com/kood/backend/entity/Location.class
 com/kood/backend/entity/User.class
 com/kood/backend/exceptions/UsernameAlreadyExistsException.class
 com/kood/backend/service/PurposeOfUseService.class
-com/kood/backend/service/PersonalityService.class
 com/kood/backend/entity/Connection.class
 com/kood/backend/repository/LocationRepository.class
 com/kood/backend/entity/Interest.class
@@ -18,7 +17,6 @@ com/kood/backend/security/jwtconfig/JwtUtils.class
 com/kood/backend/service/AuthService.class
 com/kood/backend/repository/InterestRepository.class
 com/kood/backend/exceptions/GlobalExceptionHandler.class
-com/kood/backend/service/ChatMessageService.class
 com/kood/backend/service/LocationService.class
 com/kood/backend/entity/ChatMessage.class
 com/kood/backend/dto/LoginDTO.class
@@ -33,7 +31,6 @@ com/kood/backend/security/jwtconfig/AuthEntryPointJwt.class
 com/kood/backend/repository/ChatMessageRepository.class
 com/kood/backend/repository/PersonalityRepository.class
 com/kood/backend/security/UserDetailsServiceImpl.class
-com/kood/backend/service/InterestService.class
 com/kood/backend/dto/RegisterDTO.class
 com/kood/backend/repository/ConnectionRepository.class
 com/kood/backend/entity/Personality.class

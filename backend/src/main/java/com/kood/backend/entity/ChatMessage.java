@@ -27,6 +27,13 @@ public class ChatMessage {
     @Column(nullable = false)
     private String content;
 
-    private final LocalDateTime timestamp = LocalDateTime.now();
+    private LocalDateTime timestamp = LocalDateTime.now();
+
+    public ChatMessage(String senderUsername, String recipientUsername, String content) {
+        this.senderUsername = senderUsername;
+        this.recipientUsername = recipientUsername;
+        this.content = content;
+        this.timestamp = LocalDateTime.now(); // Set once
+    }
 
 }

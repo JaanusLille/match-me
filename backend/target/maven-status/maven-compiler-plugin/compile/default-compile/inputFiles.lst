@@ -1,7 +1,13 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/BackendApplication.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/controller/AuthController.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/controller/TESTEntityController.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/controller/UserController.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/dto/ChatMessageDTO.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/dto/ConnectionDTO.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/dto/InterestDTO.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/dto/LocationDTO.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/dto/LoginDTO.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/dto/PersonalityDTO.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/dto/PurposeOfUseDTO.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/dto/RegisterDTO.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/dto/UserDTO.java
@@ -21,6 +27,11 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/NotFoundException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/UsernameAlreadyExistsException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/UsernameAndEmailAlreadyExistException.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/ChatMessageMapper.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/ConnectionMapper.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/InterestMapper.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/LocationMapper.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/PersonalityMapper.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/PurposeOfUseMapper.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/UserMapper.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/ChatMessageRepository.java

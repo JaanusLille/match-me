@@ -14,23 +14,23 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.kood.backend.dto.PurposeOfUseDTO;
+import com.kood.backend.dto.ChatMessageDTO;
 import com.kood.backend.dto.UserDTO;
-import com.kood.backend.service.PurposeOfUseService;
+import com.kood.backend.service.ChatMessageService;
 import com.kood.backend.service.UserService;
 
 //////////////////////////////////////// THIS IS FOR TESTING ONLY, REMOVE WHEN BACKEND IS FUNCTIONAL
 @RestController
 @RequestMapping("/api/test")
 @CrossOrigin(origins = "http://localhost:3000") // Allow frontend dev server
-public class TestEntityController {
+public class TESTEntityController {
 
     private final UserService userService;
-    private final PurposeOfUseService purposeOfUseService;
+    private final ChatMessageService chatMessageService;
 
-    public TestEntityController(UserService userService, PurposeOfUseService purposeOfUseService) {
+    public TESTEntityController(UserService userService, ChatMessageService chatMessageService) {
         this.userService = userService;
-        this.purposeOfUseService = purposeOfUseService;
+        this.chatMessageService = chatMessageService;
     }
 
     @PutMapping("/updateUser")
@@ -48,8 +48,8 @@ public class TestEntityController {
     @PostMapping("/createEntity")
     public ResponseEntity<Object> createEntityDetails(
             @AuthenticationPrincipal UserDetails userDetails,
-            @RequestBody PurposeOfUseDTO userData) {
-        purposeOfUseService.createPurposeOfUse(userData);
+            @RequestBody ChatMessageDTO userData) {
+        chatMessageService.createChatMessage(userData);
         return ResponseEntity.status(HttpStatus.OK).body("Successfully created entity data");
     }
 
@@ -57,26 +57,28 @@ public class TestEntityController {
     public ResponseEntity<Object> getEntityById(
             @AuthenticationPrincipal UserDetails userDetails,
             @PathVariable Long id) {
-        PurposeOfUseDTO receivedDTO = purposeOfUseService.getPurposeOfUseById(id);
+        ChatMessageDTO receivedDTO = chatMessageService.getChatMessageById(id);
         return ResponseEntity.status(HttpStatus.OK)
-                .body("Retrieved from database with id: " + receivedDTO.getId() + " and purpose: "
-                        + receivedDTO.getPurpose());
+                .body("Retrieved from database with id: " + receivedDTO.getId() + " and TimeStamp: "
+                        + receivedDTO.getTimestamp() + " and content: " + receivedDTO.getContent()
+                        + receivedDTO.getRecipientUsername() + receivedDTO.getSenderUsername());
     }
 
     @PutMapping("/updateEntity")
     public ResponseEntity<Object> updateEntityDetails(
             @AuthenticationPrincipal UserDetails userDetails,
-            @RequestBody PurposeOfUseDTO userData) {
-        PurposeOfUseDTO updatedDTO = purposeOfUseService.updatePurposeOfUse(userData);
+            @RequestBody ChatMessageDTO userData) {
+        ChatMessageDTO updatedDTO = chatMessageService.updateChatMessage(userData);
         return ResponseEntity.status(HttpStatus.OK)
-                .body("Successfully updated data: " + updatedDTO.getId() + " and purpose: " + updatedDTO.getPurpose());
+                .body("Successfully updated data: " + updatedDTO.getId() + " and ChatMessage: "
+                        + updatedDTO.getTimestamp());
     }
 
     @DeleteMapping("/deleteEntity/{id}")
     public ResponseEntity<Object> deleteEntityById(
             @AuthenticationPrincipal UserDetails userDetails,
             @PathVariable Long id) {
-        purposeOfUseService.deletePurposeOfUseById(id);
+        chatMessageService.deleteChatMessageById(id);
         return ResponseEntity.status(HttpStatus.OK).body("Successfully deleted entity with id: " + id);
     }
 }
