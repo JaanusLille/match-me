@@ -2,6 +2,7 @@ import React from "react";
 
 import HamburgerWindow from "../HamburgerWindow";
 import ProfilePicture from "../ProfilePicture";
+import './Header.css'
 
 const Header = ({user, onToggleNavLinks}) => {
             return (

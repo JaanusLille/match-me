@@ -1,6 +1,6 @@
 
 import './PagesCSS/Pages.css'
-import './PagesCSS/headerCSS.css'
+
 
 import InfoBox from '../components/UiComponents/InfoBox'
 import Scene from '../components/Scene';

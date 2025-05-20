@@ -1,6 +1,6 @@
 import React from "react";  
 import UserCard from "../UserCard";
-
+import './RecommendationGrid.css'
 const RecommendationGrid = ({ recommendations}) => {
     return (
         <div className="recommendation-grid">

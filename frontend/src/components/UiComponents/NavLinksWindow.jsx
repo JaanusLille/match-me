@@ -1,4 +1,5 @@
 import React from "react";
+import "./NavLinksWindow.css"
 
 //Part of HamburgerWindow.jsx
 const NavLinksWindow = () => {

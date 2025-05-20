@@ -1,0 +1,49 @@
+  .ids-container {
+    width: 45%;
+    display: grid;
+    background: transparent;
+    grid-template-columns: 1fr auto;
+    margin-top: 3%;
+    /* border: 3px solid black; */
+  }
+
+  .recommendation-grid {
+    display: grid;
+    padding: 2%;
+    gap: 1rem;
+    /* border: 3px solid pink; */
+  }
+
+  .user-card {
+    display: flex;
+    background: linear-gradient(170deg, #FF6B6B, #FFD93D);
+    color: black;
+    align-items: center;
+    margin: 2px;
+    padding: 0.6rem;
+    border-radius: 10px;
+    border: 1px solid black;
+  }
+
+  .x-buttons-grid {
+    display: grid;
+    grid-template-rows: repeat(10, 1fr);
+    align-items: center;
+    justify-items: center;
+    /* border: 5px solid black; */
+  }
+
+  .x-buttons-grid button {
+    background-color: #ff5e5e;
+    border: none;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    color: black;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .x-buttons-grid button:hover {
+    background-color: #e04848;
+  }

@@ -53,18 +53,11 @@
 .selector-submit {
   grid-column: 10;
   grid-row: 4;
-
   width: 50%;
   height: 50%;
-
-    justify-self: center;
-    align-self: self-end;
-
-
+  justify-self: center;
+  align-self: center;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: red;
-  font-weight: bold;
-  background-color: rgba(0, 0, 0,0.5);
 }
