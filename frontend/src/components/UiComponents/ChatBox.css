@@ -1,22 +1,23 @@
 .chatbox {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    border: 1px solid #ccc;
-    border-radius: 12px;
-    overflow: hidden;
-    color: #DCDDDE;
-    background-color: #383A40;
-  }
-  
-  .chatbox-messages {
-    flex: 1;
-    padding: 12px;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+  overflow: hidden;
+  color: #DCDDDE;
+  background-color: #383A40;
+}
+
+.chatbox-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0; /* THIS is critical */
+}
   
   .chat-message {
     max-width: 70%;
@@ -27,14 +28,20 @@
   
   .chat-message.user {
     align-self: flex-end;
-    background-color: #007bff;
-    color: white;
+
+    background: linear-gradient(170deg, #FF6B6B, #FFD93D);
+    color: black;
+      font-weight: 600;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.3);
+  font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
   }
   
   .chat-message.bot {
     align-self: flex-start;
     background-color: #40444B;
     color: #DCDDDE;
+    font-weight: 600;
+    font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
   }
   
   .chatbox-input {
@@ -55,14 +62,14 @@
   .chatbox-input button {
     padding: 8px 16px;
     font-size: 14px;
-    background-color: #007bff;
-    color: white;
+    background: linear-gradient(170deg, #FF6B6B, #FFD93D);
+    color: black;
     border: none;
     border-radius: 6px;
     cursor: pointer;
   }
   
   .chatbox-input button:hover {
-    background-color: #0056b3;
+    background-color: #95a4b3;
   }
   

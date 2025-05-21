@@ -4,6 +4,8 @@ import './PagesCSS/ChatPage.css';
 import RecommendationGrid from "../components/UiComponents/CombinedComponents/RecommendationGrid";
 import Header from "../components/UiComponents/CombinedComponents/Header";
 import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
+import { fetchRecommendations, fetchUserById, fetchUserBioById, fetchUserProfileById} from "../api/api";
+
 
 
 const ChatPage = () => {
@@ -11,13 +13,13 @@ const ChatPage = () => {
     const [connections, setConnections] = useState([])
     const [showNavLinks, setShowNavLinks] = useState(false);
     const user = {
-        name: "Mr. X",
+        name: "Mr. Workaholic",
         ProfilePicture: null,
         purposeOfUse: ["Work"],
-        interests: ["Reading", "Dancing", "Yelling", "Music", "Being Scotish"],
+        interests: ["Working", "Dancing", "Working", "Music", "Working"],
         personalities: ["Happy", "Selfless", "Dull", "Insane", "Eccentric"],
-        location: ["Some Wonderland, but not SCOTLAND!"],
-        aboutMe: ["I am the King of Scotland"],
+        location: ["Persons current location"],
+        aboutMe: ["Something about the person"],
     };
 
     const recommendations = [
@@ -32,6 +34,10 @@ const ChatPage = () => {
         { id: 9, name: "Isaac Newton", profilePicture: "" },
         { id: 10, name: "Julia Roberts", profilePicture: "" },
       ];
+
+    let userId = null;
+
+    let userIdBio = null;
 
     return (
         <>
@@ -52,5 +58,34 @@ const ChatPage = () => {
       );
     }
 
+
 export default ChatPage;
 
+async function getCombinedRecommendations(data) {
+  const recommendationIds = await fetchRecommendations(data);
+
+  const combinedData = await Promise.all(
+    recommendationIds.map(async (userId) => {
+      const [user, bio, profile] = await Promise.all([
+        fetchUserById(userId),
+        fetchUserBioById(userId),
+        fetchUserProfileById(userId),
+      ]);
+
+      return {
+        id: userId,
+        name: user.name,
+        profilePicture: profile?.pictureUrl || null,
+        profile: profile?.aboutMe || '',
+        bio: {
+          purposeOfUse: bio?.purposeOfUse || '',
+          personality: bio?.personality || [],
+          interests: bio?.interests || [],
+          location: bio?.location || ''
+        }
+      };
+    })
+  );
+
+  return combinedData;
+}

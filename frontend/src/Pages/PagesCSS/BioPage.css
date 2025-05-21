@@ -7,19 +7,14 @@
     gap: 10px;
     padding: 10px;
     box-sizing: border-box;
-
-  overflow: hidden; /* or hidden if you don't want scrollbars */
-
+    overflow: hidden; /* or hidden if you don't want scrollbars */
   }
 
   .selector-container {
     margin: 10px;
     padding: 0px;
     border-radius: 10px;
-    
-
     background-color: rgba(0, 0, 0,0.1);
-    
   }
   
   /* Placement classes */
@@ -50,14 +45,14 @@
     border-radius: 10px;
   }
   
-.selector-submit {
-  grid-column: 10;
-  grid-row: 4;
-  width: 50%;
-  height: 50%;
-  justify-self: center;
-  align-self: center;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+  .selector-submit {
+    grid-column: 10;
+    grid-row: 4;
+    width: 50%;
+    height: 50%;
+    justify-self: center;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }

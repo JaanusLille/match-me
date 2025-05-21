@@ -8,7 +8,7 @@ import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
 import Button from '../components/UiComponents/Button';
 
 const user = {
-  name: "Mr. X",
+  name: "Mr. Workaholic",
   ProfilePicture: null,
 };
 

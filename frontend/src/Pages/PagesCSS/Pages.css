@@ -15,7 +15,7 @@ body {
   width: 100vw;
   overflow-y: scroll;
 
-background: linear-gradient(90deg, #FFF1CC, #FFE0C1);
+  background: radial-gradient(circle, #dcdcdc 0%, #a58686 80%);
   /* background: radial-gradient(circle at center, white 0%, #f0f0f0 50%, #cccccc 80%, rgb(215, 207, 207) 100%); */
   background-size: 100% 100%;
 }

@@ -11,15 +11,15 @@ import ProfilePictureDataBlock from '../components/UiComponents/ProfilePictureDa
 
     
     const ProfilePage2 = () => {
-        const user = {
-            name: "Mr. X",
-            ProfilePicture: null,
-            purposeOfUse: ["Work"],
-            interests: ["Reading", "Dancing", "Yelling", "Music", "Being Scotish"],
-            personalities: ["Happy", "Selfless", "Dull", "Insane", "Eccentric"],
-            location: ["Some Wonderland, but not SCOTLAND!"],
-            aboutMe: ["I am the King of Scotland"],
-        };
+    const user = {
+        name: "Mr. Workaholic",
+        ProfilePicture: null,
+        purposeOfUse: ["Work"],
+        interests: ["Working", "Sleeping", "Working", "Music", "Working"],
+        personalities: ["Happy", "Selfless", "Dull", "Helpful", "Eccentric"],
+        location: ["Always at work"],
+        aboutMe: ["I like to work!"],
+    };
 
          const [showNavLinks, setShowNavLinks] = useState(false);
         const handleChangeClick = () => {

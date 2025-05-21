@@ -21,7 +21,7 @@ function Frontpage() {
   const [showNavLinks, setShowNavLinks] = useState(false);
   //const user = null;
   const user = {
-    name: "John Doe",
+    name: "Mr. Workaholic",
     profilePic: ""
   };
 
