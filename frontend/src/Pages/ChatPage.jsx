@@ -46,7 +46,9 @@ const ChatPage = () => {
         {showNavLinks && (<NavLinksWindow/>)}
         <div className="page-grid">
             <div>
-            <RecommendationGrid recommendations={recommendations} />
+                    <aside className="sidebar">
+          <RecommendationGrid recommendations={recommendations} />
+        </aside>
             </div>
         <div>
             <ChatBox></ChatBox>

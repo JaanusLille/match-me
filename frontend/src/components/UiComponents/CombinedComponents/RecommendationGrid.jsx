@@ -10,7 +10,7 @@ const RecommendationGrid = ({ recommendations }) => {
         <div className="ids-row" key={rec.id}>
           <div className="user-card">{rec.name}</div>
           <div className="x-button-wrapper">
-            <button>X</button>
+            <button className="x-buttons">X</button>
           </div>
         </div>
       ))}

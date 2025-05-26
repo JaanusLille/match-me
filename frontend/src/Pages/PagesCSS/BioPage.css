@@ -12,9 +12,11 @@
 
   .selector-container {
     margin: 10px;
-    padding: 0px;
+    padding: 5px;
     border-radius: 10px;
     background-color: rgba(0, 0, 0,0.1);
+    border-bottom: 5px solid black;
+    box-shadow: 1px 2px 10px rgba(0, 0, 0, 1.05);
   }
   
   /* Placement classes */
