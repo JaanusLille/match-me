@@ -10,7 +10,7 @@ import lombok.Data;
 @AllArgsConstructor
 public class PersonalityDTO {
     private Long id;
-    @NotBlank
+
     private String personality;
 
 }

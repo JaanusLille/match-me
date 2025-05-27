@@ -10,7 +10,6 @@ import lombok.Data;
 @AllArgsConstructor
 public class LocationDTO {
     private Long id;
-    @NotBlank
     private String location;
 
 }

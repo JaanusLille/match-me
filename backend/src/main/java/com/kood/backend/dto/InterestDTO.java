@@ -10,7 +10,7 @@ import lombok.Data;
 @AllArgsConstructor
 public class InterestDTO {
     private Long id;
-    @NotBlank
+
     private String interest;
 
 }

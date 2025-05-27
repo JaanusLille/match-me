@@ -46,7 +46,7 @@ public class User {
     @Column(unique = true, nullable = false)
     private String username;
 
-    @Setter(AccessLevel.NONE)
+    // @Setter(AccessLevel.NONE)
     @Column(nullable = false)
     private String passwordHash;
 
@@ -64,9 +64,9 @@ public class User {
 
     @ManyToMany
     @JoinTable(name = "user_purpose", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "purpose_id"))
-    private Set<PurposeOfUse> purpose = new HashSet<>();
+    private Set<PurposeOfUse> purposes = new HashSet<>();
 
-    @OneToMany(mappedBy = "senderUsername")
+    @OneToMany(mappedBy = "senderId")
     private List<ChatMessage> sentMessages;
 
     @JsonIgnore
@@ -78,6 +78,6 @@ public class User {
     private List<Connection> incomingConnections;
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
-    private UserActivity activity; // This need checking, how to actually implement
+    private UserActivity activity; // This needs checking, how to actually implement
 
 }

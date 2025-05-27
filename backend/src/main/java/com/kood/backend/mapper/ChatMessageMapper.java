@@ -10,8 +10,8 @@ public class ChatMessageMapper {
         }
         return ChatMessageDTO.builder()
                 .id(chatMessage.getId())
-                .recipientUsername(chatMessage.getRecipientUsername())
-                .senderUsername(chatMessage.getSenderUsername())
+                .recipientId(chatMessage.getRecipientId())
+                .senderId(chatMessage.getSenderId())
                 .content(chatMessage.getContent())
                 .build();
     }

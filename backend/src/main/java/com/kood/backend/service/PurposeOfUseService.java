@@ -1,11 +1,15 @@
 package com.kood.backend.service;
 
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
+
 import org.springframework.stereotype.Service;
 
 import com.kood.backend.dto.PurposeOfUseDTO;
 import com.kood.backend.entity.PurposeOfUse;
 import com.kood.backend.exceptions.BadRequestException;
+import com.kood.backend.exceptions.DuplicateResourceException;
 import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.PurposeOfUseMapper;
 import com.kood.backend.repository.PurposeOfUseRepository;
@@ -26,14 +30,32 @@ public class PurposeOfUseService {
         if (newPurposeOfUse.getPurpose() != null) {
             PurposeOfUse createdPurposeOfUse = new PurposeOfUse();
             createdPurposeOfUse.setPurpose(newPurposeOfUse.getPurpose());
+
+            Optional<PurposeOfUse> existingPurpose = purposeOfUseRepository
+                    .findByPurpose(createdPurposeOfUse.getPurpose());
+            if (existingPurpose.isPresent()) {
+                PurposeOfUse existing = existingPurpose.get();
+                throw new DuplicateResourceException(
+                        "PurposeOfUse " + existing.getPurpose() + "  already exists with the id: " + existing.getId());
+            }
             purposeOfUseRepository.save(createdPurposeOfUse);
         } else {
             throw new NotFoundException("Purpose is null or missing, please add a valid <String> in your request");
         }
     }
 
+    public void createPurposeOfUse(Set<PurposeOfUseDTO> newPurposes) {
+        if (newPurposes == null || newPurposes.isEmpty()) {
+            throw new NotFoundException(
+                    "PurposesOfUse input set is null or empty, please provide valid purposesOfUse.");
+        }
+        for (PurposeOfUseDTO p : newPurposes) {
+            createPurposeOfUse(p);
+        }
+    }
+
     // Retrieve
-    public PurposeOfUseDTO getPurposeOfUseById(Long id) {
+    public PurposeOfUseDTO getPurposeOfUseDTOById(Long id) {
         Optional<PurposeOfUse> existingPurposeOfUse = purposeOfUseRepository.findById(id);
         if (existingPurposeOfUse.isPresent()) {
             PurposeOfUseDTO foundPurposeOfUseDTO = PurposeOfUseMapper.toDTO(existingPurposeOfUse.get());
@@ -42,8 +64,25 @@ public class PurposeOfUseService {
         throw new BadRequestException("PurposeOfUse with the id: " + id + "not found.");
     }
 
-    // public Set<PurposeOfUse> getAllPurposesOfUse() {
-    // }
+    public PurposeOfUse getPurposeOfUseById(Long id) {
+        Optional<PurposeOfUse> existingPurposeOfUse = purposeOfUseRepository.findById(id);
+        if (existingPurposeOfUse.isPresent()) {
+            PurposeOfUse foundPurposeOfUseDTO = existingPurposeOfUse.get();
+            return foundPurposeOfUseDTO;
+        }
+        throw new BadRequestException("PurposeOfUse with the id: " + id + "not found.");
+    }
+
+    public Set<PurposeOfUse> getAllPurposesOfUse(Set<PurposeOfUse> incomingPurposesOfUse) {
+        Set<PurposeOfUse> retrievedPurposesOfUse = new HashSet<>();
+        if (incomingPurposesOfUse != null) {
+            for (PurposeOfUse p : incomingPurposesOfUse) {
+                PurposeOfUse existingPurposeOfUse = getPurposeOfUseById(p.getId());
+                retrievedPurposesOfUse.add(existingPurposeOfUse);
+            }
+        }
+        return retrievedPurposesOfUse;
+    }
 
     // Update
 

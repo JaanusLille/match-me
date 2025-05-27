@@ -52,7 +52,7 @@ public class UserDTO {
     private Set<Interest> interests = new HashSet<>();
 
     @Builder.Default
-    private Set<PurposeOfUse> purpose = new HashSet<>();
+    private Set<PurposeOfUse> purposes = new HashSet<>();
 
     @Builder.Default
     private List<ChatMessage> sentMessages = new ArrayList<>();

@@ -1,12 +1,15 @@
 package com.kood.backend.service;
 
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
 import com.kood.backend.dto.InterestDTO;
 import com.kood.backend.entity.Interest;
 import com.kood.backend.exceptions.BadRequestException;
+import com.kood.backend.exceptions.DuplicateResourceException;
 import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.InterestMapper;
 import com.kood.backend.repository.InterestRepository;
@@ -24,16 +27,35 @@ public class InterestService {
     // Create
     public void createInterest(InterestDTO newInterest) {
         if (newInterest.getInterest() != null) {
+
             Interest createdInterest = new Interest();
             createdInterest.setInterest(newInterest.getInterest());
+            Optional<Interest> existingInterest = InterestRepository.findByInterest(createdInterest.getInterest());
+
+            if (existingInterest.isPresent()) {
+                Interest existing = existingInterest.get();
+                throw new DuplicateResourceException( // I want to add an error collector so if a massive list is added,
+                                                      // each error is shown together, not by one by one
+                        "Interest " + existing.getInterest() + " already exists with the id: " + existing.getId());
+            }
             InterestRepository.save(createdInterest);
         } else {
             throw new NotFoundException("Interest is null or missing, please add a valid <String> in your request");
         }
     }
 
+    public void createInterest(Set<InterestDTO> newInterests) {
+        if (newInterests == null || newInterests.isEmpty()) {
+            throw new NotFoundException(
+                    "Interests input set is null or empty, please provide valid interests.");
+        }
+        for (InterestDTO i : newInterests) {
+            createInterest(i);
+        }
+    }
+
     // Retrieve
-    public InterestDTO getInterestById(Long id) {
+    public InterestDTO getInterestDTOById(Long id) {
         Optional<Interest> existingInterest = InterestRepository.findById(id);
         if (existingInterest.isPresent()) {
             InterestDTO foundInterestDTO = InterestMapper.toDTO(existingInterest.get());
@@ -42,8 +64,25 @@ public class InterestService {
         throw new BadRequestException("Interest with the id: " + id + "not found.");
     }
 
-    // public Set<Interest> getAllInterestsOfUse() {
-    // }
+    public Interest getInterestById(Long id) {
+        Optional<Interest> existingInterest = InterestRepository.findById(id);
+        if (existingInterest.isPresent()) {
+            Interest foundInterest = existingInterest.get();
+            return foundInterest;
+        }
+        throw new BadRequestException("Interest with the id: " + id + "not found.");
+    }
+
+    public Set<Interest> getAllInterests(Set<Interest> incomingInterests) {
+        Set<Interest> retrievedInterests = new HashSet<>();
+        if (incomingInterests != null) {
+            for (Interest i : incomingInterests) {
+                Interest existingInterest = getInterestById(i.getId());
+                retrievedInterests.add(existingInterest);
+            }
+        }
+        return retrievedInterests;
+    }
 
     // Update
 

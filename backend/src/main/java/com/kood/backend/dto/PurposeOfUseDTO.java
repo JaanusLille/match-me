@@ -10,7 +10,7 @@ import lombok.Data;
 @AllArgsConstructor
 public class PurposeOfUseDTO {
     private Long id;
-    @NotBlank
+
     private String purpose;
 
 }

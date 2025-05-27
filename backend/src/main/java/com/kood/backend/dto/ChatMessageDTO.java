@@ -13,9 +13,9 @@ public class ChatMessageDTO {
 
     private Long id;
 
-    private String senderUsername;
+    private Long senderId;
 
-    private String recipientUsername;
+    private Long recipientId;
 
     private String content;
 

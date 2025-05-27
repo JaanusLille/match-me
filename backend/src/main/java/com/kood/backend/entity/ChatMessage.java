@@ -19,9 +19,9 @@ public class ChatMessage {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String senderUsername;
+    private Long senderId;
 
-    private String recipientUsername;
+    private Long recipientId;
 
     @Lob
     @Column(nullable = false)
@@ -29,9 +29,9 @@ public class ChatMessage {
 
     private LocalDateTime timestamp = LocalDateTime.now();
 
-    public ChatMessage(String senderUsername, String recipientUsername, String content) {
-        this.senderUsername = senderUsername;
-        this.recipientUsername = recipientUsername;
+    public ChatMessage(Long senderId, Long recipientId, String content) {
+        this.senderId = senderId;
+        this.recipientId = recipientId;
         this.content = content;
         this.timestamp = LocalDateTime.now(); // Set once
     }

@@ -1,6 +1,7 @@
 package com.kood.backend.service;
 
 import java.util.Optional;
+import java.util.Set;
 
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -8,6 +9,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.kood.backend.dto.UserDTO;
+import com.kood.backend.entity.Interest;
+import com.kood.backend.entity.Personality;
+import com.kood.backend.entity.PurposeOfUse;
 import com.kood.backend.entity.User;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.NotFoundException;
@@ -17,20 +21,35 @@ import com.kood.backend.repository.UserRepository;
 @Service
 public class UserService {
 
-    private final UserRepository userRepository;
+    private final PurposeOfUseService purposeOfUseService;
 
-    public UserService(UserRepository userRepository) {
+    private final InterestService interestService;
+
+    private final UserRepository userRepository;
+    private final PersonalityService personalityService;
+
+    public UserService(UserRepository userRepository, PersonalityService personalityService,
+            InterestService interestService, PurposeOfUseService purposeOfUseService) {
         this.userRepository = userRepository;
+        this.personalityService = personalityService;
+        this.interestService = interestService;
+        this.purposeOfUseService = purposeOfUseService;
     }
 
     // Create
     public void createUser(UserDTO newUser) {
-        if (newUser.getPurpose() != null) {
+        if (newUser.getId() == null) {
             User createdUser = new User();
-            createdUser.setPurpose(newUser.getPurpose());
+            createdUser.setEmail(newUser.getEmail());
+            createdUser.setUsername(newUser.getUsername());
+            createdUser.setPasswordHash(newUser.getPasswordHash());
+            createdUser.setPersonalities(newUser.getPersonalities());
+            createdUser.setInterests(newUser.getInterests());
+            createdUser.setSentMessages(newUser.getSentMessages());
+            createdUser.setPurposes(newUser.getPurposes());
             userRepository.save(createdUser);
         } else {
-            throw new NotFoundException("User is null or missing, please add a valid <String> in your request");
+            throw new NotFoundException("User with this UserDTO.getId() already exists");
         }
     }
 
@@ -44,28 +63,42 @@ public class UserService {
         throw new BadRequestException("User with the id: " + id + "not found.");
     }
 
+    // Retrieve
+    public void getUserByIdCheck(Long id) {
+        Optional<User> existingUser = userRepository.findById(id);
+        if (existingUser.isPresent()) {
+            throw new BadRequestException("User with the id: " + id + "already exists.");
+        }
+
+    }
+
     // Update
     @Transactional
     public UserDTO updateUserDetails(UserDetails userDetails, UserDTO userData) {
         Optional<User> existingUser = userRepository.findByEmail(userDetails.getUsername()); //
-        System.out.println("Found by email");
+        System.out.println("Finished looking for existing User by email");
         if (existingUser.isPresent()) {
+            System.out.println("Found by email");
             User updatedUser = existingUser.get();
             updatedUser.setUsername(userData.getUsername());
             updatedUser.setEmail(userData.getEmail());
-            updatedUser.setAge(userData.getAge());
-            updatedUser.setPersonalities(userData.getPersonalities());
-            updatedUser.setInterests(userData.getInterests());
-            updatedUser.setLocation(userData.getLocation());
-            updatedUser.setPurpose(userData.getPurpose());
-            updatedUser.setSentMessages(userData.getSentMessages());
-            updatedUser.setOutgoingConnections(userData.getOutgoingConnections());
-            updatedUser.setIncomingConnections(userData.getIncomingConnections());
+            System.out.println("Setting personalities");
+            Set<Personality> userPersonalities = personalityService.getAllPersonalities(userData.getPersonalities());
+            updatedUser.setPersonalities(userPersonalities);
+            System.out.println("Setting interests");
+            Set<Interest> userInterests = interestService.getAllInterests(userData.getInterests());
+            updatedUser.setInterests(userInterests);
+            System.out.println("Setting purposes");
+            Set<PurposeOfUse> userPurposesOfUse = purposeOfUseService.getAllPurposesOfUse(userData.getPurposes());
+            updatedUser.setPurposes(userPurposesOfUse);
 
             userRepository.save(updatedUser);
             System.out.println("User saved in database");
             UserDTO savedUser = UserMapper.toDTO(updatedUser);
             System.out.println("User mapped to DTO and is being returned");
+            System.out.println("User before save: " + updatedUser);
+            System.out.println("New personalities: " + userPersonalities);
+            System.out.println("Current personalities on user: " + updatedUser.getPersonalities());
             return savedUser;
         } else {
             throw new UsernameNotFoundException("User with email :" + userData.getEmail() + " - not found");
