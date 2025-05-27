@@ -43,8 +43,6 @@ import ProfilePictureDataBlock from '../components/UiComponents/ProfilePictureDa
             <div className="profile-section aboutMe">
                 <ProfileDataBlock header="About Me" items={user.aboutMe} />
             </div>
-
-            
             <div className="profile-section pou">
                 <ProfileDataBlock header="Purpose of Use" items={user.purposeOfUse} />
             </div>
