@@ -26,8 +26,8 @@ public class ChatMessageService {
         if (newChatMessage.getTimestamp() != null) {
             ChatMessage createdChatMessage = new ChatMessage();
             createdChatMessage.setContent(newChatMessage.getContent());
-            createdChatMessage.setRecipientId(newChatMessage.getRecipientId());
-            createdChatMessage.setSenderId(newChatMessage.getSenderId());
+            createdChatMessage.setConnection(newChatMessage.getConnection());
+            createdChatMessage.setSender(newChatMessage.getSender());
             ChatMessageRepository.save(createdChatMessage);
         } else {
             throw new NotFoundException("ChatMessage is null or missing, please add a valid <String> in your request");

@@ -11,6 +11,6 @@ import lombok.Data;
 public class InterestDTO {
     private Long id;
 
-    private String interest;
+    private String name;
 
 }

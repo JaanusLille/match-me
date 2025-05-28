@@ -21,7 +21,7 @@ public class Interest {
     private Long id;
 
     @Column(unique = true) // Ensures each interest topic is unique
-    private String interest;
+    private String name;
 
     @ManyToMany(mappedBy = "interests")
     private Set<User> users = new HashSet<>();

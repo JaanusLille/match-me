@@ -8,5 +8,5 @@ import org.springframework.data.repository.query.Param;
 import com.kood.backend.entity.Personality;
 
 public interface PersonalityRepository extends JpaRepository<Personality, Long> {
-    Optional<Personality> findByPersonality(@Param("personality") String personality);
+    Optional<Personality> findByName(@Param("name") String name);
 }

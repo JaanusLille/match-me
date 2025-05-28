@@ -11,6 +11,6 @@ import lombok.Data;
 public class PersonalityDTO {
     private Long id;
 
-    private String personality;
+    private String name;
 
 }

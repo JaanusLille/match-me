@@ -20,7 +20,7 @@ public class PurposeOfUse {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String purpose;
+    private String name;
 
     @ManyToMany(mappedBy = "purposes")
     private Set<User> users = new HashSet<>();

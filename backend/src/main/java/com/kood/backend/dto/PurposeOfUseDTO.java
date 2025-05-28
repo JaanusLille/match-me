@@ -11,6 +11,6 @@ import lombok.Data;
 public class PurposeOfUseDTO {
     private Long id;
 
-    private String purpose;
+    private String name;
 
 }

@@ -9,7 +9,7 @@ import com.kood.backend.entity.PurposeOfUse;
 
 public interface PurposeOfUseRepository extends JpaRepository<PurposeOfUse, Long> {
 
-    boolean existsByPurpose(String purpose);
+    boolean existsByName(String purpose);
 
-    Optional<PurposeOfUse> findByPurpose(@Param("purpose") String purpose);
+    Optional<PurposeOfUse> findByName(@Param("name") String name);
 }

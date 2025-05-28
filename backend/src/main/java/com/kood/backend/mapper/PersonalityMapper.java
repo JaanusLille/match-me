@@ -11,7 +11,7 @@ public interface PersonalityMapper {
         }
         return PersonalityDTO.builder()
                 .id(Personality.getId())
-                .personality(Personality.getPersonality())
+                .name(Personality.getName())
                 .build();
     }
 
@@ -21,7 +21,7 @@ public interface PersonalityMapper {
         }
         Personality Personality = new Personality();
         Personality.setId(PersonalityDTO.getId());
-        Personality.setPersonality(PersonalityDTO.getPersonality());
+        Personality.setName(PersonalityDTO.getName());
         return Personality;
     }
 }

@@ -46,7 +46,8 @@ public class User {
     @Column(unique = true, nullable = false)
     private String username;
 
-    // @Setter(AccessLevel.NONE)
+    // @Setter(AccessLevel.NONE) --- cant be used, we need to be able to set to
+    // convert to and from DTOs
     @Column(nullable = false)
     private String passwordHash;
 
@@ -77,6 +78,7 @@ public class User {
     @OneToMany(mappedBy = "user2") // , cascade = CascadeType.PERSIST
     private List<Connection> incomingConnections;
 
+    @JsonIgnore
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private UserActivity activity; // This needs checking, how to actually implement
 

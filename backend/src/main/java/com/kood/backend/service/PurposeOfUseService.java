@@ -27,16 +27,16 @@ public class PurposeOfUseService {
 
     // Create
     public void createPurposeOfUse(PurposeOfUseDTO newPurposeOfUse) {
-        if (newPurposeOfUse.getPurpose() != null) {
+        if (newPurposeOfUse.getName() != null) {
             PurposeOfUse createdPurposeOfUse = new PurposeOfUse();
-            createdPurposeOfUse.setPurpose(newPurposeOfUse.getPurpose());
+            createdPurposeOfUse.setName(newPurposeOfUse.getName());
 
             Optional<PurposeOfUse> existingPurpose = purposeOfUseRepository
-                    .findByPurpose(createdPurposeOfUse.getPurpose());
+                    .findByName(createdPurposeOfUse.getName());
             if (existingPurpose.isPresent()) {
                 PurposeOfUse existing = existingPurpose.get();
                 throw new DuplicateResourceException(
-                        "PurposeOfUse " + existing.getPurpose() + "  already exists with the id: " + existing.getId());
+                        "PurposeOfUse " + existing.getName() + "  already exists with the id: " + existing.getId());
             }
             purposeOfUseRepository.save(createdPurposeOfUse);
         } else {
@@ -92,7 +92,7 @@ public class PurposeOfUseService {
             Optional<PurposeOfUse> existingPurposeOfUse = purposeOfUseRepository.findById(incomingPurposeOfUse.getId());
             if (existingPurposeOfUse.isPresent()) {
                 PurposeOfUse updatedPurpose = existingPurposeOfUse.get();
-                updatedPurpose.setPurpose(incomingPurposeOfUse.getPurpose());
+                updatedPurpose.setName(incomingPurposeOfUse.getName());
                 purposeOfUseRepository.save(updatedPurpose);
                 return PurposeOfUseMapper.toDTO(updatedPurpose);
             } else {

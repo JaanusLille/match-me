@@ -37,20 +37,28 @@ public class UserService {
     }
 
     // Create
-    public void createUser(UserDTO newUser) {
-        if (newUser.getId() == null) {
-            User createdUser = new User();
-            createdUser.setEmail(newUser.getEmail());
-            createdUser.setUsername(newUser.getUsername());
-            createdUser.setPasswordHash(newUser.getPasswordHash());
-            createdUser.setPersonalities(newUser.getPersonalities());
-            createdUser.setInterests(newUser.getInterests());
-            createdUser.setSentMessages(newUser.getSentMessages());
-            createdUser.setPurposes(newUser.getPurposes());
-            userRepository.save(createdUser);
-        } else {
-            throw new NotFoundException("User with this UserDTO.getId() already exists");
-        }
+    public UserDTO createUser(UserDTO userData) {
+        User newUser = new User();
+        newUser.setAge(userData.getAge());
+        newUser.setEmail(userData.getEmail());
+        newUser.setUsername(userData.getUsername());
+        newUser.setPasswordHash(userData.getPasswordHash());
+
+        System.out.println("Setting personalities");
+        Set<Personality> userPersonalities = personalityService.getAllPersonalities(userData.getPersonalities());
+        newUser.setPersonalities(userPersonalities);
+        System.out.println("Setting interests");
+        Set<Interest> userInterests = interestService.getAllInterests(userData.getInterests());
+        newUser.setInterests(userInterests);
+        System.out.println("Setting purposes");
+        Set<PurposeOfUse> userPurposesOfUse = purposeOfUseService.getAllPurposesOfUse(userData.getPurposes());
+        newUser.setPurposes(userPurposesOfUse);
+
+        userRepository.save(newUser);
+        System.out.println("User saved in database");
+        UserDTO savedUser = UserMapper.toDTO(newUser);
+
+        return savedUser;
     }
 
     // Retrieve
@@ -63,13 +71,22 @@ public class UserService {
         throw new BadRequestException("User with the id: " + id + "not found.");
     }
 
-    // Retrieve
     public void getUserByIdCheck(Long id) {
         Optional<User> existingUser = userRepository.findById(id);
         if (existingUser.isPresent()) {
             throw new BadRequestException("User with the id: " + id + "already exists.");
         }
+    }
 
+    public User getUserByEmail(UserDetails userDetails) {
+        Optional<User> existingUser = userRepository.findByEmail(userDetails.getUsername());
+        if (existingUser.isPresent()) {
+            User foundUser = existingUser.get();
+            return foundUser;
+        } else {
+            throw new NotFoundException(
+                    "No user found in the database with the credentials: " + userDetails.getUsername());
+        }
     }
 
     // Update
@@ -95,10 +112,6 @@ public class UserService {
             userRepository.save(updatedUser);
             System.out.println("User saved in database");
             UserDTO savedUser = UserMapper.toDTO(updatedUser);
-            System.out.println("User mapped to DTO and is being returned");
-            System.out.println("User before save: " + updatedUser);
-            System.out.println("New personalities: " + userPersonalities);
-            System.out.println("Current personalities on user: " + updatedUser.getPersonalities());
             return savedUser;
         } else {
             throw new UsernameNotFoundException("User with email :" + userData.getEmail() + " - not found");

@@ -26,17 +26,17 @@ public class InterestService {
 
     // Create
     public void createInterest(InterestDTO newInterest) {
-        if (newInterest.getInterest() != null) {
+        if (newInterest.getName() != null) {
 
             Interest createdInterest = new Interest();
-            createdInterest.setInterest(newInterest.getInterest());
-            Optional<Interest> existingInterest = InterestRepository.findByInterest(createdInterest.getInterest());
+            createdInterest.setName(newInterest.getName());
+            Optional<Interest> existingInterest = InterestRepository.findByName(createdInterest.getName());
 
             if (existingInterest.isPresent()) {
                 Interest existing = existingInterest.get();
                 throw new DuplicateResourceException( // I want to add an error collector so if a massive list is added,
                                                       // each error is shown together, not by one by one
-                        "Interest " + existing.getInterest() + " already exists with the id: " + existing.getId());
+                        "Interest " + existing.getName() + " already exists with the id: " + existing.getId());
             }
             InterestRepository.save(createdInterest);
         } else {
@@ -44,11 +44,26 @@ public class InterestService {
         }
     }
 
+    public Set<InterestDTO> checkInterests(Set<InterestDTO> newInterests) {
+        Set<InterestDTO> toCreateInterests = new HashSet<>();
+        for (InterestDTO interest : newInterests) {
+            Optional<Interest> existingInterest = InterestRepository.findByName(interest.getName());
+            if (!existingInterest.isPresent()) {
+                toCreateInterests.add(interest);
+            }
+        }
+        if (toCreateInterests.isEmpty()) {
+            throw new BadRequestException("No new interests received, stopping.");
+        }
+        return toCreateInterests;
+    }
+
     public void createInterest(Set<InterestDTO> newInterests) {
         if (newInterests == null || newInterests.isEmpty()) {
             throw new NotFoundException(
                     "Interests input set is null or empty, please provide valid interests.");
         }
+        checkInterests(newInterests);
         for (InterestDTO i : newInterests) {
             createInterest(i);
         }
@@ -92,7 +107,7 @@ public class InterestService {
             Optional<Interest> existingInterest = InterestRepository.findById(incomingInterest.getId());
             if (existingInterest.isPresent()) {
                 Interest updatedInterest = existingInterest.get();
-                updatedInterest.setInterest(incomingInterest.getInterest());
+                updatedInterest.setName(incomingInterest.getName());
                 InterestRepository.save(updatedInterest);
                 return InterestMapper.toDTO(updatedInterest);
             } else {

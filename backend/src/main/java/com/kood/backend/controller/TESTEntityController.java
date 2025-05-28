@@ -21,7 +21,7 @@ import com.kood.backend.dto.InterestDTO;
 import com.kood.backend.dto.PersonalityDTO;
 import com.kood.backend.dto.PurposeOfUseDTO;
 import com.kood.backend.dto.UserDTO;
-import com.kood.backend.entity.Personality;
+import com.kood.backend.entity.User;
 import com.kood.backend.service.*;
 
 //////////////////////////////////////// THIS IS FOR TESTING ONLY, REMOVE WHEN BACKEND IS FUNCTIONAL
@@ -49,44 +49,43 @@ public class TESTEntityController {
         this.interestService = interestService;
     }
 
-    @PutMapping("/updateUser")
-    public ResponseEntity<Object> updateUserDetails(
-            @AuthenticationPrincipal UserDetails userDetails, // This is just to access the user data that got
-                                                              // authenticated, the security check happens before it
-                                                              // even reaches the controller, so this could be used to
-                                                              // compare details and perform additional checks to verify
-                                                              // nothing suspicious is going on
-            @RequestBody UserDTO userData) {
-        userService.updateUserDetails(userDetails, userData);
-        return ResponseEntity.status(HttpStatus.OK).body("Successfully updated user data");
-    }
-
-    @PostMapping("/createEntity")
-    public ResponseEntity<Object> createEntityDetails(
-            @AuthenticationPrincipal UserDetails userDetails,
-            @RequestBody InterestDTO userData) {
-        System.err.println("Creating entities");
-        interestService.createInterest(userData);
-        return ResponseEntity.status(HttpStatus.OK).body("Successfully created entity data");
-    }
-
-    @PostMapping("/createEntities")
-    public ResponseEntity<Object> createEntityDetails(
-            @AuthenticationPrincipal UserDetails userDetails,
-            @RequestBody Set<InterestDTO> userData) {
-        System.err.println("Creating entities");
+    @PostMapping("/createInterests")
+    public ResponseEntity<Object> createInterests(@RequestBody Set<InterestDTO> userData) {
+        System.err.println("Creating interests");
         interestService.createInterest(userData);
         return ResponseEntity.status(HttpStatus.OK).body("Successfully created entities data");
     }
 
+    @PostMapping("/createPersonalities")
+    public ResponseEntity<Object> createPersonalities(@RequestBody Set<PersonalityDTO> userData) {
+        System.err.println("Creating personalities");
+        personalityService.createPersonality(userData);
+        return ResponseEntity.status(HttpStatus.OK).body("Successfully created entities data");
+    }
+
+    @PostMapping("/createPurposesOfUse")
+    public ResponseEntity<Object> createPurposesOfUse(@RequestBody Set<PurposeOfUseDTO> userData) {
+        System.err.println("Creating purposesOfUse");
+        purposeOfUseService.createPurposeOfUse(userData);
+        return ResponseEntity.status(HttpStatus.OK).body("Successfully created entities data");
+    }
+
     @PostMapping("/createUser")
-    public ResponseEntity<Object> createUserDetails(
+    public ResponseEntity<Object> createUser(@RequestBody UserDTO userData) {
+        System.err.println("Creating user data inside @ entity controller");
+        UserDTO createdUser = userService.createUser(userData);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body("Successfully created complete user: " + createdUser.getUsername());
+    }
+
+    @PostMapping("/updateUser")
+    public ResponseEntity<Object> updateUserDetails(
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestBody UserDTO userData) {
         System.err.println("Updating user data inside @ entity controller");
         userService.updateUserDetails(userDetails, userData);
         return ResponseEntity.status(HttpStatus.OK)
-                .body("Successfully created user with multiple fields with the id: " + userData.getId());
+                .body("Successfully updated complete user: " + userDetails.getUsername());
     }
 
     @GetMapping("/getEntity/{id}")
@@ -97,7 +96,16 @@ public class TESTEntityController {
         return ResponseEntity.status(HttpStatus.OK)
                 .body("Retrieved from database with id: " + receivedDTO.getId() + " and TimeStamp: "
                         + receivedDTO.getTimestamp() + " and content: " + receivedDTO.getContent()
-                        + receivedDTO.getRecipientId() + receivedDTO.getSenderId());
+                        + receivedDTO.getSender());
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<Object> getResponse(
+            @AuthenticationPrincipal UserDetails userDetails) {
+        User currentUser = userService.getUserByEmail(userDetails);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body("Request received, token valid for: \n  email: " + currentUser.getEmail() + "\n  id: "
+                        + currentUser.getId() + "\n  username: " + currentUser.getUsername());
     }
 
     @PutMapping("/updateEntity")

@@ -32,11 +32,14 @@ public class SecurityConfiguration {
     @Autowired
     private AuthEntryPointJwt unauthorizedHandler;
 
-    private static final String[] WHITE_LIST_URL = { "/api/auth/**", "/api/test/createUser" };
+    private static final String[] WHITE_LIST_URL = { "/api/auth/**", "/api/test/**" };
     // These are the endpoints that are
     // accessible by anyone (** means every endpoint in auth route is accessible)
     // If you want to add any other paths they must be the complete path, otherwise
     // spring will block it
+
+    // The WHITELIST is both here and inside AuthTokenFilter, otherwise they will
+    // both try to block regardless
 
     @Bean
     public AuthTokenFilter authenticationJwtTokenFilter() {

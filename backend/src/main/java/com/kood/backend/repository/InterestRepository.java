@@ -7,5 +7,5 @@ import com.kood.backend.entity.Interest;
 import java.util.Optional;
 
 public interface InterestRepository extends JpaRepository<Interest, Long> {
-    Optional<Interest> findByInterest(@Param("interest") String interest);// This makes interest case insensitive
+    Optional<Interest> findByName(@Param("name") String name);// This makes interest case insensitive
 }

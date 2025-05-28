@@ -1,6 +1,7 @@
 package com.kood.backend.entity;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -19,16 +20,19 @@ public class Connection {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne
-    @JoinColumn(name = "user1_id") // , nullable = false
+    @ManyToOne(optional = false) // Many to one because one user can have multiple connections(matches)
+    @JoinColumn(name = "user1_id")
     private User user1;
 
-    @ManyToOne
-    @JoinColumn(name = "user2_id") // , nullable = false
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "user2_id")
     private User user2;
 
     private LocalDateTime connectionDate;
 
-    private String status; // e.g., "active", "blocked"
+    private String status;
+
+    @OneToMany(mappedBy = "connection", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<ChatMessage> messages; // This will essentially function as a chatroom and store all the messages
 
 }

@@ -10,8 +10,8 @@ public class ChatMessageMapper {
         }
         return ChatMessageDTO.builder()
                 .id(chatMessage.getId())
-                .recipientId(chatMessage.getRecipientId())
-                .senderId(chatMessage.getSenderId())
+                .connection(chatMessage.getConnection())
+                .sender(chatMessage.getSender())
                 .content(chatMessage.getContent())
                 .build();
     }
@@ -25,9 +25,9 @@ public class ChatMessageMapper {
         }
         ChatMessage chatMessage = new ChatMessage();
         chatMessage.setId(chatMessageDTO.getId());
+        chatMessage.setConnection(chatMessageDTO.getConnection());
         chatMessage.setTimestamp(chatMessageDTO.getTimestamp());
-        chatMessage.setSenderUsername(chatMessageDTO.getSenderUsername());
-        chatMessage.setRecipientUsername(chatMessageDTO.getRecipientUsername());
+        chatMessage.setSender(chatMessageDTO.getSender());
         chatMessage.setContent(chatMessageDTO.getContent());
         return chatMessage;
     }

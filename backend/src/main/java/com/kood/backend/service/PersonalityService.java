@@ -26,15 +26,15 @@ public class PersonalityService {
 
     // Create
     public void createPersonality(PersonalityDTO newPersonality) {
-        if (newPersonality.getPersonality() != null) {
+        if (newPersonality.getName() != null) {
             Personality createdPersonality = new Personality();
-            createdPersonality.setPersonality(newPersonality.getPersonality());
+            createdPersonality.setName(newPersonality.getName());
 
             Optional<Personality> existingPersonality = personalityRepository
-                    .findByPersonality(createdPersonality.getPersonality());
+                    .findByName(createdPersonality.getName());
             if (existingPersonality.isPresent()) {
                 Personality existing = existingPersonality.get();
-                throw new DuplicateResourceException("Personality" + existing.getPersonality()
+                throw new DuplicateResourceException("Personality" + existing.getName()
                         + "  already exists with the id: " + existing.getId());
             }
             personalityRepository.save(createdPersonality);
@@ -91,7 +91,7 @@ public class PersonalityService {
             Optional<Personality> existingPersonality = personalityRepository.findById(incomingPersonality.getId());
             if (existingPersonality.isPresent()) {
                 Personality updatedPersonality = existingPersonality.get();
-                updatedPersonality.setPersonality(incomingPersonality.getPersonality());
+                updatedPersonality.setName(incomingPersonality.getName());
                 personalityRepository.save(updatedPersonality);
                 return PersonalityMapper.toDTO(updatedPersonality);
             } else {

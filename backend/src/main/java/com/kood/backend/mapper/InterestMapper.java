@@ -11,7 +11,7 @@ public class InterestMapper {
         }
         return InterestDTO.builder()
                 .id(interest.getId())
-                .interest(interest.getInterest())
+                .name(interest.getName())
                 .build();
     }
 
@@ -21,7 +21,7 @@ public class InterestMapper {
         }
         Interest interest = new Interest();
         interest.setId(interestDTO.getId());
-        interest.setInterest(interestDTO.getInterest());
+        interest.setName(interestDTO.getName());
         return interest;
     }
 }

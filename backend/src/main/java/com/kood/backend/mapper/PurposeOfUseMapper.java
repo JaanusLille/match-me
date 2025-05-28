@@ -11,7 +11,7 @@ public interface PurposeOfUseMapper {
         }
         return PurposeOfUseDTO.builder()
                 .id(PurposeOfUse.getId())
-                .purpose(PurposeOfUse.getPurpose())
+                .name(PurposeOfUse.getName())
                 .build();
     }
 
@@ -21,7 +21,7 @@ public interface PurposeOfUseMapper {
         }
         PurposeOfUse PurposeOfUse = new PurposeOfUse();
         PurposeOfUse.setId(PurposeOfUseDTO.getId());
-        PurposeOfUse.setPurpose(PurposeOfUseDTO.getPurpose());
+        PurposeOfUse.setName(PurposeOfUseDTO.getName());
         return PurposeOfUse;
     }
 }

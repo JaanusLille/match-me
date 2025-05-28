@@ -20,7 +20,7 @@ public class Personality {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String personality;
+    private String name;
 
     @ManyToMany(mappedBy = "personalities")
     private Set<User> users = new HashSet<>();
