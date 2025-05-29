@@ -12,9 +12,7 @@ const Header = ({user, onToggleNavLinks}) => {
                       <h1>Match ME</h1>
                     </div>
                     <div className="header-buttons">
-                      <HamburgerWindow onToggle={onToggleNavLinks} />
-            
-                      {user ? (
+                                            {user ? (
                         <div className="user-info">
                           <ProfilePicture imageUrl={user.profilePicture} size={40} />
                           <span className="user-name">{user.name}</span>
@@ -22,6 +20,8 @@ const Header = ({user, onToggleNavLinks}) => {
                       ) : (
                         <></> // or fallback UI
                       )}
+                      <HamburgerWindow onToggle={onToggleNavLinks} />
+
                     </div>
                   </div>
                 </div>
