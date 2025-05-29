@@ -19,16 +19,19 @@ public class Connection {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(optional = false) // Many to one because one user can have multiple connections(matches)
     @JoinColumn(name = "user1_id")
-    private User user1;
+    private Long user1;
 
-    @ManyToOne(optional = false)
     @JoinColumn(name = "user2_id")
-    private User user2;
+    private Long user2;
 
     private LocalDateTime connectionDate;
 
     private String status;
+
+    @PrePersist // Runs before persisting(saving) to the database
+    protected void onCreate() {
+        connectionDate = LocalDateTime.now();
+    }
 
 }

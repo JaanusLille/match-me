@@ -17,10 +17,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.kood.backend.dto.ChatMessageDTO;
+import com.kood.backend.dto.ConnectionDTO;
 import com.kood.backend.dto.InterestDTO;
 import com.kood.backend.dto.PersonalityDTO;
 import com.kood.backend.dto.PurposeOfUseDTO;
 import com.kood.backend.dto.UserDTO;
+import com.kood.backend.entity.ChatMessage;
+import com.kood.backend.entity.Connection;
 import com.kood.backend.entity.User;
 import com.kood.backend.service.*;
 
@@ -29,6 +32,8 @@ import com.kood.backend.service.*;
 @RequestMapping("/api/test")
 @CrossOrigin(origins = "http://localhost:3000") // Allow frontend dev server
 public class TESTEntityController {
+
+    private final ConnectionService connectionService;
 
     private final InterestService interestService;
 
@@ -41,12 +46,13 @@ public class TESTEntityController {
 
     public TESTEntityController(UserService userService, ChatMessageService chatMessageService,
             PurposeOfUseService purposeOfUseService, PersonalityService personalityService,
-            InterestService interestService) {
+            InterestService interestService, ConnectionService connectionService) {
         this.userService = userService;
         this.chatMessageService = chatMessageService;
         this.purposeOfUseService = purposeOfUseService;
         this.personalityService = personalityService;
         this.interestService = interestService;
+        this.connectionService = connectionService;
     }
 
     @PostMapping("/createInterests")
@@ -78,7 +84,21 @@ public class TESTEntityController {
                 .body("Successfully created complete user: " + createdUser.getUsername());
     }
 
-    @PostMapping("/updateUser")
+    @PostMapping("/createConnection")
+    public ResponseEntity<Object> createConnection(@RequestBody ConnectionDTO connectionData) {
+        Connection createdConnectionDTO = connectionService.createConnection(connectionData);
+        return ResponseEntity.status(HttpStatus.OK).body("Successfully created Connection between users: "
+                + createdConnectionDTO.getUser1() + " and " + createdConnectionDTO.getUser2());
+    }
+
+    @PostMapping("/createChatMessage")
+    public ResponseEntity<Object> createChatMessage(@RequestBody ChatMessageDTO messageData) {
+        ChatMessage createdChatMessage = chatMessageService.createChatMessage(messageData);
+        return ResponseEntity.status(HttpStatus.OK).body("Successfully created Message between users: "
+                + createdChatMessage.getUser1() + " and " + createdChatMessage.getUser2());
+    }
+
+    @PutMapping("/updateUser")
     public ResponseEntity<Object> updateUserDetails(
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestBody UserDTO userData) {

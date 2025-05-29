@@ -1,12 +1,7 @@
 package com.kood.backend.entity;
 
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
-
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -15,8 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
+
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -64,21 +58,4 @@ public class User {
     @ManyToMany
     @JoinTable(name = "user_purpose", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "purpose_id"))
     private Set<PurposeOfUse> purposes = new HashSet<>();
-
-    @OneToMany(mappedBy = "senderId")
-    private List<ChatMessage> sentMessages;
-
-    @JsonIgnore
-    @OneToMany(mappedBy = "user1") // , cascade = CascadeType.PERSIST
-    private List<Connection> outgoingConnections; // This shows connections I have initiated
-
-    @JsonIgnore
-    @OneToMany(mappedBy = "user2") // , cascade = CascadeType.PERSIST
-    private List<Connection> incomingConnections; // The reverse, connections sent to me(connection entity with their
-                                                  // own status whatever it is)
-
-    @JsonIgnore
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
-    private UserActivity activity; // This needs checking, how to actually implement
-
 }

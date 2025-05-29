@@ -51,6 +51,7 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/AuthService.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/ChatMessageService.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/ConnectionService.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/service/HelperMethods/DateTimeConverter.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/InterestService.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/LocationService.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/PersonalityService.java

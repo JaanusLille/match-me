@@ -1,6 +1,5 @@
 package com.kood.backend.service;
 
-import java.time.LocalDateTime;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
@@ -23,14 +22,16 @@ public class ConnectionService {
     }
 
     // Create
-    public void createConnection(ConnectionDTO newConnection) {
+    public Connection createConnection(ConnectionDTO newConnection) {
         if (newConnection != null) {
             Connection createdConnection = new Connection();
             createdConnection.setUser1(newConnection.getUser1());
             createdConnection.setUser2(newConnection.getUser2());
-            createdConnection.setConnectionDate(LocalDateTime.now());
+            // createdConnection.setConnectionDate(LocalDateTime.now()); this is done inside
+            // the entity via PrePersist
             createdConnection.setStatus(newConnection.getStatus());
             ConnectionRepository.save(createdConnection);
+            return createdConnection;
         } else {
             throw new NotFoundException("Connection is null or missing, please add a valid <String> in your request");
         }

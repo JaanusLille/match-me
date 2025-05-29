@@ -22,13 +22,17 @@ public class ChatMessageService {
     }
 
     // Create
-    public void createChatMessage(ChatMessageDTO newChatMessage) {
-        if (newChatMessage.getTimestamp() != null) {
+    public ChatMessage createChatMessage(ChatMessageDTO newChatMessage) {
+        System.err.println("Creating chat message");
+        if (newChatMessage != null) {
+            System.err.println("incoming Message is not null, creating entity");
             ChatMessage createdChatMessage = new ChatMessage();
-            createdChatMessage.setContent(newChatMessage.getContent());
             createdChatMessage.setUser1(newChatMessage.getUser1());
             createdChatMessage.setUser2(newChatMessage.getUser2());
+            createdChatMessage.setContent(newChatMessage.getContent());
+            createdChatMessage.setTimestamp(newChatMessage.getTimestamp());
             ChatMessageRepository.save(createdChatMessage);
+            return createdChatMessage;
         } else {
             throw new NotFoundException("ChatMessage is null or missing, please add a valid <String> in your request");
         }

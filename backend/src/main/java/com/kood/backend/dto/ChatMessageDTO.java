@@ -3,7 +3,6 @@ package com.kood.backend.dto;
 import java.time.LocalDateTime;
 
 import com.kood.backend.entity.Connection;
-import com.kood.backend.entity.User;
 
 import jakarta.persistence.Lob;
 import lombok.AllArgsConstructor;
@@ -19,13 +18,13 @@ public class ChatMessageDTO {
 
     private Connection connection;
 
-    private User user1;
+    private Long user1;
 
-    private User user2;
+    private Long user2;
 
     @Lob
     private String content;
 
-    private final LocalDateTime timestamp = LocalDateTime.now();
+    private final String timestamp;
 
 }
