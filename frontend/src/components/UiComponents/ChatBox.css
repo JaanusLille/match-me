@@ -24,6 +24,9 @@
     padding: 8px 12px;
     border-radius: 10px;
     font-size: 14px;
+      white-space: pre-wrap;     /* ✅ Enable wrapping and preserve line breaks */
+  word-wrap: break-word;     /* ✅ Break long words if needed */
+  overflow-wrap: break-word;
   }
   
   .chat-message.user {
@@ -44,11 +47,27 @@
     font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
   }
   
+  .chatbox-input textarea {
+  width: 100%;
+  flex: 1;
+  padding: 8px;
+  font-size: 14px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  resize: none;
+  overflow: hidden;
+  line-height: 1.4;
+  max-height: 200px;
+  font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
+  background-color: white;
+}
+
   .chatbox-input {
     display: flex;
     border-top: 1px solid #ccc;
     padding: 8px;
     gap: 8px;
+    align-items: flex-end;
   }
   
   .chatbox-input input {
