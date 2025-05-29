@@ -24,8 +24,10 @@ public class ConnectionService {
 
     // Create
     public void createConnection(ConnectionDTO newConnection) {
-        if (newConnection.getConnectionDate() != null) {
+        if (newConnection != null) {
             Connection createdConnection = new Connection();
+            createdConnection.setUser1(newConnection.getUser1());
+            createdConnection.setUser2(newConnection.getUser2());
             createdConnection.setConnectionDate(LocalDateTime.now());
             createdConnection.setStatus(newConnection.getStatus());
             ConnectionRepository.save(createdConnection);

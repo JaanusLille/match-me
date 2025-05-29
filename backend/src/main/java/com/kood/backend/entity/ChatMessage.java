@@ -19,16 +19,15 @@ public class ChatMessage {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @ManyToOne(optional = false) // optional = false: This relationship is mandatory — a chat message must be
-                                 // tied to a Connection.
-    @JoinColumn(name = "connection_id")
-    private Connection connection;
-
     @ManyToOne(optional = false)
-    @JoinColumn(name = "sender_id")
-    private User sender;
+    @JoinColumn(name = "user1_id")
+    private User user1;
     // No recipient because we are binding these chats to the Connection itself,
     // which can be expanded upon in the future and is easier to maintain and use
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "user2_id")
+    private User user2;
 
     @Lob // Large Object — used for storing large text or binary data
     @Column(nullable = false, columnDefinition = "TEXT") // Forces the DB to use a TEXT column type, which is more

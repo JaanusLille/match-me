@@ -1,7 +1,6 @@
 package com.kood.backend.entity;
 
 import java.time.LocalDateTime;
-import java.util.List;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -31,8 +30,5 @@ public class Connection {
     private LocalDateTime connectionDate;
 
     private String status;
-
-    @OneToMany(mappedBy = "connection", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<ChatMessage> messages; // This will essentially function as a chatroom and store all the messages
 
 }

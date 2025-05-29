@@ -18,11 +18,9 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 @Entity
 @Data
@@ -72,11 +70,12 @@ public class User {
 
     @JsonIgnore
     @OneToMany(mappedBy = "user1") // , cascade = CascadeType.PERSIST
-    private List<Connection> outgoingConnections;
+    private List<Connection> outgoingConnections; // This shows connections I have initiated
 
     @JsonIgnore
     @OneToMany(mappedBy = "user2") // , cascade = CascadeType.PERSIST
-    private List<Connection> incomingConnections;
+    private List<Connection> incomingConnections; // The reverse, connections sent to me(connection entity with their
+                                                  // own status whatever it is)
 
     @JsonIgnore
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)

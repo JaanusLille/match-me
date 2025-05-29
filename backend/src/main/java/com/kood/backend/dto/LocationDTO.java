@@ -1,6 +1,5 @@
 package com.kood.backend.dto;
 
-import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -10,6 +9,7 @@ import lombok.Data;
 @AllArgsConstructor
 public class LocationDTO {
     private Long id;
+
     private String location;
 
 }

@@ -19,7 +19,9 @@ public class ChatMessageDTO {
 
     private Connection connection;
 
-    private User sender;
+    private User user1;
+
+    private User user2;
 
     @Lob
     private String content;

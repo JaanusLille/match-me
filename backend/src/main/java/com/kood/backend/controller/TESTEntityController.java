@@ -96,7 +96,7 @@ public class TESTEntityController {
         return ResponseEntity.status(HttpStatus.OK)
                 .body("Retrieved from database with id: " + receivedDTO.getId() + " and TimeStamp: "
                         + receivedDTO.getTimestamp() + " and content: " + receivedDTO.getContent()
-                        + receivedDTO.getSender());
+                        + receivedDTO.getUser1() + receivedDTO.getUser2());
     }
 
     @GetMapping("/me")
