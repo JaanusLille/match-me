@@ -28,6 +28,9 @@ public class User {
     private Long id;
 
     @Column(unique = true, nullable = false)
+    private String username;
+
+    @Column(unique = true, nullable = false)
     private String email;
 
     @Column(name = "age")
@@ -35,13 +38,12 @@ public class User {
     // as I can tell, ideally it should apply immediately upon creation
     private Integer age;
 
-    @Column(unique = true, nullable = false)
-    private String username;
-
     // @Setter(AccessLevel.NONE) --- cant be used, we need to be able to set to
     // convert to and from DTOs
     @Column(nullable = false)
     private String passwordHash;
+
+    private String profileImageURL;
 
     @ManyToMany
     @JoinTable(name = "user_personality", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "personality_id"))
