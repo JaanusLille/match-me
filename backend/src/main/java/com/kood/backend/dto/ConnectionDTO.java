@@ -11,9 +11,9 @@ import lombok.Data;
 public class ConnectionDTO {
     private Long id;
 
-    private Long user1;
+    private Long sender;
 
-    private Long user2;
+    private Long receiver;
 
     private LocalDateTime connectionDate;
 

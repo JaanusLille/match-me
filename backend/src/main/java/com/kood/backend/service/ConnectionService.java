@@ -25,8 +25,8 @@ public class ConnectionService {
     public Connection createConnection(ConnectionDTO newConnection) {
         if (newConnection != null) {
             Connection createdConnection = new Connection();
-            createdConnection.setUser1(newConnection.getUser1());
-            createdConnection.setUser2(newConnection.getUser2());
+            createdConnection.setSender(newConnection.getSender());
+            createdConnection.setReceiver(newConnection.getReceiver());
             // createdConnection.setConnectionDate(LocalDateTime.now()); this is done inside
             // the entity via PrePersist
             createdConnection.setStatus(newConnection.getStatus());

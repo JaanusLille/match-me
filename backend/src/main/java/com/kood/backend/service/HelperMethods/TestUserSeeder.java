@@ -1,10 +1,12 @@
 package com.kood.backend.service.HelperMethods;
 
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
@@ -14,6 +16,8 @@ import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.PurposeOfUse;
 import com.kood.backend.entity.User;
+import com.kood.backend.exceptions.DatabaseNotReadyException;
+import com.kood.backend.repository.InterestRepository;
 import com.kood.backend.repository.UserRepository;
 import com.kood.backend.service.InterestService;
 import com.kood.backend.service.PersonalityService;
@@ -24,13 +28,13 @@ import com.kood.backend.service.PurposeOfUseService;
 public class TestUserSeeder implements CommandLineRunner {
 
     private final PurposeOfUseService purposeOfUseService;
-
     private final InterestService interestService;
-
     private final PersonalityService personalityService; // This runs automatically when the app starts, so a 100 new
                                                          // random users on each startup
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private InterestRepository interestRepository;
 
     private final Random random = new Random();
     private final Faker faker = new Faker();
@@ -42,27 +46,41 @@ public class TestUserSeeder implements CommandLineRunner {
         this.purposeOfUseService = purposeOfUseService;
     }
 
+    @Value("${mockUsers.skip:false}")
+    private boolean skipMockUsers;
+
     @Override
     public void run(String... args) {
+
+        if (skipMockUsers) {
+            System.err
+                    .println("--- Skipping Mock User data generation --- Can be turned off in application properties");
+            return;
+        }
 
         long existingUserCount = userRepository.count();
         int usersToCreate = 100 - (int) existingUserCount;
         if (usersToCreate <= 0) {
             System.err.println("Database already has at least 100 users, skipping seeding");
             return;
+        } else if (usersToCreate > 99) {
+            // Check if any interests exist, to prevent errors when creating mock users
+            long existingInterestCount = interestRepository.count();
+            if (existingInterestCount < 5) {
+                throw new DatabaseNotReadyException(
+                        "Not enough user entity data available in the database to generate users, please generate all the pertaining fields before starting again or disable mock user generation");
+            }
         }
 
         String defaultImageURL = ("/images/default-profile.png");
-        int minAge = 18;
-        int maxAge = 70;
+
         // Generate 100 users with random data with fields varying between lower and
         // upper limits
         for (int i = 0; i < 100; i++) {
             User user = new User();
-            int age = random.nextInt(maxAge - minAge + 1) + minAge;
             user.setUsername(faker.name().username());
             user.setEmail(faker.internet().emailAddress());
-            user.setAge(age);
+            user.setBirthDate(getRandomBirthDate(LocalDate.now().getYear() - 115, LocalDate.now().getYear() - 18));
             user.setPasswordHash("testHashedPassword");
             user.setProfileImageURL(defaultImageURL);
             user.setInterests(getRandomInterests());
@@ -71,6 +89,21 @@ public class TestUserSeeder implements CommandLineRunner {
 
             userRepository.save(user);
         }
+    }
+
+    public LocalDate getRandomBirthDate(int fromYear, int toYear) {
+        // This will be in the exact format the user entity is expected to have
+        LocalDate start = LocalDate.of(fromYear, 1, 1); // From Januray 1st of this year
+        LocalDate end = LocalDate.of(toYear, 12, 31); // To December 31st of this year
+
+        long startDay = start.toEpochDay(); // Convert to a number before or after January 1st 1970
+        long endDay = end.toEpochDay();
+
+        long randomDay = random.nextLong(startDay, endDay + 1); // Random number between these two + 1 to include the
+                                                                // last day as well
+
+        LocalDate randomDate = LocalDate.ofEpochDay(randomDay);
+        return randomDate;
     }
 
     public Set<Long> pickMultipleRandom(Long minID, Long maxID, int count) {

@@ -88,14 +88,14 @@ public class TESTEntityController {
     public ResponseEntity<Object> createConnection(@RequestBody ConnectionDTO connectionData) {
         Connection createdConnectionDTO = connectionService.createConnection(connectionData);
         return ResponseEntity.status(HttpStatus.OK).body("Successfully created Connection between users: "
-                + createdConnectionDTO.getUser1() + " and " + createdConnectionDTO.getUser2());
+                + createdConnectionDTO.getSender() + " and " + createdConnectionDTO.getReceiver());
     }
 
     @PostMapping("/createChatMessage")
     public ResponseEntity<Object> createChatMessage(@RequestBody ChatMessageDTO messageData) {
         ChatMessage createdChatMessage = chatMessageService.createChatMessage(messageData);
         return ResponseEntity.status(HttpStatus.OK).body("Successfully created Message between users: "
-                + createdChatMessage.getUser1() + " and " + createdChatMessage.getUser2());
+                + createdChatMessage.getSender() + " and " + createdChatMessage.getReceiver());
     }
 
     @PutMapping("/updateUser")
@@ -116,7 +116,7 @@ public class TESTEntityController {
         return ResponseEntity.status(HttpStatus.OK)
                 .body("Retrieved from database with id: " + receivedDTO.getId() + " and TimeStamp: "
                         + receivedDTO.getTimestamp() + " and content: " + receivedDTO.getContent()
-                        + receivedDTO.getUser1() + receivedDTO.getUser2());
+                        + receivedDTO.getSender() + receivedDTO.getReceiver());
     }
 
     @GetMapping("/me")

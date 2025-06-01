@@ -17,29 +17,30 @@ import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.UserMapper;
 import com.kood.backend.repository.UserRepository;
+import com.kood.backend.service.HelperMethods.DateUtilities;
 
 @Service
 public class UserService {
 
     private final PurposeOfUseService purposeOfUseService;
-
     private final InterestService interestService;
-
     private final UserRepository userRepository;
     private final PersonalityService personalityService;
+    private final DateUtilities dateUtilities;
 
     public UserService(UserRepository userRepository, PersonalityService personalityService,
-            InterestService interestService, PurposeOfUseService purposeOfUseService) {
+            InterestService interestService, PurposeOfUseService purposeOfUseService, DateUtilities dateUtilities) {
         this.userRepository = userRepository;
         this.personalityService = personalityService;
         this.interestService = interestService;
         this.purposeOfUseService = purposeOfUseService;
+        this.dateUtilities = dateUtilities;
     }
 
     // Create
     public UserDTO createUser(UserDTO userData) {
         User newUser = new User();
-        newUser.setAge(userData.getAge());
+        newUser.setBirthDate(dateUtilities.convertToLocalDate(userData.getBirthDate()));
         newUser.setEmail(userData.getEmail());
         newUser.setUsername(userData.getUsername());
         newUser.setPasswordHash(userData.getPasswordHash());

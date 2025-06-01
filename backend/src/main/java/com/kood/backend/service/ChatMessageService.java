@@ -10,6 +10,8 @@ import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.ChatMessageMapper;
 import com.kood.backend.repository.ChatMessageRepository;
+import com.kood.backend.service.HelperMethods.DateUtilities;
+
 import jakarta.transaction.Transactional;
 
 @Service
@@ -27,10 +29,10 @@ public class ChatMessageService {
         if (newChatMessage != null) {
             System.err.println("incoming Message is not null, creating entity");
             ChatMessage createdChatMessage = new ChatMessage();
-            createdChatMessage.setUser1(newChatMessage.getUser1());
-            createdChatMessage.setUser2(newChatMessage.getUser2());
+            createdChatMessage.setSender(newChatMessage.getSender());
+            createdChatMessage.setReceiver(newChatMessage.getReceiver());
             createdChatMessage.setContent(newChatMessage.getContent());
-            createdChatMessage.setTimestamp(newChatMessage.getTimestamp());
+            createdChatMessage.setTimestamp(DateUtilities.convertToLocalDateTime(newChatMessage.getTimestamp()));
             ChatMessageRepository.save(createdChatMessage);
             return createdChatMessage;
         } else {
@@ -59,7 +61,8 @@ public class ChatMessageService {
             Optional<ChatMessage> existingChatMessage = ChatMessageRepository.findById(incomingChatMessage.getId());
             if (existingChatMessage.isPresent()) {
                 ChatMessage updatedChatMessage = existingChatMessage.get();
-                updatedChatMessage.setTimestamp(incomingChatMessage.getTimestamp());
+                updatedChatMessage
+                        .setTimestamp(DateUtilities.convertToLocalDateTime(incomingChatMessage.getTimestamp()));
                 ChatMessageRepository.save(updatedChatMessage);
                 return ChatMessageMapper.toDTO(updatedChatMessage);
             } else {

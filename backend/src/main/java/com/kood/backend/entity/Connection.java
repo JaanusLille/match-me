@@ -19,11 +19,11 @@ public class Connection {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @JoinColumn(name = "user1_id")
-    private Long user1;
+    @JoinColumn(name = "sender_id")
+    private Long sender;
 
-    @JoinColumn(name = "user2_id")
-    private Long user2;
+    @JoinColumn(name = "receiver_id")
+    private Long receiver;
 
     private LocalDateTime connectionDate;
 

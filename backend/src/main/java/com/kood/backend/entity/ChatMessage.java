@@ -18,13 +18,13 @@ public class ChatMessage {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @JoinColumn(name = "user1_id", nullable = false)
-    private Long user1;
+    @JoinColumn(name = "sender_id", nullable = false)
+    private Long sender;
     // No recipient because we are binding these chats to the Connection itself,
     // which can be expanded upon in the future and is easier to maintain and use
 
-    @JoinColumn(name = "user2_id", nullable = false)
-    private Long user2;
+    @JoinColumn(name = "receiver_id", nullable = false)
+    private Long receiver;
 
     @Lob // Large Object — used for storing large text or binary data
     @Column(nullable = false, columnDefinition = "TEXT") // Forces the DB to use a TEXT column type, which is more
@@ -32,6 +32,6 @@ public class ChatMessage {
                                                          // (no length limit like with varchar(255))
     private String content;
 
-    private String timestamp;
+    private LocalDateTime timestamp;
     // Can add message edits, read receipts, message reactions if needed
 }

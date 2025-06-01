@@ -1,5 +1,6 @@
 package com.kood.backend.entity;
 
+import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
 import jakarta.persistence.Column;
@@ -36,7 +37,7 @@ public class User {
     @Column(name = "age")
     // at the moment this only applies to all previous entries, not new ones as far
     // as I can tell, ideally it should apply immediately upon creation
-    private Integer age;
+    private LocalDate birthDate;
 
     // @Setter(AccessLevel.NONE) --- cant be used, we need to be able to set to
     // convert to and from DTOs
