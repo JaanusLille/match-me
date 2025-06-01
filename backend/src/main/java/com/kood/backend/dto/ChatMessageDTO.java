@@ -1,7 +1,5 @@
 package com.kood.backend.dto;
 
-import java.time.LocalDateTime;
-
 import com.kood.backend.entity.Connection;
 
 import jakarta.persistence.Lob;
