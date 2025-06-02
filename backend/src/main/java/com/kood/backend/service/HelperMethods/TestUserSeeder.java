@@ -76,11 +76,13 @@ public class TestUserSeeder implements CommandLineRunner {
 
         // Generate 100 users with random data with fields varying between lower and
         // upper limits
+
         for (int i = 0; i < 100; i++) {
             User user = new User();
             user.setUsername(faker.name().username());
             user.setEmail(faker.internet().emailAddress());
             user.setBirthDate(getRandomBirthDate(LocalDate.now().getYear() - 115, LocalDate.now().getYear() - 18));
+            user.setGender(getRandomGender());
             user.setPasswordHash("testHashedPassword");
             user.setProfileImageURL(defaultImageURL);
             user.setInterests(getRandomInterests());
@@ -105,6 +107,15 @@ public class TestUserSeeder implements CommandLineRunner {
         LocalDate randomDate = LocalDate.ofEpochDay(randomDay);
         return randomDate;
     }
+
+    public String getRandomGender() {
+        String[] genders = { "male", "female", "other" };
+        String gender = genders[random.nextInt(genders.length)];
+        return gender;
+    }
+
+    // public String getRandomUsername() {
+    // }
 
     public Set<Long> pickMultipleRandom(Long minID, Long maxID, int count) {
 

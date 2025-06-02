@@ -17,12 +17,9 @@ createRoot(document.getElementById('root')).render(
         {/* <Route element={<ProtectedRoute />}> */}
         <Route path="/bio" element={<BioPage />} />
         <Route path="/profile" element={<ProfilePage2 />} />
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/profile2" element={<ProfilePage2 />} />
         <Route path="/connections" element={<ConnectionsPage />} />
         <Route path='/chat' element={<ChatPage />} />
         {/* </Route> */}
-        <Route path='/chat' element={<ChatPage />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

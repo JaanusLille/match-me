@@ -39,6 +39,9 @@ public class User {
     // as I can tell, ideally it should apply immediately upon creation
     private LocalDate birthDate;
 
+    @Column(name = "gender")
+    private String gender;
+
     // @Setter(AccessLevel.NONE) --- cant be used, we need to be able to set to
     // convert to and from DTOs
     @Column(nullable = false)
