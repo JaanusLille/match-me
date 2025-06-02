@@ -1,11 +1,16 @@
-import React, { Children } from 'react';
+import React from 'react';
+import './Button.css'; // Assuming the CSS is in Button.css
 
-const Button = ({ onClick, children, style }) => {
-    return (
-        <button onClick={onClick} style={{padding: '0.5rem 1rem', ...style }}>
-            {children}
-        </button>
-    );
+const Button = ({ onClick, children, text, className = '' }) => {
+  return (
+    <button
+      onClick={onClick}
+      className={`animated-glow-btn ${className}`}
+    >
+      {text}
+      {children}
+    </button>
+  );
 };
 
 export default Button;

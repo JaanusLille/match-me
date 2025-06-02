@@ -1,10 +1,12 @@
 import React, { useCallback, useEffect, useState } from "react";  
+import React, { useCallback, useEffect, useState } from "react";  
 import ProfilePicture from "../components/UiComponents/ProfilePicture";
 import ProfileDataBlock from "../components/UiComponents/ProfileDataBlock";
 import './Pages2.css'
 import RecommendationGrid from "../components/ThreejsComponents/CombinedComponents/RecommendationGrid";
 
 const ConnectionsPage = () => {
+
 
     const [connections, setConnections] = useState([])
     const [loading, setLoading] =useState(true)
@@ -48,7 +50,25 @@ const ConnectionsPage = () => {
     //             return {id, ...user, bio};
     //           })
     //         );
+    //         const limitedIds = ids.slice(0, needed);
 
+    //         const profiles = await Promise.all(
+    //           limitedIds,map(async (id) => {
+    //             const [user, bio] = await Promise.all([
+    //               fetch(`/users/${id}`).then((res) => res.jsonn()),
+    //               fetch(`/users/${id}/bio`).then((res) => res.json()),
+    //             ]);
+    //             return {id, ...user, bio};
+    //           })
+    //         );
+
+    //         setConnections((prev) => [...prev, ...profiles]);
+    //       } catch (err) {
+    //         console.error("Error fetching connections", err);
+    //       } finally {
+    //         setLoading(false);
+    //       }
+    //       }, []);
     //         setConnections((prev) => [...prev, ...profiles]);
     //       } catch (err) {
     //         console.error("Error fetching connections", err);
@@ -60,7 +80,23 @@ const ConnectionsPage = () => {
     //       useEffect(() => {
     //         fetchConnections();
     //       }, [fetchConnections]);
+    //       useEffect(() => {
+    //         fetchConnections();
+    //       }, [fetchConnections]);
 
+    //       const handleAcceptOrReject = (id) => {
+    //         setConnections((prev) => {
+    //           const updated = prev.filter((conn) => conn.id !== id);
+    //           if(updated.length < 10) {
+    //             fetchConnections(10 - updated.length);
+    //           }
+    //           return updated;
+    //         });
+    //       };
+
+
+    // if (loading) return <p>Loading connections...</p>;
+    // if (connections.length === 0) return <p>You have no connections yet.</p>;
     //       const handleAcceptOrReject = (id) => {
     //         setConnections((prev) => {
     //           const updated = prev.filter((conn) => conn.id !== id);
@@ -92,6 +128,7 @@ const ConnectionsPage = () => {
       </div>
 
       <div>
+        {/* <h2>Your Possible Connections</h2> */}
         {/* <h2>Your Possible Connections</h2> */}
         <div style={{ display: "grid", gap: "1rem" }}>
           {connections.map((user) => (
@@ -163,5 +200,7 @@ const ConnectionsPage = () => {
       </>
     );
   }
+  }
 
+export default ConnectionsPage;
 export default ConnectionsPage;

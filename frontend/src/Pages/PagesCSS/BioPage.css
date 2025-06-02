@@ -1,0 +1,60 @@
+.biopage-grid {
+    display: grid;
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    grid-template-rows: repeat(4, 1fr);
+    height: 100%;
+    width: 100%;
+    gap: 10px;
+    padding: 10px;
+    box-sizing: border-box;
+    overflow: hidden; /* or hidden if you don't want scrollbars */
+  }
+
+  .selector-container {
+    margin: 10px;
+    padding: 5px;
+    border-radius: 10px;
+    background-color: rgba(0, 0, 0,0.1);
+    border-bottom: 5px solid black;
+    box-shadow: 1px 2px 10px rgba(0, 0, 0, 1.05);
+  }
+  
+  /* Placement classes */
+  .selector-purposes {
+    grid-column: 2 / span 4;
+    grid-row: 1 / span 2;
+  }
+  
+  .selector-locations {
+    grid-column: 6 / span 4;
+    grid-row: 1 / span 2;
+  }
+  
+  .selector-personalities {
+    grid-column: 2 / span 4;
+    grid-row: 3 / span 2;
+  }
+  
+  .selector-interests {
+    grid-column: 6 / span 4;
+    grid-row: 3 / span 2;
+  }
+
+  .selector-selected {
+    margin-top: 10px;
+    padding: 20px;
+    background-color: rgba(0, 0, 0, 0.05);
+    border-radius: 10px;
+  }
+  
+  .selector-submit {
+    grid-column: 10;
+    grid-row: 4;
+    width: 50%;
+    height: 50%;
+    justify-self: center;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }

@@ -1,9 +1,16 @@
-import './Pages.css'
+
+
+
+import './PagesCSS/Pages.css'
+
+
 import InfoBox from '../components/UiComponents/InfoBox'
 import Scene from '../components/Scene';
 import { useEffect, useState } from 'react';
 import RegisterModal from '../components/Modals/RegisterModal';
 import LoginModal from '../components/Modals/LoginModal';
+import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
+import FrontPageHeader from '../components/UiComponents/CombinedComponents/FrontPageHeader';
 
 const TOTAL_SECTIONS = 5;
 
@@ -13,6 +20,12 @@ function Frontpage() {
   const [isAnimating, setIsAnimating] = useState(false);
   const [showRegister, setShowRegister] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
+  const [showNavLinks, setShowNavLinks] = useState(false);
+  //const user = null;
+  const user = {
+    name: "Mr. Workaholic",
+    profilePic: ""
+  };
 
   useEffect(() => {
     const handleWheel = (e) => {
@@ -56,15 +69,13 @@ function Frontpage() {
   return (
     <>
 
-<div className="frontpage-header">
-    <div className="header-content">
-      <h1 className="logo">Match Me</h1>
-      <div className="header-buttons">
-        <button className="header-btn" onClick={() => setShowRegister(true)}>Register</button>
-        <button className="header-btn" onClick={() => setShowLogin(true)}>Login</button>
-      </div>
-    </div>
-  </div>
+      <FrontPageHeader
+        user={user}
+        onRegisterClick={() => setShowRegister(true)}
+        onLoginClick={() => setShowLogin(true)}
+        onToggleNavLinks={() => setShowNavLinks(prev => !prev)}
+      />
+  {showNavLinks && ( <NavLinksWindow/> )}
       
 <Scene    earthVisible={currentPage === 3}
           heartVisible={currentPage === 0}

@@ -1,0 +1,76 @@
+/* Aligns recommendation grid and buttons side by side */
+.ids-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+}
+
+.ids-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Ensures both grids have the same layout */
+.recommendation-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  
+  height: 100%;
+  max-height: 100%;
+  flex-grow: 1; 
+   /* Enables vertical scrolling */
+}
+.user-card {
+  display: flex;
+  background: linear-gradient(170deg, #FF6B6B, #FFD93D);
+  color: black;
+  align-items: center;
+  margin: 0px;
+  padding: 0.6rem;
+  border-radius: 10px;
+  border: 1px solid black;
+  height: 80px;
+  width: 100%;  
+  max-width:300px;  
+  overflow: hidden; 
+}
+
+.x-buttons-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.x-button-wrapper {
+  height: 64px; /* Match user-card height */
+  display: flex;
+  align-items: center;
+  
+}
+
+.x-buttons {
+  height: 50px;
+  width: 50px;
+  aspect-ratio: 1 / 1;
+  background-color: #ff5e5e;
+  border: none;
+  border-radius: 50%;
+  border: 1px solid black;
+
+  display: flex;
+  align-items: center;   /* vertical centering */
+  justify-content: center;
+  
+  color: black;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+  
+  .x-buttons:hover {
+    background-color: white;
+  }
