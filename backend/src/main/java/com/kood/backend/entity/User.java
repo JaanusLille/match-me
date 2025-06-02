@@ -1,17 +1,25 @@
 package com.kood.backend.entity;
 
+import java.time.LocalDate;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 
-import jakarta.persistence.*;
-import lombok.Getter;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Data;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 
 @Entity
-@Getter
-@Setter
+@Data
+@AllArgsConstructor
 @NoArgsConstructor
 @Table(name = "users")
 public class User {
@@ -21,18 +29,22 @@ public class User {
     private Long id;
 
     @Column(unique = true, nullable = false)
+    private String username;
+
+    @Column(unique = true, nullable = false)
     private String email;
 
     @Column(name = "age")
     // at the moment this only applies to all previous entries, not new ones as far
     // as I can tell, ideally it should apply immediately upon creation
-    private Integer age;
+    private LocalDate birthDate;
 
-    @Column(unique = true, nullable = false)
-    private String username;
-
+    // @Setter(AccessLevel.NONE) --- cant be used, we need to be able to set to
+    // convert to and from DTOs
     @Column(nullable = false)
     private String passwordHash;
+
+    private String profileImageURL;
 
     @ManyToMany
     @JoinTable(name = "user_personality", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "personality_id"))
@@ -48,23 +60,5 @@ public class User {
 
     @ManyToMany
     @JoinTable(name = "user_purpose", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "purpose_id"))
-    private Set<PurposeOfUse> purpose = new HashSet<>();
-
-    @OneToMany(mappedBy = "sender")
-    private List<ChatLog> sentMessages;
-
-    @OneToMany(mappedBy = "user1")
-    private List<Connection> outgoingConnections;
-
-    @OneToMany(mappedBy = "user2")
-    private List<Connection> incomingConnections;
-
-    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
-    private UserPresence presence; // This need checking, how to actually implement
-
-    public User(String email, String username, String passwordHash) {
-        this.email = email;
-        this.username = username;
-        this.passwordHash = passwordHash;
-    }
+    private Set<PurposeOfUse> purposes = new HashSet<>();
 }

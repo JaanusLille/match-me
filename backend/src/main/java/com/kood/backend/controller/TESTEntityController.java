@@ -1,0 +1,144 @@
+package com.kood.backend.controller;
+
+import java.util.Set;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.kood.backend.dto.ChatMessageDTO;
+import com.kood.backend.dto.ConnectionDTO;
+import com.kood.backend.dto.InterestDTO;
+import com.kood.backend.dto.PersonalityDTO;
+import com.kood.backend.dto.PurposeOfUseDTO;
+import com.kood.backend.dto.UserDTO;
+import com.kood.backend.entity.ChatMessage;
+import com.kood.backend.entity.Connection;
+import com.kood.backend.entity.User;
+import com.kood.backend.service.*;
+
+//////////////////////////////////////// THIS IS FOR TESTING ONLY, REMOVE WHEN BACKEND IS FUNCTIONAL
+@RestController
+@RequestMapping("/api/test")
+@CrossOrigin(origins = "http://localhost:3000") // Allow frontend dev server
+public class TESTEntityController {
+
+    private final ConnectionService connectionService;
+    private final InterestService interestService;
+    private final PersonalityService personalityService;
+    private final PurposeOfUseService purposeOfUseService;
+    private final UserService userService;
+    private final ChatMessageService chatMessageService;
+
+    public TESTEntityController(UserService userService, ChatMessageService chatMessageService,
+            PurposeOfUseService purposeOfUseService, PersonalityService personalityService,
+            InterestService interestService, ConnectionService connectionService) {
+        this.userService = userService;
+        this.chatMessageService = chatMessageService;
+        this.purposeOfUseService = purposeOfUseService;
+        this.personalityService = personalityService;
+        this.interestService = interestService;
+        this.connectionService = connectionService;
+    }
+
+    @PostMapping("/createInterests")
+    public ResponseEntity<Object> createInterests(@RequestBody Set<InterestDTO> userData) {
+        System.err.println("Creating interests");
+        interestService.createInterest(userData);
+        return ResponseEntity.status(HttpStatus.OK).body("Successfully created entities data");
+    }
+
+    @PostMapping("/createPersonalities")
+    public ResponseEntity<Object> createPersonalities(@RequestBody Set<PersonalityDTO> userData) {
+        System.err.println("Creating personalities");
+        personalityService.createPersonality(userData);
+        return ResponseEntity.status(HttpStatus.OK).body("Successfully created entities data");
+    }
+
+    @PostMapping("/createPurposesOfUse")
+    public ResponseEntity<Object> createPurposesOfUse(@RequestBody Set<PurposeOfUseDTO> userData) {
+        System.err.println("Creating purposesOfUse");
+        purposeOfUseService.createPurposeOfUse(userData);
+        return ResponseEntity.status(HttpStatus.OK).body("Successfully created entities data");
+    }
+
+    @PostMapping("/createUser")
+    public ResponseEntity<Object> createUser(@RequestBody UserDTO userData) {
+        System.err.println("Creating user data inside @ entity controller");
+        UserDTO createdUser = userService.createUser(userData);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body("Successfully created complete user: " + createdUser.getUsername());
+    }
+
+    @PostMapping("/createConnection")
+    public ResponseEntity<Object> createConnection(@RequestBody ConnectionDTO connectionData) {
+        Connection createdConnectionDTO = connectionService.createConnection(connectionData);
+        return ResponseEntity.status(HttpStatus.OK).body("Successfully created Connection between users: "
+                + createdConnectionDTO.getSender() + " and " + createdConnectionDTO.getReceiver());
+    }
+
+    @PostMapping("/createChatMessage")
+    public ResponseEntity<Object> createChatMessage(@RequestBody ChatMessageDTO messageData) {
+        ChatMessage createdChatMessage = chatMessageService.createChatMessage(messageData);
+        return ResponseEntity.status(HttpStatus.OK).body("Successfully created Message between users: "
+                + createdChatMessage.getSender() + " and " + createdChatMessage.getReceiver());
+    }
+
+    @PutMapping("/updateUser")
+    public ResponseEntity<Object> updateUserDetails(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @RequestBody UserDTO userData) {
+        System.err.println("Updating user data inside @ entity controller");
+        userService.updateUserDetails(userDetails, userData);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body("Successfully updated complete user: " + userDetails.getUsername());
+    }
+
+    @GetMapping("/getEntity/{id}")
+    public ResponseEntity<Object> getEntityById(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable Long id) {
+        ChatMessageDTO receivedDTO = chatMessageService.getChatMessageById(id);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body("Retrieved from database with id: " + receivedDTO.getId() + " and TimeStamp: "
+                        + receivedDTO.getTimestamp() + " and content: " + receivedDTO.getContent()
+                        + receivedDTO.getSender() + receivedDTO.getReceiver());
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<Object> getResponse(
+            @AuthenticationPrincipal UserDetails userDetails) {
+        User currentUser = userService.getUserByEmail(userDetails);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body("Request received, token valid for: \n  email: " + currentUser.getEmail() + "\n  id: "
+                        + currentUser.getId() + "\n  username: " + currentUser.getUsername());
+    }
+
+    @PutMapping("/updateEntity")
+    public ResponseEntity<Object> updateEntityDetails(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @RequestBody ChatMessageDTO userData) {
+        ChatMessageDTO updatedDTO = chatMessageService.updateChatMessage(userData);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body("Successfully updated data: " + updatedDTO.getId() + " and ChatMessage: "
+                        + updatedDTO.getTimestamp());
+    }
+
+    @DeleteMapping("/deleteEntity/{id}")
+    public ResponseEntity<Object> deleteEntityById(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable Long id) {
+        chatMessageService.deleteChatMessageById(id);
+        return ResponseEntity.status(HttpStatus.OK).body("Successfully deleted entity with id: " + id);
+    }
+}

@@ -32,17 +32,21 @@ public class SecurityConfiguration {
     @Autowired
     private AuthEntryPointJwt unauthorizedHandler;
 
-    private static final String[] WHITE_LIST_URL = { "/api/auth/**" };
+    private static final String[] WHITE_LIST_URL = { "/api/auth/**", "/api/test/**" };
     // These are the endpoints that are
-    // accessible by anyone (** means every endpoint in auth route)
+    // accessible by anyone (** means every endpoint in auth route is accessible)
     // If you want to add any other paths they must be the complete path, otherwise
     // spring will block it
+
+    // The WHITELIST is both here and inside AuthTokenFilter, otherwise they will
+    // both try to block regardless
 
     @Bean
     public AuthTokenFilter authenticationJwtTokenFilter() {
         return new AuthTokenFilter();
     }
 
+    @SuppressWarnings("deprecation")
     @Bean
     public DaoAuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
@@ -69,12 +73,11 @@ public class SecurityConfiguration {
         http.csrf(AbstractHttpConfigurer::disable)
                 // This is stateless so we don't need CSRF protection
                 // (Cross-Site Request Forgery)
-                .cors(AbstractHttpConfigurer::disable)
+                //////////////////////////////////////////////// .cors(AbstractHttpConfigurer::disable)
                 // Should be modified not disabled
                 .authorizeHttpRequests(req -> req.requestMatchers(WHITE_LIST_URL)
                         .permitAll()
-                        .anyRequest()
-                        .authenticated())
+                        .anyRequest().authenticated())
                 // This means:
                 // Any URL matching entries in WHITE_LIST_URL is open to everyone.
                 // All other URLs require the user to be authenticated.
@@ -87,9 +90,8 @@ public class SecurityConfiguration {
                 // This aligns with RESTful principles.
                 .authenticationProvider(authenticationProvider())
                 .addFilterBefore(authenticationJwtTokenFilter(), UsernamePasswordAuthenticationFilter.class);
-        // You tell Spring:
-        // "Run my AuthTokenFilter before the built-in
-        // UsernamePasswordAuthenticationFilter"
+        // Run AuthTokenFilter before the built-in
+        // UsernamePasswordAuthenticationFilter
         // Why? Because:
         // Your filter checks for JWTs and sets the authentication context.
         // If a JWT is valid, it effectively logs in the user for the current request.

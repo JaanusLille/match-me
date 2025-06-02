@@ -3,6 +3,7 @@ package com.kood.backend.entity;
 import java.time.LocalDateTime;
 
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -11,16 +12,20 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class UserPresence {
+@AllArgsConstructor
+public class UserActivity {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
     @OneToOne
     @JoinColumn(name = "user_id")
     private User user;
 
-    private boolean isOnline;
+    private boolean isOnline; // Check every 30 seconds?
 
     private LocalDateTime lastSeen;
 
-    private boolean isTyping;
+    private boolean isTyping; // An update comes from Frontend the moment someone types to update this?
 }

@@ -8,8 +8,6 @@ import ConnectionsPage from './Pages/ConnectionsPage.jsx'
 import ProfilePage2 from './Pages/ProfilePage2.jsx'
 import ChatPage from './Pages/ChatPage.jsx'
 import ProtectedRoute from './components/SecurityComponents/ProtectedRoute.jsx'
-import ProfilePage2 from './Pages/ProfilePage2.jsx'
-import ChatPage from './Pages/ChatPage.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

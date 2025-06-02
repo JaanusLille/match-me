@@ -1,20 +1,27 @@
-import './Pages2.css'
+import './PagesCSS/Pages.css'
+
 import ProfilePicture from '../components/UiComponents/ProfilePicture';
 import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
+import { useEffect, useState } from 'react';
+import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
+import Header from '../components/UiComponents/CombinedComponents/Header';
+import { Link } from 'react-router-dom';
+import ProfilePictureDataBlock from '../components/UiComponents/ProfilePictureDataBlock';
 
 
     
     const ProfilePage2 = () => {
-        const user = {
-            name: "Mr. X",
-            ProfilePicture: null,
-            purposeOfUse: ["Work"],
-            interests: ["Reading", "Dancing", "Yelling", "Music", "Being Scotish"],
-            personalities: ["Happy", "Selfless", "Dull", "Insane", "Eccentric"],
-            location: ["Some Wonderland, but not SCOTLAND!"],
-            aboutMe: ["I am the King of Scotland"],
-        };
+    const user = {
+        name: "Mr. Workaholic",
+        ProfilePicture: null,
+        purposeOfUse: ["Work"],
+        interests: ["Working", "Sleeping", "Working", "Music", "Working"],
+        personalities: ["Happy", "Selfless", "Dull", "Helpful", "Eccentric"],
+        location: ["Always at work"],
+        aboutMe: ["I like to work!"],
+    };
 
+         const [showNavLinks, setShowNavLinks] = useState(false);
         const handleChangeClick = () => {
             console.log("Change clicked!");
             // navigate to settings or open a modal
@@ -25,48 +32,37 @@ import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
         return (
             <>
 
-            <div className="frontpage-header2">
-                <div className="header-content2">
-                <h1 className="logo2">Match Me</h1>
-                <div className="header-buttons-wrapper2">
-                <div className="header-buttons2">
-                <button className="header-btn2" onClick={() => setShowLogin(true)}>Your Profile</button>
-                <button className="header-btn2" onClick={() => setShowLogin(true)}>Connections</button>
-                <button className="header-btn2" onClick={() => setShowLogin(true)}>Chats</button>
-                    <button className="header-btn2" onClick={() => setShowLogin(true)}>Login out</button>
-                </div>
-                </div>
-                </div>
+        <Header user ={user}
+        onToggleNavLinks={() => setShowNavLinks(prev => !prev)} />
+        {showNavLinks && (<NavLinksWindow/>)}
+            <div className="grid-container">
+            <div className='profile-grid'>
+            <div className="profile-section profilePic">
+                <ProfilePictureDataBlock imageUrl={user.ProfilePicture} size={240} user = {user.name} />
             </div>
-            <div class="grid-container">
-            <div className='profile-grid2'>
-            <div className="profile-section2 profilePic">
-            <h2>{user.name}</h2>
-                <ProfilePicture imageUrl={user.ProfilePicture} size={120} />
-            </div>
-            <div className="profile-section2 aboutMe">
+            <div className="profile-section aboutMe">
                 <ProfileDataBlock header="About Me" items={user.aboutMe} />
             </div>
-
-            
-            <div className="profile-section2 pou">
+            <div className="profile-section pou">
                 <ProfileDataBlock header="Purpose of Use" items={user.purposeOfUse} />
             </div>
-            <div className="profile-section2 loc">
+            <div className="profile-section loc">
                 <ProfileDataBlock header="Location" items={user.location} />
             </div>
-            <div className="profile-section2 per">
+            <div className="profile-section per">
                 <ProfileDataBlock header="Personalities" items={user.personalities} />
             </div>
-            <div className="profile-section2 int">
+            <div className="profile-section int">
                 <ProfileDataBlock header="Interests" items={user.interests} />
             </div>
             </div>
             <div className='button-container'>
-            <div className="profile-section2 editButton">
-                <div className="button-wrapper2">
-                <button className="dataBlock-btn2" onClick={handleChangeClick}>Edit Biography</button>
-                </div> 
+            <div className="profile-section editButton">
+            <div className="button-wrapper">
+                <Link to="/bio" className="dataBlock-btn">
+                    Edit Biography
+                </Link>
+                </div>
             </div>
             </div>
             </div>

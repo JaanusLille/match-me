@@ -10,6 +10,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.web.authentication.WebAuthenticationDetailsSource;
+import org.springframework.util.AntPathMatcher;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
 
@@ -28,11 +29,32 @@ public class AuthTokenFilter extends OncePerRequestFilter {
     private UserDetailsServiceImpl userDetailsService;
 
     private static final Logger logger = LoggerFactory.getLogger(AuthTokenFilter.class);
+    private final AntPathMatcher pathMatcher = new AntPathMatcher();
+
+    // Whitelist URLs that should skip JWT authentication
+    private static final String[] WHITELIST = {
+            "/api/auth", "/api/auth/**",
+            "/api/test/**",
+    };
+
+    // These are the endpoints that are
+    // accessible by anyone (** means every endpoint in auth route is accessible)
+    // If you want to add any other paths they must be the complete path, otherwise
+    // spring will block it
 
     @Override
     protected void doFilterInternal(@NonNull HttpServletRequest request,
             @NonNull HttpServletResponse response,
             @NonNull FilterChain filterChain) throws ServletException, IOException {
+
+        String requestPath = request.getRequestURI();
+        for (String path : WHITELIST) {
+            if (pathMatcher.match(path, requestPath)) {
+                filterChain.doFilter(request, response);
+                return;
+            }
+        }
+
         try {
             String jwt = parseJwt(request);
             if (jwt != null && jwtUtils.validateJwtToken(jwt)) {

@@ -1,6 +1,5 @@
 package com.kood.backend.service;
 
-import org.springframework.security.crypto.bcrypt.BCrypt;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -35,7 +34,7 @@ public class AuthService {
         }
 
         String hashedPassword = passwordEncoder.encode(rawPassword);
-        User user = new User(email, username, hashedPassword);
+        User user = new User(null, username, email, null, hashedPassword, null, null, null, null, null);
         return userRepository.save(user);
     }
 
@@ -43,11 +42,7 @@ public class AuthService {
         User user = userRepository.findByEmail(loginRequest.getEmail())
                 .orElseThrow(() -> new EmailNotFoundException("Invalid email or the e-mail does not exist"));
 
-        if (user == null) {
-            throw new RuntimeException("User not found.");
-        }
-
-        boolean passwordMatches = BCrypt.checkpw(loginRequest.getPassword(), user.getPasswordHash());
+        boolean passwordMatches = passwordEncoder.matches(loginRequest.getPassword(), user.getPasswordHash());
         if (!passwordMatches) {
             throw new RuntimeException("Invalid password.");
         }
