@@ -35,6 +35,7 @@ public class DateUtilities {
     }
 
     public static LocalDate convertToLocalDate(String birthDate) {
+        // These still need error and validation checks
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
         LocalDate date = LocalDate.parse(birthDate, formatter);
         return date;
