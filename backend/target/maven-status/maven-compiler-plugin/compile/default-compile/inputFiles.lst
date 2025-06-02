@@ -1,5 +1,7 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/BackendApplication.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/controller/AuthController.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/controller/ChatController.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/controller/MatchingController.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/controller/TESTEntityController.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/controller/UserController.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/dto/ChatMessageDTO.java

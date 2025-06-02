@@ -7,10 +7,11 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 import com.kood.backend.dto.UserDTO;
+import com.kood.backend.mapper.UserMapper;
 import com.kood.backend.service.UserService;
 
 @RestController
-@RequestMapping("/api/user")
+@RequestMapping("/api/users")
 @CrossOrigin(origins = "http://localhost:3000") // Allow frontend dev server
 public class UserController {
 
@@ -20,17 +21,66 @@ public class UserController {
         this.userService = userService;
     }
 
-    @PutMapping("/updateUser")
-    public ResponseEntity<Object> updateUserDetails(
-            @AuthenticationPrincipal UserDetails userDetails, // This is just to access the user data that got
-                                                              // authenticated, the security check happens before it
-                                                              // even reaches the controller, so this could be used to
-                                                              // compare details and perform additional checks to verify
-                                                              // nothing suspicious is going on
-            @RequestBody UserDTO userData) {
-        userService.updateUserDetails(userDetails, userData);
-        return ResponseEntity.status(HttpStatus.OK).body("Successfully updated user data");
+    @GetMapping("/{id}")
+    public ResponseEntity<Object> getUserById(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable Long id) {
+        UserDTO retrievedUser = userService.getUserById(id);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body("Retrieved user from database with id: " + retrievedUser.getId() + " and username: ' "
+                        + retrievedUser.getUsername() + " '");
     }
+
+    @GetMapping("/{id}/bio")
+    public ResponseEntity<Object> getUserBioById(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable Long id) {
+        UserDTO retrievedUser = userService.getUserById(id);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body("Retrieved user bio from database with id: " + retrievedUser.getId() + " and username: ' "
+                        + retrievedUser.getUsername() + " '");
+    }
+
+    @GetMapping("/{id}/profile")
+    public ResponseEntity<Object> getUserProfileById(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable Long id) {
+        UserDTO retrievedUser = userService.getUserById(id);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body("Retrieved user profile from database with id: " + retrievedUser.getId() + " and username: ' "
+                        + retrievedUser.getUsername() + " '");
+    }
+
+    @GetMapping("/me/")
+    public ResponseEntity<Object> getMeById(
+            @AuthenticationPrincipal UserDetails userDetails) {
+        UserDTO retrievedUser = UserMapper.toDTO(userService.getUserByEmail(userDetails));
+        return ResponseEntity.status(HttpStatus.OK)
+                .body("Retrieved user(me) from database with id: " + retrievedUser.getId() + " and username: ' "
+                        + retrievedUser.getUsername() + " '");
+    }
+
+    @GetMapping("/me/bio")
+    public ResponseEntity<Object> getMeBioById(
+            @AuthenticationPrincipal UserDetails userDetails) {
+        UserDTO retrievedUser = UserMapper.toDTO(userService.getUserByEmail(userDetails)); // Whatever happens here can
+                                                                                           // be changed later, a
+                                                                                           // separte method in the
+                                                                                           // service for it and such
+        return ResponseEntity.status(HttpStatus.OK)
+                .body("Retrieved user(me) bio from database with id: " + retrievedUser.getId() + " and username: ' "
+                        + retrievedUser.getUsername() + " '");
+    }
+
+    @GetMapping("/me/profile")
+    public ResponseEntity<Object> getMeProfileById(
+            @AuthenticationPrincipal UserDetails userDetails) {
+        UserDTO retrievedUser = UserMapper.toDTO(userService.getUserByEmail(userDetails));
+        return ResponseEntity.status(HttpStatus.OK)
+                .body("Retrieved user(me) profile from database with id: " + retrievedUser.getId() + " and username: ' "
+                        + retrievedUser.getUsername() + " '");
+    }
+
     // Moved login and registration to a separate controller with it's own service,
     // so that UserController would only be responsible for user data and its
     // business logic, all authentication will go under Auth (JWT and security)
