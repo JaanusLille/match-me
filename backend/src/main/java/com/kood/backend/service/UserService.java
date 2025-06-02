@@ -26,21 +26,19 @@ public class UserService {
     private final InterestService interestService;
     private final UserRepository userRepository;
     private final PersonalityService personalityService;
-    private final DateUtilities dateUtilities;
 
     public UserService(UserRepository userRepository, PersonalityService personalityService,
-            InterestService interestService, PurposeOfUseService purposeOfUseService, DateUtilities dateUtilities) {
+            InterestService interestService, PurposeOfUseService purposeOfUseService) {
         this.userRepository = userRepository;
         this.personalityService = personalityService;
         this.interestService = interestService;
         this.purposeOfUseService = purposeOfUseService;
-        this.dateUtilities = dateUtilities;
     }
 
     // Create
     public UserDTO createUser(UserDTO userData) {
         User newUser = new User();
-        newUser.setBirthDate(dateUtilities.convertToLocalDate(userData.getBirthDate()));
+        newUser.setBirthDate(DateUtilities.convertToLocalDate(userData.getBirthDate()));
         newUser.setEmail(userData.getEmail());
         newUser.setUsername(userData.getUsername());
         newUser.setPasswordHash(userData.getPasswordHash());
