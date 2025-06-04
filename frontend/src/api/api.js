@@ -25,15 +25,15 @@ export async function fetchUserProfileById(userId) {
 }
 
 export async function fetchMeById(meId) {
-    return fetchJSON(`${API_BASE_URL}/me/${meId}`);
+    return fetchJSON(`${API_BASE_URL}/me`);
 }
 
 export async function fetchMeBio(meId) {
-    return fetchJSON(`${API_BASE_URL}/me/${meId}/bio`);
+    return fetchJSON(`${API_BASE_URL}/me/bio`);
 }
 
 export async function fetchMeProfile(meId) {
-    return fetchJSON(`${API_BASE_URL}/me/${meId}/profile`);
+    return fetchJSON(`${API_BASE_URL}/me/profile`);
 }
 
 async function fetchJSON(url) {
