@@ -7,9 +7,7 @@ import lombok.Data;
 @Builder
 @Data
 @AllArgsConstructor
-public class LocationDTO {
-    private Long id;
-
-    private String location;
-
+public class UserLocationPoint {
+    private double latitude;
+    private double longitude;
 }

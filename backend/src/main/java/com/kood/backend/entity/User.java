@@ -34,10 +34,13 @@ public class User {
     @Column(unique = true, nullable = false)
     private String email;
 
-    @Column(name = "age")
+    @Column(name = "birthDate")
     // at the moment this only applies to all previous entries, not new ones as far
     // as I can tell, ideally it should apply immediately upon creation
     private LocalDate birthDate;
+
+    @Column(name = "gender")
+    private String gender;
 
     // @Setter(AccessLevel.NONE) --- cant be used, we need to be able to set to
     // convert to and from DTOs
@@ -52,7 +55,7 @@ public class User {
 
     @ManyToMany
     @JoinTable(name = "user_location", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "location_id"))
-    private Set<Location> location = new HashSet<>();
+    private Set<UserLocationData> locations = new HashSet<>();
 
     @ManyToMany
     @JoinTable(name = "user_interest", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "interest_id"))

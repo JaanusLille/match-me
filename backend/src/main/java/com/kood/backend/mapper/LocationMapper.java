@@ -1,27 +1,43 @@
 package com.kood.backend.mapper;
 
-import com.kood.backend.dto.LocationDTO;
-import com.kood.backend.entity.Location;
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.GeometryFactory;
+import org.locationtech.jts.geom.Point;
+
+import com.kood.backend.dto.UserLocationPoint;
+import com.kood.backend.dto.UserLocationDTO;
+import com.kood.backend.entity.UserLocationData;
 
 public interface LocationMapper {
     // static because there will be only one of these methods
-    public static LocationDTO toDTO(Location location) {
-        if (location == null) {
+    public static UserLocationDTO toDTO(UserLocationData entity) {
+        if (entity == null) {
             return null;
         }
-        return LocationDTO.builder()
-                .id(location.getId())
-                .location(location.getLocation())
+        UserLocationPoint point = new UserLocationPoint(0, 0);
+        point.setLatitude(entity.getPoint().getX());
+        point.setLongitude(entity.getPoint().getY());
+
+        return UserLocationDTO.builder()
+                .id(entity.getId())
+                .point(point)
+                .accuracy(entity.getAccuracy())
                 .build();
     }
 
-    public static Location toEntity(LocationDTO locationDTO) {
+    public static UserLocationData toEntity(UserLocationDTO locationDTO) {
         if (locationDTO == null) {
             return null;
         }
-        Location location = new Location();
+        UserLocationData location = new UserLocationData();
         location.setId(locationDTO.getId());
-        location.setLocation(locationDTO.getLocation());
+        UserLocationPoint coords = locationDTO.getPoint();
+        Coordinate coordinate = new Coordinate(coords.getLatitude(), coords.getLongitude());
+        Point point = new GeometryFactory().createPoint(coordinate);
+        point.setSRID(4326);
+        location.setPoint(point);
+        location.setAccuracy(locationDTO.getAccuracy());
         return location;
     }
+
 }

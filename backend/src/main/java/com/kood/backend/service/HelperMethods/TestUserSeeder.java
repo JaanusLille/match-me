@@ -81,6 +81,7 @@ public class TestUserSeeder implements CommandLineRunner {
             user.setUsername(faker.name().username());
             user.setEmail(faker.internet().emailAddress());
             user.setBirthDate(getRandomBirthDate(LocalDate.now().getYear() - 115, LocalDate.now().getYear() - 18));
+            user.setGender(getRandomGender());
             user.setPasswordHash("testHashedPassword");
             user.setProfileImageURL(defaultImageURL);
             user.setInterests(getRandomInterests());
@@ -166,6 +167,12 @@ public class TestUserSeeder implements CommandLineRunner {
             }
         }
         return aSetOfRandomPurposes;
+    }
+
+    public String getRandomGender() {
+        String[] genders = { "male", "female", "other" };
+        String gender = genders[random.nextInt(genders.length)];
+        return gender;
     }
 
 }
