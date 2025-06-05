@@ -7,7 +7,7 @@ import lombok.Data;
 @Builder
 @Data
 @AllArgsConstructor
-public class UserLocationPoint {
+public class LocationPoint {
     private double latitude;
     private double longitude;
 }

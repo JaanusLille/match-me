@@ -23,7 +23,6 @@ com/kood/backend/service/HelperMethods/DateUtilities.class
 com/kood/backend/exceptions/UsernameAndEmailAlreadyExistException.class
 com/kood/backend/security/jwtconfig/JwtUtils.class
 com/kood/backend/dto/ConnectionDTO.class
-com/kood/backend/dto/UserLocationPoint.class
 com/kood/backend/dto/ConnectionDTO$ConnectionDTOBuilder.class
 com/kood/backend/dto/PersonalityDTO$PersonalityDTOBuilder.class
 com/kood/backend/dto/PersonalityDTO.class
@@ -34,7 +33,6 @@ com/kood/backend/repository/InterestRepository.class
 com/kood/backend/exceptions/GlobalExceptionHandler.class
 com/kood/backend/dto/ChatMessageDTO$ChatMessageDTOBuilder.class
 com/kood/backend/service/ChatMessageService.class
-com/kood/backend/service/LocationService.class
 com/kood/backend/entity/ChatMessage.class
 com/kood/backend/dto/LoginDTO.class
 com/kood/backend/controller/AuthController.class
@@ -65,6 +63,5 @@ com/kood/backend/mapper/ChatMessageMapper.class
 com/kood/backend/repository/UserRepository.class
 com/kood/backend/security/jwtconfig/AuthTokenFilter.class
 com/kood/backend/exceptions/DatabaseNotReadyException.class
-com/kood/backend/dto/UserLocationPoint$UserLocationPointBuilder.class
 com/kood/backend/mapper/InterestMapper.class
 com/kood/backend/exceptions/DuplicateResourceException.class

@@ -25,13 +25,13 @@ public class Connection {
     @JoinColumn(name = "receiver_id")
     private Long receiver;
 
-    private LocalDateTime connectionDate;
+    private LocalDateTime timestamp;
 
     private String status;
 
     @PrePersist // Runs before persisting(saving) to the database
     protected void onCreate() {
-        connectionDate = LocalDateTime.now();
+        timestamp = LocalDateTime.now();
     }
 
 }

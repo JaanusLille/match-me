@@ -1,17 +1,27 @@
 package com.kood.backend.repository;
 
-import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import com.kood.backend.entity.UserLocationData;
+import com.kood.backend.entity.LocationData;
 
-public interface LocationRepository extends JpaRepository<UserLocationData, Long> {
+public interface LocationRepository extends JpaRepository<LocationData, Long> {
 
-    @Query(value = "SELECT * FROM user_location WHERE ST_DWithin(point, ST_SetSRID(ST_MakePoint(:lng, :lat), 4326), :threshold)", nativeQuery = true)
-    List<UserLocationData> findByNearbyLocation(@Param("lng") double longitude, @Param("lat") double latitude,
-            @Param("threshold") double thresholdInMeters);
+    @Query(value = """
+            SELECT * FROM location_data
+            WHERE ST_DWithin(
+                geography(point),
+                geography(ST_MakePoint(:longitude, :latitude)),
+                :thresholdMeters
+            )
+            LIMIT 1
+            """, nativeQuery = true)
+    Optional<LocationData> findExistingLocation( // -----------
+            @Param("longitude") double longitude,
+            @Param("latitude") double latitude,
+            @Param("thresholdMeters") double thresholdMeters);
 
 }

@@ -10,6 +10,5 @@ import lombok.Data;
 public class UserLocationDTO {
     private Long id;
     private Long userId;
-    private UserLocationPoint point;
-    private double accuracy;
+    private Long locationId;
 }

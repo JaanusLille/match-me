@@ -88,6 +88,17 @@ public class UserService {
         }
     }
 
+    public User getMockUserByEmail(String email) {
+        Optional<User> existingUser = userRepository.findByEmail(email);
+        if (existingUser.isPresent()) {
+            User foundUser = existingUser.get();
+            return foundUser;
+        } else {
+            throw new NotFoundException(
+                    " No MockUser found in the database with the credentials: " + email);
+        }
+    }
+
     // Update
     @Transactional
     public UserDTO updateUserDetails(UserDetails userDetails, UserDTO userData) {

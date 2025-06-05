@@ -4,39 +4,41 @@ import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.geom.Point;
 
-import com.kood.backend.dto.UserLocationPoint;
-import com.kood.backend.dto.UserLocationDTO;
-import com.kood.backend.entity.UserLocationData;
+import com.kood.backend.dto.LocationDTO;
+import com.kood.backend.dto.LocationPoint;
+import com.kood.backend.entity.LocationData;
 
 public interface LocationMapper {
     // static because there will be only one of these methods
-    public static UserLocationDTO toDTO(UserLocationData entity) {
+    public static LocationDTO toDTO(LocationData entity) {
         if (entity == null) {
             return null;
         }
-        UserLocationPoint point = new UserLocationPoint(0, 0);
+        LocationPoint point = new LocationPoint(0, 0);
         point.setLatitude(entity.getPoint().getX());
         point.setLongitude(entity.getPoint().getY());
 
-        return UserLocationDTO.builder()
+        return LocationDTO.builder()
                 .id(entity.getId())
                 .point(point)
                 .accuracy(entity.getAccuracy())
+                .timestamp(entity.getTimestamp())
                 .build();
     }
 
-    public static UserLocationData toEntity(UserLocationDTO locationDTO) {
+    public static LocationData toEntity(LocationDTO locationDTO) {
         if (locationDTO == null) {
             return null;
         }
-        UserLocationData location = new UserLocationData();
+        LocationData location = new LocationData();
         location.setId(locationDTO.getId());
-        UserLocationPoint coords = locationDTO.getPoint();
+        LocationPoint coords = locationDTO.getPoint();
         Coordinate coordinate = new Coordinate(coords.getLatitude(), coords.getLongitude());
         Point point = new GeometryFactory().createPoint(coordinate);
         point.setSRID(4326);
         location.setPoint(point);
         location.setAccuracy(locationDTO.getAccuracy());
+        location.setTimestamp(locationDTO.getTimestamp());
         return location;
     }
 
