@@ -37,7 +37,8 @@ public class User {
     @Column(name = "age")
     // at the moment this only applies to all previous entries, not new ones as far
     // as I can tell, ideally it should apply immediately upon creation
-    private LocalDate birthDate;
+    // private LocalDate birthDate;
+    private String birthDate;
 
     // @Setter(AccessLevel.NONE) --- cant be used, we need to be able to set to
     // convert to and from DTOs

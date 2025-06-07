@@ -80,6 +80,7 @@ public class TestUserSeeder implements CommandLineRunner {
             User user = new User();
             user.setUsername(faker.name().username());
             user.setEmail(faker.internet().emailAddress());
+            // user.setBirthDate(getRandomBirthDate(LocalDate.now().getYear() - 115, LocalDate.now().getYear() - 18));
             user.setBirthDate(getRandomBirthDate(LocalDate.now().getYear() - 115, LocalDate.now().getYear() - 18));
             user.setPasswordHash("testHashedPassword");
             user.setProfileImageURL(defaultImageURL);
@@ -91,7 +92,8 @@ public class TestUserSeeder implements CommandLineRunner {
         }
     }
 
-    public LocalDate getRandomBirthDate(int fromYear, int toYear) {
+    // public LocalDate getRandomBirthDate(int fromYear, int toYear) {
+    public String getRandomBirthDate(int fromYear, int toYear) {
         // This will be in the exact format the user entity is expected to have
         LocalDate start = LocalDate.of(fromYear, 1, 1); // From Januray 1st of this year
         LocalDate end = LocalDate.of(toYear, 12, 31); // To December 31st of this year
@@ -103,7 +105,8 @@ public class TestUserSeeder implements CommandLineRunner {
                                                                 // last day as well
 
         LocalDate randomDate = LocalDate.ofEpochDay(randomDay);
-        return randomDate;
+        // return randomDate;
+        return "25";
     }
 
     public Set<Long> pickMultipleRandom(Long minID, Long maxID, int count) {

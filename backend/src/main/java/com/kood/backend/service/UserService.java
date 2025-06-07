@@ -17,7 +17,6 @@ import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.UserMapper;
 import com.kood.backend.repository.UserRepository;
-import com.kood.backend.service.HelperMethods.DateUtilities;
 
 @Service
 public class UserService {
@@ -38,7 +37,8 @@ public class UserService {
     // Create
     public UserDTO createUser(UserDTO userData) {
         User newUser = new User();
-        newUser.setBirthDate(DateUtilities.convertToLocalDate(userData.getBirthDate()));
+        // newUser.setBirthDate(DateUtilities.convertToLocalDate(userData.getBirthDate()));
+        newUser.setBirthDate(userData.getBirthDate());
         newUser.setEmail(userData.getEmail());
         newUser.setUsername(userData.getUsername());
         newUser.setPasswordHash(userData.getPasswordHash());
@@ -85,6 +85,17 @@ public class UserService {
         } else {
             throw new NotFoundException(
                     "No user found in the database with the credentials: " + userDetails.getUsername());
+        }
+    }
+
+    public User getUserByOnlyEmailString(String email) {
+        Optional<User> existingUser = userRepository.findByEmail(email);
+        if (existingUser.isPresent()) {
+            User foundUser = existingUser.get();
+            return foundUser;
+        } else {
+            throw new NotFoundException(
+                    "No user found in the database with the email: " + email);
         }
     }
 
