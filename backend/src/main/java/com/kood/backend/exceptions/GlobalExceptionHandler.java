@@ -55,6 +55,13 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST); // 400
     }
 
+    @ExceptionHandler(UserLocationDataAlreadyExistsException.class)
+    public ResponseEntity<Map<String, String>> handleUserLocationDataAlreadyExists(BadRequestException ex) {
+        Map<String, String> error = new HashMap<>();
+        error.put("error", ex.getMessage());
+        return new ResponseEntity<>(error, HttpStatus.BAD_REQUEST); // 400
+    }
+
     // Catch-all handler (optional)
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Map<String, String>> handleAllOtherErrors(Exception ex) {

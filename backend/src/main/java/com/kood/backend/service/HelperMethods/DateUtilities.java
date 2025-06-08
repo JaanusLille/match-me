@@ -46,4 +46,16 @@ public class DateUtilities {
         LocalDateTime date = LocalDateTime.parse(timestamp, formatter);
         return date;
     }
+
+    public static String convertDateToString(LocalDate timestampDate) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        String date = timestampDate.format(formatter);
+        return date;
+    }
+
+    public static String convertDateTimeToString(LocalDateTime timestampDate) {
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        String date = timestampDate.format(formatter);
+        return date;
+    }
 }
