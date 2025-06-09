@@ -6,11 +6,11 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
-import com.kood.backend.dto.LocationDTO;
+// import com.kood.backend.dto.LocationDTO;
 import com.kood.backend.dto.UserDTO;
-import com.kood.backend.mapper.LocationMapper;
+// import com.kood.backend.mapper.LocationMapper;
 import com.kood.backend.mapper.UserMapper;
-import com.kood.backend.service.LocationService;
+// import com.kood.backend.service.LocationService;
 import com.kood.backend.service.UserService;
 import org.springframework.web.bind.annotation.GetMapping;
 
@@ -19,41 +19,43 @@ import org.springframework.web.bind.annotation.GetMapping;
 @CrossOrigin(origins = "http://localhost:3000") // Allow frontend dev server
 public class UserController {
 
-        private final LocationService locationService;
+        // private final LocationService locationService;
         private final UserService userService;
 
-        public UserController(UserService userService, LocationService locationService) {
+        public UserController(UserService userService
+        // LocationService locationService
+        ) {
                 this.userService = userService;
-                this.locationService = locationService;
+                // this.locationService = locationService;
 
         }
 
-        @PostMapping("/createLocation")
-        public ResponseEntity<Object> createLocation(@AuthenticationPrincipal UserDetails userDetails,
-                        @RequestBody LocationDTO location) {
-                LocationDTO createdLocation = LocationMapper.toDTO(locationService.createLocation(location));
-                return ResponseEntity.status(HttpStatus.OK)
-                                .body("Created userLocation for user:  " + userDetails.getUsername()
-                                                + "  with the location: " + createdLocation);
-        }
+        // @PostMapping("/createLocation")
+        // public ResponseEntity<Object> createLocation(@AuthenticationPrincipal UserDetails userDetails,
+        //                 @RequestBody LocationDTO location) {
+        //         LocationDTO createdLocation = LocationMapper.toDTO(locationService.createLocation(location));
+        //         return ResponseEntity.status(HttpStatus.OK)
+        //                         .body("Created userLocation for user:  " + userDetails.getUsername()
+        //                                         + "  with the location: " + createdLocation);
+        // }
 
-        @PostMapping("/createUserLocationData")
-        public ResponseEntity<Object> createUserLocationData(@AuthenticationPrincipal UserDetails userDetails,
-                        @RequestBody LocationDTO location) {
-                LocationDTO retrievedLocation = locationService.createUserLocation(location, userDetails);
-                return ResponseEntity.status(HttpStatus.OK)
-                                .body("Created userLocation for user:  " + userDetails.getUsername()
-                                                + "  with the location: " + retrievedLocation
-                                                + "  and created UserLocationData between them");
-        }
+        // @PostMapping("/createUserLocationData")
+        // public ResponseEntity<Object> createUserLocationData(@AuthenticationPrincipal UserDetails userDetails,
+        //                 @RequestBody LocationDTO location) {
+        //         LocationDTO retrievedLocation = locationService.createUserLocation(location, userDetails);
+        //         return ResponseEntity.status(HttpStatus.OK)
+        //                         .body("Created userLocation for user:  " + userDetails.getUsername()
+        //                                         + "  with the location: " + retrievedLocation
+        //                                         + "  and created UserLocationData between them");
+        // }
 
-        @GetMapping("/getLocation/{id}")
-        public ResponseEntity<Object> getMethodName(@AuthenticationPrincipal UserDetails userDetails,
-                        @PathVariable Long id) {
-                LocationDTO foundLocation = locationService.getLocationById(id);
-                return ResponseEntity.status(HttpStatus.OK)
-                                .body("Retrieved location with id " + id + "  and it contains:  " + foundLocation);
-        }
+        // @GetMapping("/getLocation/{id}")
+        // public ResponseEntity<Object> getMethodName(@AuthenticationPrincipal UserDetails userDetails,
+        //                 @PathVariable Long id) {
+        //         LocationDTO foundLocation = locationService.getLocationById(id);
+        //         return ResponseEntity.status(HttpStatus.OK)
+        //                         .body("Retrieved location with id " + id + "  and it contains:  " + foundLocation);
+        // }
 
         @GetMapping("/{id}")
         public ResponseEntity<Object> getUserById(

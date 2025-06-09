@@ -11,8 +11,10 @@ import lombok.NoArgsConstructor;
 public class TestAlgorithmPointsDTO {
     private String email;
     private int limit;
+    private String genderPreference;
     private int interestScore;
     private int personalityScore;
     private int purposeScore;
-
+    private Integer lowestAge;
+    private Integer highestAge;
 }

@@ -1,5 +1,6 @@
 package com.kood.backend.dto;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -39,7 +40,8 @@ public class UserDTO {
     @NotBlank(message = "Password is required")
     private String passwordHash;
 
-    private String birthDate;
+    // private String birthDate;
+    private LocalDate birthDate;
 
     private String gender;
 

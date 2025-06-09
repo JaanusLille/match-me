@@ -1,7 +1,7 @@
 package com.kood.backend.service.matching;
 
 import com.kood.backend.entity.User;
-import com.kood.backend.dto.algorithmDTOs.UserMatchDTO;
+import com.kood.backend.dto.algorithmDTOs.UserMatchDetailDTO;
 import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.PurposeOfUse;
@@ -10,9 +10,12 @@ import com.kood.backend.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.Period;
 import java.util.AbstractMap;
-import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -24,162 +27,193 @@ public class Algorithm {
 
         // ---------------------------------------------------------------------------------------------------------------------------------------
         // ---------------------------------------------------------------------------------------------------------------------------------------
-        // See returnib kõik kasutajad ja nende huvid ja isiksused
-        // Peab üle testima
-        // Sest äkki see ei tööta peale sugude ja sünnipäevade lisamist
 
-        // public List<UserMatchDTO> getAllUsersAsMatches() {
-        // return userRepository.findAll().stream()
-        // .map(user -> new UserMatchDTO(
-        // user.getUsername(),
-        // 0, // score placeholder
-        // user.getInterests().stream()
-        // .map(Interest::getName)
-        // .collect(Collectors.toList()),
-        // user.getPersonalities().stream()
-        // .map(Personality::getName)
-        // .collect(Collectors.toList())))
-        // .collect(Collectors.toList());
-        // }
-
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-        // Nagu eelmine, aga seekord ei returnita kasutajat, kes on sisse loginud
-
-        // public List<UserMatchDTO> getAllUsersExcept(User currentUser) {
-        // return userRepository.findAll().stream()
-        // .filter(user -> !user.getId().equals(currentUser.getId()))
-        // .map(user -> new UserMatchDTO(
-        // user.getUsername(),
-        // 0, // placeholder score
-        // user.getInterests().stream()
-        // .map(interest -> interest.getName())
-        // .collect(Collectors.toList()),
-        // user.getPersonalities().stream()
-        // .map(personality -> personality.getName())
-        // .collect(Collectors.toList())))
-        // .collect(Collectors.toList());
-        // }
-
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-        // Arvutusmeetod
-        // See arvutab välja kahe kasutaja ühiste huvide ja isikuomaduste punktisumma
-        // Return-iva meetodi abimeetod
-
-        private int calculateTraitOverlapScore(User userA, User userB) {
-                Set<String> aInterests = userA.getInterests().stream()
-                                .map(interest -> interest.getName())
-                                .collect(Collectors.toSet());
-
-                Set<String> bInterests = userB.getInterests().stream()
-                                .map(interest -> interest.getName())
-                                .collect(Collectors.toSet());
-
-                Set<String> aPersonalities = userA.getPersonalities().stream()
-                                .map(p -> p.getName())
-                                .collect(Collectors.toSet());
-
-                Set<String> bPersonalities = userB.getPersonalities().stream()
-                                .map(p -> p.getName())
-                                .collect(Collectors.toSet());
-
-                // count common interests
-                aInterests.retainAll(bInterests);
-                aPersonalities.retainAll(bPersonalities);
-
-                return aInterests.size() + aPersonalities.size();
+        private boolean matchesGenderPreference(User candidate, String genderPreference) {
+                return switch (genderPreference.toLowerCase()) {
+                        case "lookingformen" -> "male".equalsIgnoreCase(candidate.getGender());
+                        case "lookingforwomen" -> "female".equalsIgnoreCase(candidate.getGender());
+                        case "lookingforother" -> "other".equalsIgnoreCase(candidate.getGender());
+                        case "lookingforall" -> true;
+                        default -> false; // Invalid preference, exclude by default
+                };
         }
 
         // ---------------------------------------------------------------------------------------------------------------------------------------
         // ---------------------------------------------------------------------------------------------------------------------------------------
 
-        public List<UserMatchDTO> getMatchesByCommonTraits(User currentUser) {
-                return userRepository.findAll().stream()
-                                .filter(user -> !user.getId().equals(currentUser.getId())) // Exclude self
-                                .map(candidate -> {
-                                        int score = calculateTraitOverlapScore(currentUser, candidate);
+        private boolean ageMatches(LocalDate birthDate, Integer lowestAge, Integer highestAge) {
+                if (birthDate == null)
+                        return false;
 
-                                        List<String> interests = candidate.getInterests().stream()
-                                                        .map(interest -> interest.getName())
-                                                        .collect(Collectors.toList());
+                int age = Period.between(birthDate, LocalDate.now()).getYears();
 
-                                        List<String> personalities = candidate.getPersonalities().stream()
-                                                        .map(p -> p.getName())
-                                                        .collect(Collectors.toList());
+                if (lowestAge != null && age < lowestAge)
+                        return false;
+                if (highestAge != null && age > highestAge)
+                        return false;
 
-                                        return new UserMatchDTO(
-                                                        candidate.getUsername(),
-                                                        score,
-                                                        interests,
-                                                        personalities);
-                                })
-                                .sorted(Comparator.comparingInt(UserMatchDTO::getScore).reversed()) // ,sort by score
-                                                                                                    // descending
-                                .collect(Collectors.toList());
+                return true;
         }
 
         // ---------------------------------------------------------------------------------------------------------------------------------------
         // ---------------------------------------------------------------------------------------------------------------------------------------
-        // ---------------------------------------------------------------------------------------------------------------------------------------
 
-        public List<Long> getTopMatchingUserIds_Calculate_Input_Points(
+        public List<UserMatchDetailDTO> getTopMatchingUsersWithDetails(
                         User viewer,
                         int limit,
+                        String genderPreference,
                         int interestScore,
                         int personalityScore,
-                        int purposeScore) {
+                        int purposeScore,
+                        Integer lowestAge,
+                        Integer highestAge) {
 
                 return userRepository.findAll().stream()
                                 .filter(candidate -> !candidate.getId().equals(viewer.getId()))
-                                .map(candidate -> new AbstractMap.SimpleEntry<>(
-                                                candidate,
-                                                calculateCustomOverlapScore(viewer, candidate, interestScore,
-                                                                personalityScore, purposeScore)))
-                                .filter(entry -> entry.getValue() >= 0)
-                                .sorted((a, b) -> Integer.compare(b.getValue(), a.getValue())) // decsending score
+                                .filter(candidate -> matchesGenderPreference(candidate, genderPreference))
+                                .filter(candidate -> ageMatches(candidate.getBirthDate(), lowestAge, highestAge))
+
+                                .map(candidate -> {
+                                        // Extract trait names
+                                        Set<String> viewerInterests = viewer.getInterests().stream()
+                                                        .map(Interest::getName)
+                                                        .collect(Collectors.toSet());
+                                        Set<String> viewerPersonalities = viewer.getPersonalities().stream()
+                                                        .map(Personality::getName)
+                                                        .collect(Collectors.toSet());
+                                        Set<String> viewerPurposes = viewer.getPurposes().stream()
+                                                        .map(PurposeOfUse::getName)
+                                                        .collect(Collectors.toSet());
+
+                                        Set<String> candidateInterests = candidate.getInterests().stream()
+                                                        .map(Interest::getName)
+                                                        .collect(Collectors.toSet());
+                                        Set<String> candidatePersonalities = candidate.getPersonalities().stream()
+                                                        .map(Personality::getName)
+                                                        .collect(Collectors.toSet());
+                                        Set<String> candidatePurposes = candidate.getPurposes().stream()
+                                                        .map(PurposeOfUse::getName)
+                                                        .collect(Collectors.toSet());
+
+                                        // Clone and retain to get intersection counts
+                                        Set<String> sharedInterests = new HashSet<>(viewerInterests);
+                                        sharedInterests.retainAll(candidateInterests);
+
+                                        Set<String> sharedPersonalities = new HashSet<>(viewerPersonalities);
+                                        sharedPersonalities.retainAll(candidatePersonalities);
+
+                                        Set<String> sharedPurposes = new HashSet<>(viewerPurposes);
+                                        sharedPurposes.retainAll(candidatePurposes);
+
+                                        int score = (sharedInterests.size() * interestScore)
+                                                        + (sharedPersonalities.size() * personalityScore)
+                                                        + (sharedPurposes.size() * purposeScore);
+
+                                        return new AbstractMap.SimpleEntry<>(candidate, new Object[] {
+                                                        score,
+                                                        sharedInterests.size(),
+                                                        sharedPersonalities.size()
+                                        });
+                                })
+                                .filter(entry -> (int) entry.getValue()[0] >= 0)
+                                .sorted((a, b) -> Integer.compare((int) b.getValue()[0], (int) a.getValue()[0]))
                                 .limit(limit)
-                                .map(entry -> entry.getKey().getId())
+                                .map(entry -> {
+                                        User user = entry.getKey();
+                                        int score = (int) entry.getValue()[0];
+                                        int sharedInterests = (int) entry.getValue()[1];
+                                        int sharedPersonalities = (int) entry.getValue()[2];
+                                        int age = Period.between(user.getBirthDate(), LocalDate.now()).getYears();
+
+                                        List<String> interests = user.getInterests().stream()
+                                                        .map(Interest::getName)
+                                                        .collect(Collectors.toList());
+
+                                        List<String> personalities = user.getPersonalities().stream()
+                                                        .map(Personality::getName)
+                                                        .collect(Collectors.toList());
+
+                                        List<String> purposes = user.getPurposes().stream()
+                                                        .map(PurposeOfUse::getName)
+                                                        .collect(Collectors.toList());
+
+                                        return new UserMatchDetailDTO(
+                                                        user.getId(),
+                                                        user.getUsername(),
+                                                        age,
+                                                        user.getGender(),
+                                                        score,
+                                                        sharedInterests,
+                                                        sharedPersonalities,
+                                                        interests,
+                                                        personalities,
+                                                        purposes);
+                                })
                                 .collect(Collectors.toList());
         }
 
-        private int calculateCustomOverlapScore(User userA, User userB,
+        // ---------------------------------------------------------------------------------------------------------------------------------------
+        // ---------------------------------------------------------------------------------------------------------------------------------------
+
+        public List<Long> getTopMatchingUsersIDs(
+                        User viewer,
+                        int limit,
+                        String genderPreference,
                         int interestScore,
                         int personalityScore,
-                        int purposeScore) {
+                        int purposeScore,
+                        Integer lowestAge,
+                        Integer highestAge) {
 
-                Set<String> aInterests = userA.getInterests().stream()
-                                .map(Interest::getName)
-                                .collect(Collectors.toSet());
+                return userRepository.findAll().stream()
+                                .filter(candidate -> !candidate.getId().equals(viewer.getId()))
+                                .filter(candidate -> matchesGenderPreference(candidate, genderPreference))
+                                .filter(candidate -> ageMatches(candidate.getBirthDate(), lowestAge, highestAge))
 
-                Set<String> bInterests = userB.getInterests().stream()
-                                .map(Interest::getName)
-                                .collect(Collectors.toSet());
+                                .map(candidate -> {
+                                        Set<String> viewerInterests = viewer.getInterests().stream()
+                                                        .map(Interest::getName)
+                                                        .collect(Collectors.toSet());
+                                        Set<String> viewerPersonalities = viewer.getPersonalities().stream()
+                                                        .map(Personality::getName)
+                                                        .collect(Collectors.toSet());
+                                        Set<String> viewerPurposes = viewer.getPurposes().stream()
+                                                        .map(PurposeOfUse::getName)
+                                                        .collect(Collectors.toSet());
 
-                Set<String> aPersonalities = userA.getPersonalities().stream()
-                                .map(Personality::getName)
-                                .collect(Collectors.toSet());
+                                        Set<String> candidateInterests = candidate.getInterests().stream()
+                                                        .map(Interest::getName)
+                                                        .collect(Collectors.toSet());
+                                        Set<String> candidatePersonalities = candidate.getPersonalities().stream()
+                                                        .map(Personality::getName)
+                                                        .collect(Collectors.toSet());
+                                        Set<String> candidatePurposes = candidate.getPurposes().stream()
+                                                        .map(PurposeOfUse::getName)
+                                                        .collect(Collectors.toSet());
 
-                Set<String> bPersonalities = userB.getPersonalities().stream()
-                                .map(Personality::getName)
-                                .collect(Collectors.toSet());
+                                        Set<String> sharedInterests = new HashSet<>(viewerInterests);
+                                        sharedInterests.retainAll(candidateInterests);
 
-                Set<String> aPurposes = userA.getPurposes().stream()
-                                .map(PurposeOfUse::getName)
-                                .collect(Collectors.toSet());
+                                        Set<String> sharedPersonalities = new HashSet<>(viewerPersonalities);
+                                        sharedPersonalities.retainAll(candidatePersonalities);
 
-                Set<String> bPurposes = userB.getPurposes().stream()
-                                .map(PurposeOfUse::getName)
-                                .collect(Collectors.toSet());
+                                        Set<String> sharedPurposes = new HashSet<>(viewerPurposes);
+                                        sharedPurposes.retainAll(candidatePurposes);
 
-                // calculate overlapp
-                aInterests.retainAll(bInterests);
-                aPersonalities.retainAll(bPersonalities);
-                aPurposes.retainAll(bPurposes);
+                                        int score = (sharedInterests.size() * interestScore)
+                                                        + (sharedPersonalities.size() * personalityScore)
+                                                        + (sharedPurposes.size() * purposeScore);
 
-                return (aInterests.size() * interestScore)
-                                + (aPersonalities.size() * personalityScore)
-                                + (aPurposes.size() * purposeScore);
+                                        return new AbstractMap.SimpleEntry<>(candidate.getId(), score);
+                                })
+                                .filter(entry -> entry.getValue() >= 0)
+                                .sorted((a, b) -> Integer.compare(b.getValue(), a.getValue()))
+                                .limit(limit)
+                                .map(Map.Entry::getKey)
+                                .collect(Collectors.toList());
         }
+
+        // ---------------------------------------------------------------------------------------------------------------------------------------
+        // ---------------------------------------------------------------------------------------------------------------------------------------
 
 }

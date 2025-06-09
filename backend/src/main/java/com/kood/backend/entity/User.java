@@ -37,8 +37,8 @@ public class User {
     @Column(name = "birthDate")
     // at the moment this only applies to all previous entries, not new ones as far
     // as I can tell, ideally it should apply immediately upon creation
-    // private LocalDate birthDate;
-    private String birthDate;
+    private LocalDate birthDate;
+    // private String birthDate;
 
     @Column(name = "gender")
     private String gender;
@@ -54,9 +54,9 @@ public class User {
     @JoinTable(name = "user_personality", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "personality_id"))
     private Set<Personality> personalities = new HashSet<>();
 
-    @ManyToOne
-    @JoinColumn(name = "location_id")
-    private UserLocationData location;
+    // @ManyToOne
+    // @JoinColumn(name = "location_id")
+    // private UserLocationData location;
 
     @ManyToMany
     @JoinTable(name = "user_interest", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "interest_id"))

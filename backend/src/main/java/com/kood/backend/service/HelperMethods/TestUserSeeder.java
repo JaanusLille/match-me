@@ -29,7 +29,7 @@ import com.kood.backend.mapper.LocationMapper;
 import com.kood.backend.repository.InterestRepository;
 import com.kood.backend.repository.UserRepository;
 import com.kood.backend.service.InterestService;
-import com.kood.backend.service.LocationService;
+// import com.kood.backend.service.LocationService;
 import com.kood.backend.service.PersonalityService;
 import com.kood.backend.service.PurposeOfUseService;
 
@@ -38,7 +38,7 @@ import com.kood.backend.service.PurposeOfUseService;
 public class TestUserSeeder implements CommandLineRunner {
 
     private final PurposeOfUseService purposeOfUseService;
-    private final LocationService locationService;
+    // private final LocationService locationService;
     private final InterestService interestService;
     private final PersonalityService personalityService; // This runs automatically when the app starts, so a 100 new
                                                          // random users on each startup
@@ -51,11 +51,11 @@ public class TestUserSeeder implements CommandLineRunner {
     private final Faker faker = new Faker();
 
     TestUserSeeder(PersonalityService personalityService, InterestService interestService,
-            LocationService locationService,
+            // LocationService locationService,
             PurposeOfUseService purposeOfUseService) {
         this.personalityService = personalityService;
         this.interestService = interestService;
-        this.locationService = locationService;
+        // this.locationService = locationService;
         this.purposeOfUseService = purposeOfUseService;
     }
 
@@ -104,12 +104,12 @@ public class TestUserSeeder implements CommandLineRunner {
             user.setPurposes(getRandomPurposes());
 
             userRepository.save(user);
-            locationService.createMockUserLocation(getRandomLocation(), user.getEmail());
+            // locationService.createMockUserLocation(getRandomLocation(), user.getEmail());
         }
     }
 
-    // public LocalDate getRandomBirthDate(int fromYear, int toYear) {
-    public String getRandomBirthDate(int fromYear, int toYear) {
+    public LocalDate getRandomBirthDate(int fromYear, int toYear) {
+    // public String getRandomBirthDate(int fromYear, int toYear) {
         // This will be in the exact format the user entity is expected to have
         LocalDate start = LocalDate.of(fromYear, 1, 1); // From Januray 1st of this year
         LocalDate end = LocalDate.of(toYear, 12, 31); // To December 31st of this year
@@ -121,8 +121,8 @@ public class TestUserSeeder implements CommandLineRunner {
                                                                 // last day as well
 
         LocalDate randomDate = LocalDate.ofEpochDay(randomDay);
-        // return randomDate;
-        return "25";
+        return randomDate;
+        // return "25";
     }
 
     public Set<Long> pickMultipleRandom(Long minID, Long maxID, int count) {
@@ -212,7 +212,7 @@ public class TestUserSeeder implements CommandLineRunner {
         randomLocationData.setPoint(randomPoint);
         randomLocationData.setTimestamp(randomTimestamp);
         LocationDTO preparedLocation = LocationMapper.toDTO(randomLocationData);
-        locationService.createLocation(preparedLocation);
+        // locationService.createLocation(preparedLocation);
         return preparedLocation;
     }
 }
