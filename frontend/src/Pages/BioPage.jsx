@@ -26,10 +26,15 @@ const allPersonalities = [
 ];
 
 const allLocations = [
-  "Estonia", "Australia", "Canada"
+  "Estonia", "Australia", "Canada",
+  "Germany", "Japan", "Brazil",
+  "Kenya", "India", "Norway", "Mexico"
 ];
+
 const allPurposes = [
-  "Relationship", "Work", "Hobby"
+  "Relationship", "Work", "Hobby",
+  "Education", "Travel", "Volunteering",
+  "Networking", "Research", "Business", "Retirement"
 ];
 
 function BioPage() {
@@ -38,6 +43,9 @@ function BioPage() {
     const [locations, setLocations] = useState([]);
     const [purpose, setPurpose] = useState([]);
     const [showNavLinks, setShowNavLinks] = useState(false);
+    const [age, setAge] = useState();
+    const [gender, setGender] = useState();
+    const [location, setLocation] = useState({});
 
     const handleSubmit = async () => {
       const data = {
@@ -78,51 +86,84 @@ function BioPage() {
         onToggleNavLinks={() => setShowNavLinks(prev => !prev)} />
         {showNavLinks && (<NavLinksWindow/>)}
   
-
+      <div className="biopage-scale-wrapper">
         <div className='biopage-grid'>
+          <div className='selector-age'>
+            <Selector
+              type="age"
+              header="Set Age"
+              selectedValues={age}
+              onChange={setAge}
+              rangeMin={18}
+              rangeMax={125}
+            />
+          </div>
+
+          <div className='selector-gender'>
+            <Selector
+              type="gender"
+              header="Select Gender"
+              options={['Male', 'Female', 'Non-binary', 'Other']}
+              selectedValues={gender}
+              onChange={setGender}
+            />
+          </div>
           <div className='selector-purposes' >
             <Selector 
-              header='Select Your Purpose of Use'
-              options={allPurposes}
-              selectedValues={purpose}
-              onChange={setPurpose}
-              maxSelection={1}
-              searchFor='purpose'
+            type="optionsSelector"
+            header="Select Purpose of Use"
+            options={allPurposes}
+            selectedValues={purpose}
+            onChange={setPurpose}
+            maxSelection={1}
             />
           </div>
 
           <div className='selector-interests' >
             <Selector 
-              header='Select Your Interests'
-              options={allInterests}
-              selectedValues={interests}
-              onChange={setInterests}
-              searchFor='interests'
+            type="optionsSelector"
+            header="Select Interests"
+            options={allInterests}
+            selectedValues={interests}
+            onChange={setInterests}
+            maxSelection={5}
             />
           </div>
           <div className='selector-personalities' >
             <Selector 
-            header='Select Your Personalities'
+              type="optionsSelector"
+              header='Select Personalities'
               options={allPersonalities}
               selectedValues={personalities}
               onChange={setPersonalities}
-              searchFor='personalities'
+              // searchFor='personalities'
+              maxSelection={5}
             />
           </div>
           <div className='selector-locations' >
             <Selector 
-              header='Select Your Location'
+              type="optionsSelector"
+              header='Select Nationality'
               options={allLocations}
               selectedValues={locations}
               onChange={setLocations}
               maxSelection={1}
-              searchFor='location'
+              // searchFor='location'
+            />
+          </div>
+          <div>
+            <Selector
+              header='Use My Location'
+              type="location"
+              selectedValues={location}
+              onChange={setLocation}
             />
           </div>
 
         {/* button here */}
         <Button onClick={handleSubmit} text={'SUBMIT'} className="selector-submit"/>
         </div>
+      </div>
       </>
     );
   }

@@ -1,0 +1,69 @@
+.grid-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 20px;
+  padding-right: 50px; 
+  box-sizing: border-box;
+}
+
+.grid-container-wrapper {
+  display: flex;
+  align-items: flex-end; /* aligns second child at the bottom */
+  gap: 10px; /* spacing between children */
+}
+
+.grid-container > :first-child {
+  flex: 0 0 80%;
+}
+
+.grid-container > :nth-child(2) {
+  flex: 0 0 20%;
+  align-items: end;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-areas:
+    "pic age gender"
+    "pic pou nat"
+    "pic per int"
+    ". . edit";
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto auto auto;
+  gap: 20px;
+  margin: 4rem;
+  max-width: 1000px;
+  width: 100%;
+  position: relative;
+  background: rgb(0, 0, 0, 0.1);
+  border: 1px solid orange;
+}
+
+.profilePic     { grid-area: pic; }
+.age            { grid-area: age; }
+.gen            { grid-area: gender; }
+.pou            { grid-area: pou; }
+.nat            { grid-area: nat; }
+.per            { grid-area: per; }
+.int            { grid-area: int; }
+.editButton     { grid-area: edit; }
+
+.button-wrapper {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+}
+
+.profile-edit-btn{
+    max-width: 10vw;
+    margin: 4rem;
+    margin-left: 0;
+}
+
+.profile-data-block-header{
+    padding-bottom: 1rem;
+}
+

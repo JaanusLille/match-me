@@ -12,7 +12,7 @@
 }
 
 .connections-tab-profile-modal-content {
-  background: white;
+  background: radial-gradient(circle, #dcdcdc 0%, #a58686 80%);
   padding: 2rem;
   border-radius: 12px;
   width: 90%;

@@ -5,6 +5,7 @@ const SubHeader = ({activeTab, onTabChange}) => {
 
     const tabs = [
         { label: 'Chat', key: 'chat'},
+        { label: 'Search Filter', key: 'filter'},
         { label: 'Connections', key: 'connections'},
         { label: 'Pending Connections', key: 'pending'},
         { label: 'Incoming Connections', key: 'incoming'},
