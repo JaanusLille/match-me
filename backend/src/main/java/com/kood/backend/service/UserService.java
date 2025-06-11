@@ -16,6 +16,7 @@ import com.kood.backend.entity.Nationality;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.PurposeOfUse;
 import com.kood.backend.entity.User;
+import com.kood.backend.entity.UserLocationData;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.UserMapper;
@@ -36,24 +37,16 @@ public class UserService {
     private final PersonalityRepository personalityRepository;
     private final InterestRepository interestRepository;
     private final PurposeOfUseRepository purposeOfUseRepository;
-    private final PurposeOfUseService purposeOfUseService;
-    private final InterestService interestService;
-    private final PersonalityService personalityService;
 
     public UserService(UserRepository userRepository, GenderRepository genderRepository,
             NationalityRepository nationalityRepository, PersonalityRepository personalityRepository,
-            InterestRepository interestRepository, PurposeOfUseRepository purposeOfUseRepository,
-            PersonalityService personalityService,
-            InterestService interestService, PurposeOfUseService purposeOfUseService) {
+            InterestRepository interestRepository, PurposeOfUseRepository purposeOfUseRepository) {
         this.userRepository = userRepository;
         this.genderRepository = genderRepository;
         this.nationalityRepository = nationalityRepository;
         this.personalityRepository = personalityRepository;
         this.interestRepository = interestRepository;
         this.purposeOfUseRepository = purposeOfUseRepository;
-        this.personalityService = personalityService;
-        this.interestService = interestService;
-        this.purposeOfUseService = purposeOfUseService;
     }
 
     // Create
@@ -64,15 +57,24 @@ public class UserService {
         newUser.setUsername(userData.getUsername());
         newUser.setPasswordHash(userData.getPasswordHash());
 
-        System.out.println("Setting personalities");
-        Set<Personality> userPersonalities = personalityService.getAllPersonalities(userData.getPersonalities());
+        System.out.println("Setting empty personalities");
+        Set<Personality> userPersonalities = new HashSet<>();
         newUser.setPersonalities(userPersonalities);
-        System.out.println("Setting interests");
-        Set<Interest> userInterests = interestService.getAllInterests(userData.getInterests());
+        System.out.println("Setting empty interests");
+        Set<Interest> userInterests = new HashSet<>();
         newUser.setInterests(userInterests);
-        System.out.println("Setting purposes");
-        Set<PurposeOfUse> userPurposesOfUse = purposeOfUseService.getAllPurposesOfUse(userData.getPurposes());
+        System.out.println("Setting empty purposes");
+        Set<PurposeOfUse> userPurposesOfUse = new HashSet<>();
         newUser.setPurposes(userPurposesOfUse);
+        System.out.println("Setting empty gender");
+        Gender userGender = new Gender();
+        newUser.setGender(userGender);
+        System.out.println("Setting empty Nationality");
+        Nationality userNationality = new Nationality();
+        newUser.setNationality(userNationality);
+        System.err.println("Setting empty user location data");
+        UserLocationData userLocation = new UserLocationData();
+        newUser.setLocation(userLocation);
 
         userRepository.save(newUser);
         System.out.println("User saved in database");

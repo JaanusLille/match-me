@@ -1,6 +1,7 @@
 package com.kood.backend.service;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -88,15 +89,22 @@ public class NationalityService {
         throw new BadRequestException("Nationality with the id: " + id + "not found.");
     }
 
-    public Set<Nationality> getAllNationalities(Set<Nationality> incomingNationalities) {
-        Set<Nationality> retrievedNationalities = new HashSet<>();
-        if (incomingNationalities != null) {
-            for (Nationality i : incomingNationalities) {
-                Nationality existingNationality = getNationalityById(i.getId());
-                retrievedNationalities.add(existingNationality);
-            }
+    public Nationality checkNationality(Nationality incomingNationality) {
+        Nationality retrievedNationality = new Nationality();
+        if (incomingNationality != null) {
+            retrievedNationality = getNationalityById(incomingNationality.getId());
         }
-        return retrievedNationalities;
+        return retrievedNationality;
+    }
+
+    public Set<NationalityDTO> getAllNationalities() {
+        Set<NationalityDTO> allNationalities = new HashSet<>();
+        List<Nationality> retrievedNationalities = nationalityRepository.findAll();
+        for (Nationality n : retrievedNationalities) {
+            NationalityDTO nDTO = NationalityMapper.toDTO(n);
+            allNationalities.add(nDTO);
+        }
+        return allNationalities;
     }
 
     // Update

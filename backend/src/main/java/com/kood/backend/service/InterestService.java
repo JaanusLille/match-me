@@ -1,6 +1,7 @@
 package com.kood.backend.service;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -88,7 +89,7 @@ public class InterestService {
         throw new BadRequestException("Interest with the id: " + id + "not found.");
     }
 
-    public Set<Interest> getAllInterests(Set<Interest> incomingInterests) {
+    public Set<Interest> checkAllInterests(Set<Interest> incomingInterests) {
         Set<Interest> retrievedInterests = new HashSet<>();
         if (incomingInterests != null) {
             for (Interest i : incomingInterests) {
@@ -97,6 +98,16 @@ public class InterestService {
             }
         }
         return retrievedInterests;
+    }
+
+    public Set<InterestDTO> getAllInterests() {
+        Set<InterestDTO> allInterests = new HashSet<>();
+        List<Interest> retrievedInterests = InterestRepository.findAll();
+        for (Interest i : retrievedInterests) {
+            InterestDTO iDTO = InterestMapper.toDTO(i);
+            allInterests.add(iDTO);
+        }
+        return allInterests;
     }
 
     // Update

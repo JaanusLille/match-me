@@ -1,6 +1,7 @@
 package com.kood.backend.service;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -87,7 +88,7 @@ public class PersonalityService {
         throw new BadRequestException("Personality with the id: " + id + "not found.");
     }
 
-    public Set<Personality> getAllPersonalities(Set<Personality> incomingPersonalities) {
+    public Set<Personality> checkAllPersonalities(Set<Personality> incomingPersonalities) {
         Set<Personality> retrievedPersonalities = new HashSet<>();
         if (incomingPersonalities != null) {
             for (Personality p : incomingPersonalities) {
@@ -96,6 +97,16 @@ public class PersonalityService {
             }
         }
         return retrievedPersonalities;
+    }
+
+    public Set<PersonalityDTO> getAllPersonalities() {
+        Set<PersonalityDTO> allPersonalities = new HashSet<>();
+        List<Personality> retrievedPersonalities = personalityRepository.findAll();
+        for (Personality p : retrievedPersonalities) {
+            PersonalityDTO pDTO = PersonalityMapper.toDTO(p);
+            allPersonalities.add(pDTO);
+        }
+        return allPersonalities;
     }
 
     // Update

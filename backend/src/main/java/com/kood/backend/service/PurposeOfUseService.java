@@ -1,6 +1,7 @@
 package com.kood.backend.service;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -88,7 +89,7 @@ public class PurposeOfUseService {
         throw new BadRequestException("PurposeOfUse with the id: " + id + "not found.");
     }
 
-    public Set<PurposeOfUse> getAllPurposesOfUse(Set<PurposeOfUse> incomingPurposesOfUse) {
+    public Set<PurposeOfUse> checkAllPurposesOfUse(Set<PurposeOfUse> incomingPurposesOfUse) {
         Set<PurposeOfUse> retrievedPurposesOfUse = new HashSet<>();
         if (incomingPurposesOfUse != null) {
             for (PurposeOfUse p : incomingPurposesOfUse) {
@@ -97,6 +98,16 @@ public class PurposeOfUseService {
             }
         }
         return retrievedPurposesOfUse;
+    }
+
+    public Set<PurposeOfUseDTO> getAllPurposesOfUse() {
+        Set<PurposeOfUseDTO> allPurposesOfUse = new HashSet<>();
+        List<PurposeOfUse> retrievedPurposesOfUse = purposeOfUseRepository.findAll();
+        for (PurposeOfUse p : retrievedPurposesOfUse) {
+            PurposeOfUseDTO pDTO = PurposeOfUseMapper.toDTO(p);
+            allPurposesOfUse.add(pDTO);
+        }
+        return allPurposesOfUse;
     }
 
     // Update

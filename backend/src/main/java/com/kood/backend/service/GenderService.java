@@ -1,6 +1,7 @@
 package com.kood.backend.service;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
@@ -88,15 +89,22 @@ public class GenderService {
         throw new BadRequestException("Gender with the id: " + id + "not found.");
     }
 
-    public Set<Gender> getAllGenders(Set<Gender> incomingGenders) {
-        Set<Gender> retrievedGenders = new HashSet<>();
-        if (incomingGenders != null) {
-            for (Gender i : incomingGenders) {
-                Gender existingGender = getGenderById(i.getId());
-                retrievedGenders.add(existingGender);
-            }
+    public Gender checkGender(Gender incomingGender) {
+        Gender existingGender = new Gender();
+        if (incomingGender != null) {
+            existingGender = getGenderById(incomingGender.getId());
         }
-        return retrievedGenders;
+        return existingGender;
+    }
+
+    public Set<GenderDTO> getAllGenders() {
+        Set<GenderDTO> allGenders = new HashSet<>();
+        List<Gender> retrievedGenders = genderRepository.findAll();
+        for (Gender g : retrievedGenders) {
+            GenderDTO gDTO = GenderMapper.toDTO(g);
+            allGenders.add(gDTO);
+        }
+        return allGenders;
     }
 
     // Update
@@ -128,5 +136,4 @@ public class GenderService {
             throw new NotFoundException("No Gender found with the id: " + id);
         }
     }
-
 }
