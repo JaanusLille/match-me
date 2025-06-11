@@ -1,11 +1,13 @@
 package com.kood.backend.controller;
 
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
-
 import com.kood.backend.dto.LocationDTO;
 import com.kood.backend.dto.UserDTO;
 import com.kood.backend.mapper.LocationMapper;
@@ -20,6 +22,9 @@ public class UserController {
 
         private final LocationService locationService;
         private final UserService userService;
+
+        @Autowired
+        private UserMapper userMapper;
 
         public UserController(UserService userService, LocationService locationService) {
                 this.userService = userService;
@@ -55,88 +60,80 @@ public class UserController {
         }
 
         @GetMapping("/{id}")
-        public ResponseEntity<Object> getUserById(
+        public ResponseEntity<?> getUserById(
                         @AuthenticationPrincipal UserDetails userDetails,
                         @PathVariable Long id) {
                 UserDTO retrievedUser = userService.getUserById(id);
+                if (retrievedUser == null) {
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
+                }
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body("Retrieved user from database with id: " + retrievedUser.getId()
-                                                + " and username: ' "
-                                                + retrievedUser.getUsername() + " '");
+                                .body(retrievedUser);
         }
 
         @GetMapping("/{id}/bio")
-        public ResponseEntity<Object> getUserBioById(
+        public ResponseEntity<?> getUserBioById(
                         @AuthenticationPrincipal UserDetails userDetails,
                         @PathVariable Long id) {
                 UserDTO retrievedUser = userService.getUserById(id);
+                if (retrievedUser == null) {
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
+                }
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body("Retrieved user bio from database with id: " + retrievedUser.getId()
-                                                + " and username: ' "
-                                                + retrievedUser.getUsername() + " '");
+                                .body(retrievedUser);
         }
 
         @GetMapping("/{id}/profile")
-        public ResponseEntity<Object> getUserProfileById(
+        public ResponseEntity<?> getUserProfileById(
                         @AuthenticationPrincipal UserDetails userDetails,
                         @PathVariable Long id) {
                 UserDTO retrievedUser = userService.getUserById(id);
+                if (retrievedUser == null) {
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
+                }
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body("Retrieved user profile from database with id: " + retrievedUser.getId()
-                                                + " and username: ' "
-                                                + retrievedUser.getUsername() + " '");
+                                .body(retrievedUser);
         }
 
         @GetMapping("/me/")
-        public ResponseEntity<Object> getMeById(
+        public ResponseEntity<?> getMe(
                         @AuthenticationPrincipal UserDetails userDetails) {
-                UserDTO retrievedUser = UserMapper.toDTO(userService.getUserByEmail(userDetails));
+                UserDTO retrievedUser = userMapper.toDTO(userService.getUserByEmail(userDetails));
+                if (retrievedUser == null) {
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
+                }
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body("Retrieved user(me) from database with id: " + retrievedUser.getId()
-                                                + " and username: ' "
-                                                + retrievedUser.getUsername() + " '");
+                                .body(retrievedUser);
         }
 
         @GetMapping("/me/bio")
-        public ResponseEntity<Object> getMeBioById(
+        public ResponseEntity<?> getMeBio(
                         @AuthenticationPrincipal UserDetails userDetails) {
-                UserDTO retrievedUser = UserMapper.toDTO(userService.getUserByEmail(userDetails)); // Whatever happens
-                                                                                                   // here can
-                                                                                                   // be changed later,
-                                                                                                   // a
-                                                                                                   // separte method in
-                                                                                                   // the
-                                                                                                   // service for it and
-                                                                                                   // such
+                UserDTO retrievedUser = userMapper.toCompleteDTO(userService.getUserByEmail(userDetails));
+                if (retrievedUser == null) {
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
+                }
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body("Retrieved user(me) bio from database with id: " + retrievedUser.getId()
-                                                + " and username: ' "
-                                                + retrievedUser.getUsername() + " '");
+                                .body(retrievedUser);
         }
 
         @GetMapping("/me/profile")
-        public ResponseEntity<Object> getMeProfileById(
+        public ResponseEntity<?> getMeProfile(
                         @AuthenticationPrincipal UserDetails userDetails) {
-                UserDTO retrievedUser = UserMapper.toDTO(userService.getUserByEmail(userDetails));
+                UserDTO retrievedUser = userMapper.toCompleteDTO(userService.getUserByEmail(userDetails));
+                if (retrievedUser == null) {
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
+                }
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body("Retrieved user(me) profile from database with id: " + retrievedUser.getId()
-                                                + " and username: ' "
-                                                + retrievedUser.getUsername() + " '");
+                                .body(retrievedUser);
         }
 
         @PatchMapping("/me/profile")
-        public ResponseEntity<Object> updateProfile(@AuthenticationPrincipal UserDetails userDetails,
+        public ResponseEntity<UserDTO> updateProfile(@AuthenticationPrincipal UserDetails userDetails,
                         UserDTO userData) {
                 UserDTO updatedUser = userService.updateProfile(userDetails, userData);
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body("Updated user(me) profile by token with id: " + updatedUser.getId()
-                                                + " and name: " + updatedUser.getUsername());
+                                .body(updatedUser);
         }
-
-        // Moved login and registration to a separate controller with it's own service,
-        // so that UserController would only be responsible for user data and its
-        // business logic, all authentication will go under Auth (JWT and security)
-        // This endpoint will return the authenticated user's details (for testing the
-        // JWT token)
 
 }

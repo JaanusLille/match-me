@@ -31,4 +31,8 @@ public class Gender {
     @OneToMany(mappedBy = "gender")
     private Set<User> users = new HashSet<>();
 
+    @Override
+    public String toString() {
+        return name;
+    }
 }

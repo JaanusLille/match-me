@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
@@ -37,6 +38,9 @@ public class UserService {
     private final PersonalityRepository personalityRepository;
     private final InterestRepository interestRepository;
     private final PurposeOfUseRepository purposeOfUseRepository;
+
+    @Autowired
+    private UserMapper userMapper;
 
     public UserService(UserRepository userRepository, GenderRepository genderRepository,
             NationalityRepository nationalityRepository, PersonalityRepository personalityRepository,
@@ -78,7 +82,7 @@ public class UserService {
 
         userRepository.save(newUser);
         System.out.println("User saved in database");
-        UserDTO savedUser = UserMapper.toDTO(newUser);
+        UserDTO savedUser = userMapper.toDTO(newUser);
 
         return savedUser;
     }
@@ -87,7 +91,7 @@ public class UserService {
     public UserDTO getUserById(Long id) {
         Optional<User> existingUser = userRepository.findById(id);
         if (existingUser.isPresent()) {
-            UserDTO foundUserDTO = UserMapper.toDTO(existingUser.get());
+            UserDTO foundUserDTO = userMapper.toDTO(existingUser.get());
             return foundUserDTO;
         }
         throw new BadRequestException("User with the id: " + id + "not found.");
@@ -204,7 +208,7 @@ public class UserService {
 
             userRepository.save(existingUser);
             System.out.println("User data updated in database for id: " + existingUser.getId());
-            UserDTO savedUser = UserMapper.toDTO(existingUser);
+            UserDTO savedUser = userMapper.toCompleteDTO(existingUser);
             return savedUser;
         } else {
             throw new UsernameNotFoundException("User with email :" + userData.getEmail() + " - not found");

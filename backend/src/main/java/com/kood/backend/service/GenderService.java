@@ -89,6 +89,15 @@ public class GenderService {
         throw new BadRequestException("Gender with the id: " + id + "not found.");
     }
 
+    public Gender getGenderByName(String name) {
+        Optional<Gender> existingGender = genderRepository.findByName(name);
+        if (existingGender.isPresent()) {
+            Gender foundGender = existingGender.get();
+            return foundGender;
+        }
+        throw new BadRequestException("Gender with the name: " + name + "not found.");
+    }
+
     public Gender checkGender(Gender incomingGender) {
         Gender existingGender = new Gender();
         if (incomingGender != null) {

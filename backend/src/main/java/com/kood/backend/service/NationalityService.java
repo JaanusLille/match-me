@@ -59,6 +59,14 @@ public class NationalityService {
         }
     }
 
+    public Nationality checkNationality(Nationality incomingNationality) {
+        Nationality retrievedNationality = new Nationality();
+        if (incomingNationality != null) {
+            retrievedNationality = getNationalityById(incomingNationality.getId());
+        }
+        return retrievedNationality;
+    }
+
     public Set<NationalityDTO> checkNationalities(Set<NationalityDTO> newNationalities) {
         Set<NationalityDTO> toCreateNationalities = new HashSet<>();
         for (NationalityDTO nationality : newNationalities) {
@@ -89,12 +97,13 @@ public class NationalityService {
         throw new BadRequestException("Nationality with the id: " + id + "not found.");
     }
 
-    public Nationality checkNationality(Nationality incomingNationality) {
-        Nationality retrievedNationality = new Nationality();
-        if (incomingNationality != null) {
-            retrievedNationality = getNationalityById(incomingNationality.getId());
+    public Nationality getNationalityByName(String name) {
+        Optional<Nationality> existingNationality = nationalityRepository.findByName(name);
+        if (existingNationality.isPresent()) {
+            Nationality foundNationality = existingNationality.get();
+            return foundNationality;
         }
-        return retrievedNationality;
+        throw new BadRequestException("Nationality with the name: " + name + "not found.");
     }
 
     public Set<NationalityDTO> getAllNationalities() {
