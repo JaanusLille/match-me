@@ -6,38 +6,42 @@ import Selector from '../components/UiComponents/Selector';
 import Header from '../components/UiComponents/CombinedComponents/Header';
 import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
 import Button from '../components/UiComponents/Button';
+import api from '../api/api';
 
-const user = {
-  name: "Mr. Workaholic",
-  ProfilePicture: null,
-};
+// const user = {
+//   name: "Mr. Workaholic",
+//   ProfilePicture: null,
+// };
 
-const allInterests = [
-  "Music", "Sports", "Coding", "Traveling", "Photography", "Gaming", "Art",
-  "Reading", "Writing", "Cooking", "Fitness", "Movies", "Hiking", "Tech",
-  "Dancing", "Gardening", "Fashion", "Design", "Podcasting", "Meditation"
-];
+// const allInterests = [
+//   "Music", "Sports", "Coding", "Traveling", "Photography", "Gaming", "Art",
+//   "Reading", "Writing", "Cooking", "Fitness", "Movies", "Hiking", "Tech",
+//   "Dancing", "Gardening", "Fashion", "Design", "Podcasting", "Meditation"
+// ];
 
-const allPersonalities = [
-  "Introverted", "Extroverted", "Optimistic", "Pessimistic", "Adventurous",
-  "Creative", "Analytical", "Empathetic", "Assertive", "Calm",
-  "Curious", "Loyal", "Independent", "Ambitious", "Humorous",
-  "Organized", "Spontaneous", "Thoughtful", "Resilient", "Open-minded"
-];
+// const allPersonalities = [
+//   "Introverted", "Extroverted", "Optimistic", "Pessimistic", "Adventurous",
+//   "Creative", "Analytical", "Empathetic", "Assertive", "Calm",
+//   "Curious", "Loyal", "Independent", "Ambitious", "Humorous",
+//   "Organized", "Spontaneous", "Thoughtful", "Resilient", "Open-minded"
+// ];
 
-const allLocations = [
-  "Estonia", "Australia", "Canada",
-  "Germany", "Japan", "Brazil",
-  "Kenya", "India", "Norway", "Mexico"
-];
+// const allLocations = [
+//   "Estonia", "Australia", "Canada",
+//   "Germany", "Japan", "Brazil",
+//   "Kenya", "India", "Norway", "Mexico"
+// ];
 
-const allPurposes = [
-  "Relationship", "Work", "Hobby",
-  "Education", "Travel", "Volunteering",
-  "Networking", "Research", "Business", "Retirement"
-];
+// const allPurposes = [
+//   "Relationship", "Work", "Hobby",
+//   "Education", "Travel", "Volunteering",
+//   "Networking", "Research", "Business", "Retirement"
+// ];
 
 function BioPage() {
+
+    const [user, setUser] = useState(null);
+
     const [interests, setInterests] = useState([]);
     const [personalities, setPersonalities] = useState([]);
     const [nationality, setNationality] = useState();
@@ -49,43 +53,130 @@ function BioPage() {
     const [location, setLocation] = useState({});
     const [profilePic, setProfilePic] = useState(null)
 
-    const handleSubmit = async () => {
-      const data = {
-          idName,
-          profilePic,
-          gender,
-          age,
-          nationality,
-          purpose,
-          interests,
-          personalities,
-          location,
-      };
+    const [originalData, setOriginalData] = useState(null);
 
-      console.log(data)
+    const [allPersonalities, setAvailablePersonalities] = useState([]);
+    const [allNationalities, setAvailableNationalities] = useState([]);
+    const [allPurposes, setAvailablePurposes] = useState([]);
+    const [allInterests, setAvailableInterests] = useState([]);
 
-      // try {
-      //   const response = await fetch(`backend endpoint url`, {
-      //     method: 'POST',
-      //     headers: {
-      //       'Content-Type' : 'application/json',
-      //     },
-      //     body: JSON.stringify(data),
-      //   });
+    useEffect(() => {
+      async function fetchUserData() {
+        try {
+          const profile = await api.fetchMeProfile();
+          const userData = await api.fetchMeById();
+          setOriginalData(profile);
+          setUser(userData);
+        } catch (err) {
+          console.error("Failed to fetch user or profile:", err.message);
+        }
+      }
 
-      //   if(response.ok) {
-      //     const result = await response.json();
-      //     console.log('Success', result);
-      //   } else {
-      //     console.error('Error:', response.statusText);
-      //     // Handle errors here
-      //   }
-      // } catch (error) {
-      //   console.error('Error:', error);
-      //   // Handle errors here
-      
-      // }  
+      fetchUserData();
+    }, []);
+
+    useEffect(() => {
+      async function fetchOptions() {
+        try {
+          const [personalities, nationalities, purposes, interests] = await Promise.all([
+            api.fetchPersonalities(),
+            api.fetchNationalities(),
+            api.fetchPurposes(),
+            api.fetchInterests(),
+          ]);
+          
+          // Update state
+          setAvailablePersonalities(personalities);
+          setAvailableNationalities(nationalities);
+          setAvailablePurposes(purposes);
+          setAvailableInterests(interests);
+
+        } catch (err) {
+          console.error("Failed to fetch options:", err.message);
+        }
+      }
+
+      fetchOptions();
+    }, []);
+
+  useEffect(() => {
+    async function fetchProfile() {
+      const profile = await api.fetchMeProfile();
+      setOriginalData(profile);
+
+      setIdName(profile.idName || '');
+      setGender(profile.gender || '');
+      setAge(profile.age || '');
+      setNationality(profile.nationality || '');
+      setPurpose(profile.purpose || '');
+      setInterests(profile.interests || []);
+      setPersonalities(profile.personalities || []);
+      setLocation(profile.location || {});
+      setProfilePic(profile.profilePic || null);
     }
+
+    fetchProfile();
+  }, []); // [] runs once, [idName] would run every time idName would change. without it = infinite loop
+
+
+    const handleSubmit = async () => {
+        const isNewProfile = originalData === null;
+        const changedFields = {};
+
+    if (isNewProfile || idName !== originalData.idName) changedFields.idName = idName;
+    if (isNewProfile || gender !== originalData.gender) changedFields.gender = gender;
+    if (isNewProfile || age !== originalData.age) changedFields.age = age;
+    if (isNewProfile || nationality !== originalData.nationality) changedFields.nationality = nationality;
+    if (isNewProfile || purpose !== originalData.purpose) changedFields.purpose = purpose;
+      
+      if (
+    isNewProfile ||
+    JSON.stringify(interests) !== JSON.stringify(originalData.interests)
+    ) changedFields.interests = interests;
+
+    if (
+      isNewProfile ||
+      JSON.stringify(personalities) !== JSON.stringify(originalData.personalities)
+    ) changedFields.personalities = personalities;
+
+    if (
+      isNewProfile ||
+      JSON.stringify(location) !== JSON.stringify(originalData.location)
+    ) changedFields.location = location;
+
+    let uploadedPicUrl = profilePic;
+    if (profilePic instanceof File) {
+      const formData = new FormData();
+      formData.append('profilePicture', profilePic);
+      try {
+        const result = await api.uploadProfilePicture(formData);
+        uploadedPicUrl = result.imageUrl;
+        changedFields.profilePic = uploadedPicUrl;
+      } catch (err) {
+        console.error("Profile picture upload failed:", err.message);
+      }
+    }
+
+      try {
+    if (isNewProfile) {
+      await api.createProfile({ ...changedFields }); 
+      console.log("Profile created!");
+
+    } else if (Object.keys(changedFields).length === 0) {
+      console.log("No changes to save.");
+
+    } else if (Object.keys(changedFields).length === Object.keys(originalData).length) {
+      await api.updateProfile({ ...changedFields }); 
+      console.log("Profile fully updated.");
+
+    } else {
+      await api.patchProfile({ ...changedFields }); 
+      console.log("Profile partially updated.");
+    }
+  } catch (error) {
+    console.error("Profile save failed:", error.message);
+  }
+}
 
 
     
@@ -169,7 +260,7 @@ function BioPage() {
             <Selector 
               type="optionsSelector"
               header='Select Nationality'
-              options={allLocations}
+              options={allNationalities}
               selectedValues={nationality}
               onChange={setNationality}
               maxSelection={1}

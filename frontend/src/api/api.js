@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:3000/api/users';
+const API_BASE_URL = 'http://localhost:8080/api';
 
 async function fetchJSON(url) {
     const response = await fetch(url);
@@ -37,6 +37,26 @@ async function postFormData(url, formData) {
 const api = {
     registerUser: (userData) => postJSON(`${API_BASE_URL}/register`, userData),
     loginUser: (credentials) => postJSON(`${API_BASE_URL}/login`, credentials),
+
+    updateProfile: (data) => fetch(`${API_BASE_URL}/me/profile`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+    }).then(res => res.json()),
+
+    patchProfile: (data) => fetch(`${API_BASE_URL}/me/profile`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data),
+    }).then(res => res.json()),
+
+    createProfile: (data) => postJSON(`${API_BASE_URL}/me/profile`, data), //post
+
+    fetchPersonalities: () => fetchJSON(`${API_BASE_URL}/getAllPersonalities`),
+    fetchNationalities: () => fetchJSON(`${API_BASE_URL}/getAllNationalities`),
+    fetchPurposes: () => fetchJSON(`${API_BASE_URL}/getAllPurposes`),
+    fetchInterests: () => fetchJSON(`${API_BASE_URL}/getAllInterests`),
+
     fetchRecommendations: (data) => postJSON(`${API_BASE_URL}/recommendations`, data),
     fetchUserById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}`),
     fetchUserBioById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}/bio`),
