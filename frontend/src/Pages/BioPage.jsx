@@ -40,42 +40,51 @@ const allPurposes = [
 function BioPage() {
     const [interests, setInterests] = useState([]);
     const [personalities, setPersonalities] = useState([]);
-    const [locations, setLocations] = useState([]);
-    const [purpose, setPurpose] = useState([]);
+    const [nationality, setNationality] = useState();
+    const [purpose, setPurpose] = useState();
     const [showNavLinks, setShowNavLinks] = useState(false);
     const [age, setAge] = useState();
     const [gender, setGender] = useState();
+    const [idName, setIdName] = useState();
     const [location, setLocation] = useState({});
+    const [profilePic, setProfilePic] = useState(null)
 
     const handleSubmit = async () => {
       const data = {
-        interests,
-        personalities,
-        locations,
-        purpose,
+          idName,
+          profilePic,
+          gender,
+          age,
+          nationality,
+          purpose,
+          interests,
+          personalities,
+          location,
       };
 
-      try {
-        const response = await fetch(`backend endpoint url`, {
-          method: 'POST',
-          headers: {
-            'Content-Type' : 'application/json',
-          },
-          body: JSON.stringify(data),
-        });
+      console.log(data)
 
-        if(response.ok) {
-          const result = await response.json();
-          console.log('Success', result);
-        } else {
-          console.error('Error:', response.statusText);
-          // Handle errors here
-        }
-      } catch (error) {
-        console.error('Error:', error);
-        // Handle errors here
+      // try {
+      //   const response = await fetch(`backend endpoint url`, {
+      //     method: 'POST',
+      //     headers: {
+      //       'Content-Type' : 'application/json',
+      //     },
+      //     body: JSON.stringify(data),
+      //   });
+
+      //   if(response.ok) {
+      //     const result = await response.json();
+      //     console.log('Success', result);
+      //   } else {
+      //     console.error('Error:', response.statusText);
+      //     // Handle errors here
+      //   }
+      // } catch (error) {
+      //   console.error('Error:', error);
+      //   // Handle errors here
       
-      }  
+      // }  
     }
 
 
@@ -88,12 +97,28 @@ function BioPage() {
   
       <div className="biopage-scale-wrapper">
         <div className='biopage-grid'>
+          <div className='selector-name'>
+            <Selector
+            type='name'
+            header='Set Name'
+            selectedValues={idName}
+            onChange={setIdName}
+            />
+          </div>
+          <div className='selector-profile-picture'>
+            <Selector
+            type='profilePicture'
+            header='Set Profile Picture'
+            selectedValues={profilePic}
+            onChange={(file) => setProfilePic(file)}
+            />
+          </div>
           <div className='selector-age'>
             <Selector
               type="age"
               header="Set Age"
               selectedValues={age}
-              onChange={setAge}
+              onChange={(val) => setAge(Number(val))}
               rangeMin={18}
               rangeMax={125}
             />
@@ -140,18 +165,18 @@ function BioPage() {
               maxSelection={5}
             />
           </div>
-          <div className='selector-locations' >
+          <div className='selector-nationality' >
             <Selector 
               type="optionsSelector"
               header='Select Nationality'
               options={allLocations}
-              selectedValues={locations}
-              onChange={setLocations}
+              selectedValues={nationality}
+              onChange={setNationality}
               maxSelection={1}
               // searchFor='location'
             />
           </div>
-          <div>
+          <div className='selector-location'>
             <Selector
               header='Use My Location'
               type="location"

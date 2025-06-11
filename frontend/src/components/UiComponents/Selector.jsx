@@ -3,6 +3,7 @@ import './Selector.css';
 
 const Selector = ({
     type = 'personality',
+    name = "No Data",
     options = [],
     selectedValues = [], 
     onChange, 
@@ -13,19 +14,28 @@ const Selector = ({
 }) => {
     const [searchTerm, setSearchTerm] = useState('');
     const [rangeValue, setRangeValue] = useState(
-        selectedValues.length ? selectedValues : [18]
-        );
+    Array.isArray(selectedValues) && selectedValues.length ? selectedValues : [18]
+    );
 
     const handleSelect = (interest) => {
-        if (selectedValues.includes(interest)) return;
-        if (selectedValues.length < maxSelection) {
-            onChange([...selectedValues, interest]);
+        if (maxSelection === 1) {
+            onChange(interest);
             setSearchTerm('');
+        } else {
+            if (selectedValues.includes(interest)) return;
+            if (selectedValues.length < maxSelection) {
+                onChange([...selectedValues, interest]);
+                setSearchTerm('');
+            }
         }
     };
 
     const handleRemove = (interest) => {
-        onChange(selectedValues.filter((item) => item !== interest));
+        if (maxSelection === 1) {
+            onChange('');
+        } else {
+            onChange(selectedValues.filter((item) => item !== interest));
+        }
     };
 
     const handleRangeChange = (e, index) => {
@@ -41,7 +51,7 @@ const Selector = ({
 
     const filteredOptions = options.filter(option =>
         option.toLowerCase().includes(searchTerm.toLowerCase()) &&
-        !selectedValues.includes(option)
+        (Array.isArray(selectedValues) ? !selectedValues.includes(option) : selectedValues !== option)
     );
 
     const handleGetLocation = () => {
@@ -68,6 +78,43 @@ const Selector = ({
     return (
         <div className="selector-container">
             <h2 style={{ textAlign: 'center' }}>{header}</h2>
+
+            {type === 'name' && (
+                <div className='name-label'>
+                    <label htmlFor="name-input">Name:</label>
+                    <input className='name-selector-input-box'
+                        id='name-input'
+                        type="text"
+                        value={selectedValues || ''}
+                        placeholder='Enter your name'
+                        onChange={(e) => handleSingleSelect(e.target.value)} 
+                    />
+                </div>
+            )}
+
+            {type === 'profilePicture' && (
+                <div className="profile-picture-label">
+                    {selectedValues ? (
+                    <img
+                        src={typeof selectedValues === 'string' ? selectedValues : URL.createObjectURL(selectedValues)}
+                        alt="Profile Preview"
+                        className="profile-picture-preview"
+                    />
+                    ) : (
+                    <div className="profile-picture-placeholder">No image selected</div>
+                    )}
+                    <input className='selector-button'
+                    type="file"
+                    accept="image/*"
+                    onChange={(e) => {
+                        const file = e.target.files[0];
+                        if (file) {
+                        onChange(file);
+                        }
+                    }}
+                    />
+                </div>
+                )}
 
             {type === 'age' && (
                 <div className="selector-range">
@@ -132,14 +179,17 @@ const Selector = ({
                     )}
 
                     <div className="selector-selected">
-                        {selectedValues.map((trait, index) => (
-                            <span key={index} className="selector-tag">
-                                {trait}
-                                <button onClick={() => handleRemove(trait)} className="selector-remove">
-                                    &times;
-                                </button>
-                            </span>
-                        ))}
+                        {(Array.isArray(selectedValues) ? selectedValues : [selectedValues])
+                            .filter(Boolean)
+                            .map((trait, index) => (
+                                <span key={index} className="selector-tag">
+                                    {trait}
+                                    <button onClick={() => handleRemove(trait)} className="selector-remove">
+                                        &times;
+                                    </button>
+                                </span>
+                            ))
+                        }
                     </div>
                 </>
             )}

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import ChatBox from "../ChatBox";
 import NavLinksWindow from "../NavLinksWindow";
 import RecommendationGrid from "./ChatUsersGrid";
-import { fetchRecommendations, fetchUserById, fetchUserBioById, fetchUserProfileById } from "../../../api/api";
+import api from "../../../api/api";
 import './ChatTab.css'; 
 import ChatUsersGrid from "./ChatUsersGrid";
 

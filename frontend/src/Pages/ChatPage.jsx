@@ -4,7 +4,7 @@ import './PagesCSS/ChatPage.css';
 import RecommendationGrid from "../components/UiComponents/CombinedComponents/ChatUsersGrid";
 import Header from "../components/UiComponents/CombinedComponents/Header";
 import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
-import { fetchRecommendations, fetchUserById, fetchUserBioById, fetchUserProfileById} from "../api/api";
+import api from "../api/api";
 
 
 
@@ -123,14 +123,14 @@ const ChatPage = () => {
 export default ChatPage;
 
 async function getCombinedRecommendations(data) {
-  const recommendationIds = await fetchRecommendations(data);
+  const recommendationIds = await api.fetchRecommendations(data);
 
   const combinedData = await Promise.all(
     recommendationIds.map(async (userId) => {
       const [user, bio, profile] = await Promise.all([
-        fetchUserById(userId),
-        fetchUserBioById(userId),
-        fetchUserProfileById(userId),
+        api.fetchUserById(userId),
+        api.fetchUserBioById(userId),
+        api.fetchUserProfileById(userId),
       ]);
 
       return {
