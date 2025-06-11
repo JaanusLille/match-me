@@ -58,7 +58,7 @@ public class ConnectionService {
             Optional<Connection> existingConnection = ConnectionRepository.findById(incomingConnection.getId());
             if (existingConnection.isPresent()) {
                 Connection updatedConnection = existingConnection.get();
-                updatedConnection.setConnectionDate(incomingConnection.getConnectionDate());
+                updatedConnection.setTimestamp(incomingConnection.getTimestamp());
                 ConnectionRepository.save(updatedConnection);
                 return ConnectionMapper.toDTO(updatedConnection);
             } else {

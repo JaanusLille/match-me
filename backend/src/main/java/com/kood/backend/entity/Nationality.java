@@ -3,7 +3,12 @@ package com.kood.backend.entity;
 import java.util.HashSet;
 import java.util.Set;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -14,18 +19,16 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Location {
+public class Nationality {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String location; // this is just a placeholder, it will change depending on what format geodata
-                             // needs
+    @Column(unique = true)
+    private String name;
 
-    String createdAt;
-
-    @ManyToMany(mappedBy = "location")
+    @OneToMany(mappedBy = "nationality")
     private Set<User> users = new HashSet<>();
 
 }

@@ -49,9 +49,24 @@ public class PurposeOfUseService {
             throw new NotFoundException(
                     "PurposesOfUse input set is null or empty, please provide valid purposesOfUse.");
         }
-        for (PurposeOfUseDTO p : newPurposes) {
+        Set<PurposeOfUseDTO> toCreatePurposesOfUse = checkPurposesOfUse(newPurposes);
+        if (toCreatePurposesOfUse.isEmpty()) {
+            throw new BadRequestException("All provided PurposesOfUse already exist — nothing new to create.");
+        }
+        for (PurposeOfUseDTO p : toCreatePurposesOfUse) {
             createPurposeOfUse(p);
         }
+    }
+
+    public Set<PurposeOfUseDTO> checkPurposesOfUse(Set<PurposeOfUseDTO> newPurposesOfUse) {
+        Set<PurposeOfUseDTO> toCreatePurposesOfUse = new HashSet<>();
+        for (PurposeOfUseDTO PurposeOfUse : newPurposesOfUse) {
+            Optional<PurposeOfUse> existingPurposeOfUse = purposeOfUseRepository.findByName(PurposeOfUse.getName());
+            if (!existingPurposeOfUse.isPresent()) {
+                toCreatePurposesOfUse.add(PurposeOfUse);
+            }
+        }
+        return toCreatePurposesOfUse;
     }
 
     // Retrieve

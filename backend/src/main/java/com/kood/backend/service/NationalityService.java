@@ -1,0 +1,132 @@
+package com.kood.backend.service;
+
+import java.util.HashSet;
+import java.util.Optional;
+import java.util.Set;
+
+import org.springframework.stereotype.Service;
+
+import com.kood.backend.dto.NationalityDTO;
+import com.kood.backend.entity.Nationality;
+import com.kood.backend.exceptions.BadRequestException;
+import com.kood.backend.exceptions.DuplicateResourceException;
+import com.kood.backend.exceptions.NotFoundException;
+import com.kood.backend.mapper.NationalityMapper;
+import com.kood.backend.repository.NationalityRepository;
+import jakarta.transaction.Transactional;
+
+@Service
+public class NationalityService {
+
+    private final NationalityRepository nationalityRepository;
+
+    public NationalityService(NationalityRepository nationalityRepository) {
+        this.nationalityRepository = nationalityRepository;
+    }
+
+    // Create
+    public void createNationality(NationalityDTO newNationality) {
+        if (newNationality.getName() != null) {
+
+            Nationality createdNationality = new Nationality();
+            createdNationality.setName(newNationality.getName());
+            Optional<Nationality> existingNationality = nationalityRepository.findByName(createdNationality.getName());
+
+            if (existingNationality.isPresent()) {
+                Nationality existing = existingNationality.get();
+                throw new DuplicateResourceException( // I want to add an error collector so if a massive list is added,
+                                                      // each error is shown together, not by one by one
+                        "Nationality " + existing.getName() + " already exists with the id: " + existing.getId());
+            }
+            nationalityRepository.save(createdNationality);
+        } else {
+            throw new NotFoundException("Nationality is null or missing, please add a valid <String> in your request");
+        }
+    }
+
+    public void createNationality(Set<NationalityDTO> newNationalities) {
+        if (newNationalities == null || newNationalities.isEmpty()) {
+            throw new NotFoundException(
+                    "Nationalities input set is null or empty, please provide valid Nationalities.");
+        }
+        Set<NationalityDTO> toCreateNationalities = checkNationalities(newNationalities);
+        if (toCreateNationalities.isEmpty()) {
+            throw new BadRequestException("All provided Nationalities already exist — nothing new to create.");
+        }
+        for (NationalityDTO n : toCreateNationalities) {
+            createNationality(n);
+        }
+    }
+
+    public Set<NationalityDTO> checkNationalities(Set<NationalityDTO> newNationalities) {
+        Set<NationalityDTO> toCreateNationalities = new HashSet<>();
+        for (NationalityDTO nationality : newNationalities) {
+            Optional<Nationality> existingNationality = nationalityRepository.findByName(nationality.getName());
+            if (!existingNationality.isPresent()) {
+                toCreateNationalities.add(nationality);
+            }
+        }
+        return toCreateNationalities;
+    }
+
+    // Retrieve
+    public NationalityDTO getNationalityDTOById(Long id) {
+        Optional<Nationality> existingNationality = nationalityRepository.findById(id);
+        if (existingNationality.isPresent()) {
+            NationalityDTO foundNationalityDTO = NationalityMapper.toDTO(existingNationality.get());
+            return foundNationalityDTO;
+        }
+        throw new BadRequestException("Nationality with the id: " + id + "not found.");
+    }
+
+    public Nationality getNationalityById(Long id) {
+        Optional<Nationality> existingNationality = nationalityRepository.findById(id);
+        if (existingNationality.isPresent()) {
+            Nationality foundNationality = existingNationality.get();
+            return foundNationality;
+        }
+        throw new BadRequestException("Nationality with the id: " + id + "not found.");
+    }
+
+    public Set<Nationality> getAllNationalities(Set<Nationality> incomingNationalities) {
+        Set<Nationality> retrievedNationalities = new HashSet<>();
+        if (incomingNationalities != null) {
+            for (Nationality i : incomingNationalities) {
+                Nationality existingNationality = getNationalityById(i.getId());
+                retrievedNationalities.add(existingNationality);
+            }
+        }
+        return retrievedNationalities;
+    }
+
+    // Update
+
+    @Transactional
+    public NationalityDTO updateNationality(NationalityDTO incomingNationality) {
+        if (incomingNationality.getId() != null) {
+            Optional<Nationality> existingNationality = nationalityRepository.findById(incomingNationality.getId());
+            if (existingNationality.isPresent()) {
+                Nationality updatedNationality = existingNationality.get();
+                updatedNationality.setName(incomingNationality.getName());
+                nationalityRepository.save(updatedNationality);
+                return NationalityMapper.toDTO(updatedNationality);
+            } else {
+                createNationality(incomingNationality);
+                return incomingNationality;
+            }
+        } else {
+            createNationality(incomingNationality);
+            return incomingNationality;
+        }
+    }
+
+    // Delete
+    public void deleteNationalityById(Long id) {
+        if (nationalityRepository.existsById(id)) {
+            nationalityRepository.deleteById(id);
+        } else {
+            throw new NotFoundException("No Nationality found with the id: " + id);
+        }
+    }
+
+}

@@ -20,7 +20,7 @@ public interface UserMapper {
         if (userDTO == null) {
             return null;
         }
-        User user = new User(null, null, null, null, null, null, null, null, null, null, null);
+        User user = new User(null, null, null, null, null, null, null, null, null, null, null, null);
         user.setId(userDTO.getId());
         user.setEmail(userDTO.getEmail());
         user.setUsername(userDTO.getUsername());

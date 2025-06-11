@@ -11,7 +11,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
-
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Data;
@@ -34,13 +34,18 @@ public class User {
     @Column(unique = true, nullable = false)
     private String email;
 
-    @Column(name = "age")
+    @Column(name = "birthDate")
     // at the moment this only applies to all previous entries, not new ones as far
     // as I can tell, ideally it should apply immediately upon creation
     private LocalDate birthDate;
 
-    @Column(name = "gender")
-    private String gender;
+    @ManyToOne
+    @JoinColumn(name = "gender_id")
+    private Gender gender;
+
+    @ManyToOne
+    @JoinColumn(name = "nationality_id")
+    private Nationality nationality;
 
     // @Setter(AccessLevel.NONE) --- cant be used, we need to be able to set to
     // convert to and from DTOs
@@ -53,9 +58,9 @@ public class User {
     @JoinTable(name = "user_personality", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "personality_id"))
     private Set<Personality> personalities = new HashSet<>();
 
-    @ManyToMany
-    @JoinTable(name = "user_location", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "location_id"))
-    private Set<Location> location = new HashSet<>();
+    @ManyToOne
+    @JoinColumn(name = "location_id")
+    private UserLocationData location;
 
     @ManyToMany
     @JoinTable(name = "user_interest", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "interest_id"))

@@ -1,25 +1,41 @@
 package com.kood.backend.service.HelperMethods;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+
+import org.locationtech.jts.geom.Coordinate;
+import org.locationtech.jts.geom.GeometryFactory;
+import org.locationtech.jts.geom.Point;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import com.github.javafaker.Faker;
+import com.kood.backend.dto.LocationDTO;
+import com.kood.backend.entity.Gender;
 import com.kood.backend.entity.Interest;
+import com.kood.backend.entity.LocationData;
+import com.kood.backend.entity.Nationality;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.PurposeOfUse;
 import com.kood.backend.entity.User;
 import com.kood.backend.exceptions.DatabaseNotReadyException;
+import com.kood.backend.mapper.LocationMapper;
+import com.kood.backend.repository.GenderRepository;
 import com.kood.backend.repository.InterestRepository;
+import com.kood.backend.repository.NationalityRepository;
+import com.kood.backend.repository.PersonalityRepository;
+import com.kood.backend.repository.PurposeOfUseRepository;
 import com.kood.backend.repository.UserRepository;
 import com.kood.backend.service.InterestService;
+import com.kood.backend.service.LocationService;
 import com.kood.backend.service.PersonalityService;
 import com.kood.backend.service.PurposeOfUseService;
 
@@ -28,22 +44,35 @@ import com.kood.backend.service.PurposeOfUseService;
 public class TestUserSeeder implements CommandLineRunner {
 
     private final PurposeOfUseService purposeOfUseService;
+    private final LocationService locationService;
     private final InterestService interestService;
     private final PersonalityService personalityService; // This runs automatically when the app starts, so a 100 new
                                                          // random users on each startup
-    @Autowired
     private UserRepository userRepository;
-    @Autowired
+    private GenderRepository genderRepository;
+    private NationalityRepository nationalityRepository;
+    private PersonalityRepository personalityRepository;
     private InterestRepository interestRepository;
+    private PurposeOfUseRepository purposeOfUseRepository;
 
     private final Random random = new Random();
     private final Faker faker = new Faker();
 
     TestUserSeeder(PersonalityService personalityService, InterestService interestService,
-            PurposeOfUseService purposeOfUseService) {
+            LocationService locationService,
+            PurposeOfUseService purposeOfUseService, UserRepository userRepository, GenderRepository genderRepository,
+            NationalityRepository nationalityRepository, PersonalityRepository personalityRepository,
+            InterestRepository interestRepository, PurposeOfUseRepository purposeOfUseRepository) {
         this.personalityService = personalityService;
         this.interestService = interestService;
+        this.locationService = locationService;
         this.purposeOfUseService = purposeOfUseService;
+        this.userRepository = userRepository;
+        this.genderRepository = genderRepository;
+        this.nationalityRepository = nationalityRepository;
+        this.personalityRepository = personalityRepository;
+        this.interestRepository = interestRepository;
+        this.purposeOfUseRepository = purposeOfUseRepository;
     }
 
     @Value("${mockUsers.skip:false}")
@@ -54,7 +83,8 @@ public class TestUserSeeder implements CommandLineRunner {
 
         if (skipMockUsers) {
             System.err
-                    .println("--- Skipping Mock User data generation --- Can be turned off in application properties");
+                    .println(
+                            "--- Skipping Mock User data generation --- This is usually on by default");
             return;
         }
 
@@ -76,13 +106,13 @@ public class TestUserSeeder implements CommandLineRunner {
 
         // Generate 100 users with random data with fields varying between lower and
         // upper limits
-
         for (int i = 0; i < 100; i++) {
             User user = new User();
             user.setUsername(faker.name().username());
             user.setEmail(faker.internet().emailAddress());
             user.setBirthDate(getRandomBirthDate(LocalDate.now().getYear() - 115, LocalDate.now().getYear() - 18));
             user.setGender(getRandomGender());
+            user.setNationality(getRandomNationality());
             user.setPasswordHash("testHashedPassword");
             user.setProfileImageURL(defaultImageURL);
             user.setInterests(getRandomInterests());
@@ -90,6 +120,7 @@ public class TestUserSeeder implements CommandLineRunner {
             user.setPurposes(getRandomPurposes());
 
             userRepository.save(user);
+            locationService.createMockUserLocation(getRandomLocation(), user.getEmail());
         }
     }
 
@@ -108,15 +139,6 @@ public class TestUserSeeder implements CommandLineRunner {
         return randomDate;
     }
 
-    public String getRandomGender() {
-        String[] genders = { "male", "female", "other" };
-        String gender = genders[random.nextInt(genders.length)];
-        return gender;
-    }
-
-    // public String getRandomUsername() {
-    // }
-
     public Set<Long> pickMultipleRandom(Long minID, Long maxID, int count) {
 
         Set<Long> randomIDSet = new HashSet<>();
@@ -133,8 +155,9 @@ public class TestUserSeeder implements CommandLineRunner {
 
     public Set<Interest> getRandomInterests() {
         int randomInterestCount = getRandomCount(2, 5);
+        List<Interest> allInterests = interestRepository.findAll();
         Long minInterests = (long) 1;
-        Long maxInterests = (long) 19;
+        Long maxInterests = (long) allInterests.size();
         Set<Long> randomSetIntegers = pickMultipleRandom(minInterests, maxInterests, randomInterestCount);
 
         Set<Interest> aSetOfRandomInterests = new HashSet<>();
@@ -149,8 +172,9 @@ public class TestUserSeeder implements CommandLineRunner {
 
     public Set<Personality> getRandomPersonalities() {
         int randomPersonalityCount = getRandomCount(2, 5);
+        List<Personality> allPersonalities = personalityRepository.findAll();
         Long minPersonalities = (long) 2;
-        Long maxPersonalities = (long) 32;
+        Long maxPersonalities = (long) allPersonalities.size();
         Set<Long> randomSetIntegers = pickMultipleRandom(minPersonalities, maxPersonalities, randomPersonalityCount);
 
         Set<Personality> aSetOfRandomPersonalities = new HashSet<>();
@@ -165,8 +189,9 @@ public class TestUserSeeder implements CommandLineRunner {
 
     public Set<PurposeOfUse> getRandomPurposes() {
         int randomPurposeCount = getRandomCount(1, 1);
+        List<PurposeOfUse> allPurposes = purposeOfUseRepository.findAll();
         Long minPurposes = (long) 1;
-        Long maxPurposes = (long) 5;
+        Long maxPurposes = (long) allPurposes.size();
         Set<Long> randomSetIntegers = pickMultipleRandom(minPurposes, maxPurposes, randomPurposeCount);
 
         Set<PurposeOfUse> aSetOfRandomPurposes = new HashSet<>();
@@ -179,4 +204,43 @@ public class TestUserSeeder implements CommandLineRunner {
         return aSetOfRandomPurposes;
     }
 
+    public Gender getRandomGender() {
+        List<Gender> allGenders = genderRepository.findAll();
+        if (allGenders.isEmpty()) {
+            throw new DatabaseNotReadyException("Database is not ready = no genders available in database");
+        }
+        return allGenders.get(random.nextInt(allGenders.size())); // This returns one gender from the list of all
+                                                                  // available ones
+    }
+
+    public Nationality getRandomNationality() {
+        List<Nationality> allNationalities = nationalityRepository.findAll();
+        if (allNationalities.isEmpty()) {
+            throw new DatabaseNotReadyException("Database is not ready = no nationalities available in database");
+        }
+        return allNationalities.get(random.nextInt(allNationalities.size()));
+    }
+
+    public LocationDTO getRandomLocation() {
+        double randomLatitude = -90 + 180 * random.nextDouble();
+        double randomLongitude = -180 + 360 * random.nextDouble();
+        double randomAccuracy = 5 + (95 * random.nextDouble());
+
+        LocalDateTime now = LocalDateTime.now();
+        long randomMinutes = (long) (random.nextDouble() * 30 * 24 * 60);
+        // Random number of minutes between 0 and 30 days
+        LocalDateTime randomTimestamp = now.minus(randomMinutes, ChronoUnit.MINUTES);
+
+        LocationData randomLocationData = new LocationData();
+        Coordinate coordinate = new Coordinate(randomLatitude, randomLongitude);
+        Point randomPoint = new GeometryFactory().createPoint(coordinate);
+        randomPoint.setSRID(4326);
+
+        randomLocationData.setAccuracy(randomAccuracy);
+        randomLocationData.setPoint(randomPoint);
+        randomLocationData.setTimestamp(randomTimestamp);
+        LocationDTO preparedLocation = LocationMapper.toDTO(randomLocationData);
+        locationService.createLocation(preparedLocation);
+        return preparedLocation;
+    }
 }

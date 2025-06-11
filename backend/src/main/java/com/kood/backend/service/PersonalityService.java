@@ -48,9 +48,24 @@ public class PersonalityService {
             throw new NotFoundException(
                     "Personalities input set is null or empty, please provide valid personalities.");
         }
-        for (PersonalityDTO p : newPersonalities) {
+        Set<PersonalityDTO> toCreatePersonalities = checkPersonalities(newPersonalities);
+        if (toCreatePersonalities.isEmpty()) {
+            throw new BadRequestException("All provided Personalities already exist — nothing new to create.");
+        }
+        for (PersonalityDTO p : toCreatePersonalities) {
             createPersonality(p);
         }
+    }
+
+    public Set<PersonalityDTO> checkPersonalities(Set<PersonalityDTO> newPersonalities) {
+        Set<PersonalityDTO> toCreatePersonalities = new HashSet<>();
+        for (PersonalityDTO Personality : newPersonalities) {
+            Optional<Personality> existingPersonality = personalityRepository.findByName(Personality.getName());
+            if (!existingPersonality.isPresent()) {
+                toCreatePersonalities.add(Personality);
+            }
+        }
+        return toCreatePersonalities;
     }
 
     // Retrieve

@@ -44,6 +44,20 @@ public class InterestService {
         }
     }
 
+    public void createInterest(Set<InterestDTO> newInterests) {
+        if (newInterests == null || newInterests.isEmpty()) {
+            throw new NotFoundException(
+                    "Interests input set is null or empty, please provide valid interests.");
+        }
+        Set<InterestDTO> toCreateInterests = checkInterests(newInterests);
+        if (toCreateInterests.isEmpty()) {
+            throw new BadRequestException("All provided Interests already exist — nothing new to create.");
+        }
+        for (InterestDTO i : toCreateInterests) {
+            createInterest(i);
+        }
+    }
+
     public Set<InterestDTO> checkInterests(Set<InterestDTO> newInterests) {
         Set<InterestDTO> toCreateInterests = new HashSet<>();
         for (InterestDTO interest : newInterests) {
@@ -52,21 +66,7 @@ public class InterestService {
                 toCreateInterests.add(interest);
             }
         }
-        if (toCreateInterests.isEmpty()) {
-            throw new BadRequestException("No new interests received, stopping.");
-        }
         return toCreateInterests;
-    }
-
-    public void createInterest(Set<InterestDTO> newInterests) {
-        if (newInterests == null || newInterests.isEmpty()) {
-            throw new NotFoundException(
-                    "Interests input set is null or empty, please provide valid interests.");
-        }
-        checkInterests(newInterests);
-        for (InterestDTO i : newInterests) {
-            createInterest(i);
-        }
     }
 
     // Retrieve
