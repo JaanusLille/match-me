@@ -30,8 +30,6 @@ import com.kood.backend.service.HelperMethods.DateUtilities;
 @Service
 public class UserService {
 
-    private final PurposeOfUseService purposeOfUseService;
-    private final InterestService interestService;
     private final UserRepository userRepository;
     private final GenderRepository genderRepository;
     private final NationalityRepository nationalityRepository;
