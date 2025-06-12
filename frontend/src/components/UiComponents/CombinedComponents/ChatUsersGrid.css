@@ -1,0 +1,49 @@
+/* Aligns recommendation grid and buttons side by side */
+.chat-tab-ids-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+}
+
+.chat-tab-ids-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Ensures both grids have the same layout */
+.chat-tab-users-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  
+  height: 100%;
+  max-height: 100%;
+  flex-grow: 1; 
+   /* Enables vertical scrolling */
+}
+.chat-tab-user-card {
+  display: flex;
+  background: rgba(253, 253, 253, 0.2);
+  color: black;
+  align-items: center;
+  margin: 0px;
+  padding: 0.6rem;
+  border-radius: 10px;
+  border: 1px solid rgb(185, 102, 1);
+  height: 80px;
+  width: 100%;  
+  max-width:300px;  
+  overflow: hidden; 
+}
+
+.chat-tab-user-card:hover {
+  background: linear-gradient(170deg, #FF6B6B, #FFD93D);
+}
+
+.chat-tab-ids-row.active .chat-tab-user-card {
+  background: linear-gradient(170deg, #4CAF50, #81C784); /* Green background */
+  color: white;
+  border-color: #2e7d32;
+}

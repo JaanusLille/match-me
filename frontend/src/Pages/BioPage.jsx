@@ -6,70 +6,61 @@ import Selector from '../components/UiComponents/Selector';
 import Header from '../components/UiComponents/CombinedComponents/Header';
 import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
 import Button from '../components/UiComponents/Button';
+import useUser from '../hooks/useUser';
+import useProfile from '../hooks/useProfile';
+import useOptions from '../hooks/useOptions';
+import { handleProfileSubmit } from '../handler/profileSubmitHandler';
 
-const user = {
-  name: "Mr. Workaholic",
-  ProfilePicture: null,
-};
+// const user = {
+//   name: "Mr. Workaholic",
+//   ProfilePicture: null,
+// };
 
-const allInterests = [
-  "Music", "Sports", "Coding", "Traveling", "Photography", "Gaming", "Art",
-  "Reading", "Writing", "Cooking", "Fitness", "Movies", "Hiking", "Tech",
-  "Dancing", "Gardening", "Fashion", "Design", "Podcasting", "Meditation"
-];
+// const allInterests = [
+//   "Music", "Sports", "Coding", "Traveling", "Photography", "Gaming", "Art",
+//   "Reading", "Writing", "Cooking", "Fitness", "Movies", "Hiking", "Tech",
+//   "Dancing", "Gardening", "Fashion", "Design", "Podcasting", "Meditation"
+// ];
 
-const allPersonalities = [
-  "Introverted", "Extroverted", "Optimistic", "Pessimistic", "Adventurous",
-  "Creative", "Analytical", "Empathetic", "Assertive", "Calm",
-  "Curious", "Loyal", "Independent", "Ambitious", "Humorous",
-  "Organized", "Spontaneous", "Thoughtful", "Resilient", "Open-minded"
-];
+// const allPersonalities = [
+//   "Introverted", "Extroverted", "Optimistic", "Pessimistic", "Adventurous",
+//   "Creative", "Analytical", "Empathetic", "Assertive", "Calm",
+//   "Curious", "Loyal", "Independent", "Ambitious", "Humorous",
+//   "Organized", "Spontaneous", "Thoughtful", "Resilient", "Open-minded"
+// ];
 
-const allLocations = [
-  "Estonia", "Australia", "Canada"
-];
-const allPurposes = [
-  "Relationship", "Work", "Hobby"
-];
+// const allLocations = [
+//   "Estonia", "Australia", "Canada",
+//   "Germany", "Japan", "Brazil",
+//   "Kenya", "India", "Norway", "Mexico"
+// ];
+
+// const allPurposes = [
+//   "Relationship", "Work", "Hobby",
+//   "Education", "Travel", "Volunteering",
+//   "Networking", "Research", "Business", "Retirement"
+// ];
 
 function BioPage() {
+
+
+
+
+    const [nationality, setNationality] = useState();
+    const [purpose, setPurpose] = useState();
+    const [showNavLinks, setShowNavLinks] = useState(false);
+    const [age, setAge] = useState();
+    const [gender, setGender] = useState();
+    const [idName, setIdName] = useState();
+    const [location, setLocation] = useState({});
+    const [profilePic, setProfilePic] = useState(null)
+    //hooks
+    const { user, loading: userLoading } = useUser();
+    const { profile: originalData, loading: profileLoading } = useProfile(); //loading screen?
+    const { personalities: allPersonalities, interests: allInterests, nationalities: allNationalities, purposes: allPurposes } = useOptions();
+
     const [interests, setInterests] = useState([]);
     const [personalities, setPersonalities] = useState([]);
-    const [locations, setLocations] = useState([]);
-    const [purpose, setPurpose] = useState([]);
-    const [showNavLinks, setShowNavLinks] = useState(false);
-
-    const handleSubmit = async () => {
-      const data = {
-        interests,
-        personalities,
-        locations,
-        purpose,
-      };
-
-      try {
-        const response = await fetch(`backend endpoint url`, {
-          method: 'POST',
-          headers: {
-            'Content-Type' : 'application/json',
-          },
-          body: JSON.stringify(data),
-        });
-
-        if(response.ok) {
-          const result = await response.json();
-          console.log('Success', result);
-        } else {
-          console.error('Error:', response.statusText);
-          // Handle errors here
-        }
-      } catch (error) {
-        console.error('Error:', error);
-        // Handle errors here
-      
-      }  
-    }
-
 
     
     return (
@@ -78,51 +69,115 @@ function BioPage() {
         onToggleNavLinks={() => setShowNavLinks(prev => !prev)} />
         {showNavLinks && (<NavLinksWindow/>)}
   
-
+      <div className="biopage-scale-wrapper">
         <div className='biopage-grid'>
+          <div className='selector-name'>
+            <Selector
+            type='name'
+            header='Set Name'
+            selectedValues={idName}
+            onChange={setIdName}
+            />
+          </div>
+          <div className='selector-profile-picture'>
+            <Selector
+            type='profilePicture'
+            header='Set Profile Picture'
+            selectedValues={profilePic}
+            onChange={(file) => setProfilePic(file)}
+            />
+          </div>
+          <div className='selector-age'>
+            <Selector
+              type="age"
+              header="Set Age"
+              selectedValues={age}
+              onChange={(val) => setAge(Number(val))}
+              rangeMin={18}
+              rangeMax={125}
+            />
+          </div>
+
+          <div className='selector-gender'>
+            <Selector
+              type="gender"
+              header="Select Gender"
+              options={['Male', 'Female', 'Non-binary', 'Other']}
+              selectedValues={gender}
+              onChange={setGender}
+            />
+          </div>
           <div className='selector-purposes' >
             <Selector 
-              header='Select Your Purpose of Use'
-              options={allPurposes}
-              selectedValues={purpose}
-              onChange={setPurpose}
-              maxSelection={1}
-              searchFor='purpose'
+            type="optionsSelector"
+            header="Select Purpose of Use"
+            options={allPurposes}
+            selectedValues={purpose}
+            onChange={setPurpose}
+            maxSelection={1}
             />
           </div>
 
           <div className='selector-interests' >
             <Selector 
-              header='Select Your Interests'
-              options={allInterests}
-              selectedValues={interests}
-              onChange={setInterests}
-              searchFor='interests'
+            type="optionsSelector"
+            header="Select Interests"
+            options={allInterests}
+            selectedValues={interests}
+            onChange={setInterests}
+            maxSelection={5}
             />
           </div>
           <div className='selector-personalities' >
             <Selector 
-            header='Select Your Personalities'
+              type="optionsSelector"
+              header='Select Personalities'
               options={allPersonalities}
               selectedValues={personalities}
               onChange={setPersonalities}
-              searchFor='personalities'
+              // searchFor='personalities'
+              maxSelection={5}
             />
           </div>
-          <div className='selector-locations' >
+          <div className='selector-nationality' >
             <Selector 
-              header='Select Your Location'
-              options={allLocations}
-              selectedValues={locations}
-              onChange={setLocations}
+              type="optionsSelector"
+              header='Select Nationality'
+              options={allNationalities}
+              selectedValues={nationality}
+              onChange={setNationality}
               maxSelection={1}
-              searchFor='location'
+              // searchFor='location'
+            />
+          </div>
+          <div className='selector-location'>
+            <Selector
+              header='Use My Location'
+              type="location"
+              selectedValues={location}
+              onChange={setLocation}
             />
           </div>
 
         {/* button here */}
-        <Button onClick={handleSubmit} text={'SUBMIT'} className="selector-submit"/>
+        <Button   onClick={() =>
+                handleProfileSubmit({
+                  originalData,
+                  idName,
+                  gender,
+                  age,
+                  nationality,
+                  purpose,
+                  interests,
+                  personalities,
+                  location,
+                  profilePic
+                })
+              }
+              text={'SUBMIT'} 
+              className="selector-submit"/>
         </div>
+      </div>
       </>
     );
   }

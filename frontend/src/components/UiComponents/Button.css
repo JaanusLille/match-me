@@ -36,8 +36,8 @@
   background-image: conic-gradient(
     from var(--angle),
     transparent 1%,
-    rgb(0, 255, 47),
-    rgb(25, 2, 155),
+    rgb(189, 149, 17),
+    rgb(226, 192, 0),
     rgb(253, 253, 253)
   );
   -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -66,17 +66,18 @@
 }
 
 .animated-glow-btn:hover {
-  background-color: white;
-  color: black;
+  background-color: rgb(0, 0, 0, 0.5);
+  color: white;
+  font-weight: bold;
   box-shadow:
-    0 0 15px rgba(0, 255, 47, 1),
-    0 0 30px rgba(25, 2, 155, 1),
-    0 0 45px rgb(252, 249, 76);
+    rgb(189, 149, 17),
+    rgb(226, 192, 0),
+    rgb(253, 253, 253)
 }
 
 .animated-glow-btn:hover::before,
 .animated-glow-btn:hover::after {
-  background-color: #990512;
+  background-color: black;
   animation-duration: 1s;
   padding: 4px;
   opacity: 1;

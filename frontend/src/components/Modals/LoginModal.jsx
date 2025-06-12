@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import './RegisterModal.css';
-import { loginUser } from '../../api/api';
+import api from '../../api/api';
 import { useNavigate } from 'react-router-dom';
 
 function LoginModal({onClose}) {
@@ -12,7 +12,7 @@ function LoginModal({onClose}) {
         const handleLogin = async (e) => {
             e.preventDefault();
             try {
-                const data = await loginUser({ username, password });
+                const data = await api.loginUser({ username, password });
 
                 localStorage.setItem('token', data.token);
 

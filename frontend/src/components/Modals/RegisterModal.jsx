@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import './RegisterModal.css';
-import { registerUser } from '../../api/api';
+import api from '../../api/api';
 
 function RegisterModal({onClose}) {
     const [formData, setFormData] = useState({
@@ -32,7 +32,7 @@ function RegisterModal({onClose}) {
         setError('');
 
         try {
-            await registerUser({
+            await api.registerUser({
                 username: formData.username,
                 email: formData.email,
                 password: formData.password

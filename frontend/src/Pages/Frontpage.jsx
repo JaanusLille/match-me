@@ -21,11 +21,11 @@ function Frontpage() {
   const [showRegister, setShowRegister] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const [showNavLinks, setShowNavLinks] = useState(false);
-  //const user = null;
-  const user = {
-    name: "Mr. Workaholic",
-    profilePic: ""
-  };
+  const user = null;
+  // const user = {
+  //   name: "Mr. Workaholic",
+  //   profilePic: ""
+  // };
 
   useEffect(() => {
     const handleWheel = (e) => {
