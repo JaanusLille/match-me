@@ -22,7 +22,7 @@ import com.kood.backend.dto.GenderDTO;
 import com.kood.backend.dto.InterestDTO;
 import com.kood.backend.dto.NationalityDTO;
 import com.kood.backend.dto.PersonalityDTO;
-import com.kood.backend.dto.PurposeOfUseDTO;
+import com.kood.backend.dto.PurposeDTO;
 import com.kood.backend.dto.UserDTO;
 import com.kood.backend.entity.ChatMessage;
 import com.kood.backend.entity.Connection;
@@ -41,7 +41,7 @@ public class TESTEntityController {
 
         private final PersonalityService personalityService;
 
-        private final PurposeOfUseService purposeOfUseService;
+        private final PurposeService purposeOfUseService;
         private final GenderService genderService;
         private final NationalityService nationalityService;
 
@@ -49,7 +49,7 @@ public class TESTEntityController {
         private final ChatMessageService chatMessageService;
 
         public TESTEntityController(UserService userService, ChatMessageService chatMessageService,
-                        PurposeOfUseService purposeOfUseService, PersonalityService personalityService,
+                        PurposeService purposeOfUseService, PersonalityService personalityService,
                         InterestService interestService, GenderService genderService,
                         NationalityService nationalityService,
                         ConnectionService connectionService) {
@@ -78,9 +78,9 @@ public class TESTEntityController {
         }
 
         @PostMapping("/createPurposesOfUse")
-        public ResponseEntity<Object> createPurposesOfUse(@RequestBody Set<PurposeOfUseDTO> userData) {
-                System.err.println("Creating purposesOfUse");
-                purposeOfUseService.createPurposeOfUse(userData);
+        public ResponseEntity<Object> createPurposes(@RequestBody Set<PurposeDTO> userData) {
+                System.err.println("Creating purposes");
+                purposeOfUseService.createPurpose(userData);
                 return ResponseEntity.status(HttpStatus.OK).body("Successfully created purposes data");
         }
 

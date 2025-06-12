@@ -5,11 +5,11 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.query.Param;
 
-import com.kood.backend.entity.PurposeOfUse;
+import com.kood.backend.entity.Purpose;
 
-public interface PurposeOfUseRepository extends JpaRepository<PurposeOfUse, Long> {
+public interface PurposeRepository extends JpaRepository<Purpose, Long> {
 
     boolean existsByName(String purpose);
 
-    Optional<PurposeOfUse> findByName(@Param("name") String name);
+    Optional<Purpose> findByName(@Param("name") String name);
 }

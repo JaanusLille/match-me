@@ -12,12 +12,12 @@ import com.kood.backend.dto.GenderDTO;
 import com.kood.backend.dto.InterestDTO;
 import com.kood.backend.dto.NationalityDTO;
 import com.kood.backend.dto.PersonalityDTO;
-import com.kood.backend.dto.PurposeOfUseDTO;
+import com.kood.backend.dto.PurposeDTO;
 import com.kood.backend.service.GenderService;
 import com.kood.backend.service.InterestService;
 import com.kood.backend.service.NationalityService;
 import com.kood.backend.service.PersonalityService;
-import com.kood.backend.service.PurposeOfUseService;
+import com.kood.backend.service.PurposeService;
 
 import org.springframework.web.bind.annotation.GetMapping;
 
@@ -28,16 +28,16 @@ public class MatchingController {
 
     private final PersonalityService personalityService;
     private final InterestService interestService;
-    private final PurposeOfUseService purposeOfUseService;
+    private final PurposeService purposeService;
     private final NationalityService nationalityService;
     private final GenderService genderService;
 
     public MatchingController(PersonalityService personalityService, InterestService interestService,
-            PurposeOfUseService purposeOfUseService, NationalityService nationalityService,
+            PurposeService purposeService, NationalityService nationalityService,
             GenderService genderService) {
         this.personalityService = personalityService;
         this.interestService = interestService;
-        this.purposeOfUseService = purposeOfUseService;
+        this.purposeService = purposeService;
         this.nationalityService = nationalityService;
         this.genderService = genderService;
     }
@@ -55,8 +55,8 @@ public class MatchingController {
     }
 
     @GetMapping("/getAllPurposes")
-    public Set<PurposeOfUseDTO> getAllPurposes(@AuthenticationPrincipal UserDetails userDetails) {
-        Set<PurposeOfUseDTO> retrievedPurposes = purposeOfUseService.getAllPurposesOfUse();
+    public Set<PurposeDTO> getAllPurposes(@AuthenticationPrincipal UserDetails userDetails) {
+        Set<PurposeDTO> retrievedPurposes = purposeService.getAllPurposes();
         return retrievedPurposes;
     }
 

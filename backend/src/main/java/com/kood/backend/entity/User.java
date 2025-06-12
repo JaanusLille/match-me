@@ -75,5 +75,5 @@ public class User {
 
     @ManyToOne
     @JoinColumn(name = "purpose_id")
-    private PurposeOfUse purpose;
+    private Purpose purpose;
 }

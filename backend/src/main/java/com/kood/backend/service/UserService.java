@@ -15,7 +15,7 @@ import com.kood.backend.entity.Gender;
 import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.Nationality;
 import com.kood.backend.entity.Personality;
-import com.kood.backend.entity.PurposeOfUse;
+import com.kood.backend.entity.Purpose;
 import com.kood.backend.entity.User;
 import com.kood.backend.entity.UserLocationData;
 import com.kood.backend.exceptions.BadRequestException;
@@ -35,7 +35,7 @@ public class UserService {
 
     private final PersonalityService personalityService;
     private final InterestService interestService;
-    private final PurposeOfUseService purposeOfUseService;
+    private final PurposeService purposeService;
 
     @Autowired
     private UserMapper userMapper;
@@ -43,13 +43,13 @@ public class UserService {
     public UserService(UserRepository userRepository, GenderRepository genderRepository,
             NationalityRepository nationalityRepository,
             PersonalityService personalityService, InterestService interestService,
-            PurposeOfUseService purposeOfUseService) {
+            PurposeService purposeOfUseService) {
         this.userRepository = userRepository;
         this.genderRepository = genderRepository;
         this.nationalityRepository = nationalityRepository;
         this.personalityService = personalityService;
         this.interestService = interestService;
-        this.purposeOfUseService = purposeOfUseService;
+        this.purposeService = purposeOfUseService;
     }
 
     // Create
@@ -67,8 +67,8 @@ public class UserService {
         Set<Interest> userInterests = new HashSet<>();
         newUser.setInterests(userInterests);
         System.out.println("Setting empty purposes");
-        PurposeOfUse userPurposeOfUse = new PurposeOfUse();
-        newUser.setPurpose(userPurposeOfUse);
+        Purpose userPurpose = new Purpose();
+        newUser.setPurpose(userPurpose);
         System.out.println("Setting empty gender");
         Gender userGender = new Gender();
         newUser.setGender(userGender);
@@ -165,8 +165,8 @@ public class UserService {
             }
 
             if (userData.getPurposeId() != null) {
-                PurposeOfUse incomingPurposesOfUse = purposeOfUseService.getPurposeOfUseById(userData.getPurposeId());
-                existingUser.setPurpose(incomingPurposesOfUse);
+                Purpose incomingPurposes = purposeService.getPurposeById(userData.getPurposeId());
+                existingUser.setPurpose(incomingPurposes);
             }
             // This might need a separate method entirely to deal with, too much to put here
             // at the moment
@@ -179,12 +179,6 @@ public class UserService {
             // existingUser.setLocation(checkUserLocationData.get());
             // }
             // }
-
-            System.out.println("Incoming interests: " + userData.getInterestIds());
-            System.out.println("Incoming personalities: " + userData.getPersonalityIds());
-            System.out.println("User interests before save: " + existingUser.getInterests());
-            System.out.println("User personalities before save: " + existingUser.getPersonalities());
-
             userRepository.save(existingUser);
             System.out.println("User data updated in database for id: " + existingUser.getId());
             UserDTO savedUser = userMapper.toCompleteDTO(existingUser);

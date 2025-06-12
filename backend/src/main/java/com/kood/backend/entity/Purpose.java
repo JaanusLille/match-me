@@ -14,14 +14,13 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class PurposeOfUse {
+public class Purpose {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     private String name;
-
     @OneToMany(mappedBy = "purpose")
     private Set<User> users = new HashSet<>();
 

@@ -25,7 +25,7 @@ import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.LocationData;
 import com.kood.backend.entity.Nationality;
 import com.kood.backend.entity.Personality;
-import com.kood.backend.entity.PurposeOfUse;
+import com.kood.backend.entity.Purpose;
 import com.kood.backend.entity.User;
 import com.kood.backend.exceptions.DatabaseNotReadyException;
 import com.kood.backend.mapper.LocationMapper;
@@ -33,7 +33,7 @@ import com.kood.backend.repository.GenderRepository;
 import com.kood.backend.repository.InterestRepository;
 import com.kood.backend.repository.NationalityRepository;
 import com.kood.backend.repository.PersonalityRepository;
-import com.kood.backend.repository.PurposeOfUseRepository;
+import com.kood.backend.repository.PurposeRepository;
 import com.kood.backend.repository.UserRepository;
 import com.kood.backend.service.InterestService;
 import com.kood.backend.service.LocationService;
@@ -52,7 +52,7 @@ public class TestUserSeeder implements CommandLineRunner {
     private NationalityRepository nationalityRepository;
     private PersonalityRepository personalityRepository;
     private InterestRepository interestRepository;
-    private PurposeOfUseRepository purposeOfUseRepository;
+    private PurposeRepository purposeRepository;
 
     private final Random random = new Random();
     private final Faker faker = new Faker();
@@ -60,7 +60,7 @@ public class TestUserSeeder implements CommandLineRunner {
     TestUserSeeder(PersonalityService personalityService, InterestService interestService,
             LocationService locationService, UserRepository userRepository, GenderRepository genderRepository,
             NationalityRepository nationalityRepository, PersonalityRepository personalityRepository,
-            InterestRepository interestRepository, PurposeOfUseRepository purposeOfUseRepository) {
+            InterestRepository interestRepository, PurposeRepository purposeRepository) {
         this.personalityService = personalityService;
         this.interestService = interestService;
         this.locationService = locationService;
@@ -69,7 +69,7 @@ public class TestUserSeeder implements CommandLineRunner {
         this.nationalityRepository = nationalityRepository;
         this.personalityRepository = personalityRepository;
         this.interestRepository = interestRepository;
-        this.purposeOfUseRepository = purposeOfUseRepository;
+        this.purposeRepository = purposeRepository;
     }
 
     @Value("${mockUsers.skip:false}")
@@ -207,11 +207,11 @@ public class TestUserSeeder implements CommandLineRunner {
         return aSetOfRandomPersonalities;
     }
 
-    public PurposeOfUse getRandomPurpose() {
+    public Purpose getRandomPurpose() {
 
-        List<PurposeOfUse> allPurposes = purposeOfUseRepository.findAll();
+        List<Purpose> allPurposes = purposeRepository.findAll();
         if (allPurposes.isEmpty()) {
-            throw new DatabaseNotReadyException("Database is not ready = no <Purposes of Use> available in database");
+            throw new DatabaseNotReadyException("Database is not ready = no <Purpose> available in database");
         }
         return allPurposes.get(random.nextInt(allPurposes.size()));
     }
@@ -219,7 +219,7 @@ public class TestUserSeeder implements CommandLineRunner {
     public Gender getRandomGender() {
         List<Gender> allGenders = genderRepository.findAll();
         if (allGenders.isEmpty()) {
-            throw new DatabaseNotReadyException("Database is not ready = no genders available in database");
+            throw new DatabaseNotReadyException("Database is not ready = no <Gender> available in database");
         }
         return allGenders.get(random.nextInt(allGenders.size())); // This returns one gender from the list of all
                                                                   // available ones
@@ -228,7 +228,7 @@ public class TestUserSeeder implements CommandLineRunner {
     public Nationality getRandomNationality() {
         List<Nationality> allNationalities = nationalityRepository.findAll();
         if (allNationalities.isEmpty()) {
-            throw new DatabaseNotReadyException("Database is not ready = no nationalities available in database");
+            throw new DatabaseNotReadyException("Database is not ready = no <Nationality> available in database");
         }
         return allNationalities.get(random.nextInt(allNationalities.size()));
     }

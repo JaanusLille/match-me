@@ -14,7 +14,7 @@ import com.kood.backend.service.InterestService;
 import com.kood.backend.service.LocationService;
 import com.kood.backend.service.NationalityService;
 import com.kood.backend.service.PersonalityService;
-import com.kood.backend.service.PurposeOfUseService;
+import com.kood.backend.service.PurposeService;
 import com.kood.backend.service.HelperMethods.DateUtilities;
 
 @Component
@@ -23,13 +23,13 @@ public class UserMapperImpl implements UserMapper {
     private final GenderService genderService;
     private final InterestService interestService;
     private final NationalityService nationalityService;
-    private final PurposeOfUseService purposeOfUseService;
+    private final PurposeService purposeOfUseService;
     private final PersonalityService personalityService;
     private final LocationService locationService;
 
     public UserMapperImpl(GenderService genderService, InterestService interestService,
             NationalityService nationalityService,
-            PurposeOfUseService purposeOfUseService, PersonalityService personalityService,
+            PurposeService purposeOfUseService, PersonalityService personalityService,
             LocationService locationService) {
         this.genderService = genderService;
         this.interestService = interestService;
@@ -108,7 +108,7 @@ public class UserMapperImpl implements UserMapper {
                 personalityService.getPersonalitiesByIds(userDTO.getPersonalityIds()),
                 locationService.getUserLocationDataById(userDTO.getId()),
                 interestService.getInterestsByIds(userDTO.getInterestIds()),
-                purposeOfUseService.getPurposeOfUseById(userDTO.getPurposeId()));
+                purposeOfUseService.getPurposeById(userDTO.getPurposeId()));
         return user;
     }
 }

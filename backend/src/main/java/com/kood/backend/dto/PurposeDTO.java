@@ -7,7 +7,7 @@ import lombok.Data;
 @Builder
 @Data
 @AllArgsConstructor
-public class PurposeOfUseDTO {
+public class PurposeDTO {
     private Long id;
 
     private String name;
