@@ -22,10 +22,7 @@ import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.UserMapper;
 import com.kood.backend.repository.GenderRepository;
-import com.kood.backend.repository.InterestRepository;
 import com.kood.backend.repository.NationalityRepository;
-import com.kood.backend.repository.PersonalityRepository;
-import com.kood.backend.repository.PurposeOfUseRepository;
 import com.kood.backend.repository.UserRepository;
 import com.kood.backend.service.HelperMethods.DateUtilities;
 
@@ -35,22 +32,24 @@ public class UserService {
     private final UserRepository userRepository;
     private final GenderRepository genderRepository;
     private final NationalityRepository nationalityRepository;
-    private final PersonalityRepository personalityRepository;
-    private final InterestRepository interestRepository;
-    private final PurposeOfUseRepository purposeOfUseRepository;
+
+    private final PersonalityService personalityService;
+    private final InterestService interestService;
+    private final PurposeOfUseService purposeOfUseService;
 
     @Autowired
     private UserMapper userMapper;
 
     public UserService(UserRepository userRepository, GenderRepository genderRepository,
-            NationalityRepository nationalityRepository, PersonalityRepository personalityRepository,
-            InterestRepository interestRepository, PurposeOfUseRepository purposeOfUseRepository) {
+            NationalityRepository nationalityRepository,
+            PersonalityService personalityService, InterestService interestService,
+            PurposeOfUseService purposeOfUseService) {
         this.userRepository = userRepository;
         this.genderRepository = genderRepository;
         this.nationalityRepository = nationalityRepository;
-        this.personalityRepository = personalityRepository;
-        this.interestRepository = interestRepository;
-        this.purposeOfUseRepository = purposeOfUseRepository;
+        this.personalityService = personalityService;
+        this.interestService = interestService;
+        this.purposeOfUseService = purposeOfUseService;
     }
 
     // Create
@@ -68,8 +67,8 @@ public class UserService {
         Set<Interest> userInterests = new HashSet<>();
         newUser.setInterests(userInterests);
         System.out.println("Setting empty purposes");
-        Set<PurposeOfUse> userPurposesOfUse = new HashSet<>();
-        newUser.setPurposes(userPurposesOfUse);
+        PurposeOfUse userPurposeOfUse = new PurposeOfUse();
+        newUser.setPurpose(userPurposeOfUse);
         System.out.println("Setting empty gender");
         Gender userGender = new Gender();
         newUser.setGender(userGender);
@@ -88,11 +87,11 @@ public class UserService {
     }
 
     // Retrieve
-    public UserDTO getUserById(Long id) {
+    public User getUserById(Long id) {
         Optional<User> existingUser = userRepository.findById(id);
         if (existingUser.isPresent()) {
-            UserDTO foundUserDTO = userMapper.toDTO(existingUser.get());
-            return foundUserDTO;
+            User foundUser = existingUser.get();
+            return foundUser;
         }
         throw new BadRequestException("User with the id: " + id + "not found.");
     }
@@ -137,62 +136,37 @@ public class UserService {
                 existingUser.setUsername(incomingUsername);
             }
 
-            if (userData.getGender() != null && !userData.getGender().isBlank()) {
-                String incomingGender = userData.getGender();
-                Optional<Gender> checkGender = genderRepository.findByName(incomingGender);
+            if (userData.getGenderId() != null) {
+                Long incomingGender = userData.getGenderId();
+                Optional<Gender> checkGender = genderRepository.findById(incomingGender);
                 if (checkGender.isPresent()) {
                     existingUser.setGender(checkGender.get());
                 }
             }
 
-            if (userData.getNationality() != null && !userData.getNationality().isBlank()) {
-                String incomingNationality = userData.getNationality();
-                Optional<Nationality> checkNationality = nationalityRepository.findByName(incomingNationality);
+            if (userData.getNationalityId() != null) {
+                Long incomingNationality = userData.getNationalityId();
+                Optional<Nationality> checkNationality = nationalityRepository.findById(incomingNationality);
                 if (checkNationality.isPresent()) {
                     existingUser.setNationality(checkNationality.get());
                 }
             }
 
-            if (userData.getPersonalities() != null && !userData.getPersonalities().isEmpty()) {
-                Set<Personality> incomingPersonalities = userData.getPersonalities();
-                Set<Personality> updatedPersonalities = new HashSet<>();
-                for (Personality p : incomingPersonalities) {
-                    Optional<Personality> checkPersonality = personalityRepository.findByName(p.getName());
-                    if (checkPersonality.isPresent()) {
-                        updatedPersonalities.add(checkPersonality.get());
-                    }
-                }
-                if (!updatedPersonalities.isEmpty()) {
-                    existingUser.setPersonalities(updatedPersonalities);
-                }
+            if (userData.getPersonalityIds() != null && !userData.getPersonalityIds().isEmpty()) {
+                Set<Personality> incomingPersonalities = personalityService
+                        .getPersonalitiesByIds(userData.getPersonalityIds());
+
+                existingUser.setPersonalities(incomingPersonalities);
             }
 
-            if (userData.getInterests() != null && !userData.getInterests().isEmpty()) {
-                Set<Interest> incomingInterests = userData.getInterests();
-                Set<Interest> updatedInterests = new HashSet<>();
-                for (Interest i : incomingInterests) {
-                    Optional<Interest> checkInterest = interestRepository.findByName(i.getName());
-                    if (checkInterest.isPresent()) {
-                        updatedInterests.add(checkInterest.get());
-                    }
-                }
-                if (!updatedInterests.isEmpty()) {
-                    existingUser.setInterests(updatedInterests);
-                }
+            if (userData.getInterestIds() != null && !userData.getInterestIds().isEmpty()) {
+                Set<Interest> incomingInterests = interestService.getInterestsByIds(userData.getInterestIds());
+                existingUser.setInterests(incomingInterests);
             }
 
-            if (userData.getPurposes() != null && !userData.getPurposes().isEmpty()) {
-                Set<PurposeOfUse> incomingPurposesOfUse = userData.getPurposes();
-                Set<PurposeOfUse> updatedPurposesOfUse = new HashSet<>();
-                for (PurposeOfUse p : incomingPurposesOfUse) {
-                    Optional<PurposeOfUse> checkPurposeOfUse = purposeOfUseRepository.findByName(p.getName());
-                    if (checkPurposeOfUse.isPresent()) {
-                        updatedPurposesOfUse.add(checkPurposeOfUse.get());
-                    }
-                }
-                if (!updatedPurposesOfUse.isEmpty()) {
-                    existingUser.setPurposes(updatedPurposesOfUse);
-                }
+            if (userData.getPurposeId() != null) {
+                PurposeOfUse incomingPurposesOfUse = purposeOfUseService.getPurposeOfUseById(userData.getPurposeId());
+                existingUser.setPurpose(incomingPurposesOfUse);
             }
             // This might need a separate method entirely to deal with, too much to put here
             // at the moment
@@ -205,6 +179,11 @@ public class UserService {
             // existingUser.setLocation(checkUserLocationData.get());
             // }
             // }
+
+            System.out.println("Incoming interests: " + userData.getInterestIds());
+            System.out.println("Incoming personalities: " + userData.getPersonalityIds());
+            System.out.println("User interests before save: " + existingUser.getInterests());
+            System.out.println("User personalities before save: " + existingUser.getPersonalities());
 
             userRepository.save(existingUser);
             System.out.println("User data updated in database for id: " + existingUser.getId());

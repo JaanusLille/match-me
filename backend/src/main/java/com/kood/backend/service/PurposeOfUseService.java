@@ -89,6 +89,15 @@ public class PurposeOfUseService {
         throw new BadRequestException("PurposeOfUse with the id: " + id + "not found.");
     }
 
+    public PurposeOfUse getPurposeOfUseByName(String name) {
+        Optional<PurposeOfUse> existingPurposeOfUse = purposeOfUseRepository.findByName(name);
+        if (existingPurposeOfUse.isPresent()) {
+            PurposeOfUse foundPurposeOfUseDTO = existingPurposeOfUse.get();
+            return foundPurposeOfUseDTO;
+        }
+        throw new BadRequestException("PurposeOfUse with the name: " + name + "not found.");
+    }
+
     public Set<PurposeOfUse> checkAllPurposesOfUse(Set<PurposeOfUse> incomingPurposesOfUse) {
         Set<PurposeOfUse> retrievedPurposesOfUse = new HashSet<>();
         if (incomingPurposesOfUse != null) {

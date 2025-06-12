@@ -89,6 +89,17 @@ public class InterestService {
         throw new BadRequestException("Interest with the id: " + id + "not found.");
     }
 
+    public Set<Interest> getInterestsByIds(Set<Long> ids) {
+        Set<Interest> retrievedInterests = new HashSet<>();
+        if (ids != null && !ids.isEmpty()) {
+            for (Long i : ids) {
+                Interest existingInterest = getInterestById(i);
+                retrievedInterests.add(existingInterest);
+            }
+        }
+        return retrievedInterests;
+    }
+
     public Set<Interest> checkAllInterests(Set<Interest> incomingInterests) {
         Set<Interest> retrievedInterests = new HashSet<>();
         if (incomingInterests != null) {

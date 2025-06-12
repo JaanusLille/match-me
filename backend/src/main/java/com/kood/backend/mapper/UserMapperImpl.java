@@ -1,18 +1,42 @@
 package com.kood.backend.mapper;
 
+import java.util.Set;
+import java.util.stream.Collectors;
+
+import org.springframework.stereotype.Component;
+
 import com.kood.backend.dto.UserDTO;
+import com.kood.backend.entity.Interest;
+import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.User;
 import com.kood.backend.service.GenderService;
+import com.kood.backend.service.InterestService;
+import com.kood.backend.service.LocationService;
 import com.kood.backend.service.NationalityService;
+import com.kood.backend.service.PersonalityService;
+import com.kood.backend.service.PurposeOfUseService;
+import com.kood.backend.service.HelperMethods.DateUtilities;
 
+@Component
 public class UserMapperImpl implements UserMapper {
 
     private final GenderService genderService;
+    private final InterestService interestService;
     private final NationalityService nationalityService;
+    private final PurposeOfUseService purposeOfUseService;
+    private final PersonalityService personalityService;
+    private final LocationService locationService;
 
-    public UserMapperImpl(GenderService genderService, NationalityService nationalityService) {
+    public UserMapperImpl(GenderService genderService, InterestService interestService,
+            NationalityService nationalityService,
+            PurposeOfUseService purposeOfUseService, PersonalityService personalityService,
+            LocationService locationService) {
         this.genderService = genderService;
+        this.interestService = interestService;
         this.nationalityService = nationalityService;
+        this.purposeOfUseService = purposeOfUseService;
+        this.personalityService = personalityService;
+        this.locationService = locationService;
     }
 
     @Override
@@ -31,16 +55,37 @@ public class UserMapperImpl implements UserMapper {
         if (user == null) {
             return null;
         }
-        return UserDTO.builder()
+
+        UserDTO.UserDTOBuilder builder = UserDTO.builder()
                 .id(user.getId())
                 .email(user.getEmail())
-                .username(user.getUsername())
-                .gender(user.getGender().toString())
-                .nationality(user.getNationality().toString())
-                .personalities(user.getPersonalities())
-                .interests(user.getInterests())
-                .purposes(user.getPurposes())
-                .build();
+                .username(user.getUsername());
+        if (user.getGender() != null) {
+            builder.genderId(user.getGender().getId());
+        }
+        if (user.getNationality() != null) {
+            builder.nationalityId(user.getNationality().getId());
+        }
+
+        if (user.getPersonalities() != null && !user.getPersonalities().isEmpty()) {
+            Set<Long> personalityIds = user.getPersonalities().stream()
+                    .map(Personality::getId)
+                    .collect(Collectors.toSet());
+            builder.personalityIds(personalityIds);
+        }
+
+        if (user.getInterests() != null && !user.getInterests().isEmpty()) {
+            Set<Long> interestIds = user.getInterests().stream()
+                    .map(Interest::getId)
+                    .collect(Collectors.toSet());
+            builder.interestIds(interestIds);
+        }
+
+        if (user.getPurpose() != null) {
+            builder.purposeId(user.getPurpose().getId());
+        }
+
+        return builder.build();
     }
 
     @Override
@@ -48,17 +93,22 @@ public class UserMapperImpl implements UserMapper {
         if (userDTO == null) {
             return null;
         }
-        User user = new User(null, null, null, null, null, null, null, null, null, null, null, null);
-        user.setId(userDTO.getId());
-        user.setEmail(userDTO.getEmail());
-        user.setUsername(userDTO.getUsername());
-        user.setGender(genderService.getGenderByName(userDTO.getGender()));
-        user.setNationality(nationalityService.getNationalityByName(userDTO.getNationality()));
-        user.setPersonalities(userDTO.getPersonalities());
-        user.setInterests(userDTO.getInterests());
-        user.setPurposes(userDTO.getPurposes());
-        user.setLocation(userDTO.getLocation());
-
+        User user = new User(
+                userDTO.getId(),
+                userDTO.getUsername(),
+                userDTO.getEmail(),
+                DateUtilities.convertToLocalDate(userDTO.getBirthDate()),
+                DateUtilities.convertToLocalDateTime(userDTO.getLastSeen()),
+                genderService.getGenderById(userDTO
+                        .getGenderId()),
+                nationalityService.getNationalityById(userDTO
+                        .getNationalityId()),
+                userDTO.getPasswordHash(),
+                userDTO.getProfileImageURL(),
+                personalityService.getPersonalitiesByIds(userDTO.getPersonalityIds()),
+                locationService.getUserLocationDataById(userDTO.getId()),
+                interestService.getInterestsByIds(userDTO.getInterestIds()),
+                purposeOfUseService.getPurposeOfUseById(userDTO.getPurposeId()));
         return user;
     }
 }

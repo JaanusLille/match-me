@@ -10,6 +10,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 import com.kood.backend.dto.LocationDTO;
 import com.kood.backend.dto.UserDTO;
+import com.kood.backend.entity.User;
 import com.kood.backend.mapper.LocationMapper;
 import com.kood.backend.mapper.UserMapper;
 import com.kood.backend.service.LocationService;
@@ -63,39 +64,39 @@ public class UserController {
         public ResponseEntity<?> getUserById(
                         @AuthenticationPrincipal UserDetails userDetails,
                         @PathVariable Long id) {
-                UserDTO retrievedUser = userService.getUserById(id);
+                User retrievedUser = userService.getUserById(id);
                 if (retrievedUser == null) {
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
                 }
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body(retrievedUser);
+                                .body(userMapper.toDTO(retrievedUser));
         }
 
         @GetMapping("/{id}/bio")
         public ResponseEntity<?> getUserBioById(
                         @AuthenticationPrincipal UserDetails userDetails,
                         @PathVariable Long id) {
-                UserDTO retrievedUser = userService.getUserById(id);
+                User retrievedUser = userService.getUserById(id);
                 if (retrievedUser == null) {
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
                 }
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body(retrievedUser);
+                                .body(userMapper.toDTO(retrievedUser));
         }
 
         @GetMapping("/{id}/profile")
         public ResponseEntity<?> getUserProfileById(
                         @AuthenticationPrincipal UserDetails userDetails,
                         @PathVariable Long id) {
-                UserDTO retrievedUser = userService.getUserById(id);
+                User retrievedUser = userService.getUserById(id);
                 if (retrievedUser == null) {
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
                 }
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body(retrievedUser);
+                                .body(userMapper.toDTO(retrievedUser));
         }
 
-        @GetMapping("/me/")
+        @GetMapping("/me")
         public ResponseEntity<?> getMe(
                         @AuthenticationPrincipal UserDetails userDetails) {
                 UserDTO retrievedUser = userMapper.toDTO(userService.getUserByEmail(userDetails));
@@ -130,8 +131,9 @@ public class UserController {
 
         @PatchMapping("/me/profile")
         public ResponseEntity<UserDTO> updateProfile(@AuthenticationPrincipal UserDetails userDetails,
-                        UserDTO userData) {
+                        @RequestBody UserDTO userData) {
                 UserDTO updatedUser = userService.updateProfile(userDetails, userData);
+                System.err.println("User data patch successfully completed");
                 return ResponseEntity.status(HttpStatus.OK)
                                 .body(updatedUser);
         }

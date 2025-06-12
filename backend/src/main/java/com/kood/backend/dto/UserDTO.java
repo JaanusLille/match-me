@@ -1,17 +1,7 @@
 package com.kood.backend.dto;
 
-import java.util.ArrayList;
 import java.util.HashSet;
-import java.util.List;
 import java.util.Set;
-
-import com.kood.backend.entity.ChatMessage;
-import com.kood.backend.entity.Connection;
-import com.kood.backend.entity.Interest;
-import com.kood.backend.entity.UserLocationData;
-import com.kood.backend.entity.Personality;
-import com.kood.backend.entity.PurposeOfUse;
-import com.kood.backend.entity.UserActivity;
 
 import jakarta.validation.constraints.Email;
 import lombok.AllArgsConstructor;
@@ -36,32 +26,31 @@ public class UserDTO {
 
     private String birthDate;
 
-    private String gender;
+    private String lastSeen;
 
-    private String nationality;
+    private Long genderId;
+
+    private Long nationalityId;
+
+    private Long purposeId;
+
+    private Long locationId;
+
+    private String profileImageURL;
 
     @Builder.Default // This sets a default value of newHashSet incase it isn't called when building,
                      // IF you do not use Builder.default then, if it is missing it will be null
-    private Set<Personality> personalities = new HashSet<>();
+    private Set<Long> personalityIds = new HashSet<>();
 
     @Builder.Default
-    private UserLocationData location = new UserLocationData();
+    private Set<Long> interestIds = new HashSet<>();
 
     @Builder.Default
-    private Set<Interest> interests = new HashSet<>();
+    private Set<Long> chatMessageIds = new HashSet<>();
 
     @Builder.Default
-    private Set<PurposeOfUse> purposes = new HashSet<>();
+    private Set<Long> outgoingConnectionIds = new HashSet<>();
 
     @Builder.Default
-    private List<ChatMessage> sentMessages = new ArrayList<>();
-
-    @Builder.Default
-    private List<Connection> outgoingConnections = new ArrayList<>();
-
-    @Builder.Default
-    private List<Connection> incomingConnections = new ArrayList<>();
-
-    @Builder.Default
-    private UserActivity activity = new UserActivity();
+    private Set<Long> incomingConnectionIds = new HashSet<>();
 }

@@ -88,6 +88,17 @@ public class PersonalityService {
         throw new BadRequestException("Personality with the id: " + id + "not found.");
     }
 
+    public Set<Personality> getPersonalitiesByIds(Set<Long> ids) {
+        Set<Personality> retrievedPersonalities = new HashSet<>();
+        if (ids != null && !ids.isEmpty()) {
+            for (Long i : ids) {
+                Personality existingPersonality = getPersonalityById(i);
+                retrievedPersonalities.add(existingPersonality);
+            }
+        }
+        return retrievedPersonalities;
+    }
+
     public Set<Personality> checkAllPersonalities(Set<Personality> incomingPersonalities) {
         Set<Personality> retrievedPersonalities = new HashSet<>();
         if (incomingPersonalities != null) {

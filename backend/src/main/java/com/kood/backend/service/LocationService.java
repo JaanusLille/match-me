@@ -29,15 +29,12 @@ public class LocationService {
     private final LocationRepository locationRepository;
     private final UserRepository userRepository;
     private final UserLocationDataRepository userLocationDataRepository;
-    private final UserService userService;
 
     public LocationService(LocationRepository locationRepository, UserRepository userRepository,
-            UserLocationDataRepository userLocationDataRepository,
-            UserService userService) {
+            UserLocationDataRepository userLocationDataRepository) {
         this.locationRepository = locationRepository;
         this.userRepository = userRepository;
         this.userLocationDataRepository = userLocationDataRepository;
-        this.userService = userService;
     }
 
     // Create
@@ -66,35 +63,41 @@ public class LocationService {
                 location.getPoint().getLongitude(),
                 location.getPoint().getLatitude(),
                 100);
-        User foundUser = userService.getUserByEmail(userDetails);
+        Optional<User> foundUser = userRepository.findByEmail(userDetails.getUsername());
+        User dataBaseUser = new User();
+        if (foundUser.isPresent()) {
+            dataBaseUser = foundUser.get();
+        }
+
         if (foundLocation.isPresent()) {
-            boolean alreadyBound = userLocationDataRepository.existsByUserAndLocation(foundUser, foundLocation.get());
+            boolean alreadyBound = userLocationDataRepository.existsByUserAndLocation(dataBaseUser,
+                    foundLocation.get());
             if (alreadyBound) {
-                throw new UserLocationDataAlreadyExistsException("User: " + foundUser.getUsername()
+                throw new UserLocationDataAlreadyExistsException("User: " + dataBaseUser.getUsername()
                         + " is already saved to the location with id: " + foundLocation.get().getId());
             }
             UserLocationData newBinding = new UserLocationData();
-            newBinding.setUser(foundUser);
+            newBinding.setUser(dataBaseUser);
             newBinding.setLocation(foundLocation.get());
             userLocationDataRepository.save(newBinding);
             // bind the new UserLocationData to the actual user as well
-            foundUser.setLocation(newBinding);
-            userRepository.save(foundUser);
+            dataBaseUser.setLocation(newBinding);
+            userRepository.save(dataBaseUser);
             return LocationMapper.toDTO(foundLocation.get());
         } else {
             LocationData createdLocation = createLocation(location);
-            boolean alreadyBound = userLocationDataRepository.existsByUserAndLocation(foundUser, createdLocation);
+            boolean alreadyBound = userLocationDataRepository.existsByUserAndLocation(dataBaseUser, createdLocation);
             if (alreadyBound) {
-                throw new UserLocationDataAlreadyExistsException("User: " + foundUser.getUsername()
+                throw new UserLocationDataAlreadyExistsException("User: " + dataBaseUser.getUsername()
                         + " is already saved to the location with id: " + foundLocation.get().getId());
             }
             UserLocationData newBinding = new UserLocationData();
-            newBinding.setUser(foundUser);
+            newBinding.setUser(dataBaseUser);
             newBinding.setLocation(createdLocation);
             userLocationDataRepository.save(newBinding);
             // bind the new UserLocationData to the actual user as well
-            foundUser.setLocation(newBinding);
-            userRepository.save(foundUser);
+            dataBaseUser.setLocation(newBinding);
+            userRepository.save(dataBaseUser);
             return LocationMapper.toDTO(createdLocation);
         }
     }
@@ -104,34 +107,41 @@ public class LocationService {
                 location.getPoint().getLongitude(),
                 location.getPoint().getLatitude(),
                 100);
-        User foundUser = userService.getMockUserByEmail(email);
+        Optional<User> foundUser = userRepository.findByEmail(email);
+
+        User dataBaseUser = new User();
+        if (foundUser.isPresent()) {
+            dataBaseUser = foundUser.get();
+        }
+
         if (foundLocation.isPresent()) {
-            boolean alreadyBound = userLocationDataRepository.existsByUserAndLocation(foundUser, foundLocation.get());
+            boolean alreadyBound = userLocationDataRepository.existsByUserAndLocation(dataBaseUser,
+                    foundLocation.get());
             if (alreadyBound) {
-                throw new UserLocationDataAlreadyExistsException("User: " + foundUser.getUsername()
+                throw new UserLocationDataAlreadyExistsException("User: " + dataBaseUser.getUsername()
                         + " is already saved to the location with id: " + foundLocation.get().getId());
             }
             UserLocationData newBinding = new UserLocationData();
-            newBinding.setUser(foundUser);
+            newBinding.setUser(dataBaseUser);
             newBinding.setLocation(foundLocation.get());
             userLocationDataRepository.save(newBinding);
             // bind the new UserLocationData to the actual user as well
-            foundUser.setLocation(newBinding);
-            userRepository.save(foundUser);
+            dataBaseUser.setLocation(newBinding);
+            userRepository.save(dataBaseUser);
         } else {
             LocationData createdLocation = createLocation(location);
-            boolean alreadyBound = userLocationDataRepository.existsByUserAndLocation(foundUser, createdLocation);
+            boolean alreadyBound = userLocationDataRepository.existsByUserAndLocation(dataBaseUser, createdLocation);
             if (alreadyBound) {
-                throw new UserLocationDataAlreadyExistsException("User: " + foundUser.getUsername()
+                throw new UserLocationDataAlreadyExistsException("User: " + dataBaseUser.getUsername()
                         + " is already saved to the location with id: " + foundLocation.get().getId());
             }
             UserLocationData newBinding = new UserLocationData();
-            newBinding.setUser(foundUser);
+            newBinding.setUser(dataBaseUser);
             newBinding.setLocation(createdLocation);
             userLocationDataRepository.save(newBinding);
             // bind the new UserLocationData to the actual user as well
-            foundUser.setLocation(newBinding);
-            userRepository.save(foundUser);
+            dataBaseUser.setLocation(newBinding);
+            userRepository.save(dataBaseUser);
         }
     }
 
@@ -143,6 +153,16 @@ public class LocationService {
             return foundLocationDTO;
         }
         throw new BadRequestException("Location with the id: " + id + "not found.");
+    }
+
+    public UserLocationData getUserLocationDataById(Long id) {
+        Optional<UserLocationData> existingLocation = userLocationDataRepository
+                .findByUser(userRepository.getById(id));
+        if (existingLocation.isPresent()) {
+            UserLocationData foundLocation = existingLocation.get();
+            return foundLocation;
+        }
+        throw new BadRequestException("UserLocationData with the id: " + id + "not found.");
     }
 
     // public Set<Location> getAllLocationsOfUse() {

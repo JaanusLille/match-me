@@ -22,7 +22,7 @@ public class PurposeOfUse {
 
     private String name;
 
-    @ManyToMany(mappedBy = "purposes")
+    @OneToMany(mappedBy = "purpose")
     private Set<User> users = new HashSet<>();
 
 }

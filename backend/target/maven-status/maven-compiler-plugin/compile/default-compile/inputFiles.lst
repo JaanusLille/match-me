@@ -27,7 +27,6 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/Personality.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/PurposeOfUse.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/User.java
-/home/randov/match-me/backend/src/main/java/com/kood/backend/entity/UserActivity.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/UserLocationData.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/BadRequestException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/DatabaseNotReadyException.java
@@ -48,6 +47,7 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/PersonalityMapper.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/PurposeOfUseMapper.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/UserMapper.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/UserMapperImpl.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/ChatMessageRepository.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/ConnectionRepository.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/GenderRepository.java
@@ -56,7 +56,6 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/NationalityRepository.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/PersonalityRepository.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/PurposeOfUseRepository.java
-/home/randov/match-me/backend/src/main/java/com/kood/backend/repository/UserActivityRepository.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/UserLocationDataRepository.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/UserRepository.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/security/UserDetailsImpl.java

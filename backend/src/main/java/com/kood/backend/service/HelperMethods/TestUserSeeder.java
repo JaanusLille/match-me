@@ -2,6 +2,7 @@ package com.kood.backend.service.HelperMethods;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.time.temporal.ChronoUnit;
 
 import org.locationtech.jts.geom.Coordinate;
@@ -37,13 +38,11 @@ import com.kood.backend.repository.UserRepository;
 import com.kood.backend.service.InterestService;
 import com.kood.backend.service.LocationService;
 import com.kood.backend.service.PersonalityService;
-import com.kood.backend.service.PurposeOfUseService;
 
 @Component
 @Profile("dev")
 public class TestUserSeeder implements CommandLineRunner {
 
-    private final PurposeOfUseService purposeOfUseService;
     private final LocationService locationService;
     private final InterestService interestService;
     private final PersonalityService personalityService; // This runs automatically when the app starts, so a 100 new
@@ -59,14 +58,12 @@ public class TestUserSeeder implements CommandLineRunner {
     private final Faker faker = new Faker();
 
     TestUserSeeder(PersonalityService personalityService, InterestService interestService,
-            LocationService locationService,
-            PurposeOfUseService purposeOfUseService, UserRepository userRepository, GenderRepository genderRepository,
+            LocationService locationService, UserRepository userRepository, GenderRepository genderRepository,
             NationalityRepository nationalityRepository, PersonalityRepository personalityRepository,
             InterestRepository interestRepository, PurposeOfUseRepository purposeOfUseRepository) {
         this.personalityService = personalityService;
         this.interestService = interestService;
         this.locationService = locationService;
-        this.purposeOfUseService = purposeOfUseService;
         this.userRepository = userRepository;
         this.genderRepository = genderRepository;
         this.nationalityRepository = nationalityRepository;
@@ -111,13 +108,14 @@ public class TestUserSeeder implements CommandLineRunner {
             user.setUsername(faker.name().username());
             user.setEmail(faker.internet().emailAddress());
             user.setBirthDate(getRandomBirthDate(LocalDate.now().getYear() - 115, LocalDate.now().getYear() - 18));
+            user.setLastSeen(getRandomLastSeenDate(LocalDate.now().minusDays(30), LocalDate.now()));
             user.setGender(getRandomGender());
             user.setNationality(getRandomNationality());
             user.setPasswordHash("testHashedPassword");
             user.setProfileImageURL(defaultImageURL);
             user.setInterests(getRandomInterests());
             user.setPersonalities(getRandomPersonalities());
-            user.setPurposes(getRandomPurposes());
+            user.setPurpose(getRandomPurpose());
 
             userRepository.save(user);
             locationService.createMockUserLocation(getRandomLocation(), user.getEmail());
@@ -126,7 +124,7 @@ public class TestUserSeeder implements CommandLineRunner {
 
     public LocalDate getRandomBirthDate(int fromYear, int toYear) {
         // This will be in the exact format the user entity is expected to have
-        LocalDate start = LocalDate.of(fromYear, 1, 1); // From Januray 1st of this year
+        LocalDate start = LocalDate.of(fromYear, 1, 1); // From January 1st of this year
         LocalDate end = LocalDate.of(toYear, 12, 31); // To December 31st of this year
 
         long startDay = start.toEpochDay(); // Convert to a number before or after January 1st 1970
@@ -137,6 +135,28 @@ public class TestUserSeeder implements CommandLineRunner {
 
         LocalDate randomDate = LocalDate.ofEpochDay(randomDay);
         return randomDate;
+    }
+
+    public LocalDateTime getRandomLastSeenDate(LocalDate fromDate, LocalDate toDate) {
+
+        if (fromDate.isAfter(toDate)) {
+            throw new IllegalArgumentException("fromDate must be before or equal to toDate");
+        }
+
+        long startDay = fromDate.toEpochDay(); // Convert to a number before or after January 1st 1970
+        long endDay = toDate.toEpochDay();
+
+        long randomDay = random.nextLong(startDay, endDay + 1); // Random number between these two + 1 to include the
+                                                                // last day as well
+
+        LocalDate randomDate = LocalDate.ofEpochDay(randomDay);
+
+        int hour = random.nextInt(24);
+        int minutes = random.nextInt(60);
+        int seconds = random.nextInt(60);
+
+        LocalTime time = LocalTime.of(hour, minutes, seconds);
+        return LocalDateTime.of(randomDate, time);
     }
 
     public Set<Long> pickMultipleRandom(Long minID, Long maxID, int count) {
@@ -187,21 +207,13 @@ public class TestUserSeeder implements CommandLineRunner {
         return aSetOfRandomPersonalities;
     }
 
-    public Set<PurposeOfUse> getRandomPurposes() {
-        int randomPurposeCount = getRandomCount(1, 1);
-        List<PurposeOfUse> allPurposes = purposeOfUseRepository.findAll();
-        Long minPurposes = (long) 1;
-        Long maxPurposes = (long) allPurposes.size();
-        Set<Long> randomSetIntegers = pickMultipleRandom(minPurposes, maxPurposes, randomPurposeCount);
+    public PurposeOfUse getRandomPurpose() {
 
-        Set<PurposeOfUse> aSetOfRandomPurposes = new HashSet<>();
-        for (Long randomID : randomSetIntegers) {
-            PurposeOfUse newPurpose = purposeOfUseService.getPurposeOfUseById(randomID);
-            if (newPurpose != null) {
-                aSetOfRandomPurposes.add(newPurpose);
-            }
+        List<PurposeOfUse> allPurposes = purposeOfUseRepository.findAll();
+        if (allPurposes.isEmpty()) {
+            throw new DatabaseNotReadyException("Database is not ready = no <Purposes of Use> available in database");
         }
-        return aSetOfRandomPurposes;
+        return allPurposes.get(random.nextInt(allPurposes.size()));
     }
 
     public Gender getRandomGender() {
@@ -244,3 +256,23 @@ public class TestUserSeeder implements CommandLineRunner {
         return preparedLocation;
     }
 }
+
+// For multiple purposes of use just in case
+//
+// // public Set<PurposeOfUse> getRandomPurposes() {
+// int randomPurposeCount = getRandomCount(1, 1);
+// List<PurposeOfUse> allPurposes = purposeOfUseRepository.findAll();
+// Long minPurposes = (long) 1;
+// Long maxPurposes = (long) allPurposes.size();
+// Set<Long> randomSetIntegers = pickMultipleRandom(minPurposes, maxPurposes,
+// randomPurposeCount);
+
+// Set<PurposeOfUse> aSetOfRandomPurposes = new HashSet<>();for(
+// Long randomID:randomSetIntegers)
+// {
+// PurposeOfUse newPurpose = purposeOfUseService.getPurposeOfUseById(randomID);
+// if (newPurpose != null) {
+// aSetOfRandomPurposes.add(newPurpose);
+// }
+// }return aSetOfRandomPurposes;
+// }

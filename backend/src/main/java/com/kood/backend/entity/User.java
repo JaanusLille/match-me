@@ -1,10 +1,14 @@
 package com.kood.backend.entity;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
+
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -39,6 +43,9 @@ public class User {
     // as I can tell, ideally it should apply immediately upon creation
     private LocalDate birthDate;
 
+    @Column(name = "lastSeen")
+    private LocalDateTime lastSeen;
+
     @ManyToOne
     @JoinColumn(name = "gender_id")
     private Gender gender;
@@ -54,7 +61,7 @@ public class User {
 
     private String profileImageURL;
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.LAZY, cascade = { CascadeType.MERGE })
     @JoinTable(name = "user_personality", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "personality_id"))
     private Set<Personality> personalities = new HashSet<>();
 
@@ -62,11 +69,11 @@ public class User {
     @JoinColumn(name = "location_id")
     private UserLocationData location;
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.LAZY, cascade = { CascadeType.MERGE })
     @JoinTable(name = "user_interest", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "interest_id"))
     private Set<Interest> interests = new HashSet<>();
 
-    @ManyToMany
-    @JoinTable(name = "user_purpose", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "purpose_id"))
-    private Set<PurposeOfUse> purposes = new HashSet<>();
+    @ManyToOne
+    @JoinColumn(name = "purpose_id")
+    private PurposeOfUse purpose;
 }

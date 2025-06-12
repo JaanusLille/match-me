@@ -3,7 +3,6 @@ com/kood/backend/service/UserService.class
 com/kood/backend/repository/PurposeOfUseRepository.class
 com/kood/backend/dto/NationalityDTO$NationalityDTOBuilder.class
 com/kood/backend/mapper/PurposeOfUseMapper.class
-com/kood/backend/entity/UserActivity.class
 com/kood/backend/mapper/NationalityMapper.class
 com/kood/backend/dto/LocationDTO.class
 com/kood/backend/service/HelperMethods/TestUserSeeder.class
