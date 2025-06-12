@@ -4,7 +4,7 @@ import api from '../../api/api';
 import { useNavigate } from 'react-router-dom';
 
 function LoginModal({onClose}) {
-    const [username, setUsername] = useState('');
+    const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const navigate = useNavigate();
     
@@ -12,11 +12,11 @@ function LoginModal({onClose}) {
         const handleLogin = async (e) => {
             e.preventDefault();
             try {
-                const data = await api.loginUser({ username, password });
+                const data = await api.loginUser({ email, password });
 
-                localStorage.setItem('token', data.token);
+                localStorage.setItem('Authorization', "Bearer " + data.token);
 
-                localStorage.setItem('user', JSON.stringify(data.user));
+                // localStorage.setItem('user', JSON.stringify(data.user));
                 
                 console.log('Login success:', data);
                 onClose();
@@ -32,7 +32,7 @@ function LoginModal({onClose}) {
                 <button className='modal-close' onClick={onClose}>X</button>
                 <h2>Log in to Your Account</h2>
                 <form className='register-form' onSubmit={handleLogin}>
-                    <input type='text' placeholder='Username' value={username} onChange={(e) => setUsername(e.target.value)} required />
+                    <input type='text' placeholder='email' value={email} onChange={(e) => setEmail(e.target.value)} required />
                     <input type='password' placeholder='Password' value={password} onChange={(e) => setPassword(e.target.value)} required  />
                     <button type='submit'>Login</button>
                 </form>

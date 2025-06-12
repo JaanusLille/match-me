@@ -1,7 +1,7 @@
 import './PagesCSS/Pages.css'
 import './PagesCSS/BioPage.css'
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import Selector from '../components/UiComponents/Selector';
 import Header from '../components/UiComponents/CombinedComponents/Header';
 import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
@@ -9,7 +9,7 @@ import Button from '../components/UiComponents/Button';
 import useUser from '../hooks/useUser';
 import useProfile from '../hooks/useProfile';
 import useOptions from '../hooks/useOptions';
-import { handleProfileSubmit } from '../handler/profileSubmitHandler';
+import { handleProfileSubmit } from '../handlers/handleSubmit';
 
 // const user = {
 //   name: "Mr. Workaholic",
@@ -59,9 +59,35 @@ function BioPage() {
     const { profile: originalData, loading: profileLoading } = useProfile(); //loading screen?
     const { personalities: allPersonalities, interests: allInterests, nationalities: allNationalities, purposes: allPurposes } = useOptions();
 
+    const sortedInterests = useMemo(() => {
+      return [...allInterests].sort((a, b) => a.name.localeCompare(b.name));
+    }, [allInterests]);
+
+    const sortedPersonalities = useMemo(() => {
+      return [...allPersonalities].sort((a, b) => a.name.localeCompare(b.name));
+    }, [allPersonalities]);
+
+    const sortedNationalities = useMemo(() => {
+      return [...allNationalities].sort((a, b) => a.name.localeCompare(b.name));
+    }, [allNationalities]);
+
+    const sortedPurposes = useMemo(() => {
+      return [...allPurposes].sort((a, b) => a.name.localeCompare(b.name));
+    }, [allPurposes]);
+
     const [interests, setInterests] = useState([]);
     const [personalities, setPersonalities] = useState([]);
 
+    if (
+      userLoading ||
+      profileLoading ||
+      !allInterests ||
+      !allPersonalities ||
+      !allNationalities ||
+      !allPurposes
+    ) {
+      return <div className="loading-screen">Loading profile...</div>;
+    }
     
     return (
       <>
@@ -111,7 +137,7 @@ function BioPage() {
             <Selector 
             type="optionsSelector"
             header="Select Purpose of Use"
-            options={allPurposes}
+            options={sortedPurposes}
             selectedValues={purpose}
             onChange={setPurpose}
             maxSelection={1}
@@ -122,7 +148,7 @@ function BioPage() {
             <Selector 
             type="optionsSelector"
             header="Select Interests"
-            options={allInterests}
+            options={sortedInterests}
             selectedValues={interests}
             onChange={setInterests}
             maxSelection={5}
@@ -132,7 +158,7 @@ function BioPage() {
             <Selector 
               type="optionsSelector"
               header='Select Personalities'
-              options={allPersonalities}
+              options={sortedPersonalities}
               selectedValues={personalities}
               onChange={setPersonalities}
               // searchFor='personalities'
@@ -143,7 +169,7 @@ function BioPage() {
             <Selector 
               type="optionsSelector"
               header='Select Nationality'
-              options={allNationalities}
+              options={sortedNationalities}
               selectedValues={nationality}
               onChange={setNationality}
               maxSelection={1}
