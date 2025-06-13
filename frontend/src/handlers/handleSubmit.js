@@ -2,9 +2,9 @@ import api from '../api/api';
 
 export async function handleProfileSubmit({
   originalData,
-  idName,
+  username,
   gender,
-  age,
+  dob,
   nationality,
   purpose,
   interests,
@@ -15,21 +15,45 @@ export async function handleProfileSubmit({
   const isNewProfile = originalData === null;
   const changedFields = {};
 
-  if (isNewProfile || idName !== originalData.idName) changedFields.idName = idName;
-  if (isNewProfile || gender !== originalData.gender) changedFields.gender = gender;
-  if (isNewProfile || age !== originalData.age) changedFields.age = age;
-  if (isNewProfile || nationality !== originalData.nationality) changedFields.nationality = nationality;
-  if (isNewProfile || purpose !== originalData.purpose) changedFields.purpose = purpose;
+  const payload = {
+    birthDate: dob || null,
+    genderId: gender?.id ?? null,
+    nationalityId: nationality?.id ?? null,
+    purposeId: purpose?.id ?? null,
+    locationId: location?.id ?? null,
+    profileImageURL: null,  // to be set after upload if needed
+    personalityIds: personalities.map(p => p.id),
+    interestIds: interests.map(i => i.id),
+  };
 
-  if (isNewProfile || JSON.stringify(interests) !== JSON.stringify(originalData.interests))
-    changedFields.interests = interests;
 
-  if (isNewProfile || JSON.stringify(personalities) !== JSON.stringify(originalData.personalities))
-    changedFields.personalities = personalities;
+  // Only set fields if new or changed (you can adapt this logic)
+  if (isNewProfile || username !== originalData.username) changedFields.username = username;
+  if (isNewProfile || dob !== originalData.birthDate) changedFields.birthDate = payload.birthDate;
+  if (isNewProfile || (gender?.id ?? null) !== (originalData.genderId ?? null)) changedFields.genderId = payload.genderId;
+  if (isNewProfile || (nationality?.id ?? null) !== (originalData.nationalityId ?? null)) changedFields.nationalityId = payload.nationalityId;
+  if (isNewProfile || (purpose?.id ?? null) !== (originalData.purposeId ?? null)) changedFields.purposeId = payload.purposeId;
+  if (isNewProfile || (location?.id ?? null) !== (originalData.locationId ?? null)) changedFields.locationId = payload.locationId;
 
-  if (isNewProfile || JSON.stringify(location) !== JSON.stringify(originalData.location))
-    changedFields.location = location;
+  // Compare arrays of IDs as strings
+  const originalPersonalityIds = originalData?.personalityIds || [];
+  const originalInterestIds = originalData?.interestIds || [];
 
+  if (
+    isNewProfile ||
+    JSON.stringify(payload.personalityIds) !== JSON.stringify(originalPersonalityIds)
+  ) {
+    changedFields.personalityIds = payload.personalityIds;
+  }
+
+  if (
+    isNewProfile ||
+    JSON.stringify(payload.interestIds) !== JSON.stringify(originalInterestIds)
+  ) {
+    changedFields.interestIds = payload.interestIds;
+  }
+
+  // Handle profile picture upload
   let uploadedPicUrl = profilePic;
   if (profilePic instanceof File) {
     const formData = new FormData();
@@ -37,14 +61,20 @@ export async function handleProfileSubmit({
     try {
       const result = await api.uploadProfilePicture(formData);
       uploadedPicUrl = result.imageUrl;
-      changedFields.profilePic = uploadedPicUrl;
+      changedFields.profileImageURL = uploadedPicUrl;
     } catch (err) {
       console.error("Profile picture upload failed:", err.message);
     }
+  } else if (profilePic && typeof profilePic === 'string') {
+    // if profilePic is already a URL string
+    changedFields.profileImageURL = profilePic;
+  } else if (profilePic === null) {
+    changedFields.profileImageURL = null;
   }
 
+  // Submit based on changes
   if (isNewProfile) {
-    await api.createProfile(changedFields);
+    await api.createProfile({ ...changedFields, username }); 
     console.log("Profile created!");
   } else if (Object.keys(changedFields).length === 0) {
     console.log("No changes to save.");

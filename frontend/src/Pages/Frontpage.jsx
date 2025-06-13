@@ -11,6 +11,7 @@ import RegisterModal from '../components/Modals/RegisterModal';
 import LoginModal from '../components/Modals/LoginModal';
 import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
 import FrontPageHeader from '../components/UiComponents/CombinedComponents/FrontPageHeader';
+import useUser from '../hooks/useUser';
 
 const TOTAL_SECTIONS = 5;
 
@@ -21,11 +22,9 @@ function Frontpage() {
   const [showRegister, setShowRegister] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const [showNavLinks, setShowNavLinks] = useState(false);
-  const user = null;
-  // const user = {
-  //   name: "Mr. Workaholic",
-  //   profilePic: ""
-  // };
+  const { user, loading: userLoading } = useUser();
+  // const user = null;
+
 
   useEffect(() => {
     const handleWheel = (e) => {

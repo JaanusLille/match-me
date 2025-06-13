@@ -1,7 +1,11 @@
 const API_BASE_URL = 'http://localhost:8080/api';
 
+const token = localStorage.getItem('Authorization');
+
 async function fetchJSON(url) {
-    const response = await fetch(url);
+    const response = await fetch(url, {
+        'Authorization': token,
+    });
     if (!response.ok) {
         const error = await response.json();
         throw new Error(error.message || 'Request failed');
@@ -14,6 +18,7 @@ async function postJSON(url, data) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
+        'Authorization': token,
     });
     if (!response.ok) {
         const error = await response.json();
@@ -26,6 +31,7 @@ async function postFormData(url, formData) {
     const response = await fetch(url, {
         method: 'POST',
         body: formData,
+        'Authorization': token,
     });
     if (!response.ok) {
         const error = await response.json();
@@ -42,12 +48,14 @@ const api = {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
+    'Authorization': token,
     }).then(res => res.json()),
 
     patchProfile: (data) => fetch(`${API_BASE_URL}/me/profile`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
+    'Authorization': token,
     }).then(res => res.json()),
 
     createProfile: (data) => postJSON(`${API_BASE_URL}/me/profile`, data), //post

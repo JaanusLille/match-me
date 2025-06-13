@@ -116,18 +116,19 @@ const Selector = ({
                 </div>
                 )}
 
-            {type === 'age' && (
-                <div className="selector-range">
-                    <label className="range-label">Age: {rangeValue[0]}</label>
-                    <input
-                        type="range"
-                        min={rangeMin}
-                        max={rangeMax}
-                        value={rangeValue[0]}
-                        onChange={(e) => handleRangeChange(e, 0)}
-                    />
-                </div>
-            )}
+                {type === 'dob' && (
+                    <div className="selector-date">
+                        <label htmlFor="dob-input" className="dob-label">Date of Birth:</label>
+                        <input
+                            id="dob-input"
+                            type="date"
+                            className="dob-input"
+                            value={selectedValues || ''}
+                            onChange={(e) => handleSingleSelect(e.target.value)}
+                            max={new Date().toISOString().split("T")[0]} // Prevent selecting a future date
+                        />
+                    </div>
+                )}
 
             {type === 'gender' && (
                 <div className="selector-options gender-grid">

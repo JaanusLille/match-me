@@ -17,7 +17,7 @@ function LoginModal({onClose}) {
 
                 localStorage.setItem('Authorization', "Bearer " + data.token);
 
-                //localStorage.setItem('user', JSON.stringify(data.user));
+                // localStorage.setItem('user', JSON.stringify(data.user));
                 
                 console.log('Login success:', data);
                 onClose();
@@ -33,7 +33,7 @@ function LoginModal({onClose}) {
                 <button className='modal-close' onClick={onClose}>X</button>
                 <h2>Log in to Your Account</h2>
                 <form className='register-form' onSubmit={handleLogin}>
-                    <input type='text' placeholder='Email' value={email} onChange={(e) => setEmail(e.target.value)} required />
+                    <input type='text' placeholder='email' value={email} onChange={(e) => setEmail(e.target.value)} required />
                     <input type='password' placeholder='Password' value={password} onChange={(e) => setPassword(e.target.value)} required  />
                     <button type='submit'>Login</button>
                 </form>

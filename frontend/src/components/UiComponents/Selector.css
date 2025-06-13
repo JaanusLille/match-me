@@ -270,3 +270,36 @@
   flex-direction: column;
   align-items: center;
 }
+
+.selector-date {
+  width: 100%;
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.dob-label {
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.dob-input {
+  padding: 0.5rem;
+  border: 2px solid orange;
+  border-radius: 12px;
+  background-color: #fff;
+  font-size: 1rem;
+  width: 80%;
+  max-width: 300px;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: border 0.2s ease;
+}
+
+.dob-input:hover,
+.dob-input:focus {
+  border-color: darkorange;
+  outline: none;
+}

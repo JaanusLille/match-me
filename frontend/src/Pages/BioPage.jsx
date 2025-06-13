@@ -1,7 +1,7 @@
 import './PagesCSS/Pages.css'
 import './PagesCSS/BioPage.css'
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo } from 'react';
 import Selector from '../components/UiComponents/Selector';
 import Header from '../components/UiComponents/CombinedComponents/Header';
 import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
@@ -49,7 +49,7 @@ function BioPage() {
     const [nationality, setNationality] = useState();
     const [purpose, setPurpose] = useState();
     const [showNavLinks, setShowNavLinks] = useState(false);
-    const [age, setAge] = useState();
+    const [dob, setDob] = useState();
     const [gender, setGender] = useState();
     const [idName, setIdName] = useState();
     const [location, setLocation] = useState({});
@@ -59,9 +59,35 @@ function BioPage() {
     const { profile: originalData, loading: profileLoading } = useProfile(); //loading screen?
     const { personalities: allPersonalities, interests: allInterests, nationalities: allNationalities, purposes: allPurposes } = useOptions();
 
+    const sortedInterests = useMemo(() => {
+      return [...allInterests].sort((a, b) => a.name.localeCompare(b.name));
+    }, [allInterests]);
+
+    const sortedPersonalities = useMemo(() => {
+      return [...allPersonalities].sort((a, b) => a.name.localeCompare(b.name));
+    }, [allPersonalities]);
+
+    const sortedNationalities = useMemo(() => {
+      return [...allNationalities].sort((a, b) => a.name.localeCompare(b.name));
+    }, [allNationalities]);
+
+    const sortedPurposes = useMemo(() => {
+      return [...allPurposes].sort((a, b) => a.name.localeCompare(b.name));
+    }, [allPurposes]);
+
     const [interests, setInterests] = useState([]);
     const [personalities, setPersonalities] = useState([]);
 
+    if (
+      userLoading ||
+      profileLoading ||
+      !allInterests ||
+      !allPersonalities ||
+      !allNationalities ||
+      !allPurposes
+    ) {
+      return <div className="loading-screen">Loading profile...</div>;
+    }
     
     return (
       <>
@@ -87,14 +113,12 @@ function BioPage() {
             onChange={(file) => setProfilePic(file)}
             />
           </div>
-          <div className='selector-age'>
+          <div className='selector-dob'>
             <Selector
-              type="age"
-              header="Set Age"
-              selectedValues={age}
-              onChange={(val) => setAge(Number(val))}
-              rangeMin={18}
-              rangeMax={125}
+              type="dob"
+              header="Select Your Date of Birth"
+              selectedValues={dob}               // `dob` should be a string like "YYYY-MM-DD"
+              onChange={(val) => setDob(val)}    // update your dob state with the date string
             />
           </div>
 
@@ -111,7 +135,7 @@ function BioPage() {
             <Selector 
             type="optionsSelector"
             header="Select Purpose of Use"
-            options={allPurposes}
+            options={sortedPurposes}
             selectedValues={purpose}
             onChange={setPurpose}
             maxSelection={1}
@@ -122,7 +146,7 @@ function BioPage() {
             <Selector 
             type="optionsSelector"
             header="Select Interests"
-            options={allInterests}
+            options={sortedInterests}
             selectedValues={interests}
             onChange={setInterests}
             maxSelection={5}
@@ -132,7 +156,7 @@ function BioPage() {
             <Selector 
               type="optionsSelector"
               header='Select Personalities'
-              options={allPersonalities}
+              options={sortedPersonalities}
               selectedValues={personalities}
               onChange={setPersonalities}
               // searchFor='personalities'
@@ -143,7 +167,7 @@ function BioPage() {
             <Selector 
               type="optionsSelector"
               header='Select Nationality'
-              options={allNationalities}
+              options={sortedNationalities}
               selectedValues={nationality}
               onChange={setNationality}
               maxSelection={1}

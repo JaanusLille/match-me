@@ -17,12 +17,15 @@ return (
           <h1>Match ME</h1>
         </div>
         <div className="header-buttons">
-          <HamburgerWindow onToggle={onToggleNavLinks} />
+          
           {user ? (
+          <>
             <div className="user-info">
-              <ProfilePicture imageUrl={user.profilePicture} size={40} />
-              <span className="user-name">{user.name}</span>
+              <ProfilePicture imageUrl={user.profilePicture || '/default-avatar.png'} size={40} />
+              <span className="user-name">{user.name || 'User'}</span>
             </div>
+            <HamburgerWindow onToggle={onToggleNavLinks} />
+            </>
           ) : (
             <>
               <button className="header-btn" onClick={onRegisterClick}>Register</button>
