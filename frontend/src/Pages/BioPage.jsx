@@ -9,7 +9,7 @@ import Button from '../components/UiComponents/Button';
 import useUser from '../hooks/useUser';
 import useProfile from '../hooks/useProfile';
 import useOptions from '../hooks/useOptions';
-import { handleProfileSubmit } from '../handlers/handleSubmit';
+import { handleProfileSubmit } from '../handler/profileSubmitHandler';
 
 // const user = {
 //   name: "Mr. Workaholic",

@@ -35,8 +35,8 @@ async function postFormData(url, formData) {
 }
 
 const api = {
-    registerUser: (userData) => postJSON(`${API_BASE_URL}/auth/register`, userData),
-    loginUser: (credentials) => postJSON(`${API_BASE_URL}/auth/login`, credentials),
+    registerUser: (userData) => postJSON(`${API_BASE_URL}/register`, userData),
+    loginUser: (credentials) => postJSON(`${API_BASE_URL}/login`, credentials),
 
     updateProfile: (data) => fetch(`${API_BASE_URL}/me/profile`, {
     method: 'PUT',

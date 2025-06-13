@@ -19,7 +19,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/bio" element={<BioPage />} />
         <Route path="/profile" element={<ProfilePage2 />} />
         <Route path="/connections" element={<ConnectionsPage2 />} />
-        </Route>
+        {/* </Route> */}
       </Routes>
     </BrowserRouter>
   </StrictMode>,
