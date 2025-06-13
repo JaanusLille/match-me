@@ -49,7 +49,7 @@ function BioPage() {
     const [nationality, setNationality] = useState();
     const [purpose, setPurpose] = useState();
     const [showNavLinks, setShowNavLinks] = useState(false);
-    const [age, setAge] = useState();
+    const [dob, setDob] = useState();
     const [gender, setGender] = useState();
     const [idName, setIdName] = useState();
     const [location, setLocation] = useState({});
@@ -113,14 +113,12 @@ function BioPage() {
             onChange={(file) => setProfilePic(file)}
             />
           </div>
-          <div className='selector-age'>
+          <div className='selector-dob'>
             <Selector
-              type="age"
-              header="Set Age"
-              selectedValues={age}
-              onChange={(val) => setAge(Number(val))}
-              rangeMin={18}
-              rangeMax={125}
+              type="dob"
+              header="Select Your Date of Birth"
+              selectedValues={dob}               // `dob` should be a string like "YYYY-MM-DD"
+              onChange={(val) => setDob(val)}    // update your dob state with the date string
             />
           </div>
 
