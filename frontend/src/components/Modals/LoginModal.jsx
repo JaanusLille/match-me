@@ -13,7 +13,7 @@ function LoginModal({onClose}) {
             e.preventDefault();
             console.log("Inside login " + email + " : " + password)
             try {
-                const data = await api.loginUser({ username, password });
+                const data = await api.loginUser({ email, password });
 
                 localStorage.setItem('Authorization', "Bearer " + data.token);
 
