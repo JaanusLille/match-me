@@ -74,6 +74,7 @@ const api = {
     fetchNationalities: () => fetchJSON(`${API_BASE_URL}/match/getAllNationalities`),
     fetchPurposes: () => fetchJSON(`${API_BASE_URL}/match/getAllPurposes`),
     fetchInterests: () => fetchJSON(`${API_BASE_URL}/match/getAllInterests`),
+    fetchGenders: () => fetchJSON(`${API_BASE_URL}/match/getAllGenders`),
 
     fetchRecommendations: (data) => postJSON(`${API_BASE_URL}/recommendations`, data),
     fetchUserById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}`),

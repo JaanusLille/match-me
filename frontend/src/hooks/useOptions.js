@@ -7,18 +7,20 @@ export default function useOptions() {
     interests: [],
     nationalities: [],
     purposes: [],
+    genders: [],
   });
 
   useEffect(() => {
     async function fetchOptions() {
       try {
-        const [personalities, interests, nationalities, purposes] = await Promise.all([
+        const [personalities, interests, nationalities, purposes, genders] = await Promise.all([
           api.fetchPersonalities(),
           api.fetchInterests(),
           api.fetchNationalities(),
           api.fetchPurposes(),
+          api.fetchGenders(),
         ]);
-        setOptions({ personalities, interests, nationalities, purposes });
+        setOptions({ personalities, interests, nationalities, purposes, genders });
       } catch (err) {
         console.error('Failed to fetch options:', err);
       }
