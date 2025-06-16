@@ -72,6 +72,7 @@ public class SecurityConfiguration {
         http.csrf(AbstractHttpConfigurer::disable)
                 .cors(httpSecurityCorsConfigurer -> {
                 })
+                // This is a bandaid to allow some form of connection with FRONTEND
                 // This is stateless so we don't need CSRF protection
                 // (Cross-Site Request Forgery)
                 //////////////////////////////////////////////// .cors(AbstractHttpConfigurer::disable)
