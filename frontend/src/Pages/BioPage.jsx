@@ -58,7 +58,7 @@ function BioPage() {
     const { user, loading: userLoading } = useUser();
     const { profile: originalData, loading: profileLoading } = useProfile(); //loading screen?
     const { personalities: allPersonalities, interests: allInterests, nationalities: allNationalities, purposes: allPurposes, genders: allGenders } = useOptions();
-
+    console.log(user)
     const sortedInterests = useMemo(() => {
       return [...allInterests].sort((a, b) => a.name.localeCompare(b.name));
     }, [allInterests]);
