@@ -4,8 +4,9 @@ const token = localStorage.getItem('Authorization');
 
 async function fetchJSON(url) {
     const response = await fetch(url, {
-        'Authorization': token,
-    });
+        headers: { 'Authorization': token,
+    }
+});
     if (!response.ok) {
         const error = await response.json();
         throw new Error(error.message || 'Request failed');
@@ -44,34 +45,34 @@ const api = {
     registerUser: (userData) => postJSON(`${API_BASE_URL}/auth/register`, userData),
     loginUser: (credentials) => postJSON(`${API_BASE_URL}/auth/login`, credentials),
 
-    updateProfile: (data) => fetch(`${API_BASE_URL}/me/profile`, {
+    updateProfile: (data) => fetch(`${API_BASE_URL}/users/me/profile`, {
     method: 'PUT',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
     'Authorization': token,
     }).then(res => res.json()),
 
-    patchProfile: (data) => fetch(`${API_BASE_URL}/me/profile`, {
+    patchProfile: (data) => fetch(`${API_BASE_URL}/users/me/profile`, {
     method: 'PATCH',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
     'Authorization': token,
     }).then(res => res.json()),
 
-    createProfile: (data) => postJSON(`${API_BASE_URL}/me/profile`, data), //post
+    createProfile: (data) => postJSON(`${API_BASE_URL}/users/me/profile`, data), //post
 
-    fetchPersonalities: () => fetchJSON(`${API_BASE_URL}/getAllPersonalities`),
-    fetchNationalities: () => fetchJSON(`${API_BASE_URL}/getAllNationalities`),
-    fetchPurposes: () => fetchJSON(`${API_BASE_URL}/getAllPurposes`),
-    fetchInterests: () => fetchJSON(`${API_BASE_URL}/getAllInterests`),
+    fetchPersonalities: () => fetchJSON(`${API_BASE_URL}/match/getAllPersonalities`),
+    fetchNationalities: () => fetchJSON(`${API_BASE_URL}/match/getAllNationalities`),
+    fetchPurposes: () => fetchJSON(`${API_BASE_URL}/match/getAllPurposes`),
+    fetchInterests: () => fetchJSON(`${API_BASE_URL}/match/getAllInterests`),
 
     fetchRecommendations: (data) => postJSON(`${API_BASE_URL}/recommendations`, data),
     fetchUserById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}`),
     fetchUserBioById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}/bio`),
     fetchUserProfileById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}/profile`),
-    fetchMeById: () => fetchJSON(`${API_BASE_URL}/me`),
-    fetchMeBio: () => fetchJSON(`${API_BASE_URL}/me/bio`),
-    fetchMeProfile: () => fetchJSON(`${API_BASE_URL}/me/profile`),
+    fetchMeById: () => fetchJSON(`${API_BASE_URL}/users/me`),
+    fetchMeBio: () => fetchJSON(`${API_BASE_URL}/users/me/bio`),
+    fetchMeProfile: () => fetchJSON(`${API_BASE_URL}/users/me/profile`),
     uploadProfilePicture: (formData) => postFormData(`${API_BASE_URL}/uploadProfilePicture`, formData),
 };
 

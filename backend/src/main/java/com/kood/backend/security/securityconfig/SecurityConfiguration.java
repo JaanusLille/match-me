@@ -70,6 +70,8 @@ public class SecurityConfiguration {
     public SecurityFilterChain securityFilterChain(HttpSecurity http, HandlerMappingIntrospector introspector)
             throws Exception {
         http.csrf(AbstractHttpConfigurer::disable)
+                .cors(httpSecurityCorsConfigurer -> {
+                })
                 // This is stateless so we don't need CSRF protection
                 // (Cross-Site Request Forgery)
                 //////////////////////////////////////////////// .cors(AbstractHttpConfigurer::disable)
