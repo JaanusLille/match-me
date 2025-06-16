@@ -16,6 +16,7 @@ export async function handleProfileSubmit({
   const changedFields = {};
 
   const payload = {
+    //username - Still added but later
     birthDate: dob || null,
     genderId: gender?.id ?? null,
     nationalityId: nationality?.id ?? null,

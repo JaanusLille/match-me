@@ -4,16 +4,15 @@ const token = localStorage.getItem('Authorization');
 
 async function fetchJSON(url) {
     const response = await fetch(url, {
-        headers: { 'Authorization': token,
-    }
-});
+        'Authorization': token,
+    });
     if (!response.ok) {
         const error = await response.json();
         throw new Error(error.message || 'Request failed');
     }
     return response.json();
 }
-
+// Authorization must be be in headers not body
 async function postJSON(url, data) {
     const response = await fetch(url, {
         method: 'POST',

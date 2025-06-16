@@ -31,28 +31,27 @@ const Selector = ({
     };
 
     const handleRemove = (interest) => {
-        if (maxSelection === 1) {
-            onChange('');
-        } else {
-            onChange(selectedValues.filter((item) => item !== interest));
-        }
-    };
-
-    const handleRangeChange = (e, index) => {
-        const newRange = [...rangeValue];
-        newRange[index] =parseInt(e.target.value);
-        setRangeValue(newRange);
-        onChange(newRange);
+    const idToRemove = interest?.id || interest;
+    if (maxSelection === 1) {
+        onChange('');
+    } else {
+        onChange(
+        selectedValues.filter(item => (item?.id || item) !== idToRemove)
+        );
     }
+    };
 
     const handleSingleSelect = (value) => {
         onChange(value);
     }
 
-    const filteredOptions = options.filter(option =>
-        option.toLowerCase().includes(searchTerm.toLowerCase()) &&
-        (Array.isArray(selectedValues) ? !selectedValues.includes(option) : selectedValues !== option)
-    );
+    const filteredOptions = options.filter(option => {
+        const name = option?.name || option; 
+        return name.toLowerCase().includes(searchTerm.toLowerCase()) &&
+            (Array.isArray(selectedValues)
+            ? !selectedValues.some(selected => (selected?.id || selected) === (option?.id || option))
+            : (selectedValues?.id || selectedValues) !== (option?.id || option));
+    });
 
     const handleGetLocation = () => {
         if (!navigator.geolocation) {
@@ -172,25 +171,24 @@ const Selector = ({
                     {filteredOptions.length > 0 && (
                         <ul className="selector-options">
                             {filteredOptions.map((option, index) => (
-                                <li key={index} onClick={() => handleSelect(option)}>
-                                    {option}
-                                </li>
+                            <li key={index} onClick={() => handleSelect(option)}>
+                                {option.name || option}
+                            </li>
                             ))}
                         </ul>
                     )}
 
                     <div className="selector-selected">
                         {(Array.isArray(selectedValues) ? selectedValues : [selectedValues])
-                            .filter(Boolean)
-                            .map((trait, index) => (
-                                <span key={index} className="selector-tag">
-                                    {trait}
-                                    <button onClick={() => handleRemove(trait)} className="selector-remove">
-                                        &times;
-                                    </button>
-                                </span>
-                            ))
-                        }
+                        .filter(Boolean)
+                        .map((item, index) => (
+                            <span key={index} className="selector-tag">
+                            {item.name || item}
+                            <button onClick={() => handleRemove(item)} className="selector-remove">
+                                &times;
+                            </button>
+                            </span>
+                        ))}
                     </div>
                 </>
             )}
