@@ -50,6 +50,7 @@ function BioPage() {
     const [purpose, setPurpose] = useState();
     const [showNavLinks, setShowNavLinks] = useState(false);
     const [dob, setDob] = useState();
+    const [age, setAge] = useState();
     const [gender, setGender] = useState();
     const [idName, setIdName] = useState();
     const [location, setLocation] = useState({});

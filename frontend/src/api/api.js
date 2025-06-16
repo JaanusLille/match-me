@@ -1,10 +1,14 @@
 const API_BASE_URL = 'http://localhost:8080/api';
 
-const token = localStorage.getItem('Authorization');
+function getToken() { // In function to request it when needed.
+    return localStorage.getItem('Authorization');
+}
 
 async function fetchJSON(url) {
     const response = await fetch(url, {
-        'Authorization': token,
+        headers: {
+            'Authorization': getToken()
+        }
     });
     if (!response.ok) {
         const error = await response.json();
@@ -16,9 +20,11 @@ async function fetchJSON(url) {
 async function postJSON(url, data) {
     const response = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json',
+                    'Authorization': getToken()
+         },
         body: JSON.stringify(data),
-        'Authorization': token,
+      
     });
     if (!response.ok) {
         const error = await response.json();
@@ -30,8 +36,10 @@ async function postJSON(url, data) {
 async function postFormData(url, formData) {
     const response = await fetch(url, {
         method: 'POST',
+        headers: {
+            'Authorization': getToken()
+        },
         body: formData,
-        'Authorization': token,
     });
     if (!response.ok) {
         const error = await response.json();
@@ -46,16 +54,18 @@ const api = {
 
     updateProfile: (data) => fetch(`${API_BASE_URL}/users/me/profile`, {
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json',
+         'Authorization': getToken(),
+     },
     body: JSON.stringify(data),
-    'Authorization': token,
     }).then(res => res.json()),
 
     patchProfile: (data) => fetch(`${API_BASE_URL}/users/me/profile`, {
     method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json',
+         'Authorization': getToken(),
+     },
     body: JSON.stringify(data),
-    'Authorization': token,
     }).then(res => res.json()),
 
     createProfile: (data) => postJSON(`${API_BASE_URL}/users/me/profile`, data), //post
