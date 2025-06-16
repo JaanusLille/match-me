@@ -18,7 +18,6 @@ import com.kood.backend.service.UserService;
 
 @RestController
 @RequestMapping("/api/users")
-@CrossOrigin(origins = "http://localhost:5173") // Allow frontend dev server
 public class UserController {
 
         private final LocationService locationService;
