@@ -1,9 +1,11 @@
 com/kood/backend/controller/UserController.class
 com/kood/backend/service/UserService.class
 com/kood/backend/dto/NationalityDTO$NationalityDTOBuilder.class
+com/kood/backend/dto/PurposeDTO.class
 com/kood/backend/mapper/NationalityMapper.class
 com/kood/backend/dto/LocationDTO.class
 com/kood/backend/service/HelperMethods/TestUserSeeder.class
+com/kood/backend/mapper/UserMapperImpl.class
 com/kood/backend/entity/User.class
 com/kood/backend/dto/UserLocationDTO.class
 com/kood/backend/exceptions/UsernameAlreadyExistsException.class
@@ -36,6 +38,7 @@ com/kood/backend/repository/UserLocationDataRepository.class
 com/kood/backend/service/AuthService.class
 com/kood/backend/repository/InterestRepository.class
 com/kood/backend/exceptions/GlobalExceptionHandler.class
+com/kood/backend/mapper/PurposeMapper.class
 com/kood/backend/entity/Nationality.class
 com/kood/backend/dto/ChatMessageDTO$ChatMessageDTOBuilder.class
 com/kood/backend/service/ChatMessageService.class
@@ -54,6 +57,7 @@ com/kood/backend/exceptions/EmailNotFoundException.class
 com/kood/backend/dto/UserDTO$UserDTOBuilder.class
 com/kood/backend/security/UserDetailsImpl.class
 com/kood/backend/security/jwtconfig/AuthEntryPointJwt.class
+com/kood/backend/dto/PurposeDTO$PurposeDTOBuilder.class
 com/kood/backend/repository/GenderRepository.class
 com/kood/backend/controller/MatchingController.class
 com/kood/backend/repository/ChatMessageRepository.class
@@ -61,6 +65,7 @@ com/kood/backend/controller/TESTEntityController.class
 com/kood/backend/controller/ChatController.class
 com/kood/backend/repository/PersonalityRepository.class
 com/kood/backend/security/UserDetailsServiceImpl.class
+com/kood/backend/service/PurposeService.class
 com/kood/backend/service/InterestService.class
 com/kood/backend/dto/RegisterDTO.class
 com/kood/backend/service/NationalityService.class
@@ -77,7 +82,9 @@ com/kood/backend/dto/InterestDTO.class
 com/kood/backend/mapper/ChatMessageMapper.class
 com/kood/backend/repository/UserRepository.class
 com/kood/backend/security/jwtconfig/AuthTokenFilter.class
+com/kood/backend/repository/PurposeRepository.class
 com/kood/backend/controller/ImageController.class
+com/kood/backend/entity/Purpose.class
 com/kood/backend/exceptions/DatabaseNotReadyException.class
 com/kood/backend/mapper/InterestMapper.class
 com/kood/backend/exceptions/DuplicateResourceException.class
