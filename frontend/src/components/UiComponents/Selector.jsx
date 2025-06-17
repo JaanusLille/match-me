@@ -134,10 +134,10 @@ const Selector = ({
                     {options.map((option, index) => (
                         <button
                             key={index}
-                            className={`selector-button ${selectedValues === option ? 'selected' : ''}`}
+                            className={`selector-button ${(selectedValues?.id || selectedValues) === option.id ? 'selected' : ''}`}
                             onClick={() => handleSingleSelect(option)}
                         >
-                            {option}
+                            {option.name}
                         </button>
                     ))}
                 </div>

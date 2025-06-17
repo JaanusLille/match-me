@@ -50,7 +50,6 @@ function BioPage() {
     const [purpose, setPurpose] = useState();
     const [showNavLinks, setShowNavLinks] = useState(false);
     const [dob, setDob] = useState();
-    const [age, setAge] = useState();
     const [gender, setGender] = useState();
     const [idName, setIdName] = useState();
     const [location, setLocation] = useState({});
@@ -58,8 +57,8 @@ function BioPage() {
     //hooks
     const { user, loading: userLoading } = useUser();
     const { profile: originalData, loading: profileLoading } = useProfile(); //loading screen?
-    const { personalities: allPersonalities, interests: allInterests, nationalities: allNationalities, purposes: allPurposes } = useOptions();
-
+    const { personalities: allPersonalities, interests: allInterests, nationalities: allNationalities, purposes: allPurposes, genders: allGenders } = useOptions();
+    console.log(user)
     const sortedInterests = useMemo(() => {
       return [...allInterests].sort((a, b) => a.name.localeCompare(b.name));
     }, [allInterests]);
@@ -85,7 +84,8 @@ function BioPage() {
       !allInterests ||
       !allPersonalities ||
       !allNationalities ||
-      !allPurposes
+      !allPurposes ||
+      !allGenders
     ) {
       return <div className="loading-screen">Loading profile...</div>;
     }
@@ -127,7 +127,7 @@ function BioPage() {
             <Selector
               type="gender"
               header="Select Gender"
-              options={['Male', 'Female', 'Non-binary', 'Other']}
+              options={allGenders}
               selectedValues={gender}
               onChange={setGender}
             />
@@ -190,7 +190,7 @@ function BioPage() {
                   originalData,
                   idName,
                   gender,
-                  age,
+                  dob,
                   nationality,
                   purpose,
                   interests,

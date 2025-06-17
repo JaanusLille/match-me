@@ -2,7 +2,7 @@ import api from '../api/api';
 
 export async function handleProfileSubmit({
   originalData,
-  username,
+  idName,
   gender,
   dob,
   nationality,
@@ -16,7 +16,7 @@ export async function handleProfileSubmit({
   const changedFields = {};
 
   const payload = {
-    //username - Still added but later
+    username: idName || null,
     birthDate: dob || null,
     genderId: gender?.id ?? null,
     nationalityId: nationality?.id ?? null,
@@ -29,7 +29,7 @@ export async function handleProfileSubmit({
 
 
   // Only set fields if new or changed (you can adapt this logic)
-  if (isNewProfile || username !== originalData.username) changedFields.username = username;
+  if (isNewProfile || idName !== originalData.username) changedFields.username = payload.username;
   if (isNewProfile || dob !== originalData.birthDate) changedFields.birthDate = payload.birthDate;
   if (isNewProfile || (gender?.id ?? null) !== (originalData.genderId ?? null)) changedFields.genderId = payload.genderId;
   if (isNewProfile || (nationality?.id ?? null) !== (originalData.nationalityId ?? null)) changedFields.nationalityId = payload.nationalityId;
@@ -74,16 +74,13 @@ export async function handleProfileSubmit({
   }
 
   // Submit based on changes
-  if (isNewProfile) {
-    await api.createProfile({ ...changedFields, username }); 
-    console.log("Profile created!");
-  } else if (Object.keys(changedFields).length === 0) {
-    console.log("No changes to save.");
-  } else if (Object.keys(changedFields).length === Object.keys(originalData).length) {
-    await api.updateProfile(changedFields);
-    console.log("Profile fully updated.");
-  } else {
-    await api.patchProfile(changedFields);
-    console.log("Profile partially updated.");
-  }
+if (isNewProfile) {
+  await api.createProfile(changedFields);
+  console.log("Profile created!");
+} else if (Object.keys(changedFields).length === 0) {
+  console.log("No changes to save.");
+} else {
+  await api.patchProfile(changedFields);
+  console.log("Profile updated.");
+}
 }
