@@ -9,7 +9,7 @@ import java.util.Set;
 import com.kood.backend.entity.ChatMessage;
 import com.kood.backend.entity.Connection;
 import com.kood.backend.entity.Interest;
-import com.kood.backend.entity.UserLocationData;
+// import com.kood.backend.entity.UserLocationData;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.PurposeOfUse;
 import com.kood.backend.entity.UserActivity;
@@ -49,8 +49,8 @@ public class UserDTO {
                      // IF you do not use Builder.default then, if it is missing it will be null
     private Set<Personality> personalities = new HashSet<>();
 
-    @Builder.Default
-    private Set<UserLocationData> location = new HashSet<>();
+    // @Builder.Default
+    // private Set<UserLocationData> location = new HashSet<>();
 
     @Builder.Default
     private Set<Interest> interests = new HashSet<>();

@@ -75,8 +75,13 @@ public class SecurityConfiguration {
                 // (Cross-Site Request Forgery)
                 //////////////////////////////////////////////// .cors(AbstractHttpConfigurer::disable)
                 // Should be modified not disabled
-                .authorizeHttpRequests(req -> req.requestMatchers(WHITE_LIST_URL)
-                        .permitAll()
+                .authorizeHttpRequests(req -> req
+                        .requestMatchers("/ws/**", "/app/**", "/topic/**", "/queue/**", "/actuator/**", "/error").permitAll()
+                        .requestMatchers(WHITE_LIST_URL).permitAll()
+
+
+                        // websocket is temporarily allowed with no jwt
+
                         .anyRequest().authenticated())
                 // This means:
                 // Any URL matching entries in WHITE_LIST_URL is open to everyone.
@@ -98,5 +103,4 @@ public class SecurityConfiguration {
 
         return http.build();
     }
-
 }

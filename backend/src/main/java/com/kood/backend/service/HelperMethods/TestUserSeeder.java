@@ -20,12 +20,12 @@ import org.springframework.stereotype.Component;
 import com.github.javafaker.Faker;
 import com.kood.backend.dto.LocationDTO;
 import com.kood.backend.entity.Interest;
-import com.kood.backend.entity.LocationData;
+// import com.kood.backend.entity.LocationData;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.PurposeOfUse;
 import com.kood.backend.entity.User;
 import com.kood.backend.exceptions.DatabaseNotReadyException;
-import com.kood.backend.mapper.LocationMapper;
+// import com.kood.backend.mapper.LocationMapper;
 import com.kood.backend.repository.InterestRepository;
 import com.kood.backend.repository.UserRepository;
 import com.kood.backend.service.InterestService;
@@ -193,26 +193,26 @@ public class TestUserSeeder implements CommandLineRunner {
         return gender;
     }
 
-    public LocationDTO getRandomLocation() {
-        double randomLatitude = -90 + 180 * random.nextDouble();
-        double randomLongitude = -180 + 360 * random.nextDouble();
-        double randomAccuracy = 5 + (95 * random.nextDouble());
+    // public LocationDTO getRandomLocation() {
+    //     double randomLatitude = -90 + 180 * random.nextDouble();
+    //     double randomLongitude = -180 + 360 * random.nextDouble();
+    //     double randomAccuracy = 5 + (95 * random.nextDouble());
 
-        LocalDateTime now = LocalDateTime.now();
-        long randomMinutes = (long) (random.nextDouble() * 30 * 24 * 60);
-        // Random number of minutes between 0 and 30 days
-        LocalDateTime randomTimestamp = now.minus(randomMinutes, ChronoUnit.MINUTES);
+    //     LocalDateTime now = LocalDateTime.now();
+    //     long randomMinutes = (long) (random.nextDouble() * 30 * 24 * 60);
+    //     // Random number of minutes between 0 and 30 days
+    //     LocalDateTime randomTimestamp = now.minus(randomMinutes, ChronoUnit.MINUTES);
 
-        LocationData randomLocationData = new LocationData();
-        Coordinate coordinate = new Coordinate(randomLatitude, randomLongitude);
-        Point randomPoint = new GeometryFactory().createPoint(coordinate);
-        randomPoint.setSRID(4326);
+    //     LocationData randomLocationData = new LocationData();
+    //     Coordinate coordinate = new Coordinate(randomLatitude, randomLongitude);
+    //     Point randomPoint = new GeometryFactory().createPoint(coordinate);
+    //     randomPoint.setSRID(4326);
 
-        randomLocationData.setAccuracy(randomAccuracy);
-        randomLocationData.setPoint(randomPoint);
-        randomLocationData.setTimestamp(randomTimestamp);
-        LocationDTO preparedLocation = LocationMapper.toDTO(randomLocationData);
-        // locationService.createLocation(preparedLocation);
-        return preparedLocation;
-    }
+    //     randomLocationData.setAccuracy(randomAccuracy);
+    //     randomLocationData.setPoint(randomPoint);
+    //     randomLocationData.setTimestamp(randomTimestamp);
+    //     LocationDTO preparedLocation = LocationMapper.toDTO(randomLocationData);
+    //     // locationService.createLocation(preparedLocation);
+    //     return preparedLocation;
+    // }
 }
