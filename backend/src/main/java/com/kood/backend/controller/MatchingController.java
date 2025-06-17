@@ -9,11 +9,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.kood.backend.dto.GenderDTO;
 import com.kood.backend.dto.InterestDTO;
+import com.kood.backend.dto.NamedLocationDTO;
 import com.kood.backend.dto.NationalityDTO;
 import com.kood.backend.dto.PersonalityDTO;
 import com.kood.backend.dto.PurposeDTO;
 import com.kood.backend.service.GenderService;
 import com.kood.backend.service.InterestService;
+import com.kood.backend.service.NamedLocationService;
 import com.kood.backend.service.NationalityService;
 import com.kood.backend.service.PersonalityService;
 import com.kood.backend.service.PurposeService;
@@ -29,15 +31,17 @@ public class MatchingController {
     private final PurposeService purposeService;
     private final NationalityService nationalityService;
     private final GenderService genderService;
+    private final NamedLocationService namedLocationService;
 
     public MatchingController(PersonalityService personalityService, InterestService interestService,
             PurposeService purposeService, NationalityService nationalityService,
-            GenderService genderService) {
+            GenderService genderService, NamedLocationService namedLocationService) {
         this.personalityService = personalityService;
         this.interestService = interestService;
         this.purposeService = purposeService;
         this.nationalityService = nationalityService;
         this.genderService = genderService;
+        this.namedLocationService = namedLocationService;
     }
 
     @GetMapping("/getAllPersonalities")
@@ -68,6 +72,12 @@ public class MatchingController {
     public Set<GenderDTO> getAllGenders(@AuthenticationPrincipal UserDetails userDetails) {
         Set<GenderDTO> retrievedGenders = genderService.getAllGenders();
         return retrievedGenders;
+    }
+
+    @GetMapping("/getAllNamedLocations")
+    public Set<NamedLocationDTO> getAllNamedLocations(@AuthenticationPrincipal UserDetails userDetails) {
+        Set<NamedLocationDTO> retrievedNamedLocations = namedLocationService.getAllNamedLocations();
+        return retrievedNamedLocations;
     }
 
 }

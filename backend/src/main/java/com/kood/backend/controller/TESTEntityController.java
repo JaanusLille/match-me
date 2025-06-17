@@ -19,6 +19,7 @@ import com.kood.backend.dto.ChatMessageDTO;
 import com.kood.backend.dto.ConnectionDTO;
 import com.kood.backend.dto.GenderDTO;
 import com.kood.backend.dto.InterestDTO;
+import com.kood.backend.dto.NamedLocationDTO;
 import com.kood.backend.dto.NationalityDTO;
 import com.kood.backend.dto.PersonalityDTO;
 import com.kood.backend.dto.PurposeDTO;
@@ -34,23 +35,21 @@ import com.kood.backend.service.*;
 public class TESTEntityController {
 
         private final ConnectionService connectionService;
-
         private final InterestService interestService;
-
         private final PersonalityService personalityService;
-
         private final PurposeService purposeOfUseService;
         private final GenderService genderService;
         private final NationalityService nationalityService;
-
         private final UserService userService;
         private final ChatMessageService chatMessageService;
+        private final NamedLocationService namedLocationService;
 
         public TESTEntityController(UserService userService, ChatMessageService chatMessageService,
                         PurposeService purposeOfUseService, PersonalityService personalityService,
                         InterestService interestService, GenderService genderService,
                         NationalityService nationalityService,
-                        ConnectionService connectionService) {
+                        ConnectionService connectionService,
+                        NamedLocationService namedLocationService) {
                 this.userService = userService;
                 this.chatMessageService = chatMessageService;
                 this.purposeOfUseService = purposeOfUseService;
@@ -59,6 +58,7 @@ public class TESTEntityController {
                 this.genderService = genderService;
                 this.nationalityService = nationalityService;
                 this.connectionService = connectionService;
+                this.namedLocationService = namedLocationService;
         }
 
         @PostMapping("/createInterests")
@@ -94,6 +94,13 @@ public class TESTEntityController {
                 System.err.println("Creating Nationalities");
                 nationalityService.createNationality(userData);
                 return ResponseEntity.status(HttpStatus.OK).body("Successfully created nationalities data");
+        }
+
+        @PostMapping("/createNamedLocations")
+        public ResponseEntity<Object> createNamedLocations(@RequestBody Set<NamedLocationDTO> userData) {
+                System.err.println("Creating Locations");
+                namedLocationService.createNamedLocations(userData);
+                return ResponseEntity.status(HttpStatus.OK).body("Successfully created locations data");
         }
 
         @PostMapping("/createUser")
