@@ -13,8 +13,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 @RequestMapping("/api/image")
@@ -34,7 +34,7 @@ public class ImageController {
                 .body("Created profile Image: " + createdImageName);
     }
 
-    @PatchMapping("/update")
+    @PutMapping("/update")
     public ResponseEntity<String> updateImage(@AuthenticationPrincipal UserDetailsImpl userDetails,
             @RequestPart("file") MultipartFile file) {
         String createdImageName = imageProcessingService.updateImage(userDetails.getId(), file);
