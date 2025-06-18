@@ -13,7 +13,10 @@ const ChatUsersGrid = ({ matchedUsersList, unreadCounts, activeUserId, onUserCli
         onClick={()=> onUserClick(rec.id)}
         >
           <div className="chat-tab-user-card">
-            {rec.name}
+            <div className="user-info">
+              <span className={`presence-dot ${rec.status === 'online' ? 'online' : 'offline'}`} />
+              <span className="user-name">{rec.name}</span>
+            </div>
             {unreadCounts[rec.id] > 0 && (
               <span className="notification-badge">{unreadCounts[rec.id]}</span>
             )}
