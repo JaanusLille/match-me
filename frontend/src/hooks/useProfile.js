@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import api from '../api/api';
 
-// id, username, profilePicture, age, gender, purpose, nationality, interests, personalities, location, 
 export default function useProfile() {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -10,8 +9,21 @@ export default function useProfile() {
   useEffect(() => {
     async function fetchProfile() {
       try {
-        const profileData = await api.fetchMeProfile();
-        setProfile(profileData);
+        const [userData, bioData] = await Promise.all([
+          api.fetchMeById(),
+          api.fetchMeProfile(),
+        ]);
+
+        // Construct full image URL
+        const profilePictureUrl = userData.profileImageURL
+          ? `http://localhost:8080/media/${userData.profileImageURL}`
+          : null;
+
+        setProfile({
+          ...bioData,
+          username: userData.username,
+          profilePictureUrl,
+        });
       } catch (err) {
         setError(err);
       } finally {
