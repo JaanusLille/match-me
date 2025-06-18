@@ -1,5 +1,6 @@
 import React, { useRef, useState,  useEffect  } from 'react';
 import './ChatBox.css';
+// import { useSocket, sendSocketMessage } from '../../hooks/useSocket';
 
 export default function ChatBox({ messages, onSendMessage, activeChatUser }) {
 
@@ -34,27 +35,40 @@ const formatDate = (date) => {
   });
 };
 
-
   const handleSend = () => {
     const trimmed = input.trim();
     if (!trimmed) return;
     onSendMessage(trimmed);
     setInput('');
   };
-// const handleSend = () => {
-//   const trimmed = input.trim();
-//   if (!trimmed) return;
 
+//   useSocket({
+//   onMessage: (data) => {
+//     if (data.message) {
+//       const { fromId, text, time } = data.message;
+//       receiveMessage(fromId, text, time);
+//     }
+
+//     if (data.presence) {
+//       // Update presence in user list (pass callback to `ChatUsersGrid` or lift state up)
+//     }
+//   }
+// });
+
+// const sendMessage = (text) => {
 //   const timestamp = new Date();
+//   setMessages(prev => [
+//     ...prev,
+//     { sender: "me", text, timestamp, read: true }
+//   ]);
 
-//   setMessages(prev => [...prev, { text: trimmed, sender: 'user', timestamp }]);
-//   setInput('');
-
-//   setTimeout(() => {
-//     setMessages(prev => [...prev, { text: "Thanks for your message!", sender: 'bot', timestamp }]);
-//   }, 1000);
+//   sendSocketMessage({
+//     type: 'chat',
+//     to: activeChatUser,
+//     text,
+//     time: timestamp.toISOString()
+//   });
 // };
-//vaja panna web socketisse
 
 const handleKeyDown = (e) => {
   if(e.key === 'Enter' && !e.shiftKey) {

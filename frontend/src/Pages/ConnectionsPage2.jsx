@@ -52,7 +52,7 @@ const ConnectionsPage = () => {
   ];
 
 const matchedUsersList = [
-  { id: 1, name: "Alice Johnson", profilePicture: "" },
+  { id: 1, name: "Alice Johnsonn", profilePicture: "" },
   { id: 2, name: "Bob Smith", profilePicture: "" }, // No picture
   { id: 3, name: "Charlie Brown", profilePicture: "" },
   { id: 4, name: "Diana Prince", profilePicture: "" },
@@ -277,7 +277,7 @@ const recommendedUsersList = [
         {showNavLinks && (<NavLinksWindow/>)}
         <div className="page-wrapper">
           <DashBoard 
-            matchedUsersList={recommendedUsersList}
+            matchedUsersList={matchedUsersList}
             recommendedUsersList={recommendedUsersList}
             pendingUsersList={pendingUsersList}
             incomingUsersList={incomingUsersList} 
