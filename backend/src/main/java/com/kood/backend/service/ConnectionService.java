@@ -47,7 +47,7 @@ public class ConnectionService {
         throw new BadRequestException("Connection with the id: " + id + "not found.");
     }
 
-    // public Set<Connection> getAllConnectionsOfUse() {
+    // public Set<Connection> getAllConnections() {
     // }
 
     // Update
