@@ -10,7 +10,7 @@ public class ConnectionMapper {
         }
         return ConnectionDTO.builder()
                 .id(connection.getId())
-                .timestamp(connection.getTimestamp())
+                .createdAt(connection.getCreatedAt())
                 .build();
     }
 
@@ -20,7 +20,7 @@ public class ConnectionMapper {
         }
         Connection connection = new Connection();
         connection.setId(connectionDTO.getId());
-        connection.setTimestamp(connectionDTO.getTimestamp());
+        connection.setCreatedAt(connectionDTO.getCreatedAt());
         return connection;
     }
 }

@@ -15,7 +15,7 @@ public class ConnectionDTO {
 
     private Long receiver;
 
-    private LocalDateTime timestamp;
+    private LocalDateTime createdAt;
 
     private String status; // e.g., "active", "blocked", "pending"
 }
