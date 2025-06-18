@@ -104,7 +104,7 @@ public class UserMapperImpl implements UserMapper {
                 nationalityService.getNationalityById(userDTO
                         .getNationalityId()),
                 userDTO.getPasswordHash(),
-                userDTO.getProfileImageURL(),
+                userDTO.getProfileImageName(),
                 personalityService.getPersonalitiesByIds(userDTO.getPersonalityIds()),
                 locationService.getUserLocationDataById(userDTO.getId()),
                 interestService.getInterestsByIds(userDTO.getInterestIds()),

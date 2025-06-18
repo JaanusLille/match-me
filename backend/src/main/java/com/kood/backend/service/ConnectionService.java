@@ -1,5 +1,7 @@
 package com.kood.backend.service;
 
+import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Service;
@@ -15,10 +17,10 @@ import jakarta.transaction.Transactional;
 @Service
 public class ConnectionService {
 
-    private final ConnectionRepository ConnectionRepository;
+    private final ConnectionRepository connectionRepository;
 
-    public ConnectionService(ConnectionRepository ConnectionRepository) {
-        this.ConnectionRepository = ConnectionRepository;
+    public ConnectionService(ConnectionRepository connectionRepository) {
+        this.connectionRepository = connectionRepository;
     }
 
     // Create
@@ -30,7 +32,7 @@ public class ConnectionService {
             // createdConnection.setConnectionDate(LocalDateTime.now()); this is done inside
             // the entity via PrePersist
             createdConnection.setStatus(newConnection.getStatus());
-            ConnectionRepository.save(createdConnection);
+            connectionRepository.save(createdConnection);
             return createdConnection;
         } else {
             throw new NotFoundException("Connection is null or missing, please add a valid <String> in your request");
@@ -39,7 +41,7 @@ public class ConnectionService {
 
     // Retrieve
     public ConnectionDTO getConnectionById(Long id) {
-        Optional<Connection> existingConnection = ConnectionRepository.findById(id);
+        Optional<Connection> existingConnection = connectionRepository.findById(id);
         if (existingConnection.isPresent()) {
             ConnectionDTO foundConnectionDTO = ConnectionMapper.toDTO(existingConnection.get());
             return foundConnectionDTO;
@@ -55,11 +57,11 @@ public class ConnectionService {
     @Transactional
     public ConnectionDTO updateConnection(ConnectionDTO incomingConnection) {
         if (incomingConnection.getId() != null) {
-            Optional<Connection> existingConnection = ConnectionRepository.findById(incomingConnection.getId());
+            Optional<Connection> existingConnection = connectionRepository.findById(incomingConnection.getId());
             if (existingConnection.isPresent()) {
                 Connection updatedConnection = existingConnection.get();
-                updatedConnection.setTimestamp(incomingConnection.getTimestamp());
-                ConnectionRepository.save(updatedConnection);
+                updatedConnection.setCreatedAt(incomingConnection.getCreatedAt());
+                connectionRepository.save(updatedConnection);
                 return ConnectionMapper.toDTO(updatedConnection);
             } else {
                 createConnection(incomingConnection);
@@ -73,11 +75,48 @@ public class ConnectionService {
 
     // Delete
     public void deleteConnectionById(Long id) {
-        if (ConnectionRepository.existsById(id)) {
-            ConnectionRepository.deleteById(id);
+        if (connectionRepository.existsById(id)) {
+            connectionRepository.deleteById(id);
         } else {
             throw new NotFoundException("No Connection found with the id: " + id);
         }
+    }
+
+    public Optional<Connection> findConnection(Long userAId, Long userBId) {
+        return connectionRepository.findBySenderAndReceiver(userAId, userBId)
+                .or(() -> connectionRepository.findBySenderAndReceiver(userBId, userAId));
+    }
+
+    public Connection getOrCreateConnection(Long userAId, Long userBId) {
+        return findConnection(userAId, userBId)
+                .orElseGet(() -> {
+                    Connection connection = new Connection();
+                    connection.setSender(userAId);
+                    connection.setReceiver(userBId);
+                    connection.setCreatedAt(LocalDateTime.now());
+                    connection.setLastMessageTimestamp(LocalDateTime.now());
+                    return connectionRepository.save(connection);
+                });
+    }
+
+    public Connection save(Connection connection) {
+        return connectionRepository.save(connection);
+    }
+
+    public Optional<Connection> findById(Long id) {
+        return connectionRepository.findById(id);
+    }
+
+    public List<Connection> findUserConnections(Long user) {
+        return connectionRepository.findBySenderOrReceiverOrderByLastMessageTimestampDesc(user, user);
+    }
+
+    public Optional<Connection> findByUsers(Long sender, Long receiver) {
+        Optional<Connection> direct = connectionRepository.findBySenderAndReceiver(sender, receiver);
+        if (direct.isPresent())
+            return direct;
+
+        return connectionRepository.findBySenderAndReceiver(receiver, sender);
     }
 
 }
