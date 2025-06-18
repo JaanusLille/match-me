@@ -5,7 +5,6 @@ import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,6 +18,7 @@ import com.kood.backend.dto.ChatMessageDTO;
 import com.kood.backend.dto.ConnectionDTO;
 import com.kood.backend.dto.GenderDTO;
 import com.kood.backend.dto.InterestDTO;
+import com.kood.backend.dto.NamedLocationDTO;
 import com.kood.backend.dto.NationalityDTO;
 import com.kood.backend.dto.PersonalityDTO;
 import com.kood.backend.dto.PurposeDTO;
@@ -26,6 +26,7 @@ import com.kood.backend.dto.UserDTO;
 import com.kood.backend.entity.ChatMessage;
 import com.kood.backend.entity.Connection;
 import com.kood.backend.entity.User;
+import com.kood.backend.security.UserDetailsImpl;
 import com.kood.backend.service.*;
 
 //////////////////////////////////////// THIS IS FOR TESTING ONLY, REMOVE WHEN BACKEND IS FUNCTIONAL
@@ -34,23 +35,21 @@ import com.kood.backend.service.*;
 public class TESTEntityController {
 
         private final ConnectionService connectionService;
-
         private final InterestService interestService;
-
         private final PersonalityService personalityService;
-
         private final PurposeService purposeOfUseService;
         private final GenderService genderService;
         private final NationalityService nationalityService;
-
         private final UserService userService;
         private final ChatMessageService chatMessageService;
+        private final NamedLocationService namedLocationService;
 
         public TESTEntityController(UserService userService, ChatMessageService chatMessageService,
                         PurposeService purposeOfUseService, PersonalityService personalityService,
                         InterestService interestService, GenderService genderService,
                         NationalityService nationalityService,
-                        ConnectionService connectionService) {
+                        ConnectionService connectionService,
+                        NamedLocationService namedLocationService) {
                 this.userService = userService;
                 this.chatMessageService = chatMessageService;
                 this.purposeOfUseService = purposeOfUseService;
@@ -59,6 +58,7 @@ public class TESTEntityController {
                 this.genderService = genderService;
                 this.nationalityService = nationalityService;
                 this.connectionService = connectionService;
+                this.namedLocationService = namedLocationService;
         }
 
         @PostMapping("/createInterests")
@@ -96,6 +96,13 @@ public class TESTEntityController {
                 return ResponseEntity.status(HttpStatus.OK).body("Successfully created nationalities data");
         }
 
+        @PostMapping("/createNamedLocations")
+        public ResponseEntity<Object> createNamedLocations(@RequestBody Set<NamedLocationDTO> userData) {
+                System.err.println("Creating Locations");
+                namedLocationService.createNamedLocations(userData);
+                return ResponseEntity.status(HttpStatus.OK).body("Successfully created locations data");
+        }
+
         @PostMapping("/createUser")
         public ResponseEntity<Object> createUser(@RequestBody UserDTO userData) {
                 System.err.println("Creating user data @ entity controller");
@@ -120,7 +127,7 @@ public class TESTEntityController {
 
         @PutMapping("/updateUser")
         public ResponseEntity<Object> updateUserDetails(
-                        @AuthenticationPrincipal UserDetails userDetails,
+                        @AuthenticationPrincipal UserDetailsImpl userDetails,
                         @RequestBody UserDTO userData) {
                 System.err.println("Updating user data inside @ entity controller");
                 userService.updateProfile(userDetails, userData);
@@ -130,7 +137,7 @@ public class TESTEntityController {
 
         @GetMapping("/getEntity/{id}")
         public ResponseEntity<Object> getEntityById(
-                        @AuthenticationPrincipal UserDetails userDetails,
+                        @AuthenticationPrincipal UserDetailsImpl userDetails,
                         @PathVariable Long id) {
                 ChatMessageDTO receivedDTO = chatMessageService.getChatMessageById(id);
                 return ResponseEntity.status(HttpStatus.OK)
@@ -142,7 +149,7 @@ public class TESTEntityController {
 
         @GetMapping("/me")
         public ResponseEntity<Object> getResponse(
-                        @AuthenticationPrincipal UserDetails userDetails) {
+                        @AuthenticationPrincipal UserDetailsImpl userDetails) {
                 User currentUser = userService.getUserByEmail(userDetails);
                 return ResponseEntity.status(HttpStatus.OK)
                                 .body("Request received, token valid for: \n  email: " + currentUser.getEmail()
@@ -152,7 +159,7 @@ public class TESTEntityController {
 
         @PutMapping("/updateEntity")
         public ResponseEntity<Object> updateEntityDetails(
-                        @AuthenticationPrincipal UserDetails userDetails,
+                        @AuthenticationPrincipal UserDetailsImpl userDetails,
                         @RequestBody ChatMessageDTO userData) {
                 ChatMessageDTO updatedDTO = chatMessageService.updateChatMessage(userData);
                 return ResponseEntity.status(HttpStatus.OK)
@@ -162,7 +169,7 @@ public class TESTEntityController {
 
         @DeleteMapping("/deleteEntity/{id}")
         public ResponseEntity<Object> deleteEntityById(
-                        @AuthenticationPrincipal UserDetails userDetails,
+                        @AuthenticationPrincipal UserDetailsImpl userDetails,
                         @PathVariable Long id) {
                 chatMessageService.deleteChatMessageById(id);
                 return ResponseEntity.status(HttpStatus.OK).body("Successfully deleted entity with id: " + id);

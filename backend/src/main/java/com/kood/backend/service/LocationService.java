@@ -1,6 +1,8 @@
 package com.kood.backend.service;
 
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.GeometryFactory;
@@ -10,7 +12,7 @@ import org.springframework.stereotype.Service;
 
 import com.kood.backend.dto.LocationDTO;
 import com.kood.backend.dto.LocationPoint;
-import com.kood.backend.entity.LocationData;
+import com.kood.backend.entity.Location;
 import com.kood.backend.entity.User;
 import com.kood.backend.entity.UserLocationData;
 import com.kood.backend.exceptions.BadRequestException;
@@ -38,7 +40,7 @@ public class LocationService {
     }
 
     // Create
-    public LocationData createLocation(LocationDTO newLocation) {
+    public Location createLocation(LocationDTO newLocation) {
         if (newLocation.getPoint() != null) {
 
             LocationPoint coords = newLocation.getPoint();
@@ -46,7 +48,7 @@ public class LocationService {
             Point point = new GeometryFactory().createPoint(coordinate);
             point.setSRID(4326);
 
-            LocationData createdLocation = new LocationData();
+            Location createdLocation = new Location();
             createdLocation.setPoint(point);
             createdLocation.setAccuracy(newLocation.getAccuracy());
             createdLocation.setTimestamp(newLocation.getTimestamp());
@@ -58,11 +60,25 @@ public class LocationService {
         }
     }
 
+    public void createLocations(Set<LocationDTO> newLocations) {
+        if (newLocations == null || newLocations.isEmpty()) {
+            throw new NotFoundException(
+                    "Locations input set is null or empty, please provide valid Locations.");
+        }
+        Set<LocationDTO> toCreateLocationData = checkLocations(newLocations);
+        if (toCreateLocationData.isEmpty()) {
+            throw new BadRequestException("All provided Locations already exist — nothing new to create.");
+        }
+        for (LocationDTO l : toCreateLocationData) {
+            createLocation(l);
+        }
+    }
+
     public LocationDTO createUserLocation(LocationDTO location, UserDetails userDetails) {
-        Optional<LocationData> foundLocation = locationRepository.findExistingLocation(
+        Optional<Location> foundLocation = locationRepository.findExistingLocation(
                 location.getPoint().getLongitude(),
                 location.getPoint().getLatitude(),
-                100);
+                1000);
         Optional<User> foundUser = userRepository.findByEmail(userDetails.getUsername());
         User dataBaseUser = new User();
         if (foundUser.isPresent()) {
@@ -85,7 +101,7 @@ public class LocationService {
             userRepository.save(dataBaseUser);
             return LocationMapper.toDTO(foundLocation.get());
         } else {
-            LocationData createdLocation = createLocation(location);
+            Location createdLocation = createLocation(location);
             boolean alreadyBound = userLocationDataRepository.existsByUserAndLocation(dataBaseUser, createdLocation);
             if (alreadyBound) {
                 throw new UserLocationDataAlreadyExistsException("User: " + dataBaseUser.getUsername()
@@ -103,7 +119,7 @@ public class LocationService {
     }
 
     public void createMockUserLocation(LocationDTO location, String email) {
-        Optional<LocationData> foundLocation = locationRepository.findExistingLocation(
+        Optional<Location> foundLocation = locationRepository.findExistingLocation(
                 location.getPoint().getLongitude(),
                 location.getPoint().getLatitude(),
                 100);
@@ -129,7 +145,7 @@ public class LocationService {
             dataBaseUser.setLocation(newBinding);
             userRepository.save(dataBaseUser);
         } else {
-            LocationData createdLocation = createLocation(location);
+            Location createdLocation = createLocation(location);
             boolean alreadyBound = userLocationDataRepository.existsByUserAndLocation(dataBaseUser, createdLocation);
             if (alreadyBound) {
                 throw new UserLocationDataAlreadyExistsException("User: " + dataBaseUser.getUsername()
@@ -145,9 +161,24 @@ public class LocationService {
         }
     }
 
+    public Set<LocationDTO> checkLocations(Set<LocationDTO> incomingLocations) {
+        Set<LocationDTO> newLocations = new HashSet<>();
+        for (LocationDTO location : incomingLocations) {
+            Optional<Location> foundLocation = locationRepository.findExistingLocation(
+                    location.getPoint().getLongitude(),
+                    location.getPoint().getLatitude(),
+                    1000);
+            if (!foundLocation.isPresent()) {
+                newLocations.add(location);
+            }
+        }
+        return newLocations;
+
+    }
+
     // Retrieve
     public LocationDTO getLocationById(Long id) {
-        Optional<LocationData> existingLocation = locationRepository.findById(id);
+        Optional<Location> existingLocation = locationRepository.findById(id);
         if (existingLocation.isPresent()) {
             LocationDTO foundLocationDTO = LocationMapper.toDTO(existingLocation.get());
             return foundLocationDTO;
@@ -173,9 +204,9 @@ public class LocationService {
     @Transactional
     public LocationDTO updateLocation(LocationDTO incomingLocation) {
         if (incomingLocation.getId() != null) {
-            Optional<LocationData> existingLocation = locationRepository.findById(incomingLocation.getId());
+            Optional<Location> existingLocation = locationRepository.findById(incomingLocation.getId());
             if (existingLocation.isPresent()) {
-                LocationData updatedLocation = existingLocation.get();
+                Location updatedLocation = existingLocation.get();
 
                 LocationPoint coords = incomingLocation.getPoint();
                 Coordinate coordinate = new Coordinate(coords.getLongitude(), coords.getLatitude());

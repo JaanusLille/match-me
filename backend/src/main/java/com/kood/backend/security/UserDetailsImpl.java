@@ -24,7 +24,6 @@ public class UserDetailsImpl implements UserDetails {
         this.id = id;
         this.username = username; // This is actually the email
         this.password = password;
-
     }
 
     public static UserDetailsImpl build(User user) {

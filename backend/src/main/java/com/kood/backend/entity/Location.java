@@ -15,12 +15,12 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "location_data")
+@Table(name = "location")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class LocationData {
+public class Location {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

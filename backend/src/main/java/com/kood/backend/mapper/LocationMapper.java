@@ -6,11 +6,11 @@ import org.locationtech.jts.geom.Point;
 
 import com.kood.backend.dto.LocationDTO;
 import com.kood.backend.dto.LocationPoint;
-import com.kood.backend.entity.LocationData;
+import com.kood.backend.entity.Location;
 
 public interface LocationMapper {
     // static because there will be only one of these methods
-    public static LocationDTO toDTO(LocationData entity) {
+    public static LocationDTO toDTO(Location entity) {
         if (entity == null) {
             return null;
         }
@@ -26,11 +26,11 @@ public interface LocationMapper {
                 .build();
     }
 
-    public static LocationData toEntity(LocationDTO locationDTO) {
+    public static Location toEntity(LocationDTO locationDTO) {
         if (locationDTO == null) {
             return null;
         }
-        LocationData location = new LocationData();
+        Location location = new Location();
         location.setId(locationDTO.getId());
         LocationPoint coords = locationDTO.getPoint();
         Coordinate coordinate = new Coordinate(coords.getLongitude(), coords.getLatitude());

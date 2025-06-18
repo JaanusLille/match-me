@@ -6,12 +6,12 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import com.kood.backend.entity.LocationData;
+import com.kood.backend.entity.Location;
 
-public interface LocationRepository extends JpaRepository<LocationData, Long> {
+public interface LocationRepository extends JpaRepository<Location, Long> {
 
     @Query(value = """
-            SELECT * FROM location_data
+            SELECT * FROM location
             WHERE ST_DWithin(
                 geography(point),
                 geography(ST_MakePoint(:longitude, :latitude)),
@@ -19,7 +19,7 @@ public interface LocationRepository extends JpaRepository<LocationData, Long> {
             )
             LIMIT 1
             """, nativeQuery = true)
-    Optional<LocationData> findExistingLocation( // -----------
+    Optional<Location> findExistingLocation( // -----------
             @Param("longitude") double longitude,
             @Param("latitude") double latitude,
             @Param("thresholdMeters") double thresholdMeters);

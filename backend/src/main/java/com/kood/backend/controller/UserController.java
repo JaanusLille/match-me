@@ -6,13 +6,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 import com.kood.backend.dto.LocationDTO;
 import com.kood.backend.dto.UserDTO;
 import com.kood.backend.entity.User;
 import com.kood.backend.mapper.LocationMapper;
 import com.kood.backend.mapper.UserMapper;
+import com.kood.backend.security.UserDetailsImpl;
 import com.kood.backend.service.LocationService;
 import com.kood.backend.service.UserService;
 
@@ -33,7 +33,7 @@ public class UserController {
         }
 
         @PostMapping("/createLocation")
-        public ResponseEntity<Object> createLocation(@AuthenticationPrincipal UserDetails userDetails,
+        public ResponseEntity<Object> createLocation(@AuthenticationPrincipal UserDetailsImpl userDetails,
                         @RequestBody LocationDTO location) {
                 LocationDTO createdLocation = LocationMapper.toDTO(locationService.createLocation(location));
                 return ResponseEntity.status(HttpStatus.OK)
@@ -42,7 +42,7 @@ public class UserController {
         }
 
         @PostMapping("/createUserLocationData")
-        public ResponseEntity<Object> createUserLocationData(@AuthenticationPrincipal UserDetails userDetails,
+        public ResponseEntity<Object> createUserLocationData(@AuthenticationPrincipal UserDetailsImpl userDetails,
                         @RequestBody LocationDTO location) {
                 LocationDTO retrievedLocation = locationService.createUserLocation(location, userDetails);
                 return ResponseEntity.status(HttpStatus.OK)
@@ -52,7 +52,7 @@ public class UserController {
         }
 
         @GetMapping("/getLocation/{id}")
-        public ResponseEntity<Object> getMethodName(@AuthenticationPrincipal UserDetails userDetails,
+        public ResponseEntity<Object> getMethodName(@AuthenticationPrincipal UserDetailsImpl userDetails,
                         @PathVariable Long id) {
                 LocationDTO foundLocation = locationService.getLocationById(id);
                 return ResponseEntity.status(HttpStatus.OK)
@@ -61,7 +61,7 @@ public class UserController {
 
         @GetMapping("/{id}")
         public ResponseEntity<?> getUserById(
-                        @AuthenticationPrincipal UserDetails userDetails,
+                        @AuthenticationPrincipal UserDetailsImpl userDetails,
                         @PathVariable Long id) {
                 User retrievedUser = userService.getUserById(id);
                 if (retrievedUser == null) {
@@ -73,7 +73,7 @@ public class UserController {
 
         @GetMapping("/{id}/bio")
         public ResponseEntity<?> getUserBioById(
-                        @AuthenticationPrincipal UserDetails userDetails,
+                        @AuthenticationPrincipal UserDetailsImpl userDetails,
                         @PathVariable Long id) {
                 User retrievedUser = userService.getUserById(id);
                 if (retrievedUser == null) {
@@ -85,7 +85,7 @@ public class UserController {
 
         @GetMapping("/{id}/profile")
         public ResponseEntity<?> getUserProfileById(
-                        @AuthenticationPrincipal UserDetails userDetails,
+                        @AuthenticationPrincipal UserDetailsImpl userDetails,
                         @PathVariable Long id) {
                 User retrievedUser = userService.getUserById(id);
                 if (retrievedUser == null) {
@@ -97,8 +97,8 @@ public class UserController {
 
         @GetMapping("/me")
         public ResponseEntity<?> getMe(
-                        @AuthenticationPrincipal UserDetails userDetails) {
-                UserDTO retrievedUser = userMapper.toDTO(userService.getUserByEmail(userDetails));
+                        @AuthenticationPrincipal UserDetailsImpl userDetails) {
+                UserDTO retrievedUser = userMapper.toDTO(userService.getUserById(userDetails.getId()));
                 if (retrievedUser == null) {
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
                 }
@@ -108,8 +108,8 @@ public class UserController {
 
         @GetMapping("/me/bio")
         public ResponseEntity<?> getMeBio(
-                        @AuthenticationPrincipal UserDetails userDetails) {
-                UserDTO retrievedUser = userMapper.toCompleteDTO(userService.getUserByEmail(userDetails));
+                        @AuthenticationPrincipal UserDetailsImpl userDetails) {
+                UserDTO retrievedUser = userMapper.toCompleteDTO(userService.getUserById(userDetails.getId()));
                 if (retrievedUser == null) {
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
                 }
@@ -119,8 +119,8 @@ public class UserController {
 
         @GetMapping("/me/profile")
         public ResponseEntity<?> getMeProfile(
-                        @AuthenticationPrincipal UserDetails userDetails) {
-                UserDTO retrievedUser = userMapper.toCompleteDTO(userService.getUserByEmail(userDetails));
+                        @AuthenticationPrincipal UserDetailsImpl userDetails) {
+                UserDTO retrievedUser = userMapper.toCompleteDTO(userService.getUserById(userDetails.getId()));
                 if (retrievedUser == null) {
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
                 }
@@ -129,7 +129,7 @@ public class UserController {
         }
 
         @PatchMapping("/me/profile")
-        public ResponseEntity<UserDTO> updateProfile(@AuthenticationPrincipal UserDetails userDetails,
+        public ResponseEntity<UserDTO> updateProfile(@AuthenticationPrincipal UserDetailsImpl userDetails,
                         @RequestBody UserDTO userData) {
                 UserDTO updatedUser = userService.updateProfile(userDetails, userData);
                 System.err.println("User data patch successfully completed");

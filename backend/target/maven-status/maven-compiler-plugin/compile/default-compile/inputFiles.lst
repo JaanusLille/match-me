@@ -1,3 +1,4 @@
+/home/randov/match-me/backend/src/main/java/com/config/WebConfig.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/BackendApplication.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/controller/AuthController.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/controller/ChatController.java
@@ -12,6 +13,7 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/dto/LocationDTO.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/dto/LocationPoint.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/dto/LoginDTO.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/dto/NamedLocationDTO.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/dto/NationalityDTO.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/dto/PersonalityDTO.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/dto/PurposeDTO.java
@@ -22,7 +24,8 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/Connection.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/Gender.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/Interest.java
-/home/randov/match-me/backend/src/main/java/com/kood/backend/entity/LocationData.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/entity/Location.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/entity/NamedLocation.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/Nationality.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/Personality.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/entity/Purpose.java
@@ -33,9 +36,13 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/DuplicateResourceException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/EmailAlreadyExistsException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/EmailNotFoundException.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/FileDeletionException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/GlobalExceptionHandler.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/ImageProcessingException.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/InvalidImageException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/NotFoundException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/UserLocationDataAlreadyExistsException.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/UserNotFoundException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/UsernameAlreadyExistsException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/UsernameAndEmailAlreadyExistException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/ChatMessageMapper.java
@@ -43,6 +50,7 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/GenderMapper.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/InterestMapper.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/LocationMapper.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/NamedLocationMapper.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/NationalityMapper.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/PersonalityMapper.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/PurposeMapper.java
@@ -53,6 +61,7 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/GenderRepository.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/InterestRepository.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/LocationRepository.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/repository/NamedLocationRepository.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/NationalityRepository.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/PersonalityRepository.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/repository/PurposeRepository.java
@@ -71,8 +80,10 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/HelperMethods/DateUtilities.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/HelperMethods/ImageConverter.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/HelperMethods/TestUserSeeder.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/service/ImageProcessingService.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/InterestService.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/LocationService.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/service/NamedLocationService.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/NationalityService.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/PersonalityService.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/PurposeService.java

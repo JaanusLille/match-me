@@ -36,6 +36,8 @@ public class UserDTO {
 
     private Long locationId;
 
+    private Long namedLocationId;
+
     private String profileImageURL;
 
     @Builder.Default // This sets a default value of newHashSet incase it isn't called when building,

@@ -7,7 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "user_location_data")
+@Table(name = "user_location")
 @Getter
 @Setter
 @NoArgsConstructor
@@ -24,6 +24,6 @@ public class UserLocationData {
 
     @ManyToOne
     @JoinColumn(name = "location_id", nullable = false)
-    private LocationData location;
+    private Location location;
 
 }

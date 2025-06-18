@@ -22,7 +22,7 @@ import com.github.javafaker.Faker;
 import com.kood.backend.dto.LocationDTO;
 import com.kood.backend.entity.Gender;
 import com.kood.backend.entity.Interest;
-import com.kood.backend.entity.LocationData;
+import com.kood.backend.entity.Location;
 import com.kood.backend.entity.Nationality;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.Purpose;
@@ -99,7 +99,7 @@ public class TestUserSeeder implements CommandLineRunner {
             }
         }
 
-        String defaultImageURL = ("/images/default-profile.png");
+        String defaultImageNameL = ("default-profile.png");
 
         // Generate 100 users with random data with fields varying between lower and
         // upper limits
@@ -112,7 +112,7 @@ public class TestUserSeeder implements CommandLineRunner {
             user.setGender(getRandomGender());
             user.setNationality(getRandomNationality());
             user.setPasswordHash("testHashedPassword");
-            user.setProfileImageURL(defaultImageURL);
+            user.setProfileImageName(defaultImageNameL);
             user.setInterests(getRandomInterests());
             user.setPersonalities(getRandomPersonalities());
             user.setPurpose(getRandomPurpose());
@@ -243,7 +243,7 @@ public class TestUserSeeder implements CommandLineRunner {
         // Random number of minutes between 0 and 30 days
         LocalDateTime randomTimestamp = now.minus(randomMinutes, ChronoUnit.MINUTES);
 
-        LocationData randomLocationData = new LocationData();
+        Location randomLocationData = new Location();
         Coordinate coordinate = new Coordinate(randomLatitude, randomLongitude);
         Point randomPoint = new GeometryFactory().createPoint(coordinate);
         randomPoint.setSRID(4326);
