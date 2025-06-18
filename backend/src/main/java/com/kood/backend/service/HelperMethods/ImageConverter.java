@@ -6,12 +6,19 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 import org.apache.tika.Tika;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
 
 import net.coobird.thumbnailator.Thumbnails;
 
 // This can both compress and convert image dimensions (resize) and its result will be saved locally
 // This can also force change aspect ratio as well as filetype if need be and even add watermarks
+@Component
 public class ImageConverter {
+
+    @Value("${media.storage.location}")
+    private String mediaStorageLocation;
+
     public File processImage(File incomingImage) throws IOException {
 
         final long MAX_FILE_SIZE_BYTES = 2 * 1024 * 1024; // 5 MB
@@ -24,7 +31,7 @@ public class ImageConverter {
             throw new IllegalArgumentException("Only image files are allowed.");
         }
 
-        File outputDir = new File("../../media");
+        File outputDir = new File(mediaStorageLocation);
         if (!outputDir.exists()) {
             outputDir.mkdirs();
         }

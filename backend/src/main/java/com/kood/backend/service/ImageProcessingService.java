@@ -1,0 +1,126 @@
+package com.kood.backend.service;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import com.kood.backend.entity.User;
+import com.kood.backend.exceptions.FileDeletionException;
+import com.kood.backend.exceptions.ImageProcessingException;
+import com.kood.backend.exceptions.InvalidImageException;
+import com.kood.backend.repository.UserRepository;
+import com.kood.backend.service.HelperMethods.ImageConverter;
+
+@Service
+public class ImageProcessingService {
+
+    private final ImageConverter imageConverter;
+    private final UserService userService;
+    private final UserRepository userRepository;
+
+    public ImageProcessingService(ImageConverter imageConverter, UserService userService,
+            UserRepository userRepository) {
+        this.imageConverter = imageConverter;
+        this.userService = userService;
+        this.userRepository = userRepository;
+    }
+
+    final Path MEDIA_BASE_PATH = Paths.get("../../media").normalize().toAbsolutePath();
+
+    public String processAndSaveImage(MultipartFile newProfileImage) {
+        File tempFile = null;
+        try {
+            tempFile = File.createTempFile("uploaded-image-", ".tmp");
+            newProfileImage.transferTo(tempFile);
+            return imageConverter.processImage(tempFile).getName();
+        } catch (IllegalArgumentException e) {
+            throw new ImageProcessingException(e.getMessage());
+        } catch (IOException e) {
+            throw new ImageProcessingException("Failed to process or save image due to an I/O error: " + e.getMessage(),
+                    e);
+        } finally {
+            if (tempFile != null && tempFile.exists()) {
+                if (!tempFile.delete()) { // This tries to delete the tempFile - Method call as an Expression
+                    System.err.println("Warning: Could not delete temporary file " + tempFile.getAbsolutePath());
+                }
+            }
+        }
+    }
+
+    public String updateImage(Long userId, MultipartFile newProfileImage) {
+        if (newProfileImage.isEmpty()) {
+            throw new InvalidImageException("New profile picture file is empty.");
+        }
+        User user = userService.getUserById(userId);
+        String oldProfileImageURL = user.getProfileImageName();
+
+        File tempFile = null;
+        String newProfileImageURL = null;
+
+        try {
+            tempFile = File.createTempFile("profile-upload-", newProfileImage.getOriginalFilename());
+            newProfileImage.transferTo(tempFile);
+            File processedNewImageFile = imageConverter.processImage(tempFile);
+            newProfileImageURL = processedNewImageFile.getAbsolutePath();
+
+            user.setProfileImageName(newProfileImageURL);
+            userRepository.save(user);
+            if (oldProfileImageURL != null && !oldProfileImageURL.equals(newProfileImageURL)) {
+                try {
+                    deleteImage(oldProfileImageURL);
+                    System.out.println("Old profile picture '" + oldProfileImageURL + "' deleted successfully.");
+                } catch (FileDeletionException e) {
+                    System.err.println("Warning: Could not delete old profile Image URL: '" + oldProfileImageURL + "': "
+                            + e.getMessage());
+                }
+            }
+            return newProfileImageURL;
+        } catch (IllegalArgumentException e) {
+            throw new InvalidImageException("Error processing new profile picture: " + e.getMessage());
+        } catch (IOException e) {
+            throw new RuntimeException("Failed to handle new profile picture file: " + e.getMessage());
+        } finally {
+            if (tempFile != null && tempFile.exists()) {
+                try {
+                    Files.delete(tempFile.toPath());
+                } catch (IOException e) {
+                    System.err.println(
+                            "Could not delete temporary uploaded file " + tempFile.getAbsolutePath() + e.getMessage());
+                }
+            }
+        }
+    }
+
+    public void deleteImage(String filename) {
+        if (filename == null || filename.trim().isEmpty()) {
+            throw new FileDeletionException("Filename cannot be empty.");
+        }
+        Path filePathToDelete = MEDIA_BASE_PATH.resolve(filename).normalize();
+
+        if (!filePathToDelete.startsWith(MEDIA_BASE_PATH)) {
+            throw new FileDeletionException("Invalid file path: " + filename + ". Path traversal attempt detected.");
+        }
+        if (!Files.exists(filePathToDelete)) {
+            throw new FileDeletionException("File not found: " + filename);
+        }
+        if (Files.isRegularFile(filePathToDelete)) { // Such as .txt / .jpg / .mp4 and not a folder or other special
+                                                     // type
+            throw new FileDeletionException("Path is not a regular file: " + filename);
+        }
+
+        try {
+            boolean deleted = Files.deleteIfExists(filePathToDelete);
+
+            if (!deleted) {
+                throw new FileDeletionException("Failed to delete image: " + filename);
+            }
+        } catch (IOException e) {
+            throw new FileDeletionException("Error deleting image " + filename + ": " + e.getMessage(), e);
+        }
+    }
+}

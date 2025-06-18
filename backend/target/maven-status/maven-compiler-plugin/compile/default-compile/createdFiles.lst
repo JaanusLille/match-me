@@ -56,7 +56,6 @@ com/kood/backend/entity/Connection.class
 com/kood/backend/repository/LocationRepository.class
 com/kood/backend/exceptions/UserLocationDataAlreadyExistsException.class
 com/kood/backend/mapper/UserMapper.class
-com/kood/backend/service/ProfileImageService.class
 com/kood/backend/dto/LocationDTO$LocationDTOBuilder.class
 com/kood/backend/repository/NationalityRepository.class
 com/kood/backend/service/HelperMethods/DateUtilities.class

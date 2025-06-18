@@ -59,7 +59,7 @@ public class User {
     @Column(nullable = false)
     private String passwordHash;
 
-    private String profileImageURL;
+    private String profileImageName;
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = { CascadeType.MERGE })
     @JoinTable(name = "user_personality", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "personality_id"))

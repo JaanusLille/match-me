@@ -1,3 +1,4 @@
+/home/randov/match-me/backend/src/main/java/com/config/WebConfig.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/BackendApplication.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/controller/AuthController.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/controller/ChatController.java
@@ -35,9 +36,13 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/DuplicateResourceException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/EmailAlreadyExistsException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/EmailNotFoundException.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/FileDeletionException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/GlobalExceptionHandler.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/ImageProcessingException.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/InvalidImageException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/NotFoundException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/UserLocationDataAlreadyExistsException.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/UserNotFoundException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/UsernameAlreadyExistsException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/exceptions/UsernameAndEmailAlreadyExistException.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/mapper/ChatMessageMapper.java
@@ -75,11 +80,11 @@
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/HelperMethods/DateUtilities.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/HelperMethods/ImageConverter.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/HelperMethods/TestUserSeeder.java
+/home/randov/match-me/backend/src/main/java/com/kood/backend/service/ImageProcessingService.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/InterestService.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/LocationService.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/NamedLocationService.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/NationalityService.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/PersonalityService.java
-/home/randov/match-me/backend/src/main/java/com/kood/backend/service/ProfileImageService.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/PurposeService.java
 /home/randov/match-me/backend/src/main/java/com/kood/backend/service/UserService.java

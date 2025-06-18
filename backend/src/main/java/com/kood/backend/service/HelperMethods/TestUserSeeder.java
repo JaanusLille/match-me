@@ -99,7 +99,7 @@ public class TestUserSeeder implements CommandLineRunner {
             }
         }
 
-        String defaultImageURL = ("/images/default-profile.png");
+        String defaultImageNameL = ("default-profile.png");
 
         // Generate 100 users with random data with fields varying between lower and
         // upper limits
@@ -112,7 +112,7 @@ public class TestUserSeeder implements CommandLineRunner {
             user.setGender(getRandomGender());
             user.setNationality(getRandomNationality());
             user.setPasswordHash("testHashedPassword");
-            user.setProfileImageURL(defaultImageURL);
+            user.setProfileImageName(defaultImageNameL);
             user.setInterests(getRandomInterests());
             user.setPersonalities(getRandomPersonalities());
             user.setPurpose(getRandomPurpose());

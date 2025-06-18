@@ -11,15 +11,11 @@ import org.locationtech.jts.geom.Point;
 import org.springframework.stereotype.Service;
 
 import com.kood.backend.dto.NamedLocationDTO;
-import com.kood.backend.dto.NamedLocationDTO;
 import com.kood.backend.dto.LocationPoint;
-import com.kood.backend.entity.NamedLocation;
 import com.kood.backend.entity.NamedLocation;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.NotFoundException;
-import com.kood.backend.mapper.InterestMapper;
 import com.kood.backend.mapper.NamedLocationMapper;
-import com.kood.backend.repository.InterestRepository;
 import com.kood.backend.repository.NamedLocationRepository;
 import jakarta.transaction.Transactional;
 
