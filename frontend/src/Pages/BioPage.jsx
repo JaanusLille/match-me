@@ -6,7 +6,7 @@ import Selector from '../components/UiComponents/Selector';
 import Header from '../components/UiComponents/CombinedComponents/Header';
 import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
 import Button from '../components/UiComponents/Button';
-import useUser from '../hooks/useUser';
+
 import useProfile from '../hooks/useProfile';
 import useOptions from '../hooks/useOptions';
 import { handleProfileSubmit } from '../handlers/handleSubmit';
@@ -54,10 +54,12 @@ function BioPage() {
     const [idName, setIdName] = useState();
     const [location, setLocation] = useState({});
     const [profilePic, setProfilePic] = useState(null)
+
     //hooks
-    const { user, loading: userLoading } = useUser();
+   
     const { profile: originalData, loading: profileLoading } = useProfile(); //loading screen?
     const { personalities: allPersonalities, interests: allInterests, nationalities: allNationalities, purposes: allPurposes, genders: allGenders } = useOptions();
+    const { profile, loading, error } = useProfile();
     console.log(user)
     const sortedInterests = useMemo(() => {
       return [...allInterests].sort((a, b) => a.name.localeCompare(b.name));
@@ -78,21 +80,24 @@ function BioPage() {
     const [interests, setInterests] = useState([]);
     const [personalities, setPersonalities] = useState([]);
 
-    if (
-      userLoading ||
-      profileLoading ||
-      !allInterests ||
-      !allPersonalities ||
-      !allNationalities ||
-      !allPurposes ||
-      !allGenders
-    ) {
-      return <div className="loading-screen">Loading profile...</div>;
-    }
+  if (
+    loading ||
+    !profile ||
+    !allInterests ||
+    !allPersonalities ||
+    !allNationalities ||
+    !allPurposes ||
+    !allGenders
+  ) {
+    return <div className="loading-screen">Loading profile...</div>;
+  }
     
     return (
       <>
-        <Header user={user}
+        <Header user={{
+          username: profile?.username,
+          profilePictureUrl: profile?.profilePictureUrl,
+        }}
         onToggleNavLinks={() => setShowNavLinks(prev => !prev)} />
         {showNavLinks && (<NavLinksWindow/>)}
   
