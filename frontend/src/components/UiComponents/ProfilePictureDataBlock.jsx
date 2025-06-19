@@ -8,7 +8,7 @@ const ProfilePictureDataBlock = ({ imageUrl, altText = 'User profile picture', s
             <h2 className="profile-username">{user}</h2>
             {imageUrl ? (
                 <img
-                    src={imageUrl}
+                    src={`http://localhost:8080/media/${imageUrl}`}
                     alt={altText}
                     className="profile-picture"
                 />

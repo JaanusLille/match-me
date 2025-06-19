@@ -20,7 +20,7 @@ const ProfilePicture = ({imageUrl, altText = 'User profile picture', size = 100}
         <div style={style}>
           {imageUrl ? (
             <img
-              src={imageUrl}
+              src={`http://localhost:8080/media/${imageUrl}`}
               alt={altText}
               style={{ width: "100%", height: "100%", borderRadius: "50%" }}
             />
