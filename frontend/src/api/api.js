@@ -48,6 +48,21 @@ async function putFormData(url, formData) {
     return response.json();
 }
 
+export async function loadImageWithToken(url) {
+    const response = await fetch(url, {
+        headers: {
+            "Authoriation": getToken()
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch image");
+    }
+
+    const blob = await response.blob();
+    return URL.createObjectURL(blob);
+}
+
 const api = {
     registerUser: (userData) => postJSON(`${API_BASE_URL}/auth/register`, userData),
     loginUser: (credentials) => postJSON(`${API_BASE_URL}/auth/login`, credentials),
