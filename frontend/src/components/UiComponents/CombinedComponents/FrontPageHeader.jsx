@@ -21,7 +21,7 @@ return (
           {user ? (
           <>
             <div className="user-info">
-              <ProfilePicture imageUrl={user.profilePicture || '/default-avatar.png'} size={40} />
+              <ProfilePicture imageUrl={user.profilePicture || 'default-user.jpg'} size={40} />
               <span className="user-name">{user.username || 'User'}</span>
             </div>
             <HamburgerWindow onToggle={onToggleNavLinks} />

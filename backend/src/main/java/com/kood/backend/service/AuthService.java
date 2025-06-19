@@ -2,11 +2,9 @@ package com.kood.backend.service;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
-
-import com.kood.backend.dto.LoginDTO;
 import com.kood.backend.entity.User;
 import com.kood.backend.exceptions.EmailAlreadyExistsException;
-import com.kood.backend.exceptions.EmailNotFoundException;
+
 import com.kood.backend.exceptions.UsernameAlreadyExistsException;
 import com.kood.backend.exceptions.UsernameAndEmailAlreadyExistException;
 import com.kood.backend.repository.UserRepository;
@@ -39,15 +37,17 @@ public class AuthService {
         return userRepository.save(user);
     }
 
-    public User loginUser(LoginDTO loginRequest) {
-        User user = userRepository.findByEmail(loginRequest.getEmail())
-                .orElseThrow(() -> new EmailNotFoundException("Invalid email or the e-mail does not exist"));
+    // public UserDTO loginUser(LoginDTO loginRequest) {
+    // User user = userRepository.findByEmail(loginRequest.getEmail())
+    // .orElseThrow(() -> new EmailNotFoundException("Invalid email or the e-mail
+    // does not exist"));
 
-        boolean passwordMatches = passwordEncoder.matches(loginRequest.getPassword(), user.getPasswordHash());
-        if (!passwordMatches) {
-            throw new RuntimeException("Invalid password.");
-        }
+    // boolean passwordMatches = passwordEncoder.matches(loginRequest.getPassword(),
+    // user.getPasswordHash());
+    // if (!passwordMatches) {
+    // throw new RuntimeException("Invalid password.");
+    // }
 
-        return user;
-    }
+    // return userMapper.toDTO(user);
+    // }
 }

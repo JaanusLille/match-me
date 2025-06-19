@@ -60,6 +60,10 @@ public class UserMapperImpl implements UserMapper {
                 .id(user.getId())
                 .email(user.getEmail())
                 .username(user.getUsername());
+
+        if (user.getBirthDate() != null) {
+            builder.birthDate(user.getBirthDate().toString());
+        }
         if (user.getGender() != null) {
             builder.genderId(user.getGender().getId());
         }
@@ -85,6 +89,8 @@ public class UserMapperImpl implements UserMapper {
             builder.purposeId(user.getPurpose().getId());
         }
 
+        builder.profileImageName(user.getProfileImageName());
+
         return builder.build();
     }
 
@@ -106,7 +112,7 @@ public class UserMapperImpl implements UserMapper {
                 userDTO.getPasswordHash(),
                 userDTO.getProfileImageName(),
                 personalityService.getPersonalitiesByIds(userDTO.getPersonalityIds()),
-                locationService.getUserLocationDataById(userDTO.getId()),
+                locationService.getUserLocationById(userDTO.getId()),
                 interestService.getInterestsByIds(userDTO.getInterestIds()),
                 purposeOfUseService.getPurposeById(userDTO.getPurposeId()));
         return user;

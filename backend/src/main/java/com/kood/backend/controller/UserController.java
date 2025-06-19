@@ -1,5 +1,6 @@
 package com.kood.backend.controller;
 
+import java.util.HashMap;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,6 +10,7 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import com.kood.backend.dto.LocationDTO;
 import com.kood.backend.dto.UserDTO;
+import com.kood.backend.dto.UserLocationDTO;
 import com.kood.backend.entity.User;
 import com.kood.backend.mapper.LocationMapper;
 import com.kood.backend.mapper.UserMapper;
@@ -29,112 +31,164 @@ public class UserController {
         public UserController(UserService userService, LocationService locationService) {
                 this.userService = userService;
                 this.locationService = locationService;
-
         }
 
         @PostMapping("/createLocation")
-        public ResponseEntity<Object> createLocation(@AuthenticationPrincipal UserDetailsImpl userDetails,
+        public ResponseEntity<Map<String, Object>> createLocation(@AuthenticationPrincipal UserDetailsImpl userDetails,
                         @RequestBody LocationDTO location) {
                 LocationDTO createdLocation = LocationMapper.toDTO(locationService.createLocation(location));
+                Map<String, Object> response = new HashMap<>();
+                response.put("location", createdLocation);
+                response.put("message", "Location successfully created with ID : " + createdLocation.getId());
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body("Created userLocation for user:  " + userDetails.getUsername()
-                                                + "  with the location: " + createdLocation);
+                                .body(response);
         }
 
-        @PostMapping("/createUserLocationData")
-        public ResponseEntity<Object> createUserLocationData(@AuthenticationPrincipal UserDetailsImpl userDetails,
+        @PostMapping("/createUserLocation")
+        public ResponseEntity<Map<String, Object>> createUserLocation(
+                        @AuthenticationPrincipal UserDetailsImpl userDetails,
                         @RequestBody LocationDTO location) {
-                LocationDTO retrievedLocation = locationService.createUserLocation(location, userDetails);
+                UserLocationDTO retrievedLocation = locationService.createUserLocation(location,
+                                userDetails);
+                Map<String, Object> response = new HashMap<>();
+                response.put("userLocation", retrievedLocation);
+                response.put("message", "UserLocation successfully created for user ID: " + userDetails.getId());
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body("Created userLocation for user:  " + userDetails.getUsername()
-                                                + "  with the location: " + retrievedLocation
-                                                + "  and created UserLocationData between them");
+                                .body(response);
         }
 
         @GetMapping("/getLocation/{id}")
-        public ResponseEntity<Object> getMethodName(@AuthenticationPrincipal UserDetailsImpl userDetails,
+        public ResponseEntity<Map<String, Object>> getMethodName(@AuthenticationPrincipal UserDetailsImpl userDetails,
                         @PathVariable Long id) {
-                LocationDTO foundLocation = locationService.getLocationById(id);
+                LocationDTO retrievedLocation = locationService.getLocationById(id);
+                Map<String, Object> response = new HashMap<>();
+                response.put("location", retrievedLocation);
+                response.put("message", "Successfully retrieved <location> with ID: " + id);
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body("Retrieved location with id " + id + "  and it contains:  " + foundLocation);
+                                .body(response);
         }
 
         @GetMapping("/{id}")
-        public ResponseEntity<?> getUserById(
+        public ResponseEntity<Map<String, Object>> getUserById(
                         @AuthenticationPrincipal UserDetailsImpl userDetails,
                         @PathVariable Long id) {
                 User retrievedUser = userService.getUserById(id);
+                Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
-                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
+                        response.put("message", "User with the ID: " + userDetails.getId() + " not found");
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
+                response.put("profile", retrievedUser);
+                response.put("message", "Successfully retrieved <user> with ID: " + userDetails.getId());
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body(userMapper.toDTO(retrievedUser));
+                                .body(response);
         }
 
         @GetMapping("/{id}/bio")
-        public ResponseEntity<?> getUserBioById(
+        public ResponseEntity<Map<String, Object>> getUserBioById(
                         @AuthenticationPrincipal UserDetailsImpl userDetails,
                         @PathVariable Long id) {
                 User retrievedUser = userService.getUserById(id);
+                Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
-                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
+                        response.put("message", "User with the ID: " + userDetails.getId() + " not found");
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
+                response.put("profile", retrievedUser);
+                response.put("message", "Successfully retrieved bio for <user> with ID: " + userDetails.getId());
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body(userMapper.toDTO(retrievedUser));
+                                .body(response);
         }
 
         @GetMapping("/{id}/profile")
-        public ResponseEntity<?> getUserProfileById(
+        public ResponseEntity<Map<String, Object>> getUserProfileById(
                         @AuthenticationPrincipal UserDetailsImpl userDetails,
                         @PathVariable Long id) {
                 User retrievedUser = userService.getUserById(id);
+                Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
-                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
+                        response.put("message", "User with the ID: " + userDetails.getId() + " not found");
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
+                response.put("profile", retrievedUser);
+                response.put("message", "Successfully retrieved profile for <user> with ID: " + userDetails.getId());
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body(userMapper.toDTO(retrievedUser));
+                                .body(response);
         }
 
         @GetMapping("/me")
-        public ResponseEntity<?> getMe(
+        public ResponseEntity<Map<String, Object>> getMe(
                         @AuthenticationPrincipal UserDetailsImpl userDetails) {
                 UserDTO retrievedUser = userMapper.toDTO(userService.getUserById(userDetails.getId()));
+                Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
-                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
+                        response.put("message", "User with the ID: " + userDetails.getId() + " not found");
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
+                response.put("bio", retrievedUser);
+                response.put("message", "Successfully retrieved <me>");
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body(retrievedUser);
+                                .body(response);
         }
 
         @GetMapping("/me/bio")
-        public ResponseEntity<?> getMeBio(
+        public ResponseEntity<Map<String, Object>> getMeBio(
                         @AuthenticationPrincipal UserDetailsImpl userDetails) {
                 UserDTO retrievedUser = userMapper.toCompleteDTO(userService.getUserById(userDetails.getId()));
+                Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
-                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
+                        response.put("message", "<me> with the ID: " + userDetails.getId() + " not found");
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
+                response.put("bio", retrievedUser);
+                response.put("message", "Successfully retrieved <me> bio");
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body(retrievedUser);
+                                .body(response);
         }
 
         @GetMapping("/me/profile")
-        public ResponseEntity<?> getMeProfile(
+        public ResponseEntity<Map<String, Object>> getMeProfile(
                         @AuthenticationPrincipal UserDetailsImpl userDetails) {
                 UserDTO retrievedUser = userMapper.toCompleteDTO(userService.getUserById(userDetails.getId()));
+                Map<String, Object> response = new HashMap<>();
+
                 if (retrievedUser == null) {
-                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("message", "User not found"));
+                        response.put("message", "<me> with the ID: " + userDetails.getId() + " not found");
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
+                response.put("profile", retrievedUser);
+                response.put("message", "Successfully retrieved <me> profile");
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body(retrievedUser);
+                                .body(response);
+        }
+
+        @PutMapping("/me/profile/location")
+        public ResponseEntity<Map<String, Object>> updateMeProfileLocation(
+                        @AuthenticationPrincipal UserDetailsImpl userDetails, @RequestBody LocationDTO locationData) {
+
+                LocationDTO createdLocation = LocationMapper.toDTO(locationService.createLocation(locationData));
+                UserLocationDTO newBinding = locationService.createUserLocation(createdLocation, userDetails);
+
+                Map<String, Object> response = new HashMap<>();
+                if (createdLocation == null) {
+                        response.put("message", "Location creation failed");
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+                }
+                response.put("locationId", newBinding.getLocationId());
+                response.put("message", "Successfully updated <me> profile location");
+                return ResponseEntity.status(HttpStatus.OK)
+                                .body(response);
         }
 
         @PatchMapping("/me/profile")
-        public ResponseEntity<UserDTO> updateProfile(@AuthenticationPrincipal UserDetailsImpl userDetails,
+        public ResponseEntity<Map<String, Object>> updateProfile(@AuthenticationPrincipal UserDetailsImpl userDetails,
                         @RequestBody UserDTO userData) {
                 UserDTO updatedUser = userService.updateProfile(userDetails, userData);
+                Map<String, Object> response = new HashMap<>();
+                response.put("me/profile", updatedUser);
+                response.put("message", "Successfully updated user data");
                 System.err.println("User data patch successfully completed");
                 return ResponseEntity.status(HttpStatus.OK)
-                                .body(updatedUser);
+                                .body(response);
         }
-
 }

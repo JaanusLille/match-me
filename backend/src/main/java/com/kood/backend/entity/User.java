@@ -59,6 +59,7 @@ public class User {
     @Column(nullable = false)
     private String passwordHash;
 
+    @Column(name = "profile_image_name")
     private String profileImageName;
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = { CascadeType.MERGE })
@@ -67,7 +68,7 @@ public class User {
 
     @ManyToOne
     @JoinColumn(name = "location_id")
-    private UserLocationData location;
+    private UserLocation location;
 
     @ManyToMany(fetch = FetchType.LAZY, cascade = { CascadeType.MERGE })
     @JoinTable(name = "user_interest", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "interest_id"))

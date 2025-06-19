@@ -125,16 +125,6 @@ public class TESTEntityController {
                                 + createdChatMessage.getSender() + " and " + createdChatMessage.getReceiver());
         }
 
-        @PutMapping("/updateUser")
-        public ResponseEntity<Object> updateUserDetails(
-                        @AuthenticationPrincipal UserDetailsImpl userDetails,
-                        @RequestBody UserDTO userData) {
-                System.err.println("Updating user data inside @ entity controller");
-                userService.updateProfile(userDetails, userData);
-                return ResponseEntity.status(HttpStatus.OK)
-                                .body("Successfully updated complete user: " + userDetails.getUsername());
-        }
-
         @GetMapping("/getEntity/{id}")
         public ResponseEntity<Object> getEntityById(
                         @AuthenticationPrincipal UserDetailsImpl userDetails,

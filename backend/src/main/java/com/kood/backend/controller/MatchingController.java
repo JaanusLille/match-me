@@ -1,7 +1,10 @@
 package com.kood.backend.controller;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -45,39 +48,60 @@ public class MatchingController {
     }
 
     @GetMapping("/getAllPersonalities")
-    public Set<PersonalityDTO> getAllPersonalities(@AuthenticationPrincipal UserDetailsImpl userDetails) {
+    public ResponseEntity<Map<String, Object>> getAllPersonalities(
+            @AuthenticationPrincipal UserDetailsImpl userDetails) {
         Set<PersonalityDTO> retrievedPersonalities = personalityService.getAllPersonalities();
-        return retrievedPersonalities;
+        Map<String, Object> response = new HashMap<>();
+        response.put("message", "Successfully retrieved all personalities");
+        response.put("personalities", retrievedPersonalities);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/getAllInterests")
-    public Set<InterestDTO> getAllInterests(@AuthenticationPrincipal UserDetailsImpl userDetails) {
+    public ResponseEntity<Map<String, Object>> getAllInterests(@AuthenticationPrincipal UserDetailsImpl userDetails) {
         Set<InterestDTO> retrievedInterests = interestService.getAllInterests();
-        return retrievedInterests;
+        Map<String, Object> response = new HashMap<>();
+        response.put("message", "Successfully retrieved all interests");
+        response.put("interests", retrievedInterests);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/getAllPurposes")
-    public Set<PurposeDTO> getAllPurposes(@AuthenticationPrincipal UserDetailsImpl userDetails) {
+    public ResponseEntity<Map<String, Object>> getAllPurposes(@AuthenticationPrincipal UserDetailsImpl userDetails) {
         Set<PurposeDTO> retrievedPurposes = purposeService.getAllPurposes();
-        return retrievedPurposes;
+        Map<String, Object> response = new HashMap<>();
+        response.put("message", "Successfully retrieved all purposes");
+        response.put("purposes", retrievedPurposes);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/getAllNationalities")
-    public Set<NationalityDTO> getAllNationalities(@AuthenticationPrincipal UserDetailsImpl userDetails) {
+    public ResponseEntity<Map<String, Object>> getAllNationalities(
+            @AuthenticationPrincipal UserDetailsImpl userDetails) {
         Set<NationalityDTO> retrievedNationalities = nationalityService.getAllNationalities();
-        return retrievedNationalities;
+        Map<String, Object> response = new HashMap<>();
+        response.put("message", "Successfully retrieved all nationalities");
+        response.put("nationalities", retrievedNationalities);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/getAllGenders")
-    public Set<GenderDTO> getAllGenders(@AuthenticationPrincipal UserDetailsImpl userDetails) {
+    public ResponseEntity<Map<String, Object>> getAllGenders(@AuthenticationPrincipal UserDetailsImpl userDetails) {
         Set<GenderDTO> retrievedGenders = genderService.getAllGenders();
-        return retrievedGenders;
+        Map<String, Object> response = new HashMap<>();
+        response.put("message", "Successfully retrieved all genders");
+        response.put("genders", retrievedGenders);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping("/getAllNamedLocations")
-    public Set<NamedLocationDTO> getAllNamedLocations(@AuthenticationPrincipal UserDetailsImpl userDetails) {
+    public ResponseEntity<Map<String, Object>> getAllNamedLocations(
+            @AuthenticationPrincipal UserDetailsImpl userDetails) {
         Set<NamedLocationDTO> retrievedNamedLocations = namedLocationService.getAllNamedLocations();
-        return retrievedNamedLocations;
+        Map<String, Object> response = new HashMap<>();
+        response.put("message", "Successfully retrieved all namedLocations");
+        response.put("namedLocations", retrievedNamedLocations);
+        return ResponseEntity.ok(response);
     }
 
 }

@@ -12,7 +12,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class UserLocationData {
+public class UserLocation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

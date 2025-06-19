@@ -6,10 +6,10 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.kood.backend.entity.Location;
 import com.kood.backend.entity.User;
-import com.kood.backend.entity.UserLocationData;
+import com.kood.backend.entity.UserLocation;
 
-public interface UserLocationDataRepository extends JpaRepository<UserLocationData, Long> {
+public interface UserLocationRepository extends JpaRepository<UserLocation, Long> {
     boolean existsByUserAndLocation(User user, Location location);
 
-    Optional<UserLocationData> findByUser(User user);
+    Optional<UserLocation> findByUser(User user);
 }

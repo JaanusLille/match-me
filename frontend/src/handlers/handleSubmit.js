@@ -22,7 +22,7 @@ export async function handleProfileSubmit({
     nationalityId: nationality?.id ?? null,
     purposeId: purpose?.id ?? null,
     locationId: location?.id ?? null,
-    profileImageURL: null,  // to be set after upload if needed
+    profileImageName: null,  // to be set after upload if needed
     personalityIds: personalities.map(p => p.id),
     interestIds: interests.map(i => i.id),
   };

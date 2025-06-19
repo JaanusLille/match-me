@@ -5,6 +5,12 @@ frontend/target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+# Ignore everything in media/
+media/*
+
+# But don't ignore this specific image
+!media/default-user.jpg
+
 ### STS ###
 .apt_generated
 .classpath

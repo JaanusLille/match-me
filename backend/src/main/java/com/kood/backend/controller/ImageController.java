@@ -9,6 +9,9 @@ import org.springframework.web.multipart.MultipartFile;
 import com.kood.backend.security.UserDetailsImpl;
 import com.kood.backend.service.ImageProcessingService;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -27,26 +30,32 @@ public class ImageController {
     }
 
     @PostMapping("/upload")
-    public ResponseEntity<String> uploadImage(@AuthenticationPrincipal UserDetailsImpl userDetails,
-            @RequestPart("file") MultipartFile file) {
+    public ResponseEntity<Map<String, String>> uploadImage(@AuthenticationPrincipal UserDetailsImpl userDetails,
+            @RequestPart("profilePicture") MultipartFile file) {
         String createdImageName = imageProcessingService.processAndSaveImage(file);
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body("Created profile Image: " + createdImageName);
+        Map<String, String> response = new HashMap<>();
+        response.put("imageName", createdImageName);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(response);
     }
 
     @PutMapping("/update")
-    public ResponseEntity<String> updateImage(@AuthenticationPrincipal UserDetailsImpl userDetails,
-            @RequestPart("file") MultipartFile file) {
+    public ResponseEntity<Map<String, String>> updateImage(@AuthenticationPrincipal UserDetailsImpl userDetails,
+            @RequestPart("profilePicture") MultipartFile file) {
         String createdImageName = imageProcessingService.updateImage(userDetails.getId(), file);
+        Map<String, String> response = new HashMap<>();
+        response.put("imageName", createdImageName);
         return ResponseEntity.status(HttpStatus.OK)
-                .body("Created profile Image: " + createdImageName);
+                .body(response);
     }
 
     @DeleteMapping("/delete")
-    public ResponseEntity<String> deleteImage(@AuthenticationPrincipal UserDetailsImpl userDetails,
+    public ResponseEntity<Map<String, String>> deleteImage(@AuthenticationPrincipal UserDetailsImpl userDetails,
             @RequestParam String imageName) {
         imageProcessingService.deleteImage(imageName);
+        Map<String, String> response = new HashMap<>();
+        response.put("message", "Image has been deleted");
         return ResponseEntity.status(HttpStatus.OK)
-                .body("Image has been deleted");
+                .body(response);
     }
 }

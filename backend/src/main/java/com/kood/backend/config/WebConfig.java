@@ -22,7 +22,7 @@ public class WebConfig implements WebMvcConfigurer {
         // .toAbsolutePath() is good practice to ensure consistency
         registry.addResourceHandler("/media/**")
                 .addResourceLocations(
-                        "file:" + Paths.get(mediaStorageLocation).normalize().toAbsolutePath().toString()
+                        "profilePicture:" + Paths.get(mediaStorageLocation).normalize().toAbsolutePath().toString()
                                 + File.separator);
     }
 }

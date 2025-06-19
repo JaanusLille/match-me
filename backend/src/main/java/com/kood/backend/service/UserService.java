@@ -1,6 +1,5 @@
 package com.kood.backend.service;
 
-import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
@@ -17,7 +16,6 @@ import com.kood.backend.entity.Nationality;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.Purpose;
 import com.kood.backend.entity.User;
-import com.kood.backend.entity.UserLocationData;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.UserMapper;
@@ -27,6 +25,7 @@ import com.kood.backend.repository.UserRepository;
 import com.kood.backend.service.HelperMethods.DateUtilities;
 
 @Service
+@Transactional
 public class UserService {
 
     private final UserRepository userRepository;
@@ -60,28 +59,19 @@ public class UserService {
         newUser.setUsername(userData.getUsername());
         newUser.setPasswordHash(userData.getPasswordHash());
 
-        System.out.println("Setting empty personalities");
-        Set<Personality> userPersonalities = new HashSet<>();
-        newUser.setPersonalities(userPersonalities);
-        System.out.println("Setting empty interests");
-        Set<Interest> userInterests = new HashSet<>();
-        newUser.setInterests(userInterests);
-        System.out.println("Setting empty purposes");
-        Purpose userPurpose = new Purpose();
-        newUser.setPurpose(userPurpose);
-        System.out.println("Setting empty gender");
-        Gender userGender = new Gender();
-        newUser.setGender(userGender);
-        System.out.println("Setting empty Nationality");
-        Nationality userNationality = new Nationality();
-        newUser.setNationality(userNationality);
-        System.err.println("Setting empty user location data");
-        UserLocationData userLocation = new UserLocationData();
-        newUser.setLocation(userLocation);
+        newUser.setPersonalities(null);
+        newUser.setInterests(null);
+        newUser.setPurpose(null);
+        newUser.setGender(null);
+        newUser.setNationality(null);
+        newUser.setLocation(null);
+
+        String defaultImageName = ("default-user.jpg");
+        newUser.setProfileImageName(defaultImageName);
 
         userRepository.save(newUser);
         System.out.println("User saved in database");
-        UserDTO savedUser = userMapper.toDTO(newUser);
+        UserDTO savedUser = userMapper.toCompleteDTO(newUser);
 
         return savedUser;
     }
@@ -136,6 +126,14 @@ public class UserService {
                 existingUser.setUsername(incomingUsername);
             }
 
+            if (userData.getBirthDate() != null) {
+                String incomingBirthDate = userData.getBirthDate();
+                boolean checkBirthDate = DateUtilities.validateBirthdate(incomingBirthDate);
+                if (checkBirthDate) {
+                    existingUser.setBirthDate(DateUtilities.convertToLocalDate(incomingBirthDate));
+                }
+            }
+
             if (userData.getGenderId() != null) {
                 Long incomingGender = userData.getGenderId();
                 Optional<Gender> checkGender = genderRepository.findById(incomingGender);
@@ -168,17 +166,12 @@ public class UserService {
                 Purpose incomingPurposes = purposeService.getPurposeById(userData.getPurposeId());
                 existingUser.setPurpose(incomingPurposes);
             }
-            // This might need a separate method entirely to deal with, too much to put here
-            // at the moment
 
-            // if (userData.getLocation() != null && !userData.getLocation().) {
-            // UserLocationData incomingLocation = userData.getLocation();
-            // Optional<UserLocationData> checkUserLocationData = userLocationDataRepository
-            // .findByName(incomingLocation);
-            // if (checkUserLocationData.isPresent()) {
-            // existingUser.setLocation(checkUserLocationData.get());
-            // }
-            // }
+            if (userData.getProfileImageName() != null) {
+                // check this string as well
+                existingUser.setProfileImageName(userData.getProfileImageName());
+            }
+
             userRepository.save(existingUser);
             System.out.println("User data updated in database for id: " + existingUser.getId());
             UserDTO savedUser = userMapper.toCompleteDTO(existingUser);
@@ -187,6 +180,11 @@ public class UserService {
             throw new UsernameNotFoundException("User with email :" + userData.getEmail() + " - not found");
         }
     }
+
+    // @Transactional
+    // public UserDTO updateUserLocationId(LocationDTO locationData) {
+    // return
+    // }
 
     // Delete
     public void deleteUserById(Long id) {
