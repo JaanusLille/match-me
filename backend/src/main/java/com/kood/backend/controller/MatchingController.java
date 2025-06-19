@@ -127,4 +127,20 @@ public class MatchingController {
     // ---------------------------------------------------------------------------------------------------------------------------------------
     // ---------------------------------------------------------------------------------------------------------------------------------------
 
+    @GetMapping("/getMatchInfoByID/{id}")
+    public ResponseEntity<UserMatchDetailDTO> getMatchInfoByID(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable Long id) {
+
+        User currentUser = userService.getUserByEmail(userDetails);
+        User candidate = userService.getRealUserById(id);
+
+        UserMatchDetailDTO matchDetail = algorithm.getDetailedMatchInfo(currentUser, candidate);
+
+        return ResponseEntity.ok(matchDetail);
+    }
+
+    // ---------------------------------------------------------------------------------------------------------------------------------------
+    // ---------------------------------------------------------------------------------------------------------------------------------------
+
 }

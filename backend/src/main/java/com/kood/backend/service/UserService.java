@@ -70,6 +70,17 @@ public class UserService {
         throw new BadRequestException("User with the id: " + id + "not found.");
     }
 
+
+
+    public User getRealUserById(Long id) {
+        Optional<User> existingUser = userRepository.findById(id);
+        if (existingUser.isPresent()) {
+            User foundUser = existingUser.get();
+            return foundUser;
+        }
+        throw new BadRequestException("User with the id: " + id + "not found.");
+    }
+
     public void getUserByIdCheck(Long id) {
         Optional<User> existingUser = userRepository.findById(id);
         if (existingUser.isPresent()) {

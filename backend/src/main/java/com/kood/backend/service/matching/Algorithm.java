@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDate;
 import java.time.Period;
 import java.util.AbstractMap;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -213,6 +214,50 @@ public class Algorithm {
                                 .collect(Collectors.toList());
         }
 
+        // ---------------------------------------------------------------------------------------------------------------------------------------
+        // ---------------------------------------------------------------------------------------------------------------------------------------
+
+        public UserMatchDetailDTO getDetailedMatchInfo(User viewer, User candidate) {
+                Set<String> viewerInterests = viewer.getInterests().stream()
+                                .map(Interest::getName).collect(Collectors.toSet());
+                Set<String> viewerPersonalities = viewer.getPersonalities().stream()
+                                .map(Personality::getName).collect(Collectors.toSet());
+                Set<String> viewerPurposes = viewer.getPurposes().stream()
+                                .map(PurposeOfUse::getName).collect(Collectors.toSet());
+
+                Set<String> candidateInterests = candidate.getInterests().stream()
+                                .map(Interest::getName).collect(Collectors.toSet());
+                Set<String> candidatePersonalities = candidate.getPersonalities().stream()
+                                .map(Personality::getName).collect(Collectors.toSet());
+                Set<String> candidatePurposes = candidate.getPurposes().stream()
+                                .map(PurposeOfUse::getName).collect(Collectors.toSet());
+
+                Set<String> sharedInterests = new HashSet<>(viewerInterests);
+                sharedInterests.retainAll(candidateInterests);
+
+                Set<String> sharedPersonalities = new HashSet<>(viewerPersonalities);
+                sharedPersonalities.retainAll(candidatePersonalities);
+
+                Set<String> sharedPurposes = new HashSet<>(viewerPurposes);
+                sharedPurposes.retainAll(candidatePurposes);
+
+                int score = sharedInterests.size() + sharedPersonalities.size() + sharedPurposes.size();
+
+                int age = Period.between(candidate.getBirthDate(), LocalDate.now()).getYears();
+
+                return new UserMatchDetailDTO(
+                                candidate.getId(),
+                                candidate.getUsername(),
+                                age,
+                                candidate.getGender(),
+                                score,
+                                sharedInterests.size(),
+                                sharedPersonalities.size(),
+                                new ArrayList<>(candidateInterests),
+                                new ArrayList<>(candidatePersonalities),
+                                new ArrayList<>(candidatePurposes));
+        }
+        
         // ---------------------------------------------------------------------------------------------------------------------------------------
         // ---------------------------------------------------------------------------------------------------------------------------------------
 
