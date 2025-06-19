@@ -60,12 +60,13 @@ public class JwtUtils {
     }
 
     public Long getUserIdFromJwtToken(String token) {
-        return Jwts.parser()
+        return Long.valueOf(Jwts.parser()
                 .verifyWith(getSigningKey())
                 .build()
                 .parseSignedClaims(token)
                 .getPayload()
-                .get("id", Long.class);
+                .get("id", Integer.class)
+                .longValue());
     }
 
     public boolean validateJwtToken(String authToken) {

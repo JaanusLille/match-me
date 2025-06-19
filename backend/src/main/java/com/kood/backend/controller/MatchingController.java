@@ -20,7 +20,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/matching")
-@CrossOrigin(origins = "http://localhost:3000")
+@CrossOrigin(origins = "http://localhost:5173")
 
 public class MatchingController {
 
@@ -63,7 +63,10 @@ public class MatchingController {
     // ---------------------------------------------------------------------------------------------------------------------------------------
     // ---------------------------------------------------------------------------------------------------------------------------------------
 
-    @PostMapping("/algorithm_token_IDs")
+    // This is the endpoint, that the instructions asked for
+
+    // @PostMapping("/algorithm_token_IDs")
+    @PostMapping("/recommendations")
     public ResponseEntity<?> algorithm_token_IDs(
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestBody AlgorithmPointsDTO points) {

@@ -30,7 +30,7 @@ import com.kood.backend.service.*;
 //////////////////////////////////////// THIS IS FOR TESTING ONLY, REMOVE WHEN BACKEND IS FUNCTIONAL
 @RestController
 @RequestMapping("/api/test")
-@CrossOrigin(origins = "http://localhost:3000") // Allow frontend dev server
+@CrossOrigin(origins = "http://localhost:5173") // Allow frontend dev server
 public class TESTEntityController {
 
     private final ConnectionService connectionService;

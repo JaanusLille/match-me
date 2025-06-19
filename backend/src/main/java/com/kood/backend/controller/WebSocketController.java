@@ -7,39 +7,41 @@ import com.kood.backend.entity.Connection;
 import com.kood.backend.mapper.ChatMessageMapper;
 import com.kood.backend.service.ChatMessageService;
 import com.kood.backend.service.ConnectionService;
+import com.kood.backend.security.jwtconfig.JwtUtils;
+
 import lombok.RequiredArgsConstructor;
 
-// import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
-// import org.springframework.messaging.simp.SimpMessageHeaderAccessor;
-
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
-// import org.springframework.messaging.support.MessageHeaderAccessor;
+import org.springframework.messaging.simp.SimpMessageHeaderAccessor;
+import org.springframework.messaging.Message;
 import org.springframework.stereotype.Controller;
-import com.kood.backend.security.jwtconfig.JwtUtils;
 
 @Controller
 @RequiredArgsConstructor
 public class WebSocketController {
 
-    @Autowired
-    JwtUtils jwtUtils;
-
     private final ChatMessageService chatMessageService;
     private final ConnectionService connectionService;
     private final SimpMessagingTemplate messagingTemplate;
+    private final JwtUtils jwtUtils;
 
     @MessageMapping("/chat.send")
-    public void handleMessage(SendMessageDTO dto) {
-        Long senderId = dto.getSender();
+    public void handleMessage(SendMessageDTO dto, Message<?> message) {
+        // Extract session attributes (set by JwtHandshakeInterceptor)
+        SimpMessageHeaderAccessor accessor = SimpMessageHeaderAccessor.wrap(message);
+        Long senderId = (Long) accessor.getSessionAttributes().get("userId");
+
+        if (senderId == null) {
+            throw new RuntimeException("Unauthorized WebSocket session — missing userId");
+        }
+
         Long receiverId = dto.getReceiver();
 
-        // 1. Check if a connection exists
+        // 1. Find or create a connection between sender and receiver
         Connection connection = connectionService
                 .findByUsers(senderId, receiverId)
                 .orElseGet(() -> {
-                    // 2. If not, create a new one
                     Connection newConn = new Connection();
                     newConn.setSender(senderId);
                     newConn.setReceiver(receiverId);
@@ -47,17 +49,17 @@ public class WebSocketController {
                     return connectionService.save(newConn);
                 });
 
-        // 3. Create and save message
-        ChatMessage message = new ChatMessage();
-        message.setSender(senderId);
-        message.setReceiver(receiverId);
-        message.setConnection(connection);
-        message.setContent(dto.getContent());
+        // 2. Create and store the message
+        ChatMessage messageEntity = new ChatMessage();
+        messageEntity.setSender(senderId);
+        messageEntity.setReceiver(receiverId);
+        messageEntity.setConnection(connection);
+        messageEntity.setContent(dto.getContent());
 
-        ChatMessage saved = chatMessageService.sendMessage(message);
+        ChatMessage saved = chatMessageService.sendMessage(messageEntity);
         ChatMessageDTO response = ChatMessageMapper.toDTO(saved);
 
-        // 4. Deliver to receiver and sender
+        // 3. Send to both sender and receiver
         messagingTemplate.convertAndSendToUser(
                 receiverId.toString(), "/queue/messages", response);
         messagingTemplate.convertAndSendToUser(

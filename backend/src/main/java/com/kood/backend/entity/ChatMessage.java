@@ -23,7 +23,6 @@ public class ChatMessage {
     private Long sender;
     private Long receiver;
 
-    @Lob
     private String content;
 
     private LocalDateTime timestamp;

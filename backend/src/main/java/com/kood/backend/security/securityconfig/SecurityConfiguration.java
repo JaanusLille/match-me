@@ -76,12 +76,11 @@ public class SecurityConfiguration {
                 //////////////////////////////////////////////// .cors(AbstractHttpConfigurer::disable)
                 // Should be modified not disabled
                 .authorizeHttpRequests(req -> req
-                        .requestMatchers("/ws/**", "/app/**", "/topic/**", "/queue/**", "/actuator/**", "/error").permitAll()
+
+                        // .requestMatchers("/ws/**", "/app/**", "/topic/**", "/queue/**", "/actuator/**", "/error").permitAll()
+                        .requestMatchers("/ws/**", "/info", "/sockjs-node/**").permitAll()
+
                         .requestMatchers(WHITE_LIST_URL).permitAll()
-
-
-                        // websocket is temporarily allowed with no jwt
-
                         .anyRequest().authenticated())
                 // This means:
                 // Any URL matching entries in WHITE_LIST_URL is open to everyone.
