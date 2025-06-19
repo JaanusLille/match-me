@@ -20,9 +20,9 @@ public class WebConfig implements WebMvcConfigurer {
         // Map /media/** URL requests to the file system path '../../media/'
         // 'file:' prefix is crucial for accessing local file system paths
         // .toAbsolutePath() is good practice to ensure consistency
-        registry.addResourceHandler("/media/**")
+        registry.addResourceHandler("/media/public/**")
                 .addResourceLocations(
-                        "profilePicture:" + Paths.get(mediaStorageLocation).normalize().toAbsolutePath().toString()
+                        "file:" + Paths.get(mediaStorageLocation).normalize().toAbsolutePath().toString()
                                 + File.separator);
     }
 }

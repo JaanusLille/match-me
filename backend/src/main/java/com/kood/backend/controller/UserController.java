@@ -104,7 +104,7 @@ public class UserController {
         public ResponseEntity<Map<String, Object>> getUserProfileById(
                         @AuthenticationPrincipal UserDetailsImpl userDetails,
                         @PathVariable Long id) {
-                User retrievedUser = userService.getUserById(id);
+                UserDTO retrievedUser = userMapper.toCompleteDTO(userService.getUserById(id));
                 Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
                         response.put("message", "User with the ID: " + userDetails.getId() + " not found");

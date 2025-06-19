@@ -9,7 +9,9 @@ frontend/target/
 media/*
 
 # But don't ignore this specific image
-!media/default-user.jpg
+!media/public/
+!media/public/default-user.jpg
+
 
 ### STS ###
 .apt_generated

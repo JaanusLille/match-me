@@ -9,13 +9,23 @@ import org.springframework.web.multipart.MultipartFile;
 import com.kood.backend.security.UserDetailsImpl;
 import com.kood.backend.service.ImageProcessingService;
 
+import java.net.MalformedURLException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.MediaTypeFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 
@@ -29,9 +39,12 @@ public class ImageController {
         this.imageProcessingService = imageProcessingService;
     }
 
+    @Value("${media.storage.location}")
+    private String mediaStorageLocation;
+
     @PostMapping("/upload")
     public ResponseEntity<Map<String, String>> uploadImage(@AuthenticationPrincipal UserDetailsImpl userDetails,
-            @RequestPart("profilePicture") MultipartFile file) {
+            @RequestPart("file") MultipartFile file) {
         String createdImageName = imageProcessingService.processAndSaveImage(file);
         Map<String, String> response = new HashMap<>();
         response.put("imageName", createdImageName);
@@ -39,9 +52,38 @@ public class ImageController {
                 .body(response);
     }
 
+    @GetMapping("/private/{filename}")
+    public ResponseEntity<Resource> getMedia(@AuthenticationPrincipal UserDetailsImpl user,
+            @PathVariable String filename) {
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        try {
+            Path privateDir = Paths.get(mediaStorageLocation, "private").toAbsolutePath().normalize();
+            Path file = privateDir.resolve(filename).normalize();
+            Resource resource = new UrlResource(file.toUri());
+
+            if (!file.startsWith(privateDir)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+            }
+
+            if (!resource.exists()) {
+                return ResponseEntity.notFound().build();
+            }
+
+            return ResponseEntity.ok()
+                    .contentType(MediaTypeFactory.getMediaType(resource)
+                            .orElse(MediaType.APPLICATION_OCTET_STREAM))
+                    .body(resource);
+        } catch (MalformedURLException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+    }
+
     @PutMapping("/update")
     public ResponseEntity<Map<String, String>> updateImage(@AuthenticationPrincipal UserDetailsImpl userDetails,
-            @RequestPart("profilePicture") MultipartFile file) {
+            @RequestPart("file") MultipartFile file) {
         String createdImageName = imageProcessingService.updateImage(userDetails.getId(), file);
         Map<String, String> response = new HashMap<>();
         response.put("imageName", createdImageName);

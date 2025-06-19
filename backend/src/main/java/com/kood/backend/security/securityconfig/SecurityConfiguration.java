@@ -37,7 +37,7 @@ public class SecurityConfiguration {
     @Autowired
     private AuthEntryPointJwt unauthorizedHandler;
 
-    private static final String[] WHITE_LIST_URL = { "/api/auth/**", "/api/test/**" };
+    private static final String[] WHITE_LIST_URL = { "/api/auth/**", "/api/test/**", "/media/public" };
     // These are the endpoints that are
     // accessible by anyone (** means every endpoint in auth route is accessible)
     // If you want to add any other paths they must be the complete path, otherwise
