@@ -26,7 +26,7 @@ export async function handleProfileSubmit({
     personalityIds: personalities.map(p => p.id),
     interestIds: interests.map(i => i.id),
   };
-
+console.log(payload)
 
   // Only set fields if new or changed (you can adapt this logic)
   if (isNewProfile || idName !== originalData.username) changedFields.username = payload.username;
@@ -56,11 +56,14 @@ export async function handleProfileSubmit({
 
   // Handle profile picture upload
   let uploadedPicUrl = profilePic;
+  console.log(uploadedPicUrl)
   if (profilePic instanceof File) {
     const formData = new FormData();
     formData.append('profilePicture', profilePic);
+      console.log(formData)
     try {
       const result = await api.uploadProfilePicture(formData);
+        console.log(result)
       uploadedPicUrl = result.imageUrl;
       changedFields.profileImageURL = uploadedPicUrl;
     } catch (err) {
@@ -72,6 +75,8 @@ export async function handleProfileSubmit({
   } else if (profilePic === null) {
     changedFields.profileImageURL = null;
   }
+
+
 
   // Submit based on changes
 if (isNewProfile) {

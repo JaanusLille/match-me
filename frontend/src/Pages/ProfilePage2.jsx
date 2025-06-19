@@ -9,40 +9,68 @@ import { useNavigate } from 'react-router-dom';
 import ProfilePictureDataBlock from '../components/UiComponents/ProfilePictureDataBlock';
 import './PagesCSS/ProfilePage.css'
 import Button from '../components/UiComponents/Button';
+import useProfile from '../hooks/useProfile';
+import useOptions from '../hooks/useOptions';
 
-
+const findNameById = (list, id) => list?.find(item => item.id === id)?.name || 'Fetch error';
     
     const ProfilePage2 = () => {
-    const user = {
-        name: "Mr. Workaholic",
-        age: '19',
-        gender: 'male',
-        ProfilePicture: null,
-        purposeOfUse: ["Work"],
-        interests: ["Working", "Sleeping", "Working", "Music", "Working"],
-        personalities: ["Happy", "Selfless", "Dull", "Helpful", "Eccentric"],
-        nationality: ["Danish"],
-        aboutMe: ["I like to work!"],
-    };
 
-         const [showNavLinks, setShowNavLinks] = useState(false);
-        const handleChangeClick = () => {
-            console.log("Change clicked!");
-            // navigate to settings or open a modal
-          };
+        const { profile, loading, error } = useProfile();
+        const {
+            personalities: allPersonalities = [],
+            interests: allInterests = [],
+            nationalities: allNationalities = [],
+            purposes: allPurposes = [],
+            genders: allGenders = [],
+        } = useOptions();
 
-            const navigate = useNavigate();
+        const [showNavLinks, setShowNavLinks] = useState(false);
+        const navigate = useNavigate();
 
-            const handleEdit = () => {
-                navigate('/bio');
-            };
+        const handleEdit = () => {
+            navigate('/bio');
+        };
 
-        
+        const optionsLoaded =
+            allPersonalities.length > 0 &&
+            allInterests.length > 0 &&
+            allNationalities.length > 0 &&
+            allPurposes.length > 0 &&
+            allGenders.length > 0;
+
+        if (loading || !profile || !optionsLoaded) {
+            return <div className="loading">Loading profile...</div>;
+        }
+        if (error) {
+            return <div className="error">Failed to load profile.</div>;
+        }
+
+        const ageString = profile.birthDate
+            ? Math.floor((Date.now() - profile.birthDate) / (1000 * 60 * 60 * 24 * 365.25)) + ' years'
+            : '';
+
+        const user = {
+            name: profile.username,
+            age: ageString,
+            gender: findNameById(allGenders, profile.genderId),
+            ProfilePicture: profile.profilePictureUrl || null,
+            purposeOfUse: [findNameById(allPurposes, profile.purposeId)],
+            interests: (profile.interestIds || []).map(id => findNameById(allInterests, id)),
+            personalities: (profile.personalityIds || []).map(id => findNameById(allPersonalities, id)),
+            nationality: [findNameById(allNationalities, profile.nationalityId)],
+            aboutMe: profile.aboutMe ? [profile.aboutMe] : [],
+        };
+
+        console.log(profile)
 
         return (
             <>
 
-        <Header user ={user}
+        <Header user={{
+          username: profile?.username,
+          profilePictureUrl: profile?.profilePictureUrl,
+        }}
         onToggleNavLinks={() => setShowNavLinks(prev => !prev)} />
         {showNavLinks && (<NavLinksWindow/>)}
             <div className="grid-container">

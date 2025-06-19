@@ -60,7 +60,7 @@ function BioPage() {
     const { profile: originalData, loading: profileLoading } = useProfile(); //loading screen?
     const { personalities: allPersonalities, interests: allInterests, nationalities: allNationalities, purposes: allPurposes, genders: allGenders } = useOptions();
     const { profile, loading, error } = useProfile();
-    console.log(user)
+    console.log(profile)
     const sortedInterests = useMemo(() => {
       return [...allInterests].sort((a, b) => a.name.localeCompare(b.name));
     }, [allInterests]);
@@ -79,6 +79,38 @@ function BioPage() {
 
     const [interests, setInterests] = useState([]);
     const [personalities, setPersonalities] = useState([]);
+
+useEffect(() => {
+  if (profile) {
+    setIdName(profile.username || '');
+
+    setDob(profile.birthDate || '');
+
+
+    setGender(allGenders.find(g => g.id === profile.genderId) || null);
+
+    setNationality(allNationalities.find(n => n.id === profile.nationalityId) || null);
+
+    setPurpose(allPurposes.find(p => p.id === profile.purposeId) || null);
+
+    setLocation({}); 
+
+  
+    setInterests(
+      (profile.interestIds || [])
+        .map(id => allInterests.find(i => i.id === id))
+        .filter(Boolean)
+    );
+
+    setPersonalities(
+      (profile.personalityIds || [])
+        .map(id => allPersonalities.find(p => p.id === id))
+        .filter(Boolean)
+    );
+
+    setProfilePic(null); 
+  }
+}, [profile, allGenders, allNationalities, allPurposes, allInterests, allPersonalities]);
 
   if (
     loading ||

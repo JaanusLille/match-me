@@ -87,7 +87,7 @@ const api = {
     fetchMeBio: () => fetchJSON(`${API_BASE_URL}/users/me/bio`),
     fetchMeProfile: () => fetchJSON(`${API_BASE_URL}/users/me/profile`),
 
-    uploadProfilePicture: (formData) => postFormData(`${API_BASE_URL}/uploadProfilePicture`, formData),
+    uploadProfilePicture: (formData) => postFormData(`${API_BASE_URL}/image/upload`, formData),
 };
 
 export default api;

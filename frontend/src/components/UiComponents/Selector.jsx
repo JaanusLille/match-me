@@ -17,14 +17,19 @@ const Selector = ({
     Array.isArray(selectedValues) && selectedValues.length ? selectedValues : [18]
     );
 
-    const handleSelect = (interest) => {
+    const handleSelect = (option) => {
+        const optionName = option?.name || option;
+
         if (maxSelection === 1) {
-            onChange(interest);
+            onChange(option);
             setSearchTerm('');
         } else {
-            if (selectedValues.includes(interest)) return;
-            if (selectedValues.length < maxSelection) {
-                onChange([...selectedValues, interest]);
+            const alreadySelected = selectedValues.some(
+                (val) => (val?.name || val) === optionName
+            );
+
+            if (!alreadySelected && selectedValues.length < maxSelection) {
+                onChange([...selectedValues, option]);
                 setSearchTerm('');
             }
         }

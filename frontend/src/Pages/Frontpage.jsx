@@ -11,7 +11,7 @@ import RegisterModal from '../components/Modals/RegisterModal';
 import LoginModal from '../components/Modals/LoginModal';
 import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
 import FrontPageHeader from '../components/UiComponents/CombinedComponents/FrontPageHeader';
-import useUser from '../hooks/useUser';
+import useProfile from '../hooks/useProfile';
 
 const TOTAL_SECTIONS = 5;
 
@@ -22,7 +22,7 @@ function Frontpage() {
   const [showRegister, setShowRegister] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const [showNavLinks, setShowNavLinks] = useState(false);
-  const { user, loading: userLoading } = useUser();
+  const { profile, loading, error } = useProfile();
   // const user = null;
 
 
@@ -69,7 +69,10 @@ function Frontpage() {
     <>
 
       <FrontPageHeader
-        user={user}
+        user={{
+          username: profile?.username,
+          profilePictureUrl: profile?.profilePictureUrl,
+        }}
         onRegisterClick={() => setShowRegister(true)}
         onLoginClick={() => setShowLogin(true)}
         onToggleNavLinks={() => setShowNavLinks(prev => !prev)}
