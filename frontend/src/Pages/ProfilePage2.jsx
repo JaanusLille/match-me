@@ -24,7 +24,7 @@ const findNameById = (list, id) => list?.find(item => item.id === id)?.name || '
             purposes: allPurposes = [],
             genders: allGenders = [],
         } = useOptions();
-
+        console.log(profile)
         const [showNavLinks, setShowNavLinks] = useState(false);
         const navigate = useNavigate();
 

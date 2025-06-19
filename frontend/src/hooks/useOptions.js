@@ -13,14 +13,20 @@ export default function useOptions() {
   useEffect(() => {
     async function fetchOptions() {
       try {
-        const [personalities, interests, nationalities, purposes, genders] = await Promise.all([
+        const [personalitiesRes, interestsRes, nationalitiesRes, purposesRes, gendersRes] = await Promise.all([
           api.fetchPersonalities(),
           api.fetchInterests(),
           api.fetchNationalities(),
           api.fetchPurposes(),
           api.fetchGenders(),
         ]);
-        setOptions({ personalities, interests, nationalities, purposes, genders });
+        setOptions({ 
+          personalities: personalitiesRes.personalities || [],
+          interests: interestsRes.interests || [],
+          nationalities: nationalitiesRes.nationalities || [],
+          purposes: purposesRes.purposes || [],
+          genders: gendersRes.genders || [],
+        });
       } catch (err) {
         console.error('Failed to fetch options:', err);
       }

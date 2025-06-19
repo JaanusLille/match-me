@@ -10,8 +10,8 @@ import { useEffect, useState } from 'react';
 import RegisterModal from '../components/Modals/RegisterModal';
 import LoginModal from '../components/Modals/LoginModal';
 import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
-import FrontPageHeader from '../components/UiComponents/CombinedComponents/FrontPageHeader';
 import useProfile from '../hooks/useProfile';
+import Header from '../components/UiComponents/CombinedComponents/Header';
 
 const TOTAL_SECTIONS = 5;
 
@@ -72,7 +72,7 @@ function Frontpage() {
   return (
     <>
 
-      <FrontPageHeader
+      <Header
         user={user}
         onRegisterClick={() => setShowRegister(true)}
         onLoginClick={() => setShowLogin(true)}

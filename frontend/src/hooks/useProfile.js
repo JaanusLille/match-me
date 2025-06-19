@@ -9,20 +9,24 @@ export default function useProfile() {
   useEffect(() => {
     async function fetchProfile() {
       try {
-        const [userData, bioData] = await Promise.all([
+        const [userDataResponse, profileDataResponse] = await Promise.all([
           api.fetchMeById(),
           api.fetchMeProfile(),
         ]);
+        console.log(userDataResponse)
+        console.log(profileDataResponse)
 
+        const userData = userDataResponse.user || userDataResponse;
+        const  profileData = profileDataResponse.profile || profileDataResponse;
         // Construct full image URL
         const profilePictureUrl = userData.profileImageURL
           ? `http://localhost:8080/media/${userData.profileImageURL}`
           : null;
 
         setProfile({
-          ...bioData,
-          username: userData.username,
-          profilePictureUrl,
+          ...profileData,
+          // username: userData.username,
+          // profilePictureUrl,
         });
       } catch (err) {
         setError(err);
