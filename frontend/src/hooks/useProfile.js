@@ -10,8 +10,8 @@ export default function useProfile() {
     async function fetchProfile() {
       try {
         const [userDataResponse, profileDataResponse] = await Promise.all([
-          api.fetchMeById(),
-          api.fetchMeProfile(),
+          api.fetchRecommendations(),
+          api.fetchUserById(),
         ]);
         console.log(userDataResponse)
         console.log(profileDataResponse)
