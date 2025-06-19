@@ -122,31 +122,31 @@ const ChatPage = () => {
 
 export default ChatPage;
 
-async function getCombinedRecommendations(data) {
-  const recommendationIds = await api.fetchRecommendations(data);
+// async function getCombinedRecommendations(data) {
+//   const recommendationIds = await api.fetchRecommendations(data);
 
-  const combinedData = await Promise.all(
-    recommendationIds.map(async (userId) => {
-      const [user, bio, profile] = await Promise.all([
-        api.fetchUserById(userId),
-        api.fetchUserBioById(userId),
-        api.fetchUserProfileById(userId),
-      ]);
+//   const combinedData = await Promise.all(
+//     recommendationIds.map(async (userId) => {
+//       const [user, bio, profile] = await Promise.all([
+//         api.fetchUserById(userId),
+//         api.fetchUserBioById(userId),
+//         api.fetchUserProfileById(userId),
+//       ]);
 
-      return {
-        id: userId,
-        name: user.name,
-        profilePicture: profile?.pictureUrl || null,
-        profile: profile?.aboutMe || '',
-        bio: {
-          purposeOfUse: bio?.purposeOfUse || '',
-          personality: bio?.personality || [],
-          interests: bio?.interests || [],
-          location: bio?.location || ''
-        }
-      };
-    })
-  );
+//       return {
+//         id: userId,
+//         name: user.name,
+//         profilePicture: profile?.pictureUrl || null,
+//         profile: profile?.aboutMe || '',
+//         bio: {
+//           purposeOfUse: bio?.purposeOfUse || '',
+//           personality: bio?.personality || [],
+//           interests: bio?.interests || [],
+//           location: bio?.location || ''
+//         }
+//       };
+//     })
+//   );
 
-  return combinedData;
-}
+//   return combinedData;
+// }

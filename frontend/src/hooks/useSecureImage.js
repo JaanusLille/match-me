@@ -9,7 +9,7 @@ export function useSecureImage(imagePath) {
         let isMounted = true;
 
         if (imagePath) {
-            loadImageWithToken(`http://localhost:8080/media/${imagePath}`)
+            loadImageWithToken(`http://localhost:8080/media/private/${imagePath}`)
                 .then(blobUrl => {
                     if (isMounted) setImageUrl(blobUrl);
                 })
