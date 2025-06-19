@@ -4,7 +4,6 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Component;
 
-import com.kood.backend.dto.LocationDTO;
 import com.kood.backend.dto.UserLocationDTO;
 import com.kood.backend.entity.Location;
 import com.kood.backend.entity.User;
@@ -12,7 +11,6 @@ import com.kood.backend.entity.UserLocation;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.repository.LocationRepository;
 import com.kood.backend.repository.UserRepository;
-import com.kood.backend.service.UserService;
 
 @Component
 public class UserLocationMapperImpl implements UserLocationMapper {

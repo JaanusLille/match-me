@@ -15,14 +15,14 @@ public class UserDetailsImpl implements UserDetails {
 
     private Long id;
 
-    private String username;
+    private String email;
 
     @JsonIgnore
     private String password;
 
-    public UserDetailsImpl(Long id, String username, String password) {
+    public UserDetailsImpl(Long id, String email, String password) {
         this.id = id;
-        this.username = username; // This is actually the email
+        this.email = email; // This is actually the email
         this.password = password;
     }
 
@@ -51,7 +51,7 @@ public class UserDetailsImpl implements UserDetails {
 
     @Override
     public String getUsername() {
-        return username; // Return email as username for spring security
+        return email; // Return email as username for spring security
     }
 
     @Override
