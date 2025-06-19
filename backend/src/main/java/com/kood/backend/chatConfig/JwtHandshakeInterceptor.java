@@ -32,12 +32,9 @@ public class JwtHandshakeInterceptor implements HandshakeInterceptor {
         if (request instanceof ServletServerHttpRequest servletRequest) {
             HttpServletRequest servlet = servletRequest.getServletRequest();
             String token = servlet.getParameter("token");
-            System.out.println("Token received: " + token);
 
             if (token != null && jwtUtils.validateJwtToken(token)) {
-                System.out.println("Handshake received!");
                 Long userId = jwtUtils.getUserIdFromJwtToken(token);
-            System.out.println("userId--------------------   -- : " + userId);
                 attributes.put("userId", userId);
                 return true;
             }
