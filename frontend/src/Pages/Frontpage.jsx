@@ -23,7 +23,11 @@ function Frontpage() {
   const [showLogin, setShowLogin] = useState(false);
   const [showNavLinks, setShowNavLinks] = useState(false);
   const { profile, loading, error } = useProfile();
-  // const user = null;
+  
+  const user = profile ? {
+  username: profile.username,
+  profilePicture: profile.profilePictureUrl,
+  } : null;
 
 
   useEffect(() => {
@@ -69,10 +73,7 @@ function Frontpage() {
     <>
 
       <FrontPageHeader
-        user={{
-          username: profile?.username,
-          profilePictureUrl: profile?.profilePictureUrl,
-        }}
+        user={user}
         onRegisterClick={() => setShowRegister(true)}
         onLoginClick={() => setShowLogin(true)}
         onToggleNavLinks={() => setShowNavLinks(prev => !prev)}
