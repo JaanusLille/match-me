@@ -22,7 +22,16 @@ function Frontpage() {
   const [showRegister, setShowRegister] = useState(false);
   const [showLogin, setShowLogin] = useState(false);
   const [showNavLinks, setShowNavLinks] = useState(false);
-  const { profile, loading, error } = useProfile();
+  const [authToken, setAuthToken] = useState(null);
+
+  useEffect(() => {
+    const token = localStorage.getItem('authToken');
+    setAuthToken(token);
+  }, []);
+
+  const { profile, loading, error } = useProfile(authToken); 
+
+
   
   const user = profile ? {
   username: profile.username,

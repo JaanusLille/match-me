@@ -59,7 +59,7 @@ console.log(payload)
   console.log(uploadedPicUrl)
   if (profilePic instanceof File) {
     const formData = new FormData();
-    formData.append('file:', profilePic);
+    formData.append('file', profilePic);
       console.log(formData)
     try {
       const result = await api.uploadProfilePicture(formData);

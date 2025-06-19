@@ -33,9 +33,9 @@ async function postJSON(url, data) {
     return response.json();
 }
 
-async function postFormData(url, formData) {
+async function putFormData(url, formData) {
     const response = await fetch(url, {
-        method: 'POST',
+        method: 'PUT',
         headers: {
             'Authorization': getToken()
         },
@@ -46,6 +46,21 @@ async function postFormData(url, formData) {
         throw new Error(error.message || 'Request failed');
     }
     return response.json();
+}
+
+export async function loadImageWithToken(url) {
+    const response = await fetch(url, {
+        headers: {
+            "Authoriation": getToken()
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch image");
+    }
+
+    const blob = await response.blob();
+    return URL.createObjectURL(blob);
 }
 
 const api = {
@@ -76,7 +91,7 @@ const api = {
     fetchInterests: () => fetchJSON(`${API_BASE_URL}/match/getAllInterests`),
     fetchGenders: () => fetchJSON(`${API_BASE_URL}/match/getAllGenders`),
 
-    fetchRecommendations: (data) => postJSON(`${API_BASE_URL}/recommendations`, data),
+    fetchRecommendations: (data) => postJSON(`${API_BASE_URL}/matching/algorithm_email_IDs`, data),
     fetchMatchedUsers: (data) => postJSON(`${API_BASE_URL}/matchedUsers`, data), //Chat list basically
 
     fetchUserById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}`),
@@ -87,7 +102,7 @@ const api = {
     fetchMeBio: () => fetchJSON(`${API_BASE_URL}/users/me/bio`),
     fetchMeProfile: () => fetchJSON(`${API_BASE_URL}/users/me/profile`),
 
-    uploadProfilePicture: (formData) => postFormData(`${API_BASE_URL}/image/upload`, formData),
+    uploadProfilePicture: (formData) => putFormData(`${API_BASE_URL}/image/update`, formData),
 };
 
 export default api;
