@@ -46,7 +46,6 @@ public class UserMapperImpl implements UserMapper {
         }
         return UserDTO.builder()
                 .id(user.getId())
-                .email(user.getEmail())
                 .username(user.getUsername())
                 .build();
     }
@@ -60,6 +59,48 @@ public class UserMapperImpl implements UserMapper {
                 .id(user.getId())
                 .email(user.getEmail())
                 .username(user.getUsername());
+
+        if (user.getBirthDate() != null) {
+            builder.birthDate(user.getBirthDate().toString());
+        }
+        if (user.getGender() != null) {
+            builder.genderId(user.getGender().getId());
+        }
+        if (user.getNationality() != null) {
+            builder.nationalityId(user.getNationality().getId());
+        }
+        if (user.getPersonalities() != null && !user.getPersonalities().isEmpty()) {
+            Set<Long> personalityIds = user.getPersonalities().stream()
+                    .map(Personality::getId)
+                    .collect(Collectors.toSet());
+            builder.personalityIds(personalityIds);
+        }
+        if (user.getInterests() != null && !user.getInterests().isEmpty()) {
+            Set<Long> interestIds = user.getInterests().stream()
+                    .map(Interest::getId)
+                    .collect(Collectors.toSet());
+            builder.interestIds(interestIds);
+        }
+        if (user.getPurpose() != null) {
+            builder.purposeId(user.getPurpose().getId());
+        }
+
+        builder.profileImageName(user.getProfileImageName());
+
+        return builder.build();
+    }
+
+    public UserDTO toMeDTO(User user) {
+        UserDTO.UserDTOBuilder builder = UserDTO.builder()
+                .id(user.getId())
+                .username(user.getUsername());
+        builder.profileImageName(user.getProfileImageName());
+        return builder.build();
+    }
+
+    public UserDTO toBioDTO(User user) {
+        UserDTO.UserDTOBuilder builder = UserDTO.builder()
+                .id(user.getId());
 
         if (user.getBirthDate() != null) {
             builder.birthDate(user.getBirthDate().toString());
@@ -88,8 +129,9 @@ public class UserMapperImpl implements UserMapper {
         if (user.getPurpose() != null) {
             builder.purposeId(user.getPurpose().getId());
         }
-
-        builder.profileImageName(user.getProfileImageName());
+        if (user.getLocation() != null) {
+            builder.locationId(user.getLocation().getId());
+        }
 
         return builder.build();
     }

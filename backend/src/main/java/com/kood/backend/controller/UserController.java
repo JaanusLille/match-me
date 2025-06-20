@@ -112,7 +112,7 @@ public class UserController {
         @GetMapping("/me")
         public ResponseEntity<Map<String, Object>> getMe(
                         @AuthenticationPrincipal UserDetailsImpl userDetails) {
-                UserDTO retrievedUser = userMapper.toDTO(userService.getUserById(userDetails.getId()));
+                UserDTO retrievedUser = userMapper.toMeDTO(userService.getUserById(userDetails.getId()));
                 Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
                         response.put("message", "User with the ID: " + userDetails.getId() + " not found");
@@ -127,7 +127,7 @@ public class UserController {
         @GetMapping("/me/bio")
         public ResponseEntity<Map<String, Object>> getMeBio(
                         @AuthenticationPrincipal UserDetailsImpl userDetails) {
-                UserDTO retrievedUser = userMapper.toCompleteDTO(userService.getUserById(userDetails.getId()));
+                UserDTO retrievedUser = userMapper.toBioDTO(userService.getUserById(userDetails.getId()));
                 Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
                         response.put("message", "<me> with the ID: " + userDetails.getId() + " not found");
