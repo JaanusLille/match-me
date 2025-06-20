@@ -78,46 +78,118 @@ public class LocationService {
         }
     }
 
+    @Transactional
     public UserLocationDTO createUserLocation(LocationDTO location, UserDetailsImpl userDetails) {
+        User dataBaseUser = new User();
+        UserLocation newBinding = new UserLocation();
+
+        Optional<User> foundUser = userRepository.findById(userDetails.getId());
+        if (!foundUser.isPresent()) {
+            throw new IllegalArgumentException("User not found in database with ID: " + userDetails.getId());
+        }
+        dataBaseUser = foundUser.get();
+
+        Optional<UserLocation> existingBinding = userLocationRepository.findByUser(dataBaseUser);
+        if (existingBinding.isPresent()) {
+            throw new UserLocationDataAlreadyExistsException(
+                    "UserLocation already exists with id: " + existingBinding.get().getId());
+        }
+
         Optional<Location> foundLocation = locationRepository.findExistingLocation(
                 location.getPoint().getLongitude(),
                 location.getPoint().getLatitude(),
                 1000);
-        Optional<User> foundUser = userRepository.findById(userDetails.getId());
-        User dataBaseUser = new User();
-        if (foundUser.isPresent()) {
-            dataBaseUser = foundUser.get();
-        }
 
         if (foundLocation.isPresent()) {
             boolean alreadyBound = userLocationRepository.existsByUserAndLocation(dataBaseUser,
                     foundLocation.get());
             if (alreadyBound) {
                 throw new UserLocationDataAlreadyExistsException("User: " + dataBaseUser.getUsername()
-                        + " is already saved to the location with id: " + foundLocation.get().getId());
+                        + " is already saved to the same location with id: " + foundLocation.get().getId());
             }
-            UserLocation newBinding = new UserLocation();
-            newBinding.setUser(dataBaseUser);
-            newBinding.setLocation(foundLocation.get());
+            if (newBinding.getUser() == null) {
+                newBinding.setUser(dataBaseUser);
+            }
+            newBinding.setLocation(foundLocation.get()); // Take existing location and bind it
+            userLocationRepository.save(newBinding);
+            // bind the new UserLocationData to the actual user as well
+            dataBaseUser.setLocation(newBinding);
+            userRepository.save(dataBaseUser);
+
+            return userLocationMapper.toDTO(newBinding);
+        } else {
+            Location createdLocation = createLocation(location);
+            if (newBinding.getUser() == null) {
+                newBinding.setUser(dataBaseUser);
+            }
+            newBinding.setLocation(createdLocation); // Take new location and bind it
             userLocationRepository.save(newBinding);
             // bind the new UserLocationData to the actual user as well
             dataBaseUser.setLocation(newBinding);
             userRepository.save(dataBaseUser);
             return userLocationMapper.toDTO(newBinding);
-        } else {
-            Location createdLocation = createLocation(location);
-            boolean alreadyBound = userLocationRepository.existsByUserAndLocation(dataBaseUser, createdLocation);
+        }
+    }
+
+    @Transactional
+    public UserLocationDTO updateUserLocation(LocationDTO location, UserDetailsImpl userDetails) {
+        User dataBaseUser = new User();
+        UserLocation newBinding = new UserLocation();
+
+        Optional<User> foundUser = userRepository.findById(userDetails.getId());
+        if (!foundUser.isPresent()) {
+            throw new IllegalArgumentException("User not found in database with ID: " + userDetails.getId());
+        }
+        dataBaseUser = foundUser.get();
+
+        Optional<UserLocation> existingBinding = userLocationRepository.findByUser(dataBaseUser);
+        if (existingBinding.isPresent()) {
+            newBinding = existingBinding.get();
+        }
+
+        Optional<Location> foundLocation = locationRepository.findExistingLocation(
+                location.getPoint().getLongitude(),
+                location.getPoint().getLatitude(),
+                1000);
+
+        Location oldLocation = newBinding.getLocation();
+        if (foundLocation.isPresent()) {
+            boolean alreadyBound = userLocationRepository.existsByUserAndLocation(dataBaseUser,
+                    foundLocation.get());
             if (alreadyBound) {
                 throw new UserLocationDataAlreadyExistsException("User: " + dataBaseUser.getUsername()
-                        + " is already saved to the location with id: " + foundLocation.get().getId());
+                        + " is already saved to the same location with id: " + foundLocation.get().getId());
             }
-            UserLocation newBinding = new UserLocation();
-            newBinding.setUser(dataBaseUser);
-            newBinding.setLocation(createdLocation);
+            if (newBinding.getUser() == null) {
+                newBinding.setUser(dataBaseUser);
+            }
+            newBinding.setLocation(foundLocation.get()); // Take existing location and bind it
             userLocationRepository.save(newBinding);
             // bind the new UserLocationData to the actual user as well
             dataBaseUser.setLocation(newBinding);
             userRepository.save(dataBaseUser);
+
+            if (oldLocation != null && !userLocationRepository.existsByLocation(oldLocation)) {
+                locationRepository.delete(oldLocation);
+                locationRepository.flush();
+            }
+
+            return userLocationMapper.toDTO(newBinding);
+        } else {
+            Location createdLocation = createLocation(location);
+            if (newBinding.getUser() == null) {
+                newBinding.setUser(dataBaseUser);
+            }
+            newBinding.setLocation(createdLocation); // Take new location and bind it
+            userLocationRepository.save(newBinding);
+            // bind the new UserLocationData to the actual user as well
+            dataBaseUser.setLocation(newBinding);
+            userRepository.save(dataBaseUser);
+
+            if (oldLocation != null && !userLocationRepository.existsByLocation(oldLocation)) {
+                locationRepository.delete(oldLocation);
+                locationRepository.flush();
+            }
             return userLocationMapper.toDTO(newBinding);
         }
     }

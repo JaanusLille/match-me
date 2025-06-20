@@ -11,5 +11,9 @@ import com.kood.backend.entity.UserLocation;
 public interface UserLocationRepository extends JpaRepository<UserLocation, Long> {
     boolean existsByUserAndLocation(User user, Location location);
 
+    boolean existsByUser(User user);
+
+    boolean existsByLocation(Location location);
+
     Optional<UserLocation> findByUser(User user);
 }

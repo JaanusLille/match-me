@@ -155,18 +155,16 @@ public class UserController {
                                 .body(response);
         }
 
-        @PutMapping("/me/profile/location")
+        @PutMapping("/me/profile/updateUserLocation")
         public ResponseEntity<Map<String, Object>> updateMeProfileLocation(
                         @AuthenticationPrincipal UserDetailsImpl userDetails, @RequestBody LocationDTO locationData) {
-
-                LocationDTO createdLocation = LocationMapper.toDTO(locationService.createLocation(locationData));
-                UserLocationDTO newBinding = locationService.createUserLocation(createdLocation, userDetails);
-
                 Map<String, Object> response = new HashMap<>();
-                if (createdLocation == null) {
-                        response.put("message", "Location creation failed");
+                if (locationData == null) {
+                        response.put("message", "Location binding failed - no location in input");
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
+                UserLocationDTO newBinding = locationService.updateUserLocation(locationData, userDetails);
+
                 response.put("locationId", newBinding.getLocationId());
                 response.put("message", "Successfully updated <me> profile location");
                 return ResponseEntity.status(HttpStatus.OK)
