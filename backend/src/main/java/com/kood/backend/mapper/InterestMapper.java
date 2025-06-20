@@ -1,6 +1,6 @@
 package com.kood.backend.mapper;
 
-import com.kood.backend.dto.InterestDTO;
+import com.kood.backend.dto.EntityDTOs.InterestDTO;
 import com.kood.backend.entity.Interest;
 
 public class InterestMapper {

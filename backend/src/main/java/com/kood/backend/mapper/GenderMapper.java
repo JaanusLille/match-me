@@ -1,6 +1,6 @@
 package com.kood.backend.mapper;
 
-import com.kood.backend.dto.GenderDTO;
+import com.kood.backend.dto.EntityDTOs.GenderDTO;
 import com.kood.backend.entity.Gender;
 
 public class GenderMapper {

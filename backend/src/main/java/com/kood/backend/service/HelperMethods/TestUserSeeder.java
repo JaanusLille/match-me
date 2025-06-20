@@ -19,7 +19,7 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import com.github.javafaker.Faker;
-import com.kood.backend.dto.LocationDTO;
+import com.kood.backend.dto.LocationDTOs.LocationDTO;
 import com.kood.backend.entity.Gender;
 import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.Location;

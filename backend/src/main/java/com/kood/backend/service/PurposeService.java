@@ -7,7 +7,7 @@ import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
-import com.kood.backend.dto.PurposeDTO;
+import com.kood.backend.dto.EntityDTOs.PurposeDTO;
 import com.kood.backend.entity.Purpose;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.DuplicateResourceException;

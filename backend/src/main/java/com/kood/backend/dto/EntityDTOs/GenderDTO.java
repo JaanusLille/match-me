@@ -1,4 +1,4 @@
-package com.kood.backend.dto;
+package com.kood.backend.dto.EntityDTOs;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

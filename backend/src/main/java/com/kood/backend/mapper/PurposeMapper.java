@@ -1,6 +1,6 @@
 package com.kood.backend.mapper;
 
-import com.kood.backend.dto.PurposeDTO;
+import com.kood.backend.dto.EntityDTOs.PurposeDTO;
 import com.kood.backend.entity.Purpose;
 
 public interface PurposeMapper {

@@ -1,4 +1,4 @@
-package com.kood.backend.dto;
+package com.kood.backend.dto.LocationDTOs;
 
 import java.time.LocalDateTime;
 

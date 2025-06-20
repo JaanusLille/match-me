@@ -4,8 +4,8 @@ import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.GeometryFactory;
 import org.locationtech.jts.geom.Point;
 
-import com.kood.backend.dto.LocationDTO;
-import com.kood.backend.dto.LocationPoint;
+import com.kood.backend.dto.LocationDTOs.LocationDTO;
+import com.kood.backend.dto.LocationDTOs.LocationPoint;
 import com.kood.backend.entity.Location;
 
 public interface LocationMapper {

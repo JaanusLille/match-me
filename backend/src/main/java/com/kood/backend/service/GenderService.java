@@ -7,7 +7,7 @@ import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
-import com.kood.backend.dto.GenderDTO;
+import com.kood.backend.dto.EntityDTOs.GenderDTO;
 import com.kood.backend.entity.Gender;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.DuplicateResourceException;

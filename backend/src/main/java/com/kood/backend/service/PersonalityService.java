@@ -7,7 +7,7 @@ import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
-import com.kood.backend.dto.PersonalityDTO;
+import com.kood.backend.dto.EntityDTOs.PersonalityDTO;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.DuplicateResourceException;

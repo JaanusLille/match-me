@@ -1,4 +1,4 @@
-package com.kood.backend.dto;
+package com.kood.backend.dto.AuthDTOs;
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;

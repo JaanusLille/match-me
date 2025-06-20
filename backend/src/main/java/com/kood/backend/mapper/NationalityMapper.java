@@ -1,6 +1,6 @@
 package com.kood.backend.mapper;
 
-import com.kood.backend.dto.NationalityDTO;
+import com.kood.backend.dto.EntityDTOs.NationalityDTO;
 import com.kood.backend.entity.Nationality;
 
 public class NationalityMapper {

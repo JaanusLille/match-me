@@ -9,12 +9,12 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.kood.backend.dto.GenderDTO;
-import com.kood.backend.dto.InterestDTO;
-import com.kood.backend.dto.NamedLocationDTO;
-import com.kood.backend.dto.NationalityDTO;
-import com.kood.backend.dto.PersonalityDTO;
-import com.kood.backend.dto.PurposeDTO;
+import com.kood.backend.dto.EntityDTOs.GenderDTO;
+import com.kood.backend.dto.EntityDTOs.InterestDTO;
+import com.kood.backend.dto.EntityDTOs.NationalityDTO;
+import com.kood.backend.dto.EntityDTOs.PersonalityDTO;
+import com.kood.backend.dto.EntityDTOs.PurposeDTO;
+import com.kood.backend.dto.LocationDTOs.NamedLocationDTO;
 import com.kood.backend.security.UserDetailsImpl;
 import com.kood.backend.service.GenderService;
 import com.kood.backend.service.InterestService;
