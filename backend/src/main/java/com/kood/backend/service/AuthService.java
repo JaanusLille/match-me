@@ -4,6 +4,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.kood.backend.dto.LoginDTO;
+import com.kood.backend.entity.MatchingFilter;
 import com.kood.backend.entity.User;
 import com.kood.backend.exceptions.EmailAlreadyExistsException;
 import com.kood.backend.exceptions.EmailNotFoundException;
@@ -34,8 +35,21 @@ public class AuthService {
         }
 
         String hashedPassword = passwordEncoder.encode(rawPassword);
-        // User user = new User(null, username, email, null, null, hashedPassword, null, null, null, null, null);
-        User user = new User(null, username, email, null, null, hashedPassword, null, null, null, null);
+
+        User user = new User(null, username, email, null, null, hashedPassword, null, null, null, null, null);
+        
+        MatchingFilter filter = new MatchingFilter();
+        filter.setUser(user); 
+        user.setMatchingFilter(filter);
+
+        filter.setMatch_limit(9);
+        filter.setGenderPreference("lookingforall");
+        filter.setInterestScore(1);
+        filter.setPersonalityScore(1);
+        filter.setPurposeScore(1);
+        filter.setHighestAge(null);
+        filter.setLowestAge(null);
+
         return userRepository.save(user);
     }
 
@@ -54,4 +68,5 @@ public class AuthService {
     public User findUserByEmail(String email) {
         return userRepository.findUserByEmail(email);
     }
+
 }

@@ -2,6 +2,8 @@ package com.kood.backend.entity;
 
 import java.time.LocalDateTime;
 
+import org.hibernate.annotations.CreationTimestamp;
+
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -25,16 +27,17 @@ public class Connection {
     @JoinColumn(name = "receiver_id")
     private Long receiver;
 
-    // private LocalDateTime timestamp;
+    @Column(name = "created_at", nullable = false, updatable = false)
+    @CreationTimestamp
     private LocalDateTime createdAt;
 
-    private LocalDateTime lastMessageTimestamp; 
+    private LocalDateTime lastMessageTimestamp;
 
     private String status;
 
     // @PrePersist // Runs before persisting(saving) to the database
     // protected void onCreate() {
-    //     timestamp = LocalDateTime.now();
+    // timestamp = LocalDateTime.now();
     // }
 
 }

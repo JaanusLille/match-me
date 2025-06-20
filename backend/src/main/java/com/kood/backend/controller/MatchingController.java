@@ -1,15 +1,17 @@
 package com.kood.backend.controller;
 
 import com.kood.backend.dto.algorithmDTOs.AlgorithmPointsDTO;
+import com.kood.backend.dto.algorithmDTOs.FilterUpdateDTO;
 import com.kood.backend.dto.algorithmDTOs.TestAlgorithmPointsDTO;
 import com.kood.backend.dto.algorithmDTOs.UserMatchDetailDTO;
+import com.kood.backend.entity.MatchingFilter;
 import com.kood.backend.entity.User;
 import com.kood.backend.security.jwtconfig.JwtUtils;
 import com.kood.backend.service.UserService;
 import com.kood.backend.service.matching.Algorithm;
 
-
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -65,22 +67,43 @@ public class MatchingController {
 
     // This is the endpoint, that the instructions asked for
 
-    // @PostMapping("/algorithm_token_IDs")
+    // @PostMapping("/recommendations")
+    // public ResponseEntity<?> algorithm_token_IDs(
+    // @AuthenticationPrincipal UserDetails userDetails,
+    // @RequestBody AlgorithmPointsDTO points) {
+
+    // User currentUser = userService.getUserByEmail(userDetails);
+    // List<Long> topIds = algorithm.getTopMatchingUsersIDs(
+    // currentUser,
+    // points.getLimit(),
+    // points.getGenderPreference(),
+    // points.getInterestScore(),
+    // points.getPersonalityScore(),
+    // points.getPurposeScore(),
+    // points.getLowestAge(),
+    // points.getHighestAge());
+    // return ResponseEntity.ok(topIds);
+    // }
+
     @PostMapping("/recommendations")
     public ResponseEntity<?> algorithm_token_IDs(
-            @AuthenticationPrincipal UserDetails userDetails,
-            @RequestBody AlgorithmPointsDTO points) {
+            @AuthenticationPrincipal UserDetails userDetails) {
 
         User currentUser = userService.getUserByEmail(userDetails);
+        MatchingFilter filter = currentUser.getMatchingFilter();
+
+        if (filter == null) {
+            return ResponseEntity.badRequest().body("Matching filter not found for this user.");
+        }
         List<Long> topIds = algorithm.getTopMatchingUsersIDs(
                 currentUser,
-                points.getLimit(),
-                points.getGenderPreference(),
-                points.getInterestScore(),
-                points.getPersonalityScore(),
-                points.getPurposeScore(),
-                points.getLowestAge(),
-                points.getHighestAge());
+                filter.getMatch_limit(),
+                filter.getGenderPreference(),
+                filter.getInterestScore(),
+                filter.getPersonalityScore(),
+                filter.getPurposeScore(),
+                filter.getHighestAge(),
+                filter.getLowestAge());
         return ResponseEntity.ok(topIds);
     }
 
@@ -138,6 +161,21 @@ public class MatchingController {
         UserMatchDetailDTO matchDetail = algorithm.getDetailedMatchInfo(currentUser, candidate);
 
         return ResponseEntity.ok(matchDetail);
+    }
+
+    // ---------------------------------------------------------------------------------------------------------------------------------------
+    // ---------------------------------------------------------------------------------------------------------------------------------------
+
+    @PostMapping("/updateMatchingFilter")
+    public ResponseEntity<?> updateDataForFilter(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @RequestBody FilterUpdateDTO points) {
+
+        User currentUser = userService.getUserByEmail(userDetails);
+        FilterUpdateDTO newData = algorithm.updateMatchingFilter(currentUser, points);
+
+        return ResponseEntity.ok(newData);
+
     }
 
     // ---------------------------------------------------------------------------------------------------------------------------------------

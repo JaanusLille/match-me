@@ -1,13 +1,16 @@
 package com.kood.backend.service.matching;
 
 import com.kood.backend.entity.User;
+import com.kood.backend.dto.algorithmDTOs.FilterUpdateDTO;
 import com.kood.backend.dto.algorithmDTOs.UserMatchDetailDTO;
 import com.kood.backend.entity.Interest;
+import com.kood.backend.entity.MatchingFilter;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.PurposeOfUse;
 import com.kood.backend.repository.UserRepository;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -257,8 +260,29 @@ public class Algorithm {
                                 new ArrayList<>(candidatePersonalities),
                                 new ArrayList<>(candidatePurposes));
         }
-        
+
         // ---------------------------------------------------------------------------------------------------------------------------------------
         // ---------------------------------------------------------------------------------------------------------------------------------------
+
+        public FilterUpdateDTO updateMatchingFilter(User user, FilterUpdateDTO newValues) {
+                MatchingFilter filter = user.getMatchingFilter();
+
+                if (filter == null) {
+                        filter = new MatchingFilter();
+                        user.setMatchingFilter(filter);
+                }
+
+                // we overwrite the old filter values
+                filter.setGenderPreference(newValues.getGenderPreference());
+                filter.setInterestScore(newValues.getInterestScore());
+                filter.setPersonalityScore(newValues.getPersonalityScore());
+                filter.setPurposeScore(newValues.getPurposeScore());
+                filter.setLowestAge(newValues.getLowestAge());
+                filter.setHighestAge(newValues.getHighestAge());
+
+                userRepository.save(user); 
+
+                return newValues;
+        }
 
 }

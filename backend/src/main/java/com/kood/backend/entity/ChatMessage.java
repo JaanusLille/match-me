@@ -28,5 +28,5 @@ public class ChatMessage {
     private LocalDateTime timestamp;
 
     @Enumerated(EnumType.STRING)
-    private MessageStatus status; // SENT, DELIVERED, READ
+    private MessageStatus status; //     PENDING, SENT, DELIVERED, READ, FAILED, DELETED
 }
