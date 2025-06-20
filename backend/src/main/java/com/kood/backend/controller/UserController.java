@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.*;
 import com.kood.backend.dto.UserDTO;
 import com.kood.backend.dto.UserLocationDTO;
 import com.kood.backend.dto.LocationDTOs.LocationDTO;
-import com.kood.backend.entity.Location;
 import com.kood.backend.entity.User;
 import com.kood.backend.mapper.LocationMapper;
 import com.kood.backend.mapper.UserMapper;
