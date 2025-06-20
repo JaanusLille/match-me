@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.*;
 
 import com.kood.backend.dto.UserDTO;
 import com.kood.backend.dto.UserLocationDTO;
+import com.kood.backend.dto.ControllerDTOs.UserMeBioDTO;
+import com.kood.backend.dto.ControllerDTOs.UserMeDTO;
 import com.kood.backend.dto.LocationDTOs.LocationDTO;
 import com.kood.backend.entity.User;
 import com.kood.backend.mapper.LocationMapper;
@@ -112,7 +114,7 @@ public class UserController {
         @GetMapping("/me")
         public ResponseEntity<Map<String, Object>> getMe(
                         @AuthenticationPrincipal UserDetailsImpl userDetails) {
-                UserDTO retrievedUser = userMapper.toMeDTO(userService.getUserById(userDetails.getId()));
+                UserMeDTO retrievedUser = userMapper.toMeDTO(userService.getUserById(userDetails.getId()));
                 Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
                         response.put("message", "User with the ID: " + userDetails.getId() + " not found");
@@ -127,7 +129,7 @@ public class UserController {
         @GetMapping("/me/bio")
         public ResponseEntity<Map<String, Object>> getMeBio(
                         @AuthenticationPrincipal UserDetailsImpl userDetails) {
-                UserDTO retrievedUser = userMapper.toBioDTO(userService.getUserById(userDetails.getId()));
+                UserMeBioDTO retrievedUser = userMapper.toBioDTO(userService.getUserById(userDetails.getId()));
                 Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
                         response.put("message", "<me> with the ID: " + userDetails.getId() + " not found");

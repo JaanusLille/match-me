@@ -6,6 +6,8 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 
 import com.kood.backend.dto.UserDTO;
+import com.kood.backend.dto.ControllerDTOs.UserMeBioDTO;
+import com.kood.backend.dto.ControllerDTOs.UserMeDTO;
 import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.User;
@@ -90,16 +92,16 @@ public class UserMapperImpl implements UserMapper {
         return builder.build();
     }
 
-    public UserDTO toMeDTO(User user) {
-        UserDTO.UserDTOBuilder builder = UserDTO.builder()
+    public UserMeDTO toMeDTO(User user) {
+        UserMeDTO.UserMeDTOBuilder builder = UserMeDTO.builder()
                 .id(user.getId())
                 .username(user.getUsername());
         builder.profileImageName(user.getProfileImageName());
         return builder.build();
     }
 
-    public UserDTO toBioDTO(User user) {
-        UserDTO.UserDTOBuilder builder = UserDTO.builder()
+    public UserMeBioDTO toBioDTO(User user) {
+        UserMeBioDTO.UserMeBioDTOBuilder builder = UserMeBioDTO.builder()
                 .id(user.getId());
 
         if (user.getBirthDate() != null) {
