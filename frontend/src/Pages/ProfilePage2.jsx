@@ -53,7 +53,11 @@ const findNameById = (list, id) => list?.find(item => item.id === id)?.name || '
 
         const user = {
             name: profile.username,
-            age: ageString,
+
+            age: profile.birthDate
+            ? [Math.floor((Date.now() - new Date(profile.birthDate)) / (1000 * 60 * 60 * 24 * 365.25)) + ' years old']
+            : [],
+
             gender: findNameById(allGenders, profile.genderId),
             ProfilePicture: profile.profilePictureUrl || null,
             purposeOfUse: [findNameById(allPurposes, profile.purposeId)],
