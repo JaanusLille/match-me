@@ -1,5 +1,7 @@
 package com.kood.backend.controller;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Set;
 
 import org.springframework.http.HttpStatus;
@@ -18,6 +20,7 @@ import com.kood.backend.dto.ChatMessageDTO;
 import com.kood.backend.dto.ConnectionDTO;
 import com.kood.backend.dto.GenderDTO;
 import com.kood.backend.dto.InterestDTO;
+import com.kood.backend.dto.LocationDTO;
 import com.kood.backend.dto.NamedLocationDTO;
 import com.kood.backend.dto.NationalityDTO;
 import com.kood.backend.dto.PersonalityDTO;
@@ -26,6 +29,7 @@ import com.kood.backend.dto.UserDTO;
 import com.kood.backend.entity.ChatMessage;
 import com.kood.backend.entity.Connection;
 import com.kood.backend.entity.User;
+import com.kood.backend.mapper.LocationMapper;
 import com.kood.backend.security.UserDetailsImpl;
 import com.kood.backend.service.*;
 
@@ -42,6 +46,7 @@ public class TESTEntityController {
         private final NationalityService nationalityService;
         private final UserService userService;
         private final ChatMessageService chatMessageService;
+        private final LocationService locationService;
         private final NamedLocationService namedLocationService;
 
         public TESTEntityController(UserService userService, ChatMessageService chatMessageService,
@@ -49,6 +54,7 @@ public class TESTEntityController {
                         InterestService interestService, GenderService genderService,
                         NationalityService nationalityService,
                         ConnectionService connectionService,
+                        LocationService locationService,
                         NamedLocationService namedLocationService) {
                 this.userService = userService;
                 this.chatMessageService = chatMessageService;
@@ -58,6 +64,7 @@ public class TESTEntityController {
                 this.genderService = genderService;
                 this.nationalityService = nationalityService;
                 this.connectionService = connectionService;
+                this.locationService = locationService;
                 this.namedLocationService = namedLocationService;
         }
 
@@ -123,6 +130,17 @@ public class TESTEntityController {
                 ChatMessage createdChatMessage = chatMessageService.createChatMessage(messageData);
                 return ResponseEntity.status(HttpStatus.OK).body("Successfully created Message between users: "
                                 + createdChatMessage.getSender() + " and " + createdChatMessage.getReceiver());
+        }
+
+        @PostMapping("/createLocation")
+        public ResponseEntity<Map<String, Object>> createLocation(@AuthenticationPrincipal UserDetailsImpl userDetails,
+                        @RequestBody LocationDTO location) {
+                LocationDTO createdLocation = LocationMapper.toDTO(locationService.createLocation(location));
+                Map<String, Object> response = new HashMap<>();
+                response.put("location", createdLocation);
+                response.put("message", "Location successfully created with ID : " + createdLocation.getId());
+                return ResponseEntity.status(HttpStatus.OK)
+                                .body(response);
         }
 
         @GetMapping("/getEntity/{id}")

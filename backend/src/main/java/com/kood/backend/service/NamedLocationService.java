@@ -56,7 +56,7 @@ public class NamedLocationService {
             throw new NotFoundException(
                     "NamedLocations input set is null or empty, please provide valid Locations.");
         }
-        Set<NamedLocationDTO> toCreateNamedLocation = checkLocations(newNamedLocations);
+        Set<NamedLocationDTO> toCreateNamedLocation = checkNamedLocations(newNamedLocations);
         if (toCreateNamedLocation.isEmpty()) {
             throw new BadRequestException("All provided Locations already exist — nothing new to create.");
         }
@@ -65,7 +65,7 @@ public class NamedLocationService {
         }
     }
 
-    public Set<NamedLocationDTO> checkLocations(Set<NamedLocationDTO> incomingLocations) {
+    public Set<NamedLocationDTO> checkNamedLocations(Set<NamedLocationDTO> incomingLocations) {
         Set<NamedLocationDTO> newNamedLocations = new HashSet<>();
         for (NamedLocationDTO location : incomingLocations) {
             Optional<NamedLocation> foundLocation = namedLocationRepository.findExistingLocation(
@@ -81,7 +81,7 @@ public class NamedLocationService {
     }
 
     // Retrieve
-    public NamedLocationDTO getLocationById(Long id) {
+    public NamedLocationDTO getNamedLocationById(Long id) {
         Optional<NamedLocation> existingLocation = namedLocationRepository.findById(id);
         if (existingLocation.isPresent()) {
             NamedLocationDTO foundLocationDTO = NamedLocationMapper.toDTO(existingLocation.get());
@@ -102,7 +102,7 @@ public class NamedLocationService {
     // Update
 
     @Transactional
-    public NamedLocationDTO updateLocation(NamedLocationDTO incomingNamedLocationDTO) {
+    public NamedLocationDTO updateNamedLocation(NamedLocationDTO incomingNamedLocationDTO) {
         if (incomingNamedLocationDTO.getId() != null) {
             Optional<NamedLocation> existingLocation = namedLocationRepository
                     .findById(incomingNamedLocationDTO.getId());
@@ -128,7 +128,7 @@ public class NamedLocationService {
     }
 
     // Delete
-    public void deleteLocationById(Long id) {
+    public void deleteNamedLocationById(Long id) {
         if (namedLocationRepository.existsById(id)) {
             namedLocationRepository.deleteById(id);
         } else {

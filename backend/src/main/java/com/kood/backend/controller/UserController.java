@@ -8,9 +8,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
-import com.kood.backend.dto.LocationDTO;
+
 import com.kood.backend.dto.UserDTO;
 import com.kood.backend.dto.UserLocationDTO;
+import com.kood.backend.dto.LocationDTOs.LocationDTO;
+import com.kood.backend.entity.Location;
 import com.kood.backend.entity.User;
 import com.kood.backend.mapper.LocationMapper;
 import com.kood.backend.mapper.UserMapper;
@@ -33,22 +35,14 @@ public class UserController {
                 this.locationService = locationService;
         }
 
-        @PostMapping("/createLocation")
-        public ResponseEntity<Map<String, Object>> createLocation(@AuthenticationPrincipal UserDetailsImpl userDetails,
-                        @RequestBody LocationDTO location) {
-                LocationDTO createdLocation = LocationMapper.toDTO(locationService.createLocation(location));
-                Map<String, Object> response = new HashMap<>();
-                response.put("location", createdLocation);
-                response.put("message", "Location successfully created with ID : " + createdLocation.getId());
-                return ResponseEntity.status(HttpStatus.OK)
-                                .body(response);
-        }
-
         @PostMapping("/createUserLocation")
         public ResponseEntity<Map<String, Object>> createUserLocation(
                         @AuthenticationPrincipal UserDetailsImpl userDetails,
                         @RequestBody LocationDTO location) {
-                UserLocationDTO retrievedLocation = locationService.createUserLocation(location,
+                // In case of NamedLocation frontend discards name and only gives the data in
+                // the same format as LocationDTO and that should behave identically
+                LocationDTO createdLocation = LocationMapper.toDTO(locationService.createLocation(location));
+                UserLocationDTO retrievedLocation = locationService.createUserLocation(createdLocation,
                                 userDetails);
                 Map<String, Object> response = new HashMap<>();
                 response.put("userLocation", retrievedLocation);
