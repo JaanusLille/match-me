@@ -31,7 +31,8 @@ public class ImageConverter {
             throw new IllegalArgumentException("Only image files are allowed.");
         }
 
-        File outputDir = new File(mediaStorageLocation);
+        String fullPath = mediaStorageLocation + "/private/";
+        File outputDir = new File(fullPath);
         if (!outputDir.exists()) {
             outputDir.mkdirs();
         }

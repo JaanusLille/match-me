@@ -37,7 +37,8 @@ public class ImageProcessingService {
         try {
             tempFile = File.createTempFile("uploaded-image-", ".tmp");
             newProfileImage.transferTo(tempFile);
-            return imageConverter.processImage(tempFile).getName();
+            File processedImage = imageConverter.processImage(tempFile);
+            return processedImage.getName();
         } catch (IllegalArgumentException e) {
             throw new ImageProcessingException(e.getMessage());
         } catch (IOException e) {
@@ -57,29 +58,30 @@ public class ImageProcessingService {
             throw new InvalidImageException("New profile picture file is empty.");
         }
         User user = userService.getUserById(userId);
-        String oldProfileImageURL = user.getProfileImageName();
+        String oldProfileImageName = user.getProfileImageName();
 
         File tempFile = null;
-        String newProfileImageURL = null;
+        String newProfileImageName = null;
 
         try {
             tempFile = File.createTempFile("profile-upload-", newProfileImage.getOriginalFilename());
             newProfileImage.transferTo(tempFile);
             File processedNewImageFile = imageConverter.processImage(tempFile);
-            newProfileImageURL = processedNewImageFile.getAbsolutePath();
+            newProfileImageName = processedNewImageFile.getName();
 
-            user.setProfileImageName(newProfileImageURL);
+            user.setProfileImageName(newProfileImageName);
             userRepository.save(user);
-            if (oldProfileImageURL != null && !oldProfileImageURL.equals(newProfileImageURL)) {
+            if (oldProfileImageName != null && !oldProfileImageName.equals(newProfileImageName)) {
                 try {
-                    deleteImage(oldProfileImageURL);
-                    System.out.println("Old profile picture '" + oldProfileImageURL + "' deleted successfully.");
+                    deleteImage(oldProfileImageName);
+                    System.out.println("Old profile picture '" + oldProfileImageName + "' deleted successfully.");
                 } catch (FileDeletionException e) {
-                    System.err.println("Warning: Could not delete old profile Image URL: '" + oldProfileImageURL + "': "
-                            + e.getMessage());
+                    System.err
+                            .println("Warning: Could not delete old profile Image URL: '" + oldProfileImageName + "': "
+                                    + e.getMessage());
                 }
             }
-            return newProfileImageURL;
+            return newProfileImageName;
         } catch (IllegalArgumentException e) {
             throw new InvalidImageException("Error processing new profile picture: " + e.getMessage());
         } catch (IOException e) {
