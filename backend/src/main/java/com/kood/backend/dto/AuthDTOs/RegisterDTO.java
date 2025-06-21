@@ -1,21 +1,24 @@
-package com.kood.backend.dto;
+package com.kood.backend.dto.AuthDTOs;
 
-import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import lombok.Setter;
 
 @Data
 @AllArgsConstructor
-public class LoginDTO {
-    // Builder for other DTOs that might have more fields for ease of use?
-    // Seems neat to use
+public class RegisterDTO {
+
     private Long id;
 
     @NotBlank(message = "Email is required")
-    @Email(message = "Email format is invalid")
     private String email;
 
+    private String username;
+
+    @Setter(AccessLevel.NONE)
     @NotBlank(message = "Password is required")
     private String password;
+
 }

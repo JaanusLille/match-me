@@ -1,0 +1,108 @@
+const API_BASE_URL = 'http://localhost:8080/api';
+
+function getToken() { // In function to request it when needed.
+    return localStorage.getItem('Authorization');
+}
+
+async function fetchJSON(url) {
+    const response = await fetch(url, {
+        headers: {
+            'Authorization': getToken()
+        }
+    });
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Request failed');
+    }
+    return response.json();
+}
+// Authorization must be be in headers not body
+async function postJSON(url, data) {
+    const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json',
+                    'Authorization': getToken()
+         },
+        body: JSON.stringify(data),
+      
+    });
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Request failed');
+    }
+    return response.json();
+}
+
+async function putFormData(url, formData) {
+    const response = await fetch(url, {
+        method: 'PUT',
+        headers: {
+            'Authorization': getToken()
+        },
+        body: formData,
+    });
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Request failed');
+    }
+    return response.json();
+}
+
+export async function loadImageWithToken(url) {
+    const response = await fetch(url, {
+        headers: {
+            "Authoriation": getToken()
+        }
+    });
+
+    if (!response.ok) {
+        throw new Error("Failed to fetch image");
+    }
+
+    const blob = await response.blob();
+    return URL.createObjectURL(blob);
+}
+
+const api = {
+    registerUser: (userData) => postJSON(`${API_BASE_URL}/auth/register`, userData),
+    loginUser: (credentials) => postJSON(`${API_BASE_URL}/auth/login`, credentials),
+
+    updateProfile: (data) => fetch(`${API_BASE_URL}/users/me/profile`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json',
+         'Authorization': getToken(),
+     },
+    body: JSON.stringify(data),
+    }).then(res => res.json()),
+
+    patchProfile: (data) => fetch(`${API_BASE_URL}/users/me/profile`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json',
+         'Authorization': getToken(),
+     },
+    body: JSON.stringify(data),
+    }).then(res => res.json()),
+
+    createProfile: (data) => postJSON(`${API_BASE_URL}/users/me/profile`, data), //post NOT USED
+
+    fetchPersonalities: () => fetchJSON(`${API_BASE_URL}/match/getAllPersonalities`),
+    fetchNationalities: () => fetchJSON(`${API_BASE_URL}/match/getAllNationalities`),
+    fetchPurposes: () => fetchJSON(`${API_BASE_URL}/match/getAllPurposes`),
+    fetchInterests: () => fetchJSON(`${API_BASE_URL}/match/getAllInterests`),
+    fetchGenders: () => fetchJSON(`${API_BASE_URL}/match/getAllGenders`),
+
+    fetchRecommendations: (data) => postJSON(`${API_BASE_URL}/matching/algorithm_email_IDs`, data),
+    fetchMatchedUsers: (data) => postJSON(`${API_BASE_URL}/matchedUsers`, data), //Chat list basically
+
+    fetchUserById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}`),
+    fetchUserBioById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}/bio`),
+    fetchUserProfileById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}/profile`),
+    
+    fetchMeById: () => fetchJSON(`${API_BASE_URL}/users/me`),
+    fetchMeBio: () => fetchJSON(`${API_BASE_URL}/users/me/bio`),
+    fetchMeProfile: () => fetchJSON(`${API_BASE_URL}/users/me/profile`),
+
+    uploadProfilePicture: (formData) => putFormData(`${API_BASE_URL}/image/update`, formData),
+};
+
+export default api;

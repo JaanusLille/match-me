@@ -2,6 +2,8 @@ package com.kood.backend.security.securityconfig;
 
 import static org.springframework.security.config.http.SessionCreationPolicy.STATELESS;
 
+import java.util.Arrays;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -17,6 +19,9 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.servlet.handler.HandlerMappingIntrospector;
 
 import com.kood.backend.security.jwtconfig.AuthEntryPointJwt;
@@ -32,7 +37,7 @@ public class SecurityConfiguration {
     @Autowired
     private AuthEntryPointJwt unauthorizedHandler;
 
-    private static final String[] WHITE_LIST_URL = { "/api/auth/**", "/api/test/**", "/api/matching/**" };
+    private static final String[] WHITE_LIST_URL = { "/api/auth/**", "/api/test/**", "/api/matching/**", "/media/public" };
     // These are the endpoints that are
     // accessible by anyone (** means every endpoint in auth route is accessible)
     // If you want to add any other paths they must be the complete path, otherwise
@@ -71,6 +76,8 @@ public class SecurityConfiguration {
     public SecurityFilterChain securityFilterChain(HttpSecurity http, HandlerMappingIntrospector introspector)
             throws Exception {
         http.csrf(AbstractHttpConfigurer::disable)
+                .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+                // This is a bandaid to allow some form of connection with FRONTEND
                 // This is stateless so we don't need CSRF protection
                 // (Cross-Site Request Forgery)
                 //////////////////////////////////////////////// .cors(AbstractHttpConfigurer::disable)
@@ -101,5 +108,18 @@ public class SecurityConfiguration {
         // If a JWT is valid, it effectively logs in the user for the current request.
 
         return http.build();
+    }
+
+    // CORS configuration
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration corsConfig = new CorsConfiguration();
+        corsConfig.setAllowedOrigins(Arrays.asList("http://localhost:5173")); // Frontend origin
+        corsConfig.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH")); // Allowed methods
+        corsConfig.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type")); // Allowed headers
+        corsConfig.setAllowCredentials(true);
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/**", corsConfig);
+        return source;
     }
 }

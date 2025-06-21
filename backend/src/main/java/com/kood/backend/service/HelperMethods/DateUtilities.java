@@ -10,7 +10,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class DateUtilities {
 
-    private static boolean validateBirthdate(String birthDate) {
+    public static boolean validateBirthdate(String birthDate) {
         if (birthDate == null || birthDate.isEmpty()) {
             throw new IllegalArgumentException("Birthdate is required.");
         }

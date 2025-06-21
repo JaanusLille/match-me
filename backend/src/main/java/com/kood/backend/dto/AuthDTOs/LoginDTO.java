@@ -1,24 +1,18 @@
-package com.kood.backend.dto;
+package com.kood.backend.dto.AuthDTOs;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
-import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
 import lombok.Data;
-import lombok.Setter;
 
 @Data
 @AllArgsConstructor
-public class RegisterDTO {
-
-    private Long id;
+public class LoginDTO {
 
     @NotBlank(message = "Email is required")
+    @Email(message = "Email format is invalid")
     private String email;
 
-    private String username;
-
-    @Setter(AccessLevel.NONE)
     @NotBlank(message = "Password is required")
     private String password;
-
 }

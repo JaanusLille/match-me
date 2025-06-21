@@ -1,0 +1,24 @@
+.profile-pic-data-block{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+
+  /* Styling from previous grid > * */
+  font-size: large;
+  font-weight: bold;
+  color: #000000;
+ 
+  padding: 2rem;
+
+  text-align: center;
+}
+
+.profile-picture {
+    border: 2px solid #ccc;
+    border-radius: 50%;
+    object-fit: cover;
+}

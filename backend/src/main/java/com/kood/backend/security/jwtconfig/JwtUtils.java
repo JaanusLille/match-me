@@ -36,7 +36,7 @@ public class JwtUtils {
 
         return Jwts.builder()
                 .subject(userPrincipal.getUsername())
-                .claim("id", userPrincipal.getId()) // Add user ID to token generation
+                .claim("id", userPrincipal.getId())
                 .issuedAt(new Date())
                 .expiration(new Date((new Date()).getTime() + jwtExpirationMs))
                 .signWith(getSigningKey())
@@ -56,8 +56,16 @@ public class JwtUtils {
                 .parseSignedClaims(token)
                 .getPayload()
                 .getSubject();
-
     }
+
+    // public Long getUserIdFromJwtToken(String token) {
+    //     return Jwts.parser()
+    //             .verifyWith(getSigningKey())
+    //             .build()
+    //             .parseSignedClaims(token)
+    //             .getPayload()
+    //             .get("id", Long.class);
+    // }
 
     public Long getUserIdFromJwtToken(String token) {
         return Long.valueOf(Jwts.parser()

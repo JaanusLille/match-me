@@ -1,6 +1,6 @@
 package com.kood.backend.mapper;
 
-import com.kood.backend.dto.PersonalityDTO;
+import com.kood.backend.dto.EntityDTOs.PersonalityDTO;
 import com.kood.backend.entity.Personality;
 
 public interface PersonalityMapper {

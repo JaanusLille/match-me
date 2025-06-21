@@ -7,7 +7,7 @@ import com.kood.backend.dto.LoginDTO;
 import com.kood.backend.entity.MatchingFilter;
 import com.kood.backend.entity.User;
 import com.kood.backend.exceptions.EmailAlreadyExistsException;
-import com.kood.backend.exceptions.EmailNotFoundException;
+
 import com.kood.backend.exceptions.UsernameAlreadyExistsException;
 import com.kood.backend.exceptions.UsernameAndEmailAlreadyExistException;
 import com.kood.backend.repository.UserRepository;
@@ -36,7 +36,7 @@ public class AuthService {
 
         String hashedPassword = passwordEncoder.encode(rawPassword);
 
-        User user = new User(null, username, email, null, null, hashedPassword, null, null, null, null, null);
+        User user = new User(null, username, email, null, null, null, null, hashedPassword, null, null, null, null, null, null);
         
         MatchingFilter filter = new MatchingFilter();
         filter.setUser(user); 

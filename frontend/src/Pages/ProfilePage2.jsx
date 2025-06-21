@@ -1,0 +1,116 @@
+import './PagesCSS/Pages.css'
+
+import ProfilePicture from '../components/UiComponents/ProfilePicture';
+import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
+import { useEffect, useState } from 'react';
+import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
+import Header from '../components/UiComponents/CombinedComponents/Header';
+import { useNavigate } from 'react-router-dom';
+import ProfilePictureDataBlock from '../components/UiComponents/ProfilePictureDataBlock';
+import './PagesCSS/ProfilePage.css'
+import Button from '../components/UiComponents/Button';
+import useProfile from '../hooks/useProfile';
+import useOptions from '../hooks/useOptions';
+
+const findNameById = (list, id) => list?.find(item => item.id === id)?.name || 'Fetch error';
+    
+    const ProfilePage2 = () => {
+
+        const { profile, loading, error } = useProfile();
+        const {
+            personalities: allPersonalities = [],
+            interests: allInterests = [],
+            nationalities: allNationalities = [],
+            purposes: allPurposes = [],
+            genders: allGenders = [],
+        } = useOptions();
+        
+        const [showNavLinks, setShowNavLinks] = useState(false);
+        const navigate = useNavigate();
+
+        const handleEdit = () => {
+            navigate('/bio');
+        };
+        
+
+        const optionsLoaded =
+            allPersonalities.length > 0 &&
+            allInterests.length > 0 &&
+            allNationalities.length > 0 &&
+            allPurposes.length > 0 &&
+            allGenders.length > 0;
+
+        if (loading || !profile || !optionsLoaded) {
+            return <div className="loading">Loading profile...</div>;
+        }
+        if (error) {
+            return <div className="error">Failed to load profile.</div>;
+        }
+
+        const ageString = profile.birthDate
+            ? Math.floor((Date.now() - profile.birthDate) / (1000 * 60 * 60 * 24 * 365.25)) + ' years'
+            : '';
+
+        const user = {
+            name: profile.username,
+
+            age: profile.birthDate
+            ? [Math.floor((Date.now() - new Date(profile.birthDate)) / (1000 * 60 * 60 * 24 * 365.25)) + ' years old']
+            : [],
+
+            gender: findNameById(allGenders, profile.genderId),
+            ProfilePicture: profile.profilePictureUrl || null,
+            purposeOfUse: [findNameById(allPurposes, profile.purposeId)],
+            interests: (profile.interestIds || []).map(id => findNameById(allInterests, id)),
+            personalities: (profile.personalityIds || []).map(id => findNameById(allPersonalities, id)),
+            nationality: [findNameById(allNationalities, profile.nationalityId)],
+            aboutMe: profile.aboutMe ? [profile.aboutMe] : [],
+        };
+
+        console.log(profile)
+
+        return (
+            <>
+
+        <Header user={{
+          username: profile?.username,
+          profilePictureUrl: profile?.profilePictureUrl,
+        }}
+        onToggleNavLinks={() => setShowNavLinks(prev => !prev)} />
+        {showNavLinks && (<NavLinksWindow/>)}
+            <div className="grid-container">
+                <div className='grid-container-wrapper'>
+                <div className='profile-grid'>
+                    <div className="profile-section profilePic">
+                        <ProfilePictureDataBlock imageUrl={user.ProfilePicture} size={240} user = {user.name} />
+                    </div>
+                    <div className="profile-section age">
+                        <ProfileDataBlock header="Age" items={user.age} />
+                    </div>
+                    <div className="profile-section gen">
+                        <ProfileDataBlock header="Gender" items={user.gender} />
+                    </div>
+                    <div className="profile-section pou">
+                        <ProfileDataBlock header="Purpose of Use" items={user.purposeOfUse} />
+                    </div>
+                    <div className="profile-section nat">
+                        <ProfileDataBlock header="Nationality" items={user.nationality} />
+                    </div>
+                    <div className="profile-section per">
+                        <ProfileDataBlock header="Personalities" items={user.personalities} />
+                    </div>
+                    <div className="profile-section int">
+                        <ProfileDataBlock header="Interests" items={user.interests} />
+                    </div>
+                </div>
+                <Button onClick={handleEdit} text={'Edit'} className="profile-edit-btn"/>
+                </div>
+            </div>
+            </>
+        )
+    }
+
+
+
+
+export default ProfilePage2;

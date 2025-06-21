@@ -1,12 +1,13 @@
 package com.kood.backend.service;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
-import com.kood.backend.dto.PersonalityDTO;
+import com.kood.backend.dto.EntityDTOs.PersonalityDTO;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.DuplicateResourceException;
@@ -48,9 +49,24 @@ public class PersonalityService {
             throw new NotFoundException(
                     "Personalities input set is null or empty, please provide valid personalities.");
         }
-        for (PersonalityDTO p : newPersonalities) {
+        Set<PersonalityDTO> toCreatePersonalities = checkPersonalities(newPersonalities);
+        if (toCreatePersonalities.isEmpty()) {
+            throw new BadRequestException("All provided Personalities already exist — nothing new to create.");
+        }
+        for (PersonalityDTO p : toCreatePersonalities) {
             createPersonality(p);
         }
+    }
+
+    public Set<PersonalityDTO> checkPersonalities(Set<PersonalityDTO> newPersonalities) {
+        Set<PersonalityDTO> toCreatePersonalities = new HashSet<>();
+        for (PersonalityDTO Personality : newPersonalities) {
+            Optional<Personality> existingPersonality = personalityRepository.findByName(Personality.getName());
+            if (!existingPersonality.isPresent()) {
+                toCreatePersonalities.add(Personality);
+            }
+        }
+        return toCreatePersonalities;
     }
 
     // Retrieve
@@ -72,7 +88,18 @@ public class PersonalityService {
         throw new BadRequestException("Personality with the id: " + id + "not found.");
     }
 
-    public Set<Personality> getAllPersonalities(Set<Personality> incomingPersonalities) {
+    public Set<Personality> getPersonalitiesByIds(Set<Long> ids) {
+        Set<Personality> retrievedPersonalities = new HashSet<>();
+        if (ids != null && !ids.isEmpty()) {
+            for (Long i : ids) {
+                Personality existingPersonality = getPersonalityById(i);
+                retrievedPersonalities.add(existingPersonality);
+            }
+        }
+        return retrievedPersonalities;
+    }
+
+    public Set<Personality> checkAllPersonalities(Set<Personality> incomingPersonalities) {
         Set<Personality> retrievedPersonalities = new HashSet<>();
         if (incomingPersonalities != null) {
             for (Personality p : incomingPersonalities) {
@@ -81,6 +108,16 @@ public class PersonalityService {
             }
         }
         return retrievedPersonalities;
+    }
+
+    public Set<PersonalityDTO> getAllPersonalities() {
+        Set<PersonalityDTO> allPersonalities = new HashSet<>();
+        List<Personality> retrievedPersonalities = personalityRepository.findAll();
+        for (Personality p : retrievedPersonalities) {
+            PersonalityDTO pDTO = PersonalityMapper.toDTO(p);
+            allPersonalities.add(pDTO);
+        }
+        return allPersonalities;
     }
 
     // Update

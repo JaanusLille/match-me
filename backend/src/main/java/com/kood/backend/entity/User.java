@@ -1,12 +1,14 @@
 package com.kood.backend.entity;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -41,34 +43,47 @@ public class User {
     // at the moment this only applies to all previous entries, not new ones as far
     // as I can tell, ideally it should apply immediately upon creation
     private LocalDate birthDate;
-    // private String birthDate;
 
-    @Column(name = "gender")
-    private String gender;
+    @Column(name = "lastSeen")
+    private LocalDateTime lastSeen;
+
+    @ManyToOne
+    @JoinColumn(name = "gender_id")
+    private Gender gender;
+
+    @ManyToOne
+    @JoinColumn(name = "nationality_id")
+    private Nationality nationality;
 
     // @Setter(AccessLevel.NONE) --- cant be used, we need to be able to set to
     // convert to and from DTOs
     @Column(nullable = false)
     private String passwordHash;
 
-    private String profileImageURL;
+    @Column(name = "profile_image_name")
+    private String profileImageName;
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.LAZY, cascade = { CascadeType.MERGE })
     @JoinTable(name = "user_personality", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "personality_id"))
     private Set<Personality> personalities = new HashSet<>();
 
-    // @ManyToOne
-    // @JoinColumn(name = "location_id")
-    // private UserLocationData location;
+    @ManyToOne
+    @JoinColumn(name = "location_id")
+    private UserLocation location;
 
-    @ManyToMany
+    @ManyToMany(fetch = FetchType.LAZY, cascade = { CascadeType.MERGE })
     @JoinTable(name = "user_interest", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "interest_id"))
     private Set<Interest> interests = new HashSet<>();
 
-    @ManyToMany
-    @JoinTable(name = "user_purpose", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "purpose_id"))
-    private Set<PurposeOfUse> purposes = new HashSet<>();
+    // @ManyToMany
+    // @JoinTable(name = "user_purpose", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "purpose_id"))
+    // private Set<PurposeOfUse> purposes = new HashSet<>();
+
 
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private MatchingFilter matchingFilter;
+
+    @ManyToOne
+    @JoinColumn(name = "purpose_id")
+    private Purpose purpose;
 }

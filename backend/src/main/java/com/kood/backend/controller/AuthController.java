@@ -1,7 +1,7 @@
 package com.kood.backend.controller;
 
-import com.kood.backend.dto.LoginDTO;
-import com.kood.backend.dto.RegisterDTO;
+import com.kood.backend.dto.AuthDTOs.LoginDTO;
+import com.kood.backend.dto.AuthDTOs.RegisterDTO;
 import com.kood.backend.exceptions.EmailAlreadyExistsException;
 import com.kood.backend.exceptions.UsernameAlreadyExistsException;
 import com.kood.backend.exceptions.UsernameAndEmailAlreadyExistException;
@@ -24,7 +24,6 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
-@CrossOrigin(origins = "http://localhost:5173")
 public class AuthController {
 
     private final AuthService authService;
@@ -40,7 +39,7 @@ public class AuthController {
     JwtUtils jwtUtils;
 
     @PostMapping("/login")
-    public ResponseEntity<?> authenticateUser(@Valid @RequestBody LoginDTO loginRequest) {
+    public ResponseEntity<Map<String, String>> authenticateUser(@Valid @RequestBody LoginDTO loginRequest) {
         System.err.println(loginRequest);
         try {
             Authentication authentication = authenticationManager.authenticate(
@@ -65,7 +64,7 @@ public class AuthController {
     }
 
     @PostMapping("/register")
-    public ResponseEntity<?> register(@RequestBody RegisterDTO request) {
+    public ResponseEntity<Map<String, String>> register(@RequestBody RegisterDTO request) {
         System.err.println(request);
         try {
             authService.registerUser(request.getEmail(), request.getUsername(), request.getPassword());
