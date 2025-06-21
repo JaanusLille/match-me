@@ -11,12 +11,15 @@ import './PagesCSS/ProfilePage.css'
 import Button from '../components/UiComponents/Button';
 import useProfile from '../hooks/useProfile';
 import useOptions from '../hooks/useOptions';
+import { useSecureImage } from '../hooks/useSecureImage';
 
 const findNameById = (list, id) => list?.find(item => item.id === id)?.name || 'Fetch error';
     
     const ProfilePage2 = () => {
 
         const { profile, loading, error } = useProfile();
+        console.log("Here is profile: ", profile)
+        const secureImageUrl = useSecureImage(profile?.profileImageName);
         const {
             personalities: allPersonalities = [],
             interests: allInterests = [],
@@ -59,7 +62,7 @@ const findNameById = (list, id) => list?.find(item => item.id === id)?.name || '
             : [],
 
             gender: findNameById(allGenders, profile.genderId),
-            ProfilePicture: profile.profilePictureUrl || null,
+            profilePicture: profile.profileImageName || null,
             purposeOfUse: [findNameById(allPurposes, profile.purposeId)],
             interests: (profile.interestIds || []).map(id => findNameById(allInterests, id)),
             personalities: (profile.personalityIds || []).map(id => findNameById(allPersonalities, id)),
@@ -67,14 +70,15 @@ const findNameById = (list, id) => list?.find(item => item.id === id)?.name || '
             aboutMe: profile.aboutMe ? [profile.aboutMe] : [],
         };
 
+        
         console.log(profile)
 
         return (
             <>
 
         <Header user={{
-          username: profile?.username,
-          profilePictureUrl: profile?.profilePictureUrl,
+          name: user.name,
+          imageUrl: secureImageUrl,
         }}
         onToggleNavLinks={() => setShowNavLinks(prev => !prev)} />
         {showNavLinks && (<NavLinksWindow/>)}
@@ -82,7 +86,7 @@ const findNameById = (list, id) => list?.find(item => item.id === id)?.name || '
                 <div className='grid-container-wrapper'>
                 <div className='profile-grid'>
                     <div className="profile-section profilePic">
-                        <ProfilePictureDataBlock imageUrl={user.ProfilePicture} size={240} user = {user.name} />
+                        <ProfilePictureDataBlock imageUrl={secureImageUrl} size={240} user = {user.name} />
                     </div>
                     <div className="profile-section age">
                         <ProfileDataBlock header="Age" items={user.age} />

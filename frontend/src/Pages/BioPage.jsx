@@ -10,36 +10,9 @@ import Button from '../components/UiComponents/Button';
 import useProfile from '../hooks/useProfile';
 import useOptions from '../hooks/useOptions';
 import { handleProfileSubmit } from '../handlers/handleSubmit';
+import { useSecureImage } from '../hooks/useSecureImage';
+import { useNavigate } from 'react-router-dom';
 
-// const user = {
-//   name: "Mr. Workaholic",
-//   ProfilePicture: null,
-// };
-
-// const allInterests = [
-//   "Music", "Sports", "Coding", "Traveling", "Photography", "Gaming", "Art",
-//   "Reading", "Writing", "Cooking", "Fitness", "Movies", "Hiking", "Tech",
-//   "Dancing", "Gardening", "Fashion", "Design", "Podcasting", "Meditation"
-// ];
-
-// const allPersonalities = [
-//   "Introverted", "Extroverted", "Optimistic", "Pessimistic", "Adventurous",
-//   "Creative", "Analytical", "Empathetic", "Assertive", "Calm",
-//   "Curious", "Loyal", "Independent", "Ambitious", "Humorous",
-//   "Organized", "Spontaneous", "Thoughtful", "Resilient", "Open-minded"
-// ];
-
-// const allLocations = [
-//   "Estonia", "Australia", "Canada",
-//   "Germany", "Japan", "Brazil",
-//   "Kenya", "India", "Norway", "Mexico"
-// ];
-
-// const allPurposes = [
-//   "Relationship", "Work", "Hobby",
-//   "Education", "Travel", "Volunteering",
-//   "Networking", "Research", "Business", "Retirement"
-// ];
 
 function BioPage() {
 
@@ -54,13 +27,17 @@ function BioPage() {
     const [idName, setIdName] = useState();
     const [location, setLocation] = useState({});
     const [profilePic, setProfilePic] = useState(null)
+    const [namedLocationId, setNamedLocationId] = useState(null)
+    const [locationId, setLocationId] = useState(null)
+    const navigate = useNavigate();
 
     //hooks
    
     const { profile: originalData, loading: profileLoading } = useProfile(); //loading screen?
     const { personalities: allPersonalities, interests: allInterests, nationalities: allNationalities, purposes: allPurposes, genders: allGenders } = useOptions();
     const { profile, loading, error } = useProfile();
-    console.log(profile)
+    const secureImageUrl = useSecureImage(profile?.profileImageName);
+    console.log("profile:", profile)
     const sortedInterests = useMemo(() => {
       return [...allInterests].sort((a, b) => a.name.localeCompare(b.name));
     }, [allInterests]);
@@ -94,7 +71,10 @@ useEffect(() => {
     setPurpose(allPurposes.find(p => p.id === profile.purposeId) || null);
 
     setLocation({}); 
-
+    setNamedLocationId(profile.namedLocationId)
+    setLocationId(profile.locationId)
+    console.log("profile locationId:", locationId)
+    console.log("profile namedLocationId:", namedLocationId)
   
     setInterests(
       (profile.interestIds || [])
@@ -108,7 +88,7 @@ useEffect(() => {
         .filter(Boolean)
     );
 
-    setProfilePic(null); 
+    setProfilePic(secureImageUrl); 
   }
 }, [profile, allGenders, allNationalities, allPurposes, allInterests, allPersonalities]);
 
@@ -127,8 +107,8 @@ useEffect(() => {
     return (
       <>
         <Header user={{
-          username: profile?.username,
-          profilePictureUrl: profile?.profilePictureUrl,
+          name: profile?.username,
+          imageUrl: secureImageUrl,
         }}
         onToggleNavLinks={() => setShowNavLinks(prev => !prev)} />
         {showNavLinks && (<NavLinksWindow/>)}
@@ -233,7 +213,10 @@ useEffect(() => {
                   interests,
                   personalities,
                   location,
-                  profilePic
+                  profilePic,
+                  namedLocationId,
+                  locationId,
+                  navigate
                 })
               }
               text={'SUBMIT'} 

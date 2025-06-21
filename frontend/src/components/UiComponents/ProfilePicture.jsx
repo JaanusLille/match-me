@@ -1,4 +1,5 @@
 import React from "react";
+import { useSecureImage } from "../../hooks/useSecureImage";
 
 const ProfilePicture = ({imageUrl, altText = 'User profile picture', size = 100}) => {
     const style = {
@@ -20,7 +21,7 @@ const ProfilePicture = ({imageUrl, altText = 'User profile picture', size = 100}
         <div style={style}>
           {imageUrl ? (
             <img
-              src={`http://localhost:8080/media/${imageUrl}`}
+              src={imageUrl}
               alt={altText}
               style={{ width: "100%", height: "100%", borderRadius: "50%" }}
             />
