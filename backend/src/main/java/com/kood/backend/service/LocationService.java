@@ -157,8 +157,7 @@ public class LocationService {
             boolean alreadyBound = userLocationRepository.existsByUserAndLocation(dataBaseUser,
                     foundLocation.get());
             if (alreadyBound) {
-                throw new UserLocationDataAlreadyExistsException("User: " + dataBaseUser.getUsername()
-                        + " is already saved to the same location with id: " + foundLocation.get().getId());
+                return userLocationMapper.toDTO(newBinding);
             }
             if (newBinding.getUser() == null) {
                 newBinding.setUser(dataBaseUser);

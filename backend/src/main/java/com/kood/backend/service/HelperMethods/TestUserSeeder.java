@@ -1,8 +1,9 @@
 package com.kood.backend.service.HelperMethods;
 
+import java.time.Instant;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
 
 import org.locationtech.jts.geom.Coordinate;
@@ -122,7 +123,7 @@ public class TestUserSeeder implements CommandLineRunner {
         }
     }
 
-    public LocalDate getRandomBirthDate(int fromYear, int toYear) {
+    public Instant getRandomBirthDate(int fromYear, int toYear) {
         // This will be in the exact format the user entity is expected to have
         LocalDate start = LocalDate.of(fromYear, 1, 1); // From January 1st of this year
         LocalDate end = LocalDate.of(toYear, 12, 31); // To December 31st of this year
@@ -134,10 +135,10 @@ public class TestUserSeeder implements CommandLineRunner {
                                                                 // last day as well
 
         LocalDate randomDate = LocalDate.ofEpochDay(randomDay);
-        return randomDate;
+        return randomDate.atStartOfDay(ZoneId.systemDefault()).toInstant();
     }
 
-    public LocalDateTime getRandomLastSeenDate(LocalDate fromDate, LocalDate toDate) {
+    public Instant getRandomLastSeenDate(LocalDate fromDate, LocalDate toDate) {
 
         if (fromDate.isAfter(toDate)) {
             throw new IllegalArgumentException("fromDate must be before or equal to toDate");
@@ -156,7 +157,7 @@ public class TestUserSeeder implements CommandLineRunner {
         int seconds = random.nextInt(60);
 
         LocalTime time = LocalTime.of(hour, minutes, seconds);
-        return LocalDateTime.of(randomDate, time);
+        return time.atDate(randomDate).atZone(ZoneId.systemDefault()).toInstant();
     }
 
     public Set<Long> pickMultipleRandom(Long minID, Long maxID, int count) {
@@ -238,10 +239,10 @@ public class TestUserSeeder implements CommandLineRunner {
         double randomLongitude = -180 + 360 * random.nextDouble();
         double randomAccuracy = 5 + (95 * random.nextDouble());
 
-        LocalDateTime now = LocalDateTime.now();
+        Instant now = Instant.now();
         long randomMinutes = (long) (random.nextDouble() * 30 * 24 * 60);
         // Random number of minutes between 0 and 30 days
-        LocalDateTime randomTimestamp = now.minus(randomMinutes, ChronoUnit.MINUTES);
+        Instant randomTimestamp = now.minus(randomMinutes, ChronoUnit.MINUTES);
 
         Location randomLocationData = new Location();
         Coordinate coordinate = new Coordinate(randomLatitude, randomLongitude);

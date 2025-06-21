@@ -1,6 +1,6 @@
 package com.kood.backend.entity;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -36,7 +36,7 @@ public class ChatMessage {
     @Lob
     private String content;
 
-    private LocalDateTime timestamp;
+    private Instant timestamp;
 
     @Enumerated(EnumType.STRING)
     private MessageStatus status; // SENT, DELIVERED, READ

@@ -1,5 +1,6 @@
 package com.kood.backend.service;
 
+import java.time.Instant;
 import java.util.Optional;
 import java.util.Set;
 
@@ -127,10 +128,10 @@ public class UserService {
             }
 
             if (userData.getBirthDate() != null) {
-                String incomingBirthDate = userData.getBirthDate();
+                Instant incomingBirthDate = userData.getBirthDate();
                 boolean checkBirthDate = DateUtilities.validateBirthdate(incomingBirthDate);
                 if (checkBirthDate) {
-                    existingUser.setBirthDate(DateUtilities.convertToLocalDate(incomingBirthDate));
+                    existingUser.setBirthDate(incomingBirthDate);
                 }
             }
 

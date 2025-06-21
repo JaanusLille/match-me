@@ -1,5 +1,7 @@
 package com.kood.backend.dto;
 
+import java.time.Instant;
+
 import com.kood.backend.entity.Connection;
 
 import jakarta.persistence.Lob;
@@ -23,7 +25,7 @@ public class ChatMessageDTO {
     @Lob
     private String content;
 
-    private String timestamp;// This is converted to LocalDateTime via services, unsure if it should stay as
-                             // string or be localDateTime
+    private Instant timestamp;// This is converted to LocalDateTime via services, unsure if it should stay as
+                              // string or be localDateTime
 
 }

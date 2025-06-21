@@ -1,6 +1,6 @@
 package com.kood.backend.entity;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -26,15 +26,15 @@ public class Connection {
     private Long receiver;
 
     // private LocalDateTime timestamp;
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
-    private LocalDateTime lastMessageTimestamp;
+    private Instant lastMessageTimestamp;
 
     private String status;
 
     @PrePersist // Runs before persisting(saving) to the database
     protected void onCreate() {
-        createdAt = LocalDateTime.now();
+        createdAt = Instant.now();
     }
 
 }

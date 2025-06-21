@@ -1,5 +1,6 @@
 package com.kood.backend.dto;
 
+import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -24,9 +25,9 @@ public class UserDTO {
 
     private String passwordHash;
 
-    private String birthDate;
+    private Instant birthDate;
 
-    private String lastSeen;
+    private Instant lastSeen;
 
     private Long genderId;
 

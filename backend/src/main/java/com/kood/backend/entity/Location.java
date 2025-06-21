@@ -1,6 +1,6 @@
 package com.kood.backend.entity;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import org.locationtech.jts.geom.Point;
 
 import jakarta.persistence.Column;
@@ -36,6 +36,6 @@ public class Location {
 
     private double accuracy;
 
-    private LocalDateTime timestamp;
+    private Instant timestamp;
 
 }

@@ -1,6 +1,6 @@
 package com.kood.backend.service;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -17,7 +17,6 @@ import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.ChatMessageMapper;
 import com.kood.backend.repository.ChatMessageRepository;
 import com.kood.backend.repository.ConnectionRepository;
-import com.kood.backend.service.HelperMethods.DateUtilities;
 
 import jakarta.transaction.Transactional;
 
@@ -41,7 +40,7 @@ public class ChatMessageService {
             createdChatMessage.setSender(newChatMessage.getSender());
             createdChatMessage.setReceiver(newChatMessage.getReceiver());
             createdChatMessage.setContent(newChatMessage.getContent());
-            createdChatMessage.setTimestamp(DateUtilities.convertToLocalDateTime(newChatMessage.getTimestamp()));
+            createdChatMessage.setTimestamp(newChatMessage.getTimestamp());
             chatMessageRepository.save(createdChatMessage);
             return createdChatMessage;
         } else {
@@ -71,7 +70,7 @@ public class ChatMessageService {
             if (existingChatMessage.isPresent()) {
                 ChatMessage updatedChatMessage = existingChatMessage.get();
                 updatedChatMessage
-                        .setTimestamp(DateUtilities.convertToLocalDateTime(incomingChatMessage.getTimestamp()));
+                        .setTimestamp(incomingChatMessage.getTimestamp());
                 chatMessageRepository.save(updatedChatMessage);
                 return ChatMessageMapper.toDTO(updatedChatMessage);
             } else {
@@ -94,7 +93,7 @@ public class ChatMessageService {
     }
 
     public ChatMessage sendMessage(ChatMessage message) {
-        message.setTimestamp(LocalDateTime.now());
+        message.setTimestamp(Instant.now());
         message.setStatus(MessageStatus.SENT);
 
         // Update lastMessageTimestamp in the associated connection

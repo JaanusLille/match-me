@@ -1,7 +1,6 @@
 package com.kood.backend.entity;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -41,10 +40,10 @@ public class User {
     @Column(name = "birthDate")
     // at the moment this only applies to all previous entries, not new ones as far
     // as I can tell, ideally it should apply immediately upon creation
-    private LocalDate birthDate;
+    private Instant birthDate;
 
     @Column(name = "lastSeen")
-    private LocalDateTime lastSeen;
+    private Instant lastSeen;
 
     @ManyToOne
     @JoinColumn(name = "gender_id")

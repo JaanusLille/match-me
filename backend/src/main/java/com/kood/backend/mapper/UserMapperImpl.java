@@ -17,7 +17,6 @@ import com.kood.backend.service.LocationService;
 import com.kood.backend.service.NationalityService;
 import com.kood.backend.service.PersonalityService;
 import com.kood.backend.service.PurposeService;
-import com.kood.backend.service.HelperMethods.DateUtilities;
 
 @Component
 public class UserMapperImpl implements UserMapper {
@@ -63,7 +62,7 @@ public class UserMapperImpl implements UserMapper {
                 .username(user.getUsername());
 
         if (user.getBirthDate() != null) {
-            builder.birthDate(user.getBirthDate().toString());
+            builder.birthDate(user.getBirthDate());
         }
         if (user.getGender() != null) {
             builder.genderId(user.getGender().getId());
@@ -147,8 +146,8 @@ public class UserMapperImpl implements UserMapper {
                 userDTO.getId(),
                 userDTO.getUsername(),
                 userDTO.getEmail(),
-                DateUtilities.convertToLocalDate(userDTO.getBirthDate()),
-                DateUtilities.convertToLocalDateTime(userDTO.getLastSeen()),
+                userDTO.getBirthDate(),
+                userDTO.getLastSeen(),
                 genderService.getGenderById(userDTO
                         .getGenderId()),
                 nationalityService.getNationalityById(userDTO

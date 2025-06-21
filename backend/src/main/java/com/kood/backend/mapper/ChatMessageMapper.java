@@ -2,7 +2,6 @@ package com.kood.backend.mapper;
 
 import com.kood.backend.dto.ChatMessageDTO;
 import com.kood.backend.entity.ChatMessage;
-import com.kood.backend.service.HelperMethods.DateUtilities;
 
 public class ChatMessageMapper {
 
@@ -27,7 +26,7 @@ public class ChatMessageMapper {
         }
         ChatMessage chatMessage = new ChatMessage();
         chatMessage.setId(chatMessageDTO.getId());
-        chatMessage.setTimestamp(DateUtilities.convertToLocalDateTime(chatMessageDTO.getTimestamp()));
+        chatMessage.setTimestamp(chatMessageDTO.getTimestamp());
         chatMessage.setSender(chatMessageDTO.getSender());
         chatMessage.setReceiver(chatMessage.getReceiver());
         chatMessage.setContent(chatMessageDTO.getContent());

@@ -1,6 +1,6 @@
 package com.kood.backend.service;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 
@@ -93,8 +93,8 @@ public class ConnectionService {
                     Connection connection = new Connection();
                     connection.setSender(userAId);
                     connection.setReceiver(userBId);
-                    connection.setCreatedAt(LocalDateTime.now());
-                    connection.setLastMessageTimestamp(LocalDateTime.now());
+                    connection.setCreatedAt(Instant.now());
+                    connection.setLastMessageTimestamp(Instant.now());
                     return connectionRepository.save(connection);
                 });
     }

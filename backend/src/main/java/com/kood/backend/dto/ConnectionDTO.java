@@ -1,6 +1,6 @@
 package com.kood.backend.dto;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -15,7 +15,7 @@ public class ConnectionDTO {
 
     private Long receiver;
 
-    private LocalDateTime createdAt;
+    private Instant createdAt;
 
     private String status; // e.g., "active", "blocked", "pending"
 }

@@ -1,7 +1,9 @@
 package com.kood.backend.service.HelperMethods;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 
@@ -10,8 +12,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class DateUtilities {
 
-    public static boolean validateBirthdate(String birthDate) {
-        if (birthDate == null || birthDate.isEmpty()) {
+    public static boolean validateBirthdate(Instant birthDate) {
+        if (birthDate == null) {
             throw new IllegalArgumentException("Birthdate is required.");
         }
 
@@ -34,16 +36,14 @@ public class DateUtilities {
         }
     }
 
-    public static LocalDate convertToLocalDate(String birthDate) {
+    public static LocalDate convertToLocalDate(Instant birthDate) {
         // These still need error and validation checks
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-        LocalDate date = LocalDate.parse(birthDate, formatter);
+        LocalDate date = birthDate.atZone(ZoneId.systemDefault()).toLocalDate();
         return date;
     }
 
-    public static LocalDateTime convertToLocalDateTime(String timestamp) {
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
-        LocalDateTime date = LocalDateTime.parse(timestamp, formatter);
+    public static LocalDateTime convertToLocalDateTime(Instant timestamp) {
+        LocalDateTime date = timestamp.atZone(ZoneId.systemDefault()).toLocalDateTime();
         return date;
     }
 
