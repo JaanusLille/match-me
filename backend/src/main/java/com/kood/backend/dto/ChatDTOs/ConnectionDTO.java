@@ -22,7 +22,11 @@ public class ConnectionDTO {
 
     private String lastMessagePreview;
 
+    private LocalDateTime createdAt;
+
     private LocalDateTime lastMessageTimestamp;
 
     private Long unreadCount;
+
+    private String status;
 }

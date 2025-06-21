@@ -6,12 +6,8 @@ import com.kood.backend.dto.algorithmDTOs.UserMatchDetailDTO;
 import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.MatchingFilter;
 import com.kood.backend.entity.Personality;
-import com.kood.backend.entity.Purpose;
 import com.kood.backend.repository.UserRepository;
-import com.kood.backend.entity.Gender;
-
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;

@@ -1,10 +1,8 @@
 package com.kood.backend.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.kood.backend.dto.UserDTO;
 import com.kood.backend.dto.AuthDTOs.LoginDTO;
 import com.kood.backend.dto.AuthDTOs.RegisterDTO;
 import com.kood.backend.entity.Gender;
@@ -75,10 +73,6 @@ public class AuthService {
         user.setPurpose(null);
         user.setNationality(null);
         user.setLocation(null);
-
-
-        // User user = new User(null, username, email, null, null, null, null, hashedPassword, null, null, null, null,
-        //         null, null);
 
         MatchingFilter filter = new MatchingFilter();
         filter.setUser(user);

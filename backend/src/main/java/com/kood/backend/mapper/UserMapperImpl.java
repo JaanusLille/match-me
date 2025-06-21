@@ -26,19 +26,19 @@ public class UserMapperImpl implements UserMapper {
     private final GenderService genderService;
     private final InterestService interestService;
     private final NationalityService nationalityService;
-    private final PurposeService purposeOfUseService;
+    private final PurposeService purposeService;
     private final PersonalityService personalityService;
     private final LocationService locationService;
     private final AuthService authService;
 
     public UserMapperImpl(GenderService genderService, InterestService interestService,
             NationalityService nationalityService,
-            PurposeService purposeOfUseService, PersonalityService personalityService,
+            PurposeService purposeService, PersonalityService personalityService,
             LocationService locationService, AuthService authService) {
         this.genderService = genderService;
         this.interestService = interestService;
         this.nationalityService = nationalityService;
-        this.purposeOfUseService = purposeOfUseService;
+        this.purposeService = purposeService;
         this.personalityService = personalityService;
         this.locationService = locationService;
         this.authService = authService;
@@ -162,7 +162,7 @@ public class UserMapperImpl implements UserMapper {
                 locationService.getUserLocationById(userDTO.getId()),
                 interestService.getInterestsByIds(userDTO.getInterestIds()),
                 authService.getMatchingFilterByUserId(userDTO.getId()),
-                purposeOfUseService.getPurposeById(userDTO.getPurposeId()));
+                purposeService.getPurposeById(userDTO.getPurposeId()));
         return user;
     }
 }

@@ -73,11 +73,6 @@ public class User {
     @JoinTable(name = "user_interest", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "interest_id"))
     private Set<Interest> interests = new HashSet<>();
 
-    // @ManyToMany
-    // @JoinTable(name = "user_purpose", joinColumns = @JoinColumn(name = "user_id"), inverseJoinColumns = @JoinColumn(name = "purpose_id"))
-    // private Set<PurposeOfUse> purposes = new HashSet<>();
-
-
     @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
     private MatchingFilter matchingFilter;
 

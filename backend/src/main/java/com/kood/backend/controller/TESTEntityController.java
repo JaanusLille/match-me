@@ -16,8 +16,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.kood.backend.dto.ChatMessageDTO;
-import com.kood.backend.dto.ConnectionDTO;
 import com.kood.backend.dto.UserDTO;
 import com.kood.backend.dto.EntityDTOs.GenderDTO;
 import com.kood.backend.dto.EntityDTOs.InterestDTO;
@@ -41,7 +39,7 @@ public class TESTEntityController {
         private final ConnectionService connectionService;
         private final InterestService interestService;
         private final PersonalityService personalityService;
-        private final PurposeService purposeOfUseService;
+        private final PurposeService purposeService;
         private final GenderService genderService;
         private final NationalityService nationalityService;
         private final UserService userService;
@@ -50,7 +48,7 @@ public class TESTEntityController {
         private final NamedLocationService namedLocationService;
 
         public TESTEntityController(UserService userService, ChatMessageService chatMessageService,
-                        PurposeService purposeOfUseService, PersonalityService personalityService,
+                        PurposeService purposeService, PersonalityService personalityService,
                         InterestService interestService, GenderService genderService,
                         NationalityService nationalityService,
                         ConnectionService connectionService,
@@ -58,7 +56,7 @@ public class TESTEntityController {
                         NamedLocationService namedLocationService) {
                 this.userService = userService;
                 this.chatMessageService = chatMessageService;
-                this.purposeOfUseService = purposeOfUseService;
+                this.purposeService = purposeService;
                 this.personalityService = personalityService;
                 this.interestService = interestService;
                 this.genderService = genderService;
@@ -82,10 +80,10 @@ public class TESTEntityController {
                 return ResponseEntity.status(HttpStatus.OK).body("Successfully created personalities data");
         }
 
-        @PostMapping("/createPurposesOfUse")
+        @PostMapping("/createPurposes")
         public ResponseEntity<Object> createPurposes(@RequestBody Set<PurposeDTO> userData) {
                 System.err.println("Creating purposes");
-                purposeOfUseService.createPurpose(userData);
+                purposeService.createPurpose(userData);
                 return ResponseEntity.status(HttpStatus.OK).body("Successfully created purposes data");
         }
 
