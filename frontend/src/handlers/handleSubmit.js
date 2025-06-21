@@ -66,6 +66,8 @@ console.log("Location payload",locationPayload)
   ) {
     changedFields.interestIds = payload.interestIds;
   }
+  //handle time conversion to ms
+  changedFields.birthDate = (new Date(changedFields.birthDate)).getTime();
 
   // Handle profile picture upload
   let uploadedPicUrl = profilePic;
@@ -88,6 +90,8 @@ console.log("Location payload",locationPayload)
   } else if (profilePic === null) {
     changedFields.profileImageURL = null;
   }
+locationPayload.accuracy = 1;
+locationPayload.timestamp = 1;
 
 if(namedLocationId || locationId){
       console.log("check: ",locationId)

@@ -52,9 +52,10 @@ async function putData(url, data) {
     const response = await fetch(url, {
         method: 'PUT',
         headers: {
-            'Authorization': getToken()
+            'Authorization': getToken(),
+            'Content-Type': 'application/json',
         },
-        body: data,
+        body: JSON.stringify(data),
     });
     if (!response.ok) {
         const error = await response.json();

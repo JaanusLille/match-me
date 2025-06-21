@@ -73,7 +73,7 @@ z
                         longitude: position.coords.longitude,
                     },
                     accuracy: position.coords.accuracy,
-                    timestamp: new Date(position.timestamp).toISOString(),
+                    timestamp: new Date(position.timestamp).getTime(),
                 };
                 onChange(payload); 
                 console.log("Location payload:", payload);
