@@ -10,10 +10,15 @@ export async function handleProfileSubmit({
   interests,
   personalities,
   location,
-  profilePic
+  locationId,
+  profilePic,
+  namedLocationId,
+
+  navigate,
 }) {
   const isNewProfile = originalData === null;
   const changedFields = {};
+
 
   const payload = {
     username: idName || null,
@@ -28,13 +33,21 @@ export async function handleProfileSubmit({
   };
 console.log(payload)
 
+  const locationPayload = location?.point
+  ? location
+  : { locationId: location?.id ?? null };
+
+
+console.log("Location payload",locationPayload)
+
   // Only set fields if new or changed (you can adapt this logic)
   if (isNewProfile || idName !== originalData.username) changedFields.username = payload.username;
   if (isNewProfile || dob !== originalData.birthDate) changedFields.birthDate = payload.birthDate;
   if (isNewProfile || (gender?.id ?? null) !== (originalData.genderId ?? null)) changedFields.genderId = payload.genderId;
   if (isNewProfile || (nationality?.id ?? null) !== (originalData.nationalityId ?? null)) changedFields.nationalityId = payload.nationalityId;
   if (isNewProfile || (purpose?.id ?? null) !== (originalData.purposeId ?? null)) changedFields.purposeId = payload.purposeId;
-  if (isNewProfile || (location?.id ?? null) !== (originalData.locationId ?? null)) changedFields.locationId = payload.locationId;
+  const locationChanged = isNewProfile || (location?.id ?? null) !== (originalData.locationId ?? null);
+
 
   // Compare arrays of IDs as strings
   const originalPersonalityIds = originalData?.personalityIds || [];
@@ -76,16 +89,27 @@ console.log(payload)
     changedFields.profileImageURL = null;
   }
 
-
-
-  // Submit based on changes
-if (isNewProfile) {
-  await api.createProfile(changedFields);
-  console.log("Profile created!");
-} else if (Object.keys(changedFields).length === 0) {
-  console.log("No changes to save.");
-} else {
-  await api.patchProfile(changedFields);
-  console.log("Profile updated.");
+if(namedLocationId || locationId){
+      console.log("check: ",locationId)
+      console.log("check: ",namedLocationId)
+      console.log("loc", locationPayload);
+      await api.updateUserLocation(locationPayload);
+}else{
+      console.log("loc", locationPayload);
+      await api.createUserLocation(locationPayload);
+      
 }
+
+
+if (isNewProfile) {
+    await api.createProfile(changedFields);
+      console.log("Profile created!");
+  } else if (Object.keys(changedFields).length === 0 && !locationChanged) {
+      console.log("No changes to save.");
+  } else {
+    if (Object.keys(changedFields).length > 0) {
+        await api.patchProfile(changedFields);
+        console.log("Profile updated.");
+    }
+  }
 }

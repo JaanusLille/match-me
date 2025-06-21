@@ -37,22 +37,6 @@ public class UserController {
                 this.locationService = locationService;
         }
 
-        @PostMapping("/createUserLocation")
-        public ResponseEntity<Map<String, Object>> createUserLocation(
-                        @AuthenticationPrincipal UserDetailsImpl userDetails,
-                        @RequestBody LocationDTO location) {
-                // In case of NamedLocation frontend discards name and only gives the data in
-                // the same format as LocationDTO and that should behave identically
-                LocationDTO createdLocation = LocationMapper.toDTO(locationService.createLocation(location));
-                UserLocationDTO retrievedLocation = locationService.createUserLocation(createdLocation,
-                                userDetails);
-                Map<String, Object> response = new HashMap<>();
-                response.put("userLocation", retrievedLocation);
-                response.put("message", "UserLocation successfully created for user ID: " + userDetails.getId());
-                return ResponseEntity.status(HttpStatus.OK)
-                                .body(response);
-        }
-
         @GetMapping("/getLocation/{id}")
         public ResponseEntity<Map<String, Object>> getMethodName(@AuthenticationPrincipal UserDetailsImpl userDetails,
                         @PathVariable Long id) {
@@ -154,6 +138,27 @@ public class UserController {
                 }
                 response.put("profile", retrievedUser);
                 response.put("message", "Successfully retrieved <me> profile");
+                return ResponseEntity.status(HttpStatus.OK)
+                                .body(response);
+        }
+
+        @PostMapping("/me/profile/createUserLocation")
+        public ResponseEntity<Map<String, Object>> createUserLocation(
+                        @AuthenticationPrincipal UserDetailsImpl userDetails,
+                        @RequestBody LocationDTO location) {
+                Map<String, Object> response = new HashMap<>();
+                if (location == null) {
+                        response.put("message", "Creating userLocation failed - no location available");
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+                }
+                // In case of NamedLocation frontend discards name and only gives the data in
+                // the same format as LocationDTO and that should behave identically
+                LocationDTO createdLocation = LocationMapper.toDTO(locationService.createLocation(location));
+                UserLocationDTO retrievedLocation = locationService.createUserLocation(createdLocation,
+                                userDetails);
+
+                response.put("userLocation", retrievedLocation);
+                response.put("message", "UserLocation successfully created for user ID: " + userDetails.getId());
                 return ResponseEntity.status(HttpStatus.OK)
                                 .body(response);
         }

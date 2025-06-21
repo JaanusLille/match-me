@@ -20,7 +20,7 @@ function LoginModal({onClose}) {
                 
                 console.log('Login success:', data);
                 onClose();
-                navigate('/profile');
+                navigate('/bio');
             } catch (err) {
                 alert(err.message);
             }

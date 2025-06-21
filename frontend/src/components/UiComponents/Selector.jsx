@@ -9,13 +9,14 @@ const Selector = ({
     onChange, 
     maxSelection = 5, 
     header = "'header' is empty",
-    rangeMin = 18,
-    rangeMax = 125, 
+z
 }) => {
     const [searchTerm, setSearchTerm] = useState('');
     const [rangeValue, setRangeValue] = useState(
     Array.isArray(selectedValues) && selectedValues.length ? selectedValues : [18]
     );
+
+
 
     const handleSelect = (option) => {
         const optionName = option?.name || option;
@@ -66,11 +67,16 @@ const Selector = ({
 
         navigator.geolocation.getCurrentPosition(
             (position) => {
-                const coords = {
-                    latitude: position.coords.latitude,
-                    longitude: position.coords.longitude,
+                const payload = {
+                    point: {
+                        latitude: position.coords.latitude,
+                        longitude: position.coords.longitude,
+                    },
+                    accuracy: position.coords.accuracy,
+                    timestamp: new Date(position.timestamp).toISOString(),
                 };
-                onChange(coords);
+                onChange(payload); 
+                console.log("Location payload:", payload);
             },
             (error) => {
                 alert("Unable to retrieve your location.");
@@ -96,18 +102,24 @@ const Selector = ({
                 </div>
             )}
 
-            {type === 'profilePicture' && (
+           {type === 'profilePicture' && (
                 <div className="profile-picture-label">
                     {selectedValues ? (
                     <img
-                        src={typeof selectedValues === 'string' ? selectedValues : URL.createObjectURL(selectedValues)}
+                        src={
+                        selectedValues instanceof File
+                            ? URL.createObjectURL(selectedValues) // ⬅️ Local file preview
+                            : selectedValues // ⬅️ Already-secured URL
+                        }
                         alt="Profile Preview"
                         className="profile-picture-preview"
                     />
                     ) : (
                     <div className="profile-picture-placeholder">No image selected</div>
                     )}
-                    <input className='selector-button'
+
+                    <input
+                    className='selector-button'
                     type="file"
                     accept="image/*"
                     onChange={(e) => {

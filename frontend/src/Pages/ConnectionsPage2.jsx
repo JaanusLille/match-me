@@ -1,12 +1,11 @@
 import React, { useCallback, useEffect, useState } from "react";  
-import ProfilePicture from "../components/UiComponents/ProfilePicture";
-import ProfileDataBlock from "../components/UiComponents/ProfileDataBlock";
+
 import './PagesCSS/Pages2.css'
 import './PagesCSS/Pages.css'
-import RecommendationGrid from "../components/UiComponents/CombinedComponents/RecommendationGrid";
+
 import Header from "../components/UiComponents/CombinedComponents/Header";
 import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
-import ProfilePictureDataBlock from "../components/UiComponents/ProfilePictureDataBlock";
+
 import DashBoard from "../components/UiComponents/CombinedComponents/DashBoard";
 
 
@@ -19,17 +18,18 @@ const ConnectionsPage = () => {
   const pendingUsersList = [
       {
     id: 1,
-    name: "Jill Warrick",
+    username: "Jill Warrick",
     profilePicture: "",
     bio: {
-      sex: "Female",
+      genderId: 2,
       age: 26,
-      purpose: "Networking",
-      location: "New York",
-      interests: ["Music", "Travel", "Tech", "Cooking", "Books"],
-      personalities: ["Introvert", "Empathetic", "Thinker", "Creative", "Logical"],
+      purposeId: 4,
+      nationalityId: 53,
+      interestsIds: [10, 32, 56, 6, 5],
+      personalityIds: [120, 2, 6, 86, 45],
       matchingInterests: 3,
       matchingPersonalities: 2,
+      distanceFromUser: 10,
     },
   }
   ];
@@ -106,50 +106,6 @@ const recommendedUsersList = [
       aboutMe: ["Unknown"],
   };
 
- 
-    //     const fetchConnections = useCallback (async (needed = 10) => {
-    //       setLoading(true);
-    //       try {
-    //             const ids = await fetch("/recommendations").then((res) => res.json());
-
-    //         const limitedIds = ids.slice(0, needed);
-
-    //         const profiles = await Promise.all(
-    //           limitedIds,map(async (id) => {
-    //             const [user, bio] = await Promise.all([
-    //               fetch(`/users/${id}`).then((res) => res.jsonn()),
-    //               fetch(`/users/${id}/bio`).then((res) => res.json()),
-    //             ]);
-    //             return {id, ...user, bio};
-    //           })
-    //         );
-
-    //         setConnections((prev) => [...prev, ...profiles]);
-    //       } catch (err) {
-    //         console.error("Error fetching connections", err);
-    //       } finally {
-    //         setLoading(false);
-    //       }
-    //       }, []);
-
-    //       useEffect(() => {
-    //         fetchConnections();
-    //       }, [fetchConnections]);
-
-    //       const handleAcceptOrReject = (id) => {
-    //         setConnections((prev) => {
-    //           const updated = prev.filter((conn) => conn.id !== id);
-    //           if(updated.length < 10) {
-    //             fetchConnections(10 - updated.length);
-    //           }
-    //           return updated;
-    //         });
-    //       };
-
-
-    // if (loading) return <p>Loading connections...</p>;
-    // if (connections.length === 0) return <p>You have no connections yet.</p>;
-  
     return (
       <>
       <Header user ={user}

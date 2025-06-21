@@ -7,16 +7,12 @@ import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.kood.backend.dto.UserDTO;
 import com.kood.backend.dto.EntityDTOs.GenderDTO;
 import com.kood.backend.dto.EntityDTOs.InterestDTO;
 import com.kood.backend.dto.EntityDTOs.NationalityDTO;
@@ -24,8 +20,6 @@ import com.kood.backend.dto.EntityDTOs.PersonalityDTO;
 import com.kood.backend.dto.EntityDTOs.PurposeDTO;
 import com.kood.backend.dto.LocationDTOs.LocationDTO;
 import com.kood.backend.dto.LocationDTOs.NamedLocationDTO;
-import com.kood.backend.entity.ChatMessage;
-import com.kood.backend.entity.Connection;
 import com.kood.backend.entity.User;
 import com.kood.backend.mapper.LocationMapper;
 import com.kood.backend.security.UserDetailsImpl;
@@ -108,13 +102,13 @@ public class TESTEntityController {
                 return ResponseEntity.status(HttpStatus.OK).body("Successfully created locations data");
         }
 
-        @PostMapping("/createUser")
-        public ResponseEntity<Object> createUser(@RequestBody UserDTO userData) {
-                System.err.println("Creating user data @ entity controller");
-                UserDTO createdUser = userService.createUser(userData);
-                return ResponseEntity.status(HttpStatus.OK)
-                                .body("Successfully created complete user: " + createdUser.getUsername());
-        }
+        // @PostMapping("/createUser")
+        // public ResponseEntity<Object> createUser(@RequestBody UserDTO userData) {
+        // System.err.println("Creating user data @ entity controller");
+        // UserDTO createdUser = userService.createUser(userData);
+        // return ResponseEntity.status(HttpStatus.OK)
+        // .body("Successfully created complete user: " + createdUser.getUsername());
+        // }
 
         // @PostMapping("/createConnection")
         // public ResponseEntity<Object> createConnection(@RequestBody ConnectionDTO connectionData) {

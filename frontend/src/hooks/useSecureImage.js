@@ -8,8 +8,10 @@ export function useSecureImage(imagePath) {
     useEffect(() => {
         let isMounted = true;
 
-        if (imagePath) {
-            loadImageWithToken(`http://localhost:8080/media/private/${imagePath}`)
+        const isValidPath = imagePath && typeof imagePath === 'string' && imagePath.trim() !== '';
+
+        if (isValidPath ) {
+            loadImageWithToken(`http://localhost:8080/api/image/private/${imagePath}`)
                 .then(blobUrl => {
                     if (isMounted) setImageUrl(blobUrl);
                 })
