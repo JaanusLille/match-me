@@ -51,30 +51,30 @@ public class UserService {
         this.purposeService = purposeOfUseService;
     }
 
-    // Create
-    public UserDTO createUser(UserDTO userData) {
-        User newUser = new User();
-        newUser.setBirthDate(DateUtilities.convertToLocalDate(userData.getBirthDate()));
-        newUser.setEmail(userData.getEmail());
-        newUser.setUsername(userData.getUsername());
-        newUser.setPasswordHash(userData.getPasswordHash());
+    // // Create
+    // public UserDTO createUser(UserDTO userData) {
+    // User newUser = new User();
+    // newUser.setBirthDate(DateUtilities.convertToLocalDate(userData.getBirthDate()));
+    // newUser.setEmail(userData.getEmail());
+    // newUser.setUsername(userData.getUsername());
+    // newUser.setPasswordHash(userData.getPasswordHash());
 
-        newUser.setPersonalities(null);
-        newUser.setInterests(null);
-        newUser.setPurpose(null);
-        newUser.setGender(null);
-        newUser.setNationality(null);
-        newUser.setLocation(null);
+    // newUser.setPersonalities(null);
+    // newUser.setInterests(null);
+    // newUser.setPurpose(null);
+    // newUser.setGender(null);
+    // newUser.setNationality(null);
+    // newUser.setLocation(null);
 
-        String defaultImageName = ("default-user.jpg");
-        newUser.setProfileImageName(defaultImageName);
+    // String defaultImageName = ("default-user.jpg");
+    // newUser.setProfileImageName(defaultImageName);
 
-        userRepository.save(newUser);
-        System.out.println("User saved in database");
-        UserDTO savedUser = userMapper.toCompleteDTO(newUser);
+    // userRepository.save(newUser);
+    // System.out.println("User saved in database");
+    // UserDTO savedUser = userMapper.toCompleteDTO(newUser);
 
-        return savedUser;
-    }
+    // return savedUser;
+    // }
 
     // Retrieve
     public User getUserById(Long id) {

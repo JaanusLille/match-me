@@ -32,7 +32,8 @@ public class AuthService {
         }
 
         String hashedPassword = passwordEncoder.encode(rawPassword);
-        User user = new User(null, username, email, null, null, null, null, hashedPassword, null, null, null, null,
+        User user = new User(null, username, email, null, null, null, null, hashedPassword, "default-user.jpg", null,
+                null, null,
                 null);
         return userRepository.save(user);
     }

@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.kood.backend.dto.ChatMessageDTO;
 import com.kood.backend.dto.ConnectionDTO;
-import com.kood.backend.dto.UserDTO;
 import com.kood.backend.dto.EntityDTOs.GenderDTO;
 import com.kood.backend.dto.EntityDTOs.InterestDTO;
 import com.kood.backend.dto.EntityDTOs.NationalityDTO;
@@ -110,13 +109,13 @@ public class TESTEntityController {
                 return ResponseEntity.status(HttpStatus.OK).body("Successfully created locations data");
         }
 
-        @PostMapping("/createUser")
-        public ResponseEntity<Object> createUser(@RequestBody UserDTO userData) {
-                System.err.println("Creating user data @ entity controller");
-                UserDTO createdUser = userService.createUser(userData);
-                return ResponseEntity.status(HttpStatus.OK)
-                                .body("Successfully created complete user: " + createdUser.getUsername());
-        }
+        // @PostMapping("/createUser")
+        // public ResponseEntity<Object> createUser(@RequestBody UserDTO userData) {
+        // System.err.println("Creating user data @ entity controller");
+        // UserDTO createdUser = userService.createUser(userData);
+        // return ResponseEntity.status(HttpStatus.OK)
+        // .body("Successfully created complete user: " + createdUser.getUsername());
+        // }
 
         @PostMapping("/createConnection")
         public ResponseEntity<Object> createConnection(@RequestBody ConnectionDTO connectionData) {
