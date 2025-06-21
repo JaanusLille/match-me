@@ -21,4 +21,9 @@ public class RegisterDTO {
     @NotBlank(message = "Password is required")
     private String password;
 
+    private String birthDate;
+
+    private Long genderId;
+
+    private String profileImageName;
 }
