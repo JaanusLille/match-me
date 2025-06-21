@@ -90,19 +90,7 @@ console.log("Location payload",locationPayload)
   } else if (profilePic === null) {
     changedFields.profileImageURL = null;
   }
-locationPayload.accuracy = 1;
-locationPayload.timestamp = 1;
 
-if(namedLocationId || locationId){
-      console.log("check: ",locationId)
-      console.log("check: ",namedLocationId)
-      console.log("loc", locationPayload);
-      await api.updateUserLocation(locationPayload);
-}else{
-      console.log("loc", locationPayload);
-      await api.createUserLocation(locationPayload);
-      
-}
 
 
 if (isNewProfile) {
@@ -115,5 +103,16 @@ if (isNewProfile) {
         await api.patchProfile(changedFields);
         console.log("Profile updated.");
     }
+  }
+
+  
+  if(namedLocationId || locationId){
+        console.log("check: ",locationId)
+        console.log("check: ",namedLocationId)
+        console.log("loc", locationPayload);
+        await api.updateUserLocation(locationPayload);
+  }else{
+        console.log("loc", locationPayload);
+        await api.createUserLocation(locationPayload);
   }
 }
