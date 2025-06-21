@@ -40,8 +40,6 @@ public class User {
     private String email;
 
     @Column(name = "birthDate")
-    // at the moment this only applies to all previous entries, not new ones as far
-    // as I can tell, ideally it should apply immediately upon creation
     private LocalDate birthDate;
 
     @Column(name = "lastSeen")

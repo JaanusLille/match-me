@@ -11,6 +11,7 @@ import com.kood.backend.dto.ControllerDTOs.UserMeDTO;
 import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.User;
+import com.kood.backend.service.AuthService;
 import com.kood.backend.service.GenderService;
 import com.kood.backend.service.InterestService;
 import com.kood.backend.service.LocationService;
@@ -28,17 +29,19 @@ public class UserMapperImpl implements UserMapper {
     private final PurposeService purposeOfUseService;
     private final PersonalityService personalityService;
     private final LocationService locationService;
+    private final AuthService authService;
 
     public UserMapperImpl(GenderService genderService, InterestService interestService,
             NationalityService nationalityService,
             PurposeService purposeOfUseService, PersonalityService personalityService,
-            LocationService locationService) {
+            LocationService locationService, AuthService authService) {
         this.genderService = genderService;
         this.interestService = interestService;
         this.nationalityService = nationalityService;
         this.purposeOfUseService = purposeOfUseService;
         this.personalityService = personalityService;
         this.locationService = locationService;
+        this.authService = authService;
     }
 
     @Override
@@ -158,6 +161,7 @@ public class UserMapperImpl implements UserMapper {
                 personalityService.getPersonalitiesByIds(userDTO.getPersonalityIds()),
                 locationService.getUserLocationById(userDTO.getId()),
                 interestService.getInterestsByIds(userDTO.getInterestIds()),
+                authService.getMatchingFilterByUserId(userDTO.getId()),
                 purposeOfUseService.getPurposeById(userDTO.getPurposeId()));
         return user;
     }

@@ -28,8 +28,6 @@ import com.kood.backend.service.HelperMethods.DateUtilities;
 @Transactional
 public class UserService {
 
-    private final PurposeOfUseService purposeOfUseService;
-    private final InterestService interestService;
     private final UserRepository userRepository;
     private final GenderRepository genderRepository;
     private final NationalityRepository nationalityRepository;
@@ -41,16 +39,20 @@ public class UserService {
     @Autowired
     private UserMapper userMapper;
 
-    public UserService(UserRepository userRepository, GenderRepository genderRepository,
+    public UserService(
+            UserRepository userRepository,
+            GenderRepository genderRepository,
             NationalityRepository nationalityRepository,
-            PersonalityService personalityService, InterestService interestService,
-            PurposeService purposeOfUseService) {
+            PersonalityService personalityService,
+            InterestService interestService,
+            PurposeService purposeService
+    ) {
         this.userRepository = userRepository;
         this.genderRepository = genderRepository;
         this.nationalityRepository = nationalityRepository;
         this.personalityService = personalityService;
         this.interestService = interestService;
-        this.purposeService = purposeOfUseService;
+        this.purposeService = purposeService;
     }
 
     // Create

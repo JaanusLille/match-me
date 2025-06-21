@@ -6,6 +6,8 @@ import lombok.NoArgsConstructor;
 
 import java.util.List;
 
+import com.kood.backend.entity.Gender;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -13,11 +15,11 @@ public class UserMatchDetailDTO {
     private Long id;
     private String username;
     private int age;
-    private String gender;
+    private Gender gender;
     private int score;
     private int sharedInterests;
     private int sharedPersonalities;
     private List<String> interests;
     private List<String> personalities;
-    private List<String> purposes;
+    private String purpose;
 }

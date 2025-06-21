@@ -1,26 +1,31 @@
 package com.kood.backend.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import com.kood.backend.dto.LoginDTO;
+import com.kood.backend.dto.AuthDTOs.LoginDTO;
 import com.kood.backend.entity.MatchingFilter;
 import com.kood.backend.entity.User;
 import com.kood.backend.exceptions.EmailAlreadyExistsException;
-
+import com.kood.backend.exceptions.EmailNotFoundException;
 import com.kood.backend.exceptions.UsernameAlreadyExistsException;
 import com.kood.backend.exceptions.UsernameAndEmailAlreadyExistException;
+import com.kood.backend.repository.AuthRepository;
 import com.kood.backend.repository.UserRepository;
+import java.util.Optional;
 
 @Service
 public class AuthService {
 
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder passwordEncoder;
+    private final AuthRepository authRepository;
 
-    public AuthService(UserRepository userRepository) {
+    public AuthService(UserRepository userRepository, AuthRepository authRepository) {
         this.userRepository = userRepository;
         this.passwordEncoder = new BCryptPasswordEncoder();
+        this.authRepository = authRepository;
     }
 
     public User registerUser(String email, String username, String rawPassword) {
@@ -36,10 +41,11 @@ public class AuthService {
 
         String hashedPassword = passwordEncoder.encode(rawPassword);
 
-        User user = new User(null, username, email, null, null, null, null, hashedPassword, null, null, null, null, null, null);
-        
+        User user = new User(null, username, email, null, null, null, null, hashedPassword, null, null, null, null,
+                null, null);
+
         MatchingFilter filter = new MatchingFilter();
-        filter.setUser(user); 
+        filter.setUser(user);
         user.setMatchingFilter(filter);
 
         filter.setMatch_limit(9);
@@ -51,6 +57,15 @@ public class AuthService {
         filter.setLowestAge(null);
 
         return userRepository.save(user);
+    }
+
+    public MatchingFilter getMatchingFilterByUserId(Long userId) {
+        try {
+            Optional<MatchingFilter> optionalFilter = authRepository.findByUserId(userId);
+            return optionalFilter.orElse(null); // returns null if not found
+        } catch (Exception e) {
+            return null;
+        }
     }
 
     public User loginUser(LoginDTO loginRequest) {

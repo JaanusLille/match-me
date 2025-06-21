@@ -118,19 +118,19 @@ public class TESTEntityController {
                                 .body("Successfully created complete user: " + createdUser.getUsername());
         }
 
-        @PostMapping("/createConnection")
-        public ResponseEntity<Object> createConnection(@RequestBody ConnectionDTO connectionData) {
-                Connection createdConnectionDTO = connectionService.createConnection(connectionData);
-                return ResponseEntity.status(HttpStatus.OK).body("Successfully created Connection between users: "
-                                + createdConnectionDTO.getSender() + " and " + createdConnectionDTO.getReceiver());
-        }
+        // @PostMapping("/createConnection")
+        // public ResponseEntity<Object> createConnection(@RequestBody ConnectionDTO connectionData) {
+        //         Connection createdConnectionDTO = connectionService.createConnection(connectionData);
+        //         return ResponseEntity.status(HttpStatus.OK).body("Successfully created Connection between users: "
+        //                         + createdConnectionDTO.getSender() + " and " + createdConnectionDTO.getReceiver());
+        // }
 
-        @PostMapping("/createChatMessage")
-        public ResponseEntity<Object> createChatMessage(@RequestBody ChatMessageDTO messageData) {
-                ChatMessage createdChatMessage = chatMessageService.createChatMessage(messageData);
-                return ResponseEntity.status(HttpStatus.OK).body("Successfully created Message between users: "
-                                + createdChatMessage.getSender() + " and " + createdChatMessage.getReceiver());
-        }
+        // @PostMapping("/createChatMessage")
+        // public ResponseEntity<Object> createChatMessage(@RequestBody ChatMessageDTO messageData) {
+        //         ChatMessage createdChatMessage = chatMessageService.createChatMessage(messageData);
+        //         return ResponseEntity.status(HttpStatus.OK).body("Successfully created Message between users: "
+        //                         + createdChatMessage.getSender() + " and " + createdChatMessage.getReceiver());
+        // }
 
         @PostMapping("/createLocation")
         public ResponseEntity<Map<String, Object>> createLocation(@AuthenticationPrincipal UserDetailsImpl userDetails,
@@ -143,17 +143,17 @@ public class TESTEntityController {
                                 .body(response);
         }
 
-        @GetMapping("/getEntity/{id}")
-        public ResponseEntity<Object> getEntityById(
-                        @AuthenticationPrincipal UserDetailsImpl userDetails,
-                        @PathVariable Long id) {
-                ChatMessageDTO receivedDTO = chatMessageService.getChatMessageById(id);
-                return ResponseEntity.status(HttpStatus.OK)
-                                .body("Retrieved from database with id: " + receivedDTO.getId() + " and TimeStamp: "
-                                                + receivedDTO.getTimestamp() + " and content: "
-                                                + receivedDTO.getContent()
-                                                + receivedDTO.getSender() + receivedDTO.getReceiver());
-        }
+        // @GetMapping("/getEntity/{id}")
+        // public ResponseEntity<Object> getEntityById(
+        //                 @AuthenticationPrincipal UserDetailsImpl userDetails,
+        //                 @PathVariable Long id) {
+        //         ChatMessageDTO receivedDTO = chatMessageService.getChatMessageById(id);
+        //         return ResponseEntity.status(HttpStatus.OK)
+        //                         .body("Retrieved from database with id: " + receivedDTO.getId() + " and TimeStamp: "
+        //                                         + receivedDTO.getTimestamp() + " and content: "
+        //                                         + receivedDTO.getContent()
+        //                                         + receivedDTO.getSender() + receivedDTO.getReceiver());
+        // }
 
         @GetMapping("/me")
         public ResponseEntity<Object> getResponse(
@@ -165,21 +165,21 @@ public class TESTEntityController {
                                                 + currentUser.getId() + "\n  username: " + currentUser.getUsername());
         }
 
-        @PutMapping("/updateEntity")
-        public ResponseEntity<Object> updateEntityDetails(
-                        @AuthenticationPrincipal UserDetailsImpl userDetails,
-                        @RequestBody ChatMessageDTO userData) {
-                ChatMessageDTO updatedDTO = chatMessageService.updateChatMessage(userData);
-                return ResponseEntity.status(HttpStatus.OK)
-                                .body("Successfully updated data: " + updatedDTO.getId() + " and ChatMessage: "
-                                                + updatedDTO.getTimestamp());
-        }
+        // @PutMapping("/updateEntity")
+        // public ResponseEntity<Object> updateEntityDetails(
+        //                 @AuthenticationPrincipal UserDetailsImpl userDetails,
+        //                 @RequestBody ChatMessageDTO userData) {
+        //         ChatMessageDTO updatedDTO = chatMessageService.updateChatMessage(userData);
+        //         return ResponseEntity.status(HttpStatus.OK)
+        //                         .body("Successfully updated data: " + updatedDTO.getId() + " and ChatMessage: "
+        //                                         + updatedDTO.getTimestamp());
+        // }
 
-        @DeleteMapping("/deleteEntity/{id}")
-        public ResponseEntity<Object> deleteEntityById(
-                        @AuthenticationPrincipal UserDetailsImpl userDetails,
-                        @PathVariable Long id) {
-                chatMessageService.deleteChatMessageById(id);
-                return ResponseEntity.status(HttpStatus.OK).body("Successfully deleted entity with id: " + id);
-        }
+        // @DeleteMapping("/deleteEntity/{id}")
+        // public ResponseEntity<Object> deleteEntityById(
+        //                 @AuthenticationPrincipal UserDetailsImpl userDetails,
+        //                 @PathVariable Long id) {
+        //         chatMessageService.deleteChatMessageById(id);
+        //         return ResponseEntity.status(HttpStatus.OK).body("Successfully deleted entity with id: " + id);
+        // }
 }
