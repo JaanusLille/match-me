@@ -1,4 +1,4 @@
-package com.kood.backend.dto.ControllerDTOs;
+package com.kood.backend.dto.UserControllerDTOs;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -7,7 +7,7 @@ import lombok.Data;
 @Builder
 @Data
 @AllArgsConstructor
-public class UserMeDTO {
+public class UserDTO {
     // Builder for other DTOs that might have more fields for ease of use?
     // Seems neat to use
     // Putting here only the fields that the user themselves can update

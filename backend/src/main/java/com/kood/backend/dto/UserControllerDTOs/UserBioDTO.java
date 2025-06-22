@@ -1,4 +1,4 @@
-package com.kood.backend.dto.ControllerDTOs;
+package com.kood.backend.dto.UserControllerDTOs;
 
 import java.time.Instant;
 import java.util.HashSet;
@@ -13,7 +13,7 @@ import lombok.Data;
 @Builder
 @Data
 @AllArgsConstructor
-public class UserMeBioDTO {
+public class UserBioDTO {
     // Builder for other DTOs that might have more fields for ease of use?
     // Seems neat to use
     // Putting here only the fields that the user themselves can update

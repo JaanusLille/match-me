@@ -46,8 +46,7 @@ public class UserService {
             NationalityRepository nationalityRepository,
             PersonalityService personalityService,
             InterestService interestService,
-            PurposeService purposeService
-    ) {
+            PurposeService purposeService) {
         this.userRepository = userRepository;
         this.genderRepository = genderRepository;
         this.nationalityRepository = nationalityRepository;
@@ -179,7 +178,7 @@ public class UserService {
 
             userRepository.save(existingUser);
             System.out.println("User data updated in database for id: " + existingUser.getId());
-            UserDTO savedUser = userMapper.toCompleteDTO(existingUser);
+            UserDTO savedUser = userMapper.toFullDTO(existingUser);
             return savedUser;
         } else {
             throw new UsernameNotFoundException("User with email :" + userData.getEmail() + " - not found");

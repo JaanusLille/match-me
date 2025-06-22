@@ -1,8 +1,8 @@
 package com.kood.backend.mapper;
 
 import com.kood.backend.dto.UserDTO;
-import com.kood.backend.dto.ControllerDTOs.UserMeBioDTO;
-import com.kood.backend.dto.ControllerDTOs.UserMeDTO;
+import com.kood.backend.dto.UserControllerDTOs.UserBioDTO;
+import com.kood.backend.dto.UserControllerDTOs.UserProfileDTO;
 import com.kood.backend.entity.User;
 
 public interface UserMapper {
@@ -10,11 +10,11 @@ public interface UserMapper {
 
     UserDTO toDTO(User user);
 
-    UserDTO toCompleteDTO(User user);
+    UserBioDTO toBioDTO(User user);
 
-    UserMeDTO toMeDTO(User user);
+    UserProfileDTO toProfileDTO(User user);
 
-    UserMeBioDTO toBioDTO(User user);
+    UserDTO toFullDTO(User user);
     // These are like the rules of using this mapper, if these three methods do not
     // exist it will not compile and it must be exactly and only these methods
 }
