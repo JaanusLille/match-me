@@ -8,9 +8,10 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @AllArgsConstructor
 
-public class FilterUpdateDTO {
+public class MatchingFilterDTO {
     private Integer match_limit;
     private String genderPreference;
+    private Integer nationalityScore;
     private Integer interestScore;
     private Integer personalityScore;
     private Integer purposeScore;

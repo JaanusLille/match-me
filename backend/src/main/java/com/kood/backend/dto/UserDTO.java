@@ -36,6 +36,8 @@ public class UserDTO {
 
     private Long locationId;
 
+    private Long matchingFilterId;
+
     private Long namedLocationId;
 
     private String profileImageName;
@@ -46,13 +48,4 @@ public class UserDTO {
 
     @Builder.Default
     private Set<Long> interestIds = new HashSet<>();
-
-    @Builder.Default
-    private Set<Long> chatMessageIds = new HashSet<>();
-
-    @Builder.Default
-    private Set<Long> outgoingConnectionIds = new HashSet<>();
-
-    @Builder.Default
-    private Set<Long> incomingConnectionIds = new HashSet<>();
 }

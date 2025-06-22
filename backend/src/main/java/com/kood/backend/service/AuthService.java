@@ -63,8 +63,8 @@ public class AuthService {
         } else {
             user.setGender(null);
         }
-
         // -----------------------------------------------------------
+
         String defaultImageName = ("default-user.jpg");
         user.setProfileImageName(defaultImageName);
 
@@ -80,6 +80,7 @@ public class AuthService {
 
         filter.setMatch_limit(9);
         filter.setGenderPreference("lookingforall");
+        filter.setNationalityScore(1);
         filter.setInterestScore(1);
         filter.setPersonalityScore(1);
         filter.setPurposeScore(1);

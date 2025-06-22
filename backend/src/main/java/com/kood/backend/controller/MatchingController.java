@@ -6,10 +6,12 @@ import com.kood.backend.dto.EntityDTOs.NationalityDTO;
 import com.kood.backend.dto.EntityDTOs.PersonalityDTO;
 import com.kood.backend.dto.EntityDTOs.PurposeDTO;
 import com.kood.backend.dto.LocationDTOs.NamedLocationDTO;
-import com.kood.backend.dto.algorithmDTOs.FilterUpdateDTO;
+import com.kood.backend.dto.algorithmDTOs.MatchingFilterDTO;
 import com.kood.backend.dto.algorithmDTOs.UserMatchDetailDTO;
 import com.kood.backend.entity.MatchingFilter;
 import com.kood.backend.entity.User;
+import com.kood.backend.entity.UserLocation;
+import com.kood.backend.entity.NamedLocation;
 import com.kood.backend.security.UserDetailsImpl;
 import com.kood.backend.security.jwtconfig.JwtUtils;
 import com.kood.backend.service.GenderService;
@@ -88,6 +90,7 @@ public class MatchingController {
                 currentUser,
                 filter.getMatch_limit(),
                 filter.getGenderPreference(),
+                filter.getNationalityScore(),
                 filter.getInterestScore(),
                 filter.getPersonalityScore(),
                 filter.getPurposeScore(),
@@ -102,9 +105,7 @@ public class MatchingController {
     @PostMapping("/getMatchInfoByID/{id}")
     public ResponseEntity<?> getMatchInfoByID(
             @AuthenticationPrincipal UserDetails userDetails,
-            @PathVariable Long id
-
-    ) {
+            @PathVariable Long id) {
 
         User currentUser = userService.getUserByEmail(userDetails);
         User candidate = userService.getUserById(id);
@@ -114,7 +115,15 @@ public class MatchingController {
             return ResponseEntity.badRequest().body("Matching filter not found for this user.");
         }
 
+        // NamedLocation currentUserLocation = currentUser.getLocation();
+        // NamedLocation candidateLocation = candidate.getLocation();
+
+        UserLocation currentUserLocation = currentUser.getLocation();
+        UserLocation candidateLocation = candidate.getLocation();
+
         UserMatchDetailDTO matchDetail = algorithm.getDetailedMatchInfo(
+                currentUserLocation,
+                candidateLocation,
                 currentUser,
                 candidate,
                 filter.getInterestScore(),
@@ -130,14 +139,10 @@ public class MatchingController {
     @PostMapping("/updateMatchingFilter")
     public ResponseEntity<?> updateDataForFilter(
             @AuthenticationPrincipal UserDetails userDetails,
-            @RequestBody FilterUpdateDTO points) {
-                System.out.println("----------------------------");
-                System.out.println("parameter at endpoint:");
-                System.out.println(points);
-                System.out.println("----------------------------");
+            @RequestBody MatchingFilterDTO points) {
 
         User currentUser = userService.getUserByEmail(userDetails);
-        FilterUpdateDTO newData = algorithm.updateMatchingFilter(currentUser, points);
+        MatchingFilterDTO newData = algorithm.updateMatchingFilter(currentUser, points);
 
         return ResponseEntity.ok(newData);
 

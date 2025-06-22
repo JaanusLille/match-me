@@ -11,6 +11,7 @@ import lombok.NoArgsConstructor;
 public class AlgorithmPointsDTO {
     private Integer match_limit;
     private String genderPreference;
+    private Integer nationalityScore;
     private Integer interestScore;
     private Integer personalityScore;
     private Integer purposeScore;
