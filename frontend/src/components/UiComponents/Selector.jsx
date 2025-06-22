@@ -90,17 +90,20 @@ z
             <h2 style={{ textAlign: 'center' }}>{header}</h2>
 
             {type === 'name' && (
-                <div className='name-label'>
-                    <label htmlFor="name-input">Name:</label>
-                    <input className='name-selector-input-box'
-                        id='name-input'
-                        type="text"
-                        value={selectedValues || ''}
-                        placeholder='Enter your name'
-                        onChange={(e) => handleSingleSelect(e.target.value)} 
+                <div className="name-label">
+                    <label htmlFor="name-input" className="name-heading">Your Name:</label>
+                    <input
+                    id="name-input"
+                    className="name-selector-input"
+                    type="text"
+                    value={selectedValues || ''}
+                    placeholder="Enter your name"
+                    onChange={(e) => handleSingleSelect(e.target.value)} 
+                    maxLength={100}
                     />
                 </div>
             )}
+
 
            {type === 'profilePicture' && (
                 <div className="profile-picture-label">
@@ -131,6 +134,21 @@ z
                     />
                 </div>
                 )}
+
+                {type === 'aboutMe' && (
+                    <div className="aboutme-label">
+                        <label htmlFor="aboutme-input"></label>
+                            <textarea
+                            id="aboutme-input"
+                            className="aboutme-textarea"
+                            rows={6}
+                            maxLength={500} // ⬅️ Limit to 500 characters
+                            value={selectedValues || ''}
+                            placeholder="Tell us something about yourself..."
+                            onChange={(e) => handleSingleSelect(e.target.value)}
+                            />
+                    </div>
+                    )}
 
                 {type === 'dob' && (
                     <div className="selector-date">
