@@ -99,7 +99,7 @@ public class MatchingController {
     // ---------------------------------------------------------------------------------------------------------------------------------------
     // ---------------------------------------------------------------------------------------------------------------------------------------
 
-    @GetMapping("/getMatchInfoByID/{id}")
+    @PostMapping("/getMatchInfoByID/{id}")
     public ResponseEntity<?> getMatchInfoByID(
             @AuthenticationPrincipal UserDetails userDetails,
             @PathVariable Long id
@@ -131,6 +131,10 @@ public class MatchingController {
     public ResponseEntity<?> updateDataForFilter(
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestBody FilterUpdateDTO points) {
+                System.out.println("----------------------------");
+                System.out.println("parameter at endpoint:");
+                System.out.println(points);
+                System.out.println("----------------------------");
 
         User currentUser = userService.getUserByEmail(userDetails);
         FilterUpdateDTO newData = algorithm.updateMatchingFilter(currentUser, points);
@@ -138,6 +142,9 @@ public class MatchingController {
         return ResponseEntity.ok(newData);
 
     }
+
+    // ---------------------------------------------------------------------------------------------------------------------------------------
+    // ---------------------------------------------------------------------------------------------------------------------------------------
 
     @GetMapping("/getAllPersonalities")
     public ResponseEntity<Map<String, Object>> getAllPersonalities(

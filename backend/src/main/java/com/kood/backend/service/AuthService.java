@@ -83,8 +83,8 @@ public class AuthService {
         filter.setInterestScore(1);
         filter.setPersonalityScore(1);
         filter.setPurposeScore(1);
-        filter.setHighestAge(null);
-        filter.setLowestAge(null);
+        filter.setHighestAge(100);
+        filter.setLowestAge(0);
 
         return userRepository.save(user);
     }

@@ -42,7 +42,7 @@ public class Algorithm {
         // ---------------------------------------------------------------------------------------------------------------------------------------
         // ---------------------------------------------------------------------------------------------------------------------------------------
 
-        private boolean ageMatches(LocalDate birthDate, Integer lowestAge, Integer highestAge) {
+        private boolean ageMatches(LocalDate birthDate, Integer highestAge, Integer lowestAge) {
                 if (birthDate == null)
                         return false;
 
@@ -61,18 +61,18 @@ public class Algorithm {
 
         public List<Long> getTopMatchingUsersIDs(
                         User viewer,
-                        int limit,
+                        Integer match_limit,
                         String genderPreference,
-                        int interestScore,
-                        int personalityScore,
-                        int purposeScore,
-                        Integer lowestAge,
-                        Integer highestAge) {
+                        Integer interestScore,
+                        Integer personalityScore,
+                        Integer purposeScore,
+                        Integer highestAge,
+                        Integer lowestAge) {
 
                 return userRepository.findAll().stream()
                                 .filter(candidate -> !candidate.getId().equals(viewer.getId()))
                                 .filter(candidate -> matchesGenderPreference(candidate, genderPreference))
-                                .filter(candidate -> ageMatches(candidate.getBirthDate(), lowestAge, highestAge))
+                                .filter(candidate -> ageMatches(candidate.getBirthDate(), highestAge, lowestAge))
 
                                 .map(candidate -> {
                                         Set<String> viewerInterests = viewer.getInterests().stream()
@@ -80,6 +80,7 @@ public class Algorithm {
                                                         .collect(Collectors.toSet());
                                         Set<String> viewerPersonalities = viewer.getPersonalities().stream()
                                                         .map(Personality::getName)
+
                                                         .collect(Collectors.toSet());
 
                                         Set<String> candidateInterests = candidate.getInterests().stream()
@@ -110,7 +111,7 @@ public class Algorithm {
                                 })
                                 .filter(entry -> entry.getValue() >= 0)
                                 .sorted((a, b) -> Integer.compare(b.getValue(), a.getValue()))
-                                .limit(limit)
+                                .limit(match_limit)
                                 .map(Map.Entry::getKey)
                                 .collect(Collectors.toList());
         }
@@ -119,12 +120,11 @@ public class Algorithm {
         // ---------------------------------------------------------------------------------------------------------------------------------------
 
         public UserMatchDetailDTO getDetailedMatchInfo(
-                                                        User viewer, 
-                                                        User candidate, 
-                                                        Integer interestScore, 
-                                                        Integer personalityScore, 
-                                                        Integer purposeScore
-                                ) {
+                        User viewer,
+                        User candidate,
+                        Integer interestScore,
+                        Integer personalityScore,
+                        Integer purposeScore) {
                 Set<String> viewerInterests = viewer.getInterests().stream()
                                 .map(Interest::getName).collect(Collectors.toSet());
                 Set<String> viewerPersonalities = viewer.getPersonalities().stream()
@@ -157,14 +157,13 @@ public class Algorithm {
                                 candidate.getId(),
                                 candidate.getUsername(),
                                 age,
-                                candidate.getGender(),
+                                candidate.getGender().getName(),
                                 score,
                                 sharedInterests.size(),
                                 sharedPersonalities.size(),
                                 new ArrayList<>(candidateInterests),
                                 new ArrayList<>(candidatePersonalities),
-                                candidate.getPurpose().getName()
-                );
+                                candidate.getPurpose().getName());
         }
 
         // ---------------------------------------------------------------------------------------------------------------------------------------
@@ -178,13 +177,13 @@ public class Algorithm {
                         user.setMatchingFilter(filter);
                 }
 
-                // we overwrite the old filter values
+                // Time to overwrite the old filter values
                 filter.setGenderPreference(newValues.getGenderPreference());
                 filter.setInterestScore(newValues.getInterestScore());
                 filter.setPersonalityScore(newValues.getPersonalityScore());
                 filter.setPurposeScore(newValues.getPurposeScore());
-                filter.setLowestAge(newValues.getLowestAge());
                 filter.setHighestAge(newValues.getHighestAge());
+                filter.setLowestAge(newValues.getLowestAge());
 
                 userRepository.save(user);
 
