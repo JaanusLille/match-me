@@ -1,0 +1,56 @@
+package com.kood.backend.mapper;
+
+import com.kood.backend.dto.algorithmDTOs.UserMatchingFilterDTO;
+import com.kood.backend.entity.MatchingFilter;
+import com.kood.backend.exceptions.BadRequestException;
+import com.kood.backend.repository.UserRepository;
+
+public class UserMatchingFilterMapperImpl implements UserMatchingFilterMapper {
+
+    private final UserRepository userRepository;
+
+    public UserMatchingFilterMapperImpl(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    @Override
+    public UserMatchingFilterDTO toDTO(MatchingFilter entity) {
+        if (entity == null) return null;
+
+        return UserMatchingFilterDTO.builder()
+            .id(entity.getId())
+            .userId(entity.getUser().getId())
+            .match_limit(entity.getMatch_limit())
+            .genderPreference(entity.getGenderPreference())
+            .interestScore(entity.getInterestScore())
+            .personalityScore(entity.getPersonalityScore())
+            .purposeScore(entity.getPurposeScore())
+            .lowestAge(entity.getLowestAge())
+            .highestAge(entity.getHighestAge())
+            .build();
+    }
+
+    @Override
+    public MatchingFilter toEntity(UserMatchingFilterDTO dto) {
+        if (dto == null) return null;
+
+        MatchingFilter filter = new MatchingFilter();
+        filter.setId(dto.getId());
+        filter.setMatch_limit(dto.getMatch_limit());
+        filter.setGenderPreference(dto.getGenderPreference());
+        filter.setInterestScore(dto.getInterestScore());
+        filter.setPersonalityScore(dto.getPersonalityScore());
+        filter.setPurposeScore(dto.getPurposeScore());
+        filter.setLowestAge(dto.getLowestAge());
+        filter.setHighestAge(dto.getHighestAge());
+
+        userRepository.findById(dto.getUserId())
+            .ifPresentOrElse(filter::setUser, () -> {
+                throw new BadRequestException("User not found with id: " + dto.getUserId());
+            });
+
+        return filter;
+    }
+
+
+}

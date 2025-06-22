@@ -4,6 +4,7 @@ import com.kood.backend.entity.User;
 import com.kood.backend.entity.UserLocation;
 import com.kood.backend.dto.algorithmDTOs.MatchingFilterDTO;
 import com.kood.backend.dto.algorithmDTOs.UserMatchDetailDTO;
+import com.kood.backend.dto.algorithmDTOs.UserMatchingFilterDTO;
 import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.MatchingFilter;
 import com.kood.backend.entity.Personality;
@@ -199,7 +200,7 @@ public class Algorithm {
         // ---------------------------------------------------------------------------------------------------------------------------------------
         // ---------------------------------------------------------------------------------------------------------------------------------------
 
-        public MatchingFilterDTO updateMatchingFilter(User user, MatchingFilterDTO newValues) {
+        public UserMatchingFilterDTO updateMatchingFilter(User user, UserMatchingFilterDTO points) {
                 MatchingFilter filter = user.getMatchingFilter();
 
                 if (filter == null) {
@@ -208,17 +209,17 @@ public class Algorithm {
                 }
 
                 // Time to overwrite the old filter values
-                filter.setGenderPreference(newValues.getGenderPreference());
-                filter.setNationalityScore(newValues.getNationalityScore());
-                filter.setInterestScore(newValues.getInterestScore());
-                filter.setPersonalityScore(newValues.getPersonalityScore());
-                filter.setPurposeScore(newValues.getPurposeScore());
-                filter.setHighestAge(newValues.getHighestAge());
-                filter.setLowestAge(newValues.getLowestAge());
+                filter.setGenderPreference(points.getGenderPreference());
+                filter.setNationalityScore(points.getNationalityScore());
+                filter.setInterestScore(points.getInterestScore());
+                filter.setPersonalityScore(points.getPersonalityScore());
+                filter.setPurposeScore(points.getPurposeScore());
+                filter.setHighestAge(points.getHighestAge());
+                filter.setLowestAge(points.getLowestAge());
 
                 userRepository.save(user);
 
-                return newValues;
+                return points;
         }
 
 }

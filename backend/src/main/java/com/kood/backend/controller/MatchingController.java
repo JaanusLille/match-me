@@ -8,6 +8,7 @@ import com.kood.backend.dto.EntityDTOs.PurposeDTO;
 import com.kood.backend.dto.LocationDTOs.NamedLocationDTO;
 import com.kood.backend.dto.algorithmDTOs.MatchingFilterDTO;
 import com.kood.backend.dto.algorithmDTOs.UserMatchDetailDTO;
+import com.kood.backend.dto.algorithmDTOs.UserMatchingFilterDTO;
 import com.kood.backend.entity.MatchingFilter;
 import com.kood.backend.entity.User;
 import com.kood.backend.entity.UserLocation;
@@ -139,13 +140,12 @@ public class MatchingController {
     @PostMapping("/updateMatchingFilter")
     public ResponseEntity<?> updateDataForFilter(
             @AuthenticationPrincipal UserDetails userDetails,
-            @RequestBody MatchingFilterDTO points) {
+            @RequestBody UserMatchingFilterDTO points) {
 
         User currentUser = userService.getUserByEmail(userDetails);
-        MatchingFilterDTO newData = algorithm.updateMatchingFilter(currentUser, points);
+        algorithm.updateMatchingFilter(currentUser, points);
 
-        return ResponseEntity.ok(newData);
-
+        return ResponseEntity.ok("Filter updated");
     }
 
     // ---------------------------------------------------------------------------------------------------------------------------------------
