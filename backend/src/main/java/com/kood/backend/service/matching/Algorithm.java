@@ -2,7 +2,6 @@ package com.kood.backend.service.matching;
 
 import com.kood.backend.entity.User;
 import com.kood.backend.entity.UserLocation;
-import com.kood.backend.dto.algorithmDTOs.MatchingFilterDTO;
 import com.kood.backend.dto.algorithmDTOs.UserMatchDetailDTO;
 import com.kood.backend.dto.algorithmDTOs.UserMatchingFilterDTO;
 import com.kood.backend.entity.Interest;
@@ -10,7 +9,6 @@ import com.kood.backend.entity.MatchingFilter;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.repository.UserRepository;
 import com.kood.backend.repository.LocationRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
