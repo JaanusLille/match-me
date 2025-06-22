@@ -29,6 +29,7 @@ function BioPage() {
     const [profilePic, setProfilePic] = useState(null)
     const [namedLocationId, setNamedLocationId] = useState(null)
     const [locationId, setLocationId] = useState(null)
+    const [aboutMeText, setAboutMeText] = useState()
     const navigate = useNavigate();
 
     //hooks
@@ -69,6 +70,8 @@ useEffect(() => {
     setNationality(allNationalities.find(n => n.id === profile.nationalityId) || null);
 
     setPurpose(allPurposes.find(p => p.id === profile.purposeId) || null);
+
+    setAboutMeText("")
 
     setLocation({}); 
     setNamedLocationId(profile.namedLocationId)
@@ -129,6 +132,15 @@ useEffect(() => {
             header='Set Profile Picture'
             selectedValues={profilePic}
             onChange={(file) => setProfilePic(file)}
+            />
+          </div>
+          <div className="selector-aboutme">
+            <Selector
+              type="aboutMe"
+              name="aboutMe"
+              selectedValues={aboutMeText}
+              onChange={setAboutMeText}
+              header="About Me"
             />
           </div>
           <div className='selector-dob'>

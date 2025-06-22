@@ -14,8 +14,8 @@
 .biopage-grid {
   
     display: grid;
-    grid-template-columns: repeat(6, 1fr);
-   grid-template-rows: repeat(3, auto);
+    grid-template-columns: repeat(12, 1fr);
+   grid-template-rows: repeat(6, auto);
     min-height: fit-content;
     width: 100%;
     gap: 15px;
@@ -42,53 +42,59 @@
   
   /* Placement classes */
 
-  .selector-name{
-    grid-column: 1 / span 2;
-    grid-row: 1 / span 1;
-  }
+.selector-name {
+  grid-column: 1 / span 4;
+  grid-row: 1 / span 1;
+}
+
 .selector-profile-picture {
-    grid-column: 1 / span 2;
-    grid-row: 2 / span 1;
+  grid-column: 1 / span 4;
+  grid-row: 2 / span 3;
+}
+
+.selector-aboutme {
+  grid-column: 5 / span 4; /* Adjust this if you want it wider or narrower */
+  grid-row: 1 / span 2;
 }
 
 .selector-purposes {
-  grid-column: 3 / span 2;
-  grid-row: 1;
+  grid-column: 9 / span 2;
+  grid-row: 1 / span 2;
 }
 
 .selector-nationality {
-  grid-column: 5 / span 2;
-  grid-row: 1;
+  grid-column: 11 / span 2;
+  grid-row: 1 / span 2;
 }
 
 .selector-personalities {
-  grid-column: 3 / span 2;
-  grid-row: 2;
+  grid-column: 5 / span 4;
+  grid-row: 3 / span 2;
 }
 
 .selector-interests {
-  grid-column: 5 / span 2;
-  grid-row: 2;
+  grid-column: 9 / span 4;
+  grid-row: 3 / span 2;
 }
 
 .selector-dob {
-  grid-column: 1 / span 2;
-  grid-row: 3;
+  grid-column: 1 / span 4;
+  grid-row: 5 / span 2;
 }
 
 .selector-gender {
-  grid-column: 3 / span 2;
-  grid-row: 3;
+  grid-column: 5 / span 4;
+  grid-row: 5 / span 2;
 }
 
-.selector-location{
-    grid-column: 5 / span 1;
-  grid-row: 3;
+.selector-location {
+  grid-column: 9 / span 2;
+  grid-row: 5 / span 2;
 }
 
 .selector-submit {
-  grid-column: 6;
-  grid-row: 3;
+  grid-column: 11 / span 2;
+  grid-row: 5 / span 2;
   width: 100%;
   height: 60%;
   justify-self: end;
@@ -97,7 +103,6 @@
   align-items: center;
   justify-content: center;
 }
-
   .selector-selected {
     margin-top: 10px;
     padding: 20px;
