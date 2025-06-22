@@ -1,5 +1,6 @@
 package com.kood.backend.dto.ControllerDTOs;
 
+import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -16,7 +17,7 @@ public class UserMeBioDTO {
     // Putting here only the fields that the user themselves can update
     private Long id;
 
-    private String birthDate;
+    private Instant birthDate;
 
     private Long genderId;
 
