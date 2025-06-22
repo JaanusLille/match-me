@@ -30,5 +30,5 @@ public class MatchingFilter {
     private Integer purposeScore;
     private Integer highestAge;
     private Integer lowestAge;
-
+    private Integer radius;
 }

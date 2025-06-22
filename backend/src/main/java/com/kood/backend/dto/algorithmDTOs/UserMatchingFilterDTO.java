@@ -20,4 +20,5 @@ public class UserMatchingFilterDTO {
     private Integer purposeScore;
     private Integer highestAge;
     private Integer lowestAge;
+    private Integer radius;
 }

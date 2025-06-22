@@ -65,6 +65,29 @@ public class Algorithm {
         // ---------------------------------------------------------------------------------------------------------------------------------------
         // ---------------------------------------------------------------------------------------------------------------------------------------
 
+        private boolean radiusMatches(User candidate, User viewer, Integer radius) {
+                if (radius == null)
+                        return true; // No filter applied
+
+                UserLocation viewerLocation = viewer.getLocation();
+                UserLocation candidateLocation = candidate.getLocation();
+
+                if (viewerLocation == null || candidateLocation == null)
+                        return false;
+
+                Double distanceInMeters = locationRepository
+                                .calculateDistanceBetween(viewerLocation.getId(), candidateLocation.getId())
+                                .orElse(null);
+
+                if (distanceInMeters == null)
+                        return false;
+
+                return (distanceInMeters / 1000.0) <= radius;
+        }
+
+        // ---------------------------------------------------------------------------------------------------------------------------------------
+        // ---------------------------------------------------------------------------------------------------------------------------------------
+
         public List<Long> getTopMatchingUsersIDs(
                         User viewer,
                         Integer match_limit,
@@ -74,12 +97,14 @@ public class Algorithm {
                         Integer personalityScore,
                         Integer purposeScore,
                         Integer highestAge,
-                        Integer lowestAge) {
+                        Integer lowestAge,
+                        Integer radius) {
 
                 return userRepository.findAll().stream()
                                 .filter(candidate -> !candidate.getId().equals(viewer.getId()))
                                 .filter(candidate -> matchesGenderPreference(candidate, genderPreference))
                                 .filter(candidate -> ageMatches(candidate.getBirthDate(), highestAge, lowestAge))
+                                .filter(candidate -> radiusMatches(candidate, viewer, radius))
 
                                 .map(candidate -> {
                                         Set<String> viewerInterests = viewer.getInterests().stream()
@@ -172,7 +197,8 @@ public class Algorithm {
                                 .calculateDistanceBetween(currentUserLocation.getId(), candidateLocation.getId())
                                 .orElse(null);
 
-                double distance = distanceInMeters / 1000.0;
+                double distanceA = distanceInMeters / 1000.0;
+                double distance = (int) distanceA; // truncate
 
                 int score = (sharedInterests.size() * interestScore) +
                                 (sharedPersonalities.size() * personalityScore) +
@@ -214,10 +240,99 @@ public class Algorithm {
                 filter.setPurposeScore(points.getPurposeScore());
                 filter.setHighestAge(points.getHighestAge());
                 filter.setLowestAge(points.getLowestAge());
+                filter.setRadius(points.getRadius());
 
                 userRepository.save(user);
 
                 return points;
         }
 
+        // ---------------------------------------------------------------------------------------------------------------------------------------
+        // ---------------------------------------------------------------------------------------------------------------------------------------
+
+        public List<UserMatchDetailDTO> getTopMatchingUserDetails(
+                        User viewer,
+                        Integer match_limit,
+                        String genderPreference,
+                        Integer nationalityScore,
+                        Integer interestScore,
+                        Integer personalityScore,
+                        Integer purposeScore,
+                        Integer highestAge,
+                        Integer lowestAge,
+                        Integer radius) {
+
+                return userRepository.findAll().stream()
+                                .filter(candidate -> !candidate.getId().equals(viewer.getId()))
+                                .filter(candidate -> matchesGenderPreference(candidate, genderPreference))
+                                .filter(candidate -> ageMatches(candidate.getBirthDate(), highestAge, lowestAge))
+                                .filter(candidate -> radiusMatches(candidate, viewer, radius))
+                                .map(candidate -> {
+
+                                        Set<String> viewerInterests = viewer.getInterests().stream()
+                                                        .map(Interest::getName).collect(Collectors.toSet());
+                                        Set<String> viewerPersonalities = viewer.getPersonalities().stream()
+                                                        .map(Personality::getName).collect(Collectors.toSet());
+
+                                        Set<String> candidateInterests = candidate.getInterests().stream()
+                                                        .map(Interest::getName).collect(Collectors.toSet());
+                                        Set<String> candidatePersonalities = candidate.getPersonalities().stream()
+                                                        .map(Personality::getName).collect(Collectors.toSet());
+
+                                        Set<String> sharedInterests = new HashSet<>(viewerInterests);
+                                        sharedInterests.retainAll(candidateInterests);
+
+                                        Set<String> sharedPersonalities = new HashSet<>(viewerPersonalities);
+                                        sharedPersonalities.retainAll(candidatePersonalities);
+
+                                        int sharedPurposeScore = 0;
+                                        if (viewer.getPurpose() != null && candidate.getPurpose() != null &&
+                                                        viewer.getPurpose().getName().equalsIgnoreCase(
+                                                                        candidate.getPurpose().getName())) {
+                                                sharedPurposeScore = purposeScore;
+                                        }
+
+                                        int sharedNationalityScore = 0;
+                                        if (viewer.getNationality() != null && candidate.getNationality() != null &&
+                                                        viewer.getNationality().getName().equalsIgnoreCase(
+                                                                        candidate.getNationality().getName())) {
+                                                sharedNationalityScore = nationalityScore;
+                                        }
+
+                                        int score = (sharedInterests.size() * interestScore)
+                                                        + (sharedPersonalities.size() * personalityScore)
+                                                        + sharedPurposeScore + sharedNationalityScore;
+
+                                        double distanceA = locationRepository
+                                                        .calculateDistanceBetween(viewer.getLocation().getId(),
+                                                                        candidate.getLocation().getId())
+                                                        .orElse(0.0) / 1000.0;
+
+                                        double distance = (int) distanceA; 
+                                        return new UserMatchDetailDTO(
+                                                        candidate.getId(),
+                                                        candidate.getUsername(),
+                                                        Period.between(candidate.getBirthDate(), LocalDate.now())
+                                                                        .getYears(),
+                                                        candidate.getGender() != null ? candidate.getGender().getName()
+                                                                        : null,
+                                                        candidate.getNationality() != null
+                                                                        ? candidate.getNationality().getName()
+                                                                        : null,
+                                                        distance,
+                                                        score,
+                                                        sharedInterests.size(),
+                                                        sharedPersonalities.size(),
+                                                        new ArrayList<>(candidateInterests),
+                                                        new ArrayList<>(candidatePersonalities),
+                                                        candidate.getPurpose() != null
+                                                                        ? candidate.getPurpose().getName()
+                                                                        : null);
+                                })
+                                .sorted((a, b) -> Integer.compare(b.getScore(), a.getScore()))
+                                .limit(match_limit)
+                                .collect(Collectors.toList());
+        }
+        // ---------------------------------------------------------------------------------------------------------------------------------------
+        // ---------------------------------------------------------------------------------------------------------------------------------------
 }

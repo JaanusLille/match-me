@@ -27,6 +27,7 @@ public class UserMatchingFilterMapperImpl implements UserMatchingFilterMapper {
             .purposeScore(entity.getPurposeScore())
             .lowestAge(entity.getLowestAge())
             .highestAge(entity.getHighestAge())
+            .radius(entity.getRadius())
             .build();
     }
 
@@ -43,6 +44,7 @@ public class UserMatchingFilterMapperImpl implements UserMatchingFilterMapper {
         filter.setPurposeScore(dto.getPurposeScore());
         filter.setLowestAge(dto.getLowestAge());
         filter.setHighestAge(dto.getHighestAge());
+        filter.setRadius(dto.getRadius());
 
         userRepository.findById(dto.getUserId())
             .ifPresentOrElse(filter::setUser, () -> {

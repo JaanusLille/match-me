@@ -6,6 +6,7 @@ import com.kood.backend.dto.EntityDTOs.NationalityDTO;
 import com.kood.backend.dto.EntityDTOs.PersonalityDTO;
 import com.kood.backend.dto.EntityDTOs.PurposeDTO;
 import com.kood.backend.dto.LocationDTOs.NamedLocationDTO;
+import com.kood.backend.dto.algorithmDTOs.AlgorithmPointsDTO;
 import com.kood.backend.dto.algorithmDTOs.UserMatchDetailDTO;
 import com.kood.backend.dto.algorithmDTOs.UserMatchingFilterDTO;
 import com.kood.backend.entity.MatchingFilter;
@@ -73,6 +74,33 @@ public class MatchingController {
     // ---------------------------------------------------------------------------------------------------------------------------------------
     // ---------------------------------------------------------------------------------------------------------------------------------------
 
+    @PostMapping("/recommendationsTestDetails")
+    // public ResponseEntity<List<UserMatchDetailDTO>>
+    public ResponseEntity<?> getMatchDetails(@AuthenticationPrincipal UserDetails userDetails) {
+        User viewer = userService.getUserByEmail(userDetails);
+        MatchingFilter filter = viewer.getMatchingFilter();
+
+        if (filter == null) {
+            return ResponseEntity.badRequest().body("Matching filter not found for this user.");
+        }
+        List<UserMatchDetailDTO> matches = algorithm.getTopMatchingUserDetails(
+                viewer,
+                filter.getMatch_limit(),
+                filter.getGenderPreference(),
+                filter.getNationalityScore(),
+                filter.getInterestScore(),
+                filter.getPersonalityScore(),
+                filter.getPurposeScore(),
+                filter.getHighestAge(),
+                filter.getLowestAge(),
+                filter.getRadius());
+
+        return ResponseEntity.ok(matches);
+    }
+
+    // ---------------------------------------------------------------------------------------------------------------------------------------
+    // ---------------------------------------------------------------------------------------------------------------------------------------
+
     // This is the endpoint, that the instructions asked for
 
     @PostMapping("/recommendations")
@@ -94,7 +122,8 @@ public class MatchingController {
                 filter.getPersonalityScore(),
                 filter.getPurposeScore(),
                 filter.getHighestAge(),
-                filter.getLowestAge());
+                filter.getLowestAge(),
+                filter.getRadius());
         return ResponseEntity.ok(topIds);
     }
 
