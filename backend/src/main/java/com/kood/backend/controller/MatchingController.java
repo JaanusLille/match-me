@@ -74,7 +74,7 @@ public class MatchingController {
 
     // This is the endpoint, that the instructions asked for
 
-    @PostMapping("/recommendations")
+    @GetMapping("/recommendations")
     public ResponseEntity<?> algorithm_token_IDs(
             @AuthenticationPrincipal UserDetails userDetails) {
 
@@ -131,10 +131,10 @@ public class MatchingController {
     public ResponseEntity<?> updateDataForFilter(
             @AuthenticationPrincipal UserDetails userDetails,
             @RequestBody FilterUpdateDTO points) {
-                System.out.println("----------------------------");
-                System.out.println("parameter at endpoint:");
-                System.out.println(points);
-                System.out.println("----------------------------");
+        System.out.println("----------------------------");
+        System.out.println("parameter at endpoint:");
+        System.out.println(points);
+        System.out.println("----------------------------");
 
         User currentUser = userService.getUserByEmail(userDetails);
         FilterUpdateDTO newData = algorithm.updateMatchingFilter(currentUser, points);
