@@ -1,5 +1,6 @@
 package com.kood.backend.controller;
 
+import com.kood.backend.dto.UserDTO;
 import com.kood.backend.dto.AuthDTOs.LoginDTO;
 import com.kood.backend.dto.AuthDTOs.RegisterDTO;
 import com.kood.backend.exceptions.EmailAlreadyExistsException;
@@ -51,7 +52,6 @@ public class AuthController {
             String jwt = jwtUtils.generateJwtToken(authentication);
 
             UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
-
             // You can also create a response object here that includes roles, id, email,
             // etc.
             return ResponseEntity.ok(Map.of(
@@ -68,7 +68,7 @@ public class AuthController {
     public ResponseEntity<Map<String, String>> register(@RequestBody RegisterDTO request) {
         System.err.println(request);
         try {
-            authService.registerUser(request.getEmail(), request.getUsername(), request.getPassword());
+            authService.registerUser(request);
             return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("message", "Registration successful"));
         } catch (UsernameAlreadyExistsException e) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", e.getMessage()));

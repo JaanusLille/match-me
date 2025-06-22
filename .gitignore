@@ -22,6 +22,8 @@ media/*
 .springBeans
 .sts4-cache
 
+node_modules
+
 ### IntelliJ IDEA ###
 .idea
 *.iws
@@ -40,3 +42,9 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Ignore compiled class files
+*.class
+
+# Ignore VS Code build artifacts
+*.lst

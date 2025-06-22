@@ -1,19 +1,21 @@
 package com.kood.backend.mapper;
 
-import com.kood.backend.dto.ChatMessageDTO;
+import com.kood.backend.dto.ChatDTOs.ChatMessageDTO;
 import com.kood.backend.entity.ChatMessage;
 
 public class ChatMessageMapper {
 
-    public static ChatMessageDTO toDTO(ChatMessage chatMessage) {
-        if (chatMessage == null) {
-            return null;
-        }
+    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
+
+    public static ChatMessageDTO toDTO(ChatMessage message) {
         return ChatMessageDTO.builder()
-                .id(chatMessage.getId())
-                .sender(chatMessage.getSender())
-                .receiver(chatMessage.getReceiver())
-                .content(chatMessage.getContent())
+                .id(message.getId())
+                .connectionId(message.getConnection().getId())
+                .sender(message.getSender())
+                .receiver(message.getReceiver())
+                .content(message.getContent())
+                .status(message.getStatus().name())
+                .timestamp(message.getTimestamp().format(FORMATTER))
                 .build();
     }
 

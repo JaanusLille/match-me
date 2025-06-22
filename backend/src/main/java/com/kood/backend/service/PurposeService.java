@@ -52,7 +52,7 @@ public class PurposeService {
         }
         Set<PurposeDTO> toCreatePurposes = checkPurposes(newPurposes);
         if (toCreatePurposes.isEmpty()) {
-            throw new BadRequestException("All provided PurposesOfUse already exist — nothing new to create.");
+            throw new BadRequestException("All provided Purposes already exist — nothing new to create.");
         }
         for (PurposeDTO p : toCreatePurposes) {
             createPurpose(p);
@@ -81,10 +81,10 @@ public class PurposeService {
     }
 
     public Purpose getPurposeById(Long id) {
-        Optional<Purpose> existingPurposeOfUse = purposeRepository.findById(id);
-        if (existingPurposeOfUse.isPresent()) {
-            Purpose foundPurposeOfUseDTO = existingPurposeOfUse.get();
-            return foundPurposeOfUseDTO;
+        Optional<Purpose> existingPurpose = purposeRepository.findById(id);
+        if (existingPurpose.isPresent()) {
+            Purpose foundPurposeDTO = existingPurpose.get();
+            return foundPurposeDTO;
         }
         throw new BadRequestException("Purpose with the id: " + id + "not found.");
     }
@@ -122,7 +122,7 @@ public class PurposeService {
     // Update
 
     @Transactional
-    public PurposeDTO updatePurposeOfUse(PurposeDTO incomingPurpose) {
+    public PurposeDTO updatePurpose(PurposeDTO incomingPurpose) {
         if (incomingPurpose.getId() != null) {
             Optional<Purpose> existingPurpose = purposeRepository.findById(incomingPurpose.getId());
             if (existingPurpose.isPresent()) {

@@ -11,6 +11,7 @@ import com.kood.backend.dto.ControllerDTOs.UserMeDTO;
 import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.User;
+import com.kood.backend.service.AuthService;
 import com.kood.backend.service.GenderService;
 import com.kood.backend.service.InterestService;
 import com.kood.backend.service.LocationService;
@@ -24,20 +25,22 @@ public class UserMapperImpl implements UserMapper {
     private final GenderService genderService;
     private final InterestService interestService;
     private final NationalityService nationalityService;
-    private final PurposeService purposeOfUseService;
+    private final PurposeService purposeService;
     private final PersonalityService personalityService;
     private final LocationService locationService;
+    private final AuthService authService;
 
     public UserMapperImpl(GenderService genderService, InterestService interestService,
             NationalityService nationalityService,
-            PurposeService purposeOfUseService, PersonalityService personalityService,
-            LocationService locationService) {
+            PurposeService purposeService, PersonalityService personalityService,
+            LocationService locationService, AuthService authService) {
         this.genderService = genderService;
         this.interestService = interestService;
         this.nationalityService = nationalityService;
-        this.purposeOfUseService = purposeOfUseService;
+        this.purposeService = purposeService;
         this.personalityService = personalityService;
         this.locationService = locationService;
+        this.authService = authService;
     }
 
     @Override
@@ -157,7 +160,8 @@ public class UserMapperImpl implements UserMapper {
                 personalityService.getPersonalitiesByIds(userDTO.getPersonalityIds()),
                 locationService.getUserLocationById(userDTO.getId()),
                 interestService.getInterestsByIds(userDTO.getInterestIds()),
-                purposeOfUseService.getPurposeById(userDTO.getPurposeId()));
+                authService.getMatchingFilterByUserId(userDTO.getId()),
+                purposeService.getPurposeById(userDTO.getPurposeId()));
         return user;
     }
 }

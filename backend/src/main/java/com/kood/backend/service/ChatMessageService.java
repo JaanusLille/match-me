@@ -1,22 +1,25 @@
 package com.kood.backend.service;
 
-import java.time.Instant;
-import java.util.List;
-import java.util.Optional;
-
+import com.kood.backend.dto.ChatDTOs.ChatMessageDTO;
+import com.kood.backend.entity.ChatMessage;
+import com.kood.backend.entity.Connection;
+import com.kood.backend.entity.MessageStatus;
+import com.kood.backend.repository.ChatMessageRepository;
+import com.kood.backend.repository.ConnectionRepository;
+import com.kood.backend.mapper.ChatMessageMapper;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
-import com.kood.backend.dto.ChatMessageDTO;
-import com.kood.backend.entity.ChatMessage;
-import com.kood.backend.entity.Connection;
-import com.kood.backend.entity.MessageStatus;
+import java.time.Instant;
+import java.time.LocalDateTime;
+import java.util.List;
+
+import java.util.Optional;
+
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.NotFoundException;
-import com.kood.backend.mapper.ChatMessageMapper;
-import com.kood.backend.repository.ChatMessageRepository;
-import com.kood.backend.repository.ConnectionRepository;
+import com.kood.backend.service.HelperMethods.DateUtilities;
 
 import jakarta.transaction.Transactional;
 
@@ -29,6 +32,54 @@ public class ChatMessageService {
     public ChatMessageService(ChatMessageRepository chatMessageRepository, ConnectionRepository connectionRepository) {
         this.chatMessageRepository = chatMessageRepository;
         this.connectionRepository = connectionRepository;
+    }
+
+    public ChatMessage sendMessage(ChatMessage message) {
+        message.setTimestamp(Instant.now());
+        message.setStatus(MessageStatus.SENT);
+        // THIS MUST BE TWEAKED, WHEN WE CAN BETTER DETERMINE THE MESSAGE STATUS
+
+        Connection connection = message.getConnection();
+        connection.setLastMessageTimestamp(message.getTimestamp());
+        connectionRepository.save(connection);
+
+        return chatMessageRepository.save(message);
+    }
+
+    public Page<ChatMessage> getChatHistory(Connection connection, Pageable pageable) {
+        return chatMessageRepository.findByConnectionOrderByTimestampDesc(connection, pageable);
+    }
+
+    public List<ChatMessage> getUnreadMessages(Connection connection, Long receiverId) {
+        return chatMessageRepository.findByConnectionAndReceiverAndStatus(
+                connection, receiverId, MessageStatus.SENT);
+    }
+
+    public void markMessagesAsRead(Connection connection, Long receiverId) {
+        List<ChatMessage> unreadMessages = getUnreadMessages(connection, receiverId);
+        unreadMessages.forEach(msg -> msg.setStatus(MessageStatus.READ));
+        chatMessageRepository.saveAll(unreadMessages);
+    }
+
+    public Long countUnreadMessages(Long userId) {
+        return chatMessageRepository.countByReceiverAndStatus(userId, MessageStatus.SENT);
+    }
+
+    public String getLastMessagePreview(Long connectionId, Long currentUserId) {
+        return chatMessageRepository.findTopByConnectionIdOrderByTimestampDesc(connectionId)
+                .map(message -> {
+                    boolean sentByCurrentUser = message.getSender().equals(currentUserId);
+                    String prefix = sentByCurrentUser ? "You: " : "Them: "; // or use usernames if you have access
+                    return prefix + message.getContent();
+                })
+                .orElse("No messages yet");
+    }
+
+    public Long countUnreadMessagesInConnection(Connection connection, Long receiverId) {
+        return chatMessageRepository.countByConnectionAndReceiverAndStatus(
+                connection,
+                receiverId,
+                MessageStatus.SENT);
     }
 
     // Create
@@ -90,53 +141,5 @@ public class ChatMessageService {
         } else {
             throw new NotFoundException("No ChatMessage found with the id: " + id);
         }
-    }
-
-    public ChatMessage sendMessage(ChatMessage message) {
-        message.setTimestamp(Instant.now());
-        message.setStatus(MessageStatus.SENT);
-
-        // Update lastMessageTimestamp in the associated connection
-        Connection connection = message.getConnection();
-        connection.setLastMessageTimestamp(message.getTimestamp());
-        connectionRepository.save(connection);
-
-        return chatMessageRepository.save(message);
-    }
-
-    public Page<ChatMessage> getChatHistory(Connection connection, Pageable pageable) {
-        return chatMessageRepository.findByConnectionOrderByTimestampDesc(connection, pageable);
-    }
-
-    public List<ChatMessage> getUnreadMessages(Connection connection, Long receiverId) {
-        return chatMessageRepository.findByConnectionAndReceiverAndStatus(
-                connection, receiverId, MessageStatus.SENT);
-    }
-
-    public void markMessagesAsRead(Connection connection, Long receiverId) {
-        List<ChatMessage> unreadMessages = getUnreadMessages(connection, receiverId);
-        unreadMessages.forEach(msg -> msg.setStatus(MessageStatus.READ));
-        chatMessageRepository.saveAll(unreadMessages);
-    }
-
-    public Long countUnreadMessages(Long userId) {
-        return chatMessageRepository.countByReceiverAndStatus(userId, MessageStatus.SENT);
-    }
-
-    public String getLastMessagePreview(Long connectionId, Long currentUserId) {
-        return chatMessageRepository.findTopByConnectionIdOrderByTimestampDesc(connectionId)
-                .map(message -> {
-                    boolean sentByCurrentUser = message.getSender().equals(currentUserId);
-                    String prefix = sentByCurrentUser ? "You: " : "Them: "; // or use usernames if you have access
-                    return prefix + message.getContent();
-                })
-                .orElse("No messages yet");
-    }
-
-    public Long countUnreadMessagesInConnection(Connection connection, Long receiverId) {
-        return chatMessageRepository.countByConnectionAndReceiverAndStatus(
-                connection,
-                receiverId,
-                MessageStatus.SENT);
     }
 }

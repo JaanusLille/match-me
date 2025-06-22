@@ -35,7 +35,7 @@ public class JwtUtils {
         UserDetailsImpl userPrincipal = (UserDetailsImpl) authentication.getPrincipal();
 
         return Jwts.builder()
-                .subject((userPrincipal.getUsername()))
+                .subject(userPrincipal.getUsername())
                 .claim("id", userPrincipal.getId())
                 .issuedAt(new Date())
                 .expiration(new Date((new Date()).getTime() + jwtExpirationMs))
@@ -58,13 +58,23 @@ public class JwtUtils {
                 .getSubject();
     }
 
+    // public Long getUserIdFromJwtToken(String token) {
+    //     return Jwts.parser()
+    //             .verifyWith(getSigningKey())
+    //             .build()
+    //             .parseSignedClaims(token)
+    //             .getPayload()
+    //             .get("id", Long.class);
+    // }
+
     public Long getUserIdFromJwtToken(String token) {
-        return Jwts.parser()
+        return Long.valueOf(Jwts.parser()
                 .verifyWith(getSigningKey())
                 .build()
                 .parseSignedClaims(token)
                 .getPayload()
-                .get("id", Long.class);
+                .get("id", Integer.class)
+                .longValue());
     }
 
     public boolean validateJwtToken(String authToken) {

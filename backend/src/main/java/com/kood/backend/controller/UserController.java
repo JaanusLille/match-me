@@ -20,6 +20,7 @@ import com.kood.backend.mapper.UserMapper;
 import com.kood.backend.security.UserDetailsImpl;
 import com.kood.backend.service.LocationService;
 import com.kood.backend.service.UserService;
+import org.springframework.web.bind.annotation.GetMapping;
 
 @RestController
 @RequestMapping("/api/users")

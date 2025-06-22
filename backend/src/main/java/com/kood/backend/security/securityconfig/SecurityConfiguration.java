@@ -37,7 +37,7 @@ public class SecurityConfiguration {
     @Autowired
     private AuthEntryPointJwt unauthorizedHandler;
 
-    private static final String[] WHITE_LIST_URL = { "/api/auth/**", "/api/test/**", "/media/public" };
+    private static final String[] WHITE_LIST_URL = { "/api/auth/**", "/api/test/**", "/api/matching/**", "/media/public" };
     // These are the endpoints that are
     // accessible by anyone (** means every endpoint in auth route is accessible)
     // If you want to add any other paths they must be the complete path, otherwise
@@ -51,6 +51,7 @@ public class SecurityConfiguration {
         return new AuthTokenFilter();
     }
 
+    @SuppressWarnings("deprecation")
     @Bean
     public DaoAuthenticationProvider authenticationProvider() {
         DaoAuthenticationProvider authProvider = new DaoAuthenticationProvider();
@@ -81,8 +82,12 @@ public class SecurityConfiguration {
                 // (Cross-Site Request Forgery)
                 //////////////////////////////////////////////// .cors(AbstractHttpConfigurer::disable)
                 // Should be modified not disabled
-                .authorizeHttpRequests(req -> req.requestMatchers(WHITE_LIST_URL)
-                        .permitAll()
+                .authorizeHttpRequests(req -> req
+
+                        // .requestMatchers("/ws/**", "/app/**", "/topic/**", "/queue/**", "/actuator/**", "/error").permitAll()
+                        .requestMatchers("/ws/**", "/info", "/sockjs-node/**").permitAll()
+
+                        .requestMatchers(WHITE_LIST_URL).permitAll()
                         .anyRequest().authenticated())
                 // This means:
                 // Any URL matching entries in WHITE_LIST_URL is open to everyone.

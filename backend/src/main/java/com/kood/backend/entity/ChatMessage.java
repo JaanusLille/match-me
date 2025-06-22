@@ -1,16 +1,8 @@
 package com.kood.backend.entity;
 
 import java.time.Instant;
-
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.Lob;
-import jakarta.persistence.ManyToOne;
+import java.time.LocalDateTime;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -33,11 +25,10 @@ public class ChatMessage {
     private Long sender;
     private Long receiver;
 
-    @Lob
     private String content;
 
     private Instant timestamp;
 
     @Enumerated(EnumType.STRING)
-    private MessageStatus status; // SENT, DELIVERED, READ
+    private MessageStatus status; // PENDING, SENT, DELIVERED, READ, FAILED, DELETED
 }

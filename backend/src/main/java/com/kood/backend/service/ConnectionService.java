@@ -1,26 +1,64 @@
 package com.kood.backend.service;
 
-import java.time.Instant;
-import java.util.List;
-import java.util.Optional;
-
-import org.springframework.stereotype.Service;
-
-import com.kood.backend.dto.ConnectionDTO;
+import com.kood.backend.dto.ChatDTOs.ConnectionDTO;
 import com.kood.backend.entity.Connection;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.ConnectionMapper;
 import com.kood.backend.repository.ConnectionRepository;
-import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class ConnectionService {
 
     private final ConnectionRepository connectionRepository;
 
-    public ConnectionService(ConnectionRepository connectionRepository) {
-        this.connectionRepository = connectionRepository;
+    // public ConnectionService(ConnectionRepository connectionRepository) {
+    // this.connectionRepository = connectionRepository;
+    // }
+
+    public Optional<Connection> findConnection(Long userAId, Long userBId) {
+        return connectionRepository.findBySenderAndReceiver(userAId, userBId)
+                .or(() -> connectionRepository.findBySenderAndReceiver(userBId, userAId));
+    }
+
+    public Connection getOrCreateConnection(Long userAId, Long userBId) {
+        return findConnection(userAId, userBId)
+                .orElseGet(() -> {
+                    Connection connection = new Connection();
+                    connection.setSender(userAId);
+                    connection.setReceiver(userBId);
+                    connection.setCreatedAt(LocalDateTime.now());
+                    connection.setLastMessageTimestamp(LocalDateTime.now());
+                    return connectionRepository.save(connection);
+                });
+    }
+
+    public Connection save(Connection connection) {
+        return connectionRepository.save(connection);
+    }
+
+    public Optional<Connection> findById(Long id) {
+        return connectionRepository.findById(id);
+    }
+
+    public List<Connection> findUserConnections(Long user) {
+        return connectionRepository.findBySenderOrReceiverOrderByLastMessageTimestampDesc(user, user);
+    }
+
+    public Optional<Connection> findByUsers(Long sender, Long receiver) {
+        Optional<Connection> direct = connectionRepository.findBySenderAndReceiver(sender, receiver);
+        if (direct.isPresent())
+            return direct;
+
+        return connectionRepository.findBySenderAndReceiver(receiver, sender);
     }
 
     // Create
@@ -80,43 +118,6 @@ public class ConnectionService {
         } else {
             throw new NotFoundException("No Connection found with the id: " + id);
         }
-    }
-
-    public Optional<Connection> findConnection(Long userAId, Long userBId) {
-        return connectionRepository.findBySenderAndReceiver(userAId, userBId)
-                .or(() -> connectionRepository.findBySenderAndReceiver(userBId, userAId));
-    }
-
-    public Connection getOrCreateConnection(Long userAId, Long userBId) {
-        return findConnection(userAId, userBId)
-                .orElseGet(() -> {
-                    Connection connection = new Connection();
-                    connection.setSender(userAId);
-                    connection.setReceiver(userBId);
-                    connection.setCreatedAt(Instant.now());
-                    connection.setLastMessageTimestamp(Instant.now());
-                    return connectionRepository.save(connection);
-                });
-    }
-
-    public Connection save(Connection connection) {
-        return connectionRepository.save(connection);
-    }
-
-    public Optional<Connection> findById(Long id) {
-        return connectionRepository.findById(id);
-    }
-
-    public List<Connection> findUserConnections(Long user) {
-        return connectionRepository.findBySenderOrReceiverOrderByLastMessageTimestampDesc(user, user);
-    }
-
-    public Optional<Connection> findByUsers(Long sender, Long receiver) {
-        Optional<Connection> direct = connectionRepository.findBySenderAndReceiver(sender, receiver);
-        if (direct.isPresent())
-            return direct;
-
-        return connectionRepository.findBySenderAndReceiver(receiver, sender);
     }
 
 }

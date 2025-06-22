@@ -1,34 +1,45 @@
 package com.kood.backend.controller;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Set;
-
-import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
-
 import com.kood.backend.dto.EntityDTOs.GenderDTO;
 import com.kood.backend.dto.EntityDTOs.InterestDTO;
 import com.kood.backend.dto.EntityDTOs.NationalityDTO;
 import com.kood.backend.dto.EntityDTOs.PersonalityDTO;
 import com.kood.backend.dto.EntityDTOs.PurposeDTO;
 import com.kood.backend.dto.LocationDTOs.NamedLocationDTO;
+import com.kood.backend.dto.algorithmDTOs.FilterUpdateDTO;
+import com.kood.backend.dto.algorithmDTOs.UserMatchDetailDTO;
+import com.kood.backend.entity.MatchingFilter;
+import com.kood.backend.entity.User;
 import com.kood.backend.security.UserDetailsImpl;
+import com.kood.backend.security.jwtconfig.JwtUtils;
 import com.kood.backend.service.GenderService;
 import com.kood.backend.service.InterestService;
 import com.kood.backend.service.NamedLocationService;
 import com.kood.backend.service.NationalityService;
 import com.kood.backend.service.PersonalityService;
 import com.kood.backend.service.PurposeService;
+import com.kood.backend.service.UserService;
+import com.kood.backend.service.matching.Algorithm;
 
-import org.springframework.web.bind.annotation.GetMapping;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/match")
+@RequestMapping("/api/matching")
+@CrossOrigin(origins = "http://localhost:5173")
+
 public class MatchingController {
 
+    private final UserService userService;
     private final PersonalityService personalityService;
     private final InterestService interestService;
     private final PurposeService purposeService;
@@ -36,9 +47,11 @@ public class MatchingController {
     private final GenderService genderService;
     private final NamedLocationService namedLocationService;
 
-    public MatchingController(PersonalityService personalityService, InterestService interestService,
+    public MatchingController(UserService userService, PersonalityService personalityService,
+            InterestService interestService,
             PurposeService purposeService, NationalityService nationalityService,
             GenderService genderService, NamedLocationService namedLocationService) {
+        this.userService = userService;
         this.personalityService = personalityService;
         this.interestService = interestService;
         this.purposeService = purposeService;
@@ -46,6 +59,92 @@ public class MatchingController {
         this.genderService = genderService;
         this.namedLocationService = namedLocationService;
     }
+
+    @Autowired
+    AuthenticationManager authenticationManager;
+
+    @Autowired
+    JwtUtils jwtUtils;
+
+    @Autowired
+    Algorithm algorithm;
+
+    // ---------------------------------------------------------------------------------------------------------------------------------------
+    // ---------------------------------------------------------------------------------------------------------------------------------------
+
+    // This is the endpoint, that the instructions asked for
+
+    @PostMapping("/recommendations")
+    public ResponseEntity<?> algorithm_token_IDs(
+            @AuthenticationPrincipal UserDetails userDetails) {
+
+        User currentUser = userService.getUserByEmail(userDetails);
+        MatchingFilter filter = currentUser.getMatchingFilter();
+
+        if (filter == null) {
+            return ResponseEntity.badRequest().body("Matching filter not found for this user.");
+        }
+        List<Long> topIds = algorithm.getTopMatchingUsersIDs(
+                currentUser,
+                filter.getMatch_limit(),
+                filter.getGenderPreference(),
+                filter.getInterestScore(),
+                filter.getPersonalityScore(),
+                filter.getPurposeScore(),
+                filter.getHighestAge(),
+                filter.getLowestAge());
+        return ResponseEntity.ok(topIds);
+    }
+
+    // ---------------------------------------------------------------------------------------------------------------------------------------
+    // ---------------------------------------------------------------------------------------------------------------------------------------
+
+    @PostMapping("/getMatchInfoByID/{id}")
+    public ResponseEntity<?> getMatchInfoByID(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable Long id
+
+    ) {
+
+        User currentUser = userService.getUserByEmail(userDetails);
+        User candidate = userService.getUserById(id);
+        MatchingFilter filter = currentUser.getMatchingFilter();
+
+        if (filter == null) {
+            return ResponseEntity.badRequest().body("Matching filter not found for this user.");
+        }
+
+        UserMatchDetailDTO matchDetail = algorithm.getDetailedMatchInfo(
+                currentUser,
+                candidate,
+                filter.getInterestScore(),
+                filter.getPersonalityScore(),
+                filter.getPurposeScore());
+
+        return ResponseEntity.ok(matchDetail);
+    }
+
+    // ---------------------------------------------------------------------------------------------------------------------------------------
+    // ---------------------------------------------------------------------------------------------------------------------------------------
+
+    @PostMapping("/updateMatchingFilter")
+    public ResponseEntity<?> updateDataForFilter(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @RequestBody FilterUpdateDTO points) {
+                System.out.println("----------------------------");
+                System.out.println("parameter at endpoint:");
+                System.out.println(points);
+                System.out.println("----------------------------");
+
+        User currentUser = userService.getUserByEmail(userDetails);
+        FilterUpdateDTO newData = algorithm.updateMatchingFilter(currentUser, points);
+
+        return ResponseEntity.ok(newData);
+
+    }
+
+    // ---------------------------------------------------------------------------------------------------------------------------------------
+    // ---------------------------------------------------------------------------------------------------------------------------------------
 
     @GetMapping("/getAllPersonalities")
     public ResponseEntity<Map<String, Object>> getAllPersonalities(
