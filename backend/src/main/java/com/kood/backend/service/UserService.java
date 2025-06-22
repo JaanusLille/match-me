@@ -176,6 +176,10 @@ public class UserService {
                 existingUser.setProfileImageName(userData.getProfileImageName());
             }
 
+            if (userData.getUserDescription() != null) {
+                existingUser.setUserDescription(userData.getUserDescription());
+            }
+
             userRepository.save(existingUser);
             System.out.println("User data updated in database for id: " + existingUser.getId());
             UserDTO savedUser = userMapper.toFullDTO(existingUser);
