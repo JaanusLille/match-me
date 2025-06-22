@@ -1,7 +1,6 @@
 package com.kood.backend.entity;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

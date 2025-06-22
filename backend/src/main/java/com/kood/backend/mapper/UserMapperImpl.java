@@ -6,8 +6,8 @@ import java.util.stream.Collectors;
 import org.springframework.stereotype.Component;
 
 import com.kood.backend.dto.UserDTO;
-import com.kood.backend.dto.ControllerDTOs.UserMeBioDTO;
-import com.kood.backend.dto.ControllerDTOs.UserMeDTO;
+import com.kood.backend.dto.UserControllerDTOs.UserBioDTO;
+import com.kood.backend.dto.UserControllerDTOs.UserProfileDTO;
 import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.User;
@@ -45,24 +45,25 @@ public class UserMapperImpl implements UserMapper {
 
     @Override
     public UserDTO toDTO(User user) {
-        if (user == null) {
-            return null;
-        }
-        return UserDTO.builder()
-                .id(user.getId())
-                .username(user.getUsername())
-                .build();
-    }
-
-    public UserDTO toCompleteDTO(User user) {
-        if (user == null) {
-            return null;
-        }
-
         UserDTO.UserDTOBuilder builder = UserDTO.builder()
                 .id(user.getId())
-                .email(user.getEmail())
                 .username(user.getUsername());
+        builder.profileImageName(user.getProfileImageName());
+        return builder.build();
+    }
+
+    @Override
+    public UserProfileDTO toProfileDTO(User user) {
+        UserProfileDTO.UserProfileDTOBuilder builder = UserProfileDTO.builder()
+                .id(user.getId())
+                .userDescription(user.getUserDescription());
+        return builder.build();
+    }
+
+    @Override
+    public UserBioDTO toBioDTO(User user) {
+        UserBioDTO.UserBioDTOBuilder builder = UserBioDTO.builder()
+                .id(user.getId());
 
         if (user.getBirthDate() != null) {
             builder.birthDate(user.getBirthDate());
@@ -73,38 +74,39 @@ public class UserMapperImpl implements UserMapper {
         if (user.getNationality() != null) {
             builder.nationalityId(user.getNationality().getId());
         }
+
         if (user.getPersonalities() != null && !user.getPersonalities().isEmpty()) {
             Set<Long> personalityIds = user.getPersonalities().stream()
                     .map(Personality::getId)
                     .collect(Collectors.toSet());
             builder.personalityIds(personalityIds);
         }
+
         if (user.getInterests() != null && !user.getInterests().isEmpty()) {
             Set<Long> interestIds = user.getInterests().stream()
                     .map(Interest::getId)
                     .collect(Collectors.toSet());
             builder.interestIds(interestIds);
         }
+
         if (user.getPurpose() != null) {
             builder.purposeId(user.getPurpose().getId());
         }
-
-        builder.profileImageName(user.getProfileImageName());
+        if (user.getLocation() != null) {
+            builder.locationId(user.getLocation().getId());
+        }
 
         return builder.build();
     }
 
-    public UserMeDTO toMeDTO(User user) {
-        UserMeDTO.UserMeDTOBuilder builder = UserMeDTO.builder()
+    @Override
+    public UserDTO toFullDTO(User user) {
+        UserDTO.UserDTOBuilder builder = UserDTO.builder()
                 .id(user.getId())
-                .username(user.getUsername());
-        builder.profileImageName(user.getProfileImageName());
-        return builder.build();
-    }
-
-    public UserMeBioDTO toBioDTO(User user) {
-        UserMeBioDTO.UserMeBioDTOBuilder builder = UserMeBioDTO.builder()
-                .id(user.getId());
+                .username(user.getUsername())
+                .lastSeen(user.getLastSeen())
+                .profileImageName(user.getProfileImageName())
+                .userDescription(user.getUserDescription());
 
         if (user.getBirthDate() != null) {
             builder.birthDate(user.getBirthDate());
@@ -161,7 +163,8 @@ public class UserMapperImpl implements UserMapper {
                 locationService.getUserLocationById(userDTO.getId()),
                 interestService.getInterestsByIds(userDTO.getInterestIds()),
                 authService.getMatchingFilterByUserId(userDTO.getId()),
-                purposeService.getPurposeById(userDTO.getPurposeId()));
+                purposeService.getPurposeById(userDTO.getPurposeId()),
+                userDTO.getUserDescription());
         return user;
     }
 }

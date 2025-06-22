@@ -133,6 +133,7 @@ public class LocationService {
 
     @Transactional
     public UserLocationDTO updateUserLocation(LocationDTO location, UserDetailsImpl userDetails) {
+
         User dataBaseUser = new User();
         UserLocation newBinding = new UserLocation();
 
@@ -146,12 +147,15 @@ public class LocationService {
         if (existingBinding.isPresent()) {
             newBinding = existingBinding.get();
         }
-
+        if (location.getPoint() == null) {
+            return userLocationMapper.toDTO(newBinding);
+        }
         Optional<Location> foundLocation = locationRepository.findExistingLocation(
                 location.getPoint().getLongitude(),
                 location.getPoint().getLatitude(),
                 1000);
 
+        // Check if locationpoint is present and if it is not, skip updating location
         Location oldLocation = newBinding.getLocation();
         if (foundLocation.isPresent()) {
             boolean alreadyBound = userLocationRepository.existsByUserAndLocation(dataBaseUser,
@@ -188,6 +192,7 @@ public class LocationService {
             if (oldLocation != null && !userLocationRepository.existsByLocation(oldLocation)) {
                 locationRepository.delete(oldLocation);
                 locationRepository.flush();
+
             }
             return userLocationMapper.toDTO(newBinding);
         }

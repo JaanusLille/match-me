@@ -48,12 +48,5 @@ public class UserDTO {
     @Builder.Default
     private Set<Long> interestIds = new HashSet<>();
 
-    @Builder.Default
-    private Set<Long> chatMessageIds = new HashSet<>();
-
-    @Builder.Default
-    private Set<Long> outgoingConnectionIds = new HashSet<>();
-
-    @Builder.Default
-    private Set<Long> incomingConnectionIds = new HashSet<>();
+    private String userDescription;
 }
