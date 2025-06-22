@@ -107,7 +107,7 @@ public class UserMapperImpl implements UserMapper {
                 .id(user.getId());
 
         if (user.getBirthDate() != null) {
-            builder.birthDate(user.getBirthDate().toString());
+            builder.birthDate(user.getBirthDate());
         }
         if (user.getGender() != null) {
             builder.genderId(user.getGender().getId());
