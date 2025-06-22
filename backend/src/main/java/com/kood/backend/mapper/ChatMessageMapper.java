@@ -5,8 +5,6 @@ import com.kood.backend.entity.ChatMessage;
 
 public class ChatMessageMapper {
 
-    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
-
     public static ChatMessageDTO toDTO(ChatMessage message) {
         return ChatMessageDTO.builder()
                 .id(message.getId())
@@ -15,7 +13,7 @@ public class ChatMessageMapper {
                 .receiver(message.getReceiver())
                 .content(message.getContent())
                 .status(message.getStatus().name())
-                .timestamp(message.getTimestamp().format(FORMATTER))
+                .timestamp(message.getTimestamp())
                 .build();
     }
 

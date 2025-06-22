@@ -25,7 +25,6 @@ public class ChatMessageDTO {
     @Lob
     private String content;
 
-    private Instant timestamp;// This is converted to LocalDateTime via services, unsure if it should stay as
-                              // string or be localDateTime
+    private Instant timestamp;
 
 }

@@ -1,5 +1,6 @@
 package com.kood.backend.dto.ChatDTOs;
 
+import java.time.Instant;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -24,5 +25,5 @@ public class ChatMessageDTO {
 
     private String status; // SENT, READ
 
-    private String timestamp; // ISO-8601 formatted string
+    private Instant timestamp; // ISO-8601 formatted string
 }
