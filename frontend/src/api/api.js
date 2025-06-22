@@ -101,11 +101,11 @@ const api = {
 
     createProfile: (data) => postJSON(`${API_BASE_URL}/users/me/profile`, data), //post NOT USED
 
-    fetchPersonalities: () => fetchJSON(`${API_BASE_URL}/match/getAllPersonalities`),
-    fetchNationalities: () => fetchJSON(`${API_BASE_URL}/match/getAllNationalities`),
-    fetchPurposes: () => fetchJSON(`${API_BASE_URL}/match/getAllPurposes`),
-    fetchInterests: () => fetchJSON(`${API_BASE_URL}/match/getAllInterests`),
-    fetchGenders: () => fetchJSON(`${API_BASE_URL}/match/getAllGenders`),
+    fetchPersonalities: () => fetchJSON(`${API_BASE_URL}/matching/getAllPersonalities`),
+    fetchNationalities: () => fetchJSON(`${API_BASE_URL}/matching/getAllNationalities`),
+    fetchPurposes: () => fetchJSON(`${API_BASE_URL}/matching/getAllPurposes`),
+    fetchInterests: () => fetchJSON(`${API_BASE_URL}/matching/getAllInterests`),
+    fetchGenders: () => fetchJSON(`${API_BASE_URL}/matching/getAllGenders`),
 
     fetchRecommendations: () => fetchJSON(`${API_BASE_URL}/matching/recommendations`),
     fetchMatchedUsers: (data) => postJSON(`${API_BASE_URL}/matchedUsers`, data), //Chat list basically

@@ -5,15 +5,15 @@ import './PagesCSS/Pages.css'
 
 import Header from "../components/UiComponents/CombinedComponents/Header";
 import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
-
 import DashBoard from "../components/UiComponents/CombinedComponents/DashBoard";
-
+import {useRecommendations} from '../hooks/useRecommendations';
 
 const ConnectionsPage = () => {
 
     const [connections, setConnections] = useState([])
-    const [loading, setLoading] =useState(true)
     const [showNavLinks, setShowNavLinks] = useState(false);
+    const { recommendations, loading, error } = useRecommendations();
+
 
   const pendingUsersList = [
       {
@@ -76,23 +76,7 @@ const matchedUsersList = [
 
 //Algorithm users list -----------------------
 
-const recommendedUsersList = [
-  {
-    id: 1,
-    name: "Alice Johnson",
-    profilePicture: "",
-    bio: {
-      sex: "Female",
-      age: 26,
-      purpose: "Networking",
-      location: "New York",
-      interests: ["Music", "Travel", "Tech", "Cooking", "Books"],
-      personalities: ["Introvert", "Empathetic", "Thinker", "Creative", "Logical"],
-      matchingInterests: 3,
-      matchingPersonalities: 2,
-    },
-  },
-];
+
 
 //-----------------------------------------------------------------------
 
@@ -114,7 +98,7 @@ const recommendedUsersList = [
         <div className="page-wrapper">
           <DashBoard 
             matchedUsersList={matchedUsersList}
-            recommendedUsersList={recommendedUsersList}
+            recommendedUsersList={recommendations}
             pendingUsersList={pendingUsersList}
             incomingUsersList={incomingUsersList} 
           />
