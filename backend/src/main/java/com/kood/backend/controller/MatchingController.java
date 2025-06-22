@@ -143,9 +143,9 @@ public class MatchingController {
             @RequestBody UserMatchingFilterDTO points) {
 
         User currentUser = userService.getUserByEmail(userDetails);
-        algorithm.updateMatchingFilter(currentUser, points);
+        UserMatchingFilterDTO updated = algorithm.updateMatchingFilter(currentUser, points);
 
-        return ResponseEntity.ok("Filter updated");
+        return ResponseEntity.ok(updated);
     }
 
     // ---------------------------------------------------------------------------------------------------------------------------------------

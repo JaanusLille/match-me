@@ -12,13 +12,6 @@ import lombok.NoArgsConstructor;
 public class UserMatchingFilterDTO {
     private Long id;
     private Long userId;
-    // private int match_limit;
-    // private String genderPreference;
-    // private int interestScore;
-    // private int personalityScore;
-    // private int purposeScore;
-    // private Integer lowestAge;
-    // private Integer highestAge;
     private Integer match_limit;
     private String genderPreference;
     private Integer nationalityScore;
