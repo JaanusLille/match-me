@@ -10,8 +10,10 @@ import com.kood.backend.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.Period;
+import java.time.ZoneId;
 import java.util.AbstractMap;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -42,11 +44,12 @@ public class Algorithm {
         // ---------------------------------------------------------------------------------------------------------------------------------------
         // ---------------------------------------------------------------------------------------------------------------------------------------
 
-        private boolean ageMatches(LocalDate birthDate, Integer highestAge, Integer lowestAge) {
+        private boolean ageMatches(Instant birthDate, Integer highestAge, Integer lowestAge) {
                 if (birthDate == null)
                         return false;
-
-                int age = Period.between(birthDate, LocalDate.now()).getYears();
+                LocalDate birthDateLocal = birthDate.atZone(ZoneId.systemDefault()).toLocalDate();
+                LocalDate nowLocalDate = Instant.now().atZone(ZoneId.systemDefault()).toLocalDate();
+                int age = Period.between(birthDateLocal, nowLocalDate).getYears();
 
                 if (lowestAge != null && age < lowestAge)
                         return false;
@@ -151,7 +154,9 @@ public class Algorithm {
                                 (sharedPersonalities.size() * personalityScore) +
                                 sharedPurposeScore;
 
-                int age = Period.between(candidate.getBirthDate(), LocalDate.now()).getYears();
+                LocalDate candidateLocal = candidate.getBirthDate().atZone(ZoneId.systemDefault()).toLocalDate();
+                LocalDate nowLocalDate = Instant.now().atZone(ZoneId.systemDefault()).toLocalDate();
+                int age = Period.between(candidateLocal, nowLocalDate).getYears();
 
                 return new UserMatchDetailDTO(
                                 candidate.getId(),

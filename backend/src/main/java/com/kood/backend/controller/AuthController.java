@@ -1,6 +1,5 @@
 package com.kood.backend.controller;
 
-import com.kood.backend.dto.UserDTO;
 import com.kood.backend.dto.AuthDTOs.LoginDTO;
 import com.kood.backend.dto.AuthDTOs.RegisterDTO;
 import com.kood.backend.exceptions.EmailAlreadyExistsException;

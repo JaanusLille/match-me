@@ -15,7 +15,6 @@ import com.kood.backend.exceptions.UsernameAndEmailAlreadyExistException;
 import com.kood.backend.repository.AuthRepository;
 import com.kood.backend.repository.GenderRepository;
 import com.kood.backend.repository.UserRepository;
-import com.kood.backend.service.HelperMethods.DateUtilities;
 
 import java.util.Optional;
 
@@ -37,7 +36,8 @@ public class AuthService {
 
     // public User registerUser(String email, String username, String rawPassword) {
     public User registerUser(RegisterDTO userData) {
-        if ((userRepository.existsByEmail(userData.getEmail())) && (userRepository.existsByUsername(userData.getUsername()))) {
+        if ((userRepository.existsByEmail(userData.getEmail()))
+                && (userRepository.existsByUsername(userData.getUsername()))) {
             throw new UsernameAndEmailAlreadyExistException("This username and this email are already registered.");
         }
         if (userRepository.existsByEmail(userData.getEmail())) {
@@ -54,11 +54,11 @@ public class AuthService {
         user.setEmail(userData.getEmail());
         user.setUsername(userData.getUsername());
         user.setPasswordHash(hashedPassword);
-        user.setBirthDate(DateUtilities.convertToLocalDate(userData.getBirthDate()));
+        user.setBirthDate((userData.getBirthDate()));
 
         if (userData.getGenderId() != null) {
             Gender gender = genderRepository.findById(userData.getGenderId())
-                .orElseThrow(() -> new RuntimeException("Gender not found with id: " + userData.getGenderId()));
+                    .orElseThrow(() -> new RuntimeException("Gender not found with id: " + userData.getGenderId()));
             user.setGender(gender);
         } else {
             user.setGender(null);

@@ -1,5 +1,7 @@
 package com.kood.backend.dto.AuthDTOs;
 
+import java.time.Instant;
+
 import jakarta.validation.constraints.NotBlank;
 import lombok.AccessLevel;
 import lombok.AllArgsConstructor;
@@ -21,7 +23,7 @@ public class RegisterDTO {
     @NotBlank(message = "Password is required")
     private String password;
 
-    private String birthDate;
+    private Instant birthDate;
 
     private Long genderId;
 

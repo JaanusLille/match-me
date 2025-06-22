@@ -12,15 +12,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
 import java.util.List;
 
 import java.util.Optional;
 
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.NotFoundException;
-import com.kood.backend.service.HelperMethods.DateUtilities;
-
 import jakarta.transaction.Transactional;
 
 @Service
