@@ -88,6 +88,9 @@ const findNameById = (list, id) => list?.find(item => item.id === id)?.name || '
                     <div className="profile-section profilePic">
                         <ProfilePictureDataBlock imageUrl={secureImageUrl} size={240} user = {user.name} />
                     </div>
+                      <div className="profile-section abo">
+                        <ProfileDataBlock header="About Me" items="I'm a software developer with a love for clean UI and good tea. I hate coffee!" />
+                    </div>
                     <div className="profile-section age">
                         <ProfileDataBlock header="Age" items={user.age} />
                     </div>

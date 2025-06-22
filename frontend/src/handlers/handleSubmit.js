@@ -33,9 +33,10 @@ export async function handleProfileSubmit({
   };
 console.log(payload)
 
-  const locationPayload = location?.point
-  ? location
-  : { locationId: location?.id ?? null };
+  const locationPayload =
+  location?.point
+    ? location
+    : (location?.id ? { locationId: location.id } : null);
 
 
 console.log("Location payload",locationPayload)
@@ -105,14 +106,14 @@ if (isNewProfile) {
     }
   }
 
-  
-  if(namedLocationId || locationId){
-        console.log("check: ",locationId)
-        console.log("check: ",namedLocationId)
-        console.log("loc", locationPayload);
-        await api.updateUserLocation(locationPayload);
-  }else{
-        console.log("loc", locationPayload);
-        await api.createUserLocation(locationPayload);
+  console.log("Final location payload:", locationPayload);
+  if (locationPayload) {
+    if (namedLocationId || locationId) {
+      await api.updateUserLocation(locationPayload);
+    } else {
+      await api.createUserLocation(locationPayload);
+    }
+  } else {
+    console.log("Skipping location submission – no valid location payload.");
   }
 }
