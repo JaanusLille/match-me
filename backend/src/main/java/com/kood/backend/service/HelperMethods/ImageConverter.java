@@ -43,7 +43,7 @@ public class ImageConverter {
         try {
             Thumbnails.of(incomingImage)
                     .scale(1)
-                    .size(120, 120)
+                    .size(400, 400)
                     .outputQuality(0.80)
                     .toFile(output);// This is the thing that actually creates the image in the output path
         } catch (IOException e) {
