@@ -14,6 +14,8 @@ public class UserMatchDetailDTO {
     private String username;
     private int age;
     private String gender;
+    private String nationality;
+    private Double distance;
     private int score;
     private int sharedInterests;
     private int sharedPersonalities;

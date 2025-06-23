@@ -37,6 +37,8 @@ public class UserDTO {
 
     private Long locationId;
 
+    private Long matchingFilterId;
+
     private Long namedLocationId;
 
     private String profileImageName;

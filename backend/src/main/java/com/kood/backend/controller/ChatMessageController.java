@@ -2,6 +2,8 @@ package com.kood.backend.controller;
 
 import com.kood.backend.dto.ChatDTOs.ChatMessageDTO;
 import com.kood.backend.dto.ChatDTOs.ConnectionDTO;
+import com.kood.backend.dto.ChatDTOs.SendMessageDTO;
+import com.kood.backend.entity.ChatMessage;
 import com.kood.backend.entity.Connection;
 import com.kood.backend.mapper.ChatMessageMapper;
 import com.kood.backend.mapper.ConnectionMapper;

@@ -1,6 +1,7 @@
 package com.kood.backend.service;
 
 import com.kood.backend.dto.ChatDTOs.ConnectionDTO;
+import com.kood.backend.dto.ChatDTOs.ConnectionDTO;
 import com.kood.backend.entity.Connection;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.NotFoundException;
@@ -16,8 +17,9 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@RequiredArgsConstructor
 public class ConnectionService {
-
+    
     private final ConnectionRepository connectionRepository;
 
     // public ConnectionService(ConnectionRepository connectionRepository) {
@@ -61,7 +63,7 @@ public class ConnectionService {
         return connectionRepository.findBySenderAndReceiver(receiver, sender);
     }
 
-    // Create
+        // Create
     public Connection createConnection(ConnectionDTO newConnection) {
         if (newConnection != null) {
             Connection createdConnection = new Connection();
@@ -120,4 +122,5 @@ public class ConnectionService {
         }
     }
 
+}
 }

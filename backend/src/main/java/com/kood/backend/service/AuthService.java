@@ -15,6 +15,9 @@ import com.kood.backend.exceptions.UsernameAndEmailAlreadyExistException;
 import com.kood.backend.repository.AuthRepository;
 import com.kood.backend.repository.GenderRepository;
 import com.kood.backend.repository.UserRepository;
+import com.kood.backend.service.HelperMethods.DateUtilities;
+
+import java.util.Optional;
 
 import java.util.Optional;
 
@@ -80,11 +83,13 @@ public class AuthService {
 
         filter.setMatch_limit(9);
         filter.setGenderPreference("lookingforall");
+        filter.setNationalityScore(1);
         filter.setInterestScore(1);
         filter.setPersonalityScore(1);
         filter.setPurposeScore(1);
         filter.setHighestAge(100);
         filter.setLowestAge(0);
+        filter.setRadius(100);
 
         return userRepository.save(user);
     }
