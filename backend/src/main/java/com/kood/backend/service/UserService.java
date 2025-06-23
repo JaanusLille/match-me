@@ -171,11 +171,6 @@ public class UserService {
                 existingUser.setPurpose(incomingPurposes);
             }
 
-            if (userData.getProfileImageName() != null) {
-                // check this string as well
-                existingUser.setProfileImageName(userData.getProfileImageName());
-            }
-
             if (userData.getUserDescription() != null) {
                 existingUser.setUserDescription(userData.getUserDescription());
             }

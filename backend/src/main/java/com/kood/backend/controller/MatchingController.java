@@ -28,10 +28,10 @@ import java.util.Map;
 import java.util.Set;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -62,7 +62,7 @@ public class MatchingController {
     }
 
     @Autowired
-    AuthenticationManager authenticationManager;
+    AuthenticationManager authenticationManager;// What is this for? Imported and all but not used anywhere here
 
     @Autowired
     JwtUtils jwtUtils;
@@ -70,17 +70,15 @@ public class MatchingController {
     @Autowired
     Algorithm algorithm;
 
-    // ---------------------------------------------------------------------------------------------------------------------------------------
-    // ---------------------------------------------------------------------------------------------------------------------------------------
-
     @PostMapping("/recommendationsTestDetails")
-    // public ResponseEntity<List<UserMatchDetailDTO>>
-    public ResponseEntity<?> getMatchDetails(@AuthenticationPrincipal UserDetails userDetails) {
-        User viewer = userService.getUserByEmail(userDetails);
+    public ResponseEntity<Map<String, Object>> getMatchDetails(@AuthenticationPrincipal UserDetailsImpl userDetails) {
+        User viewer = userService.getUserById(userDetails.getId());
         MatchingFilter filter = viewer.getMatchingFilter();
-
+        Map<String, Object> response = new HashMap<>();
         if (filter == null) {
-            return ResponseEntity.badRequest().body("Matching filter not found for this user.");
+            response.put("error", "Matching filter not found for this user with id: " + userDetails.getId());
+            return ResponseEntity.status(HttpStatus.OK)
+                    .body(response);
         }
         List<UserMatchDetailDTO> matches = algorithm.getTopMatchingUserDetails(
                 viewer,
@@ -94,23 +92,25 @@ public class MatchingController {
                 filter.getLowestAge(),
                 filter.getRadius());
 
-        return ResponseEntity.ok(matches);
+        response.put("matches", matches);
+        response.put("message", "Successfully all matches for user with ID: " + userDetails.getId());
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(response);
     }
-
-    // ---------------------------------------------------------------------------------------------------------------------------------------
-    // ---------------------------------------------------------------------------------------------------------------------------------------
 
     // This is the endpoint, that the instructions asked for
 
     @PostMapping("/recommendations")
-    public ResponseEntity<?> algorithm_token_IDs(
-            @AuthenticationPrincipal UserDetails userDetails) {
+    public ResponseEntity<Map<String, Object>> algorithm_token_IDs(
+            @AuthenticationPrincipal UserDetailsImpl userDetails) {
 
-        User currentUser = userService.getUserByEmail(userDetails);
+        User currentUser = userService.getUserById(userDetails.getId());
         MatchingFilter filter = currentUser.getMatchingFilter();
-
+        Map<String, Object> response = new HashMap<>();
         if (filter == null) {
-            return ResponseEntity.badRequest().body("Matching filter not found for this user.");
+            response.put("error", "Matching filter not found for this user with id: " + userDetails.getId());
+            return ResponseEntity.status(HttpStatus.OK)
+                    .body(response);
         }
         List<Long> topIds = algorithm.getTopMatchingUsersIDs(
                 currentUser,
@@ -123,23 +123,26 @@ public class MatchingController {
                 filter.getHighestAge(),
                 filter.getLowestAge(),
                 filter.getRadius());
-        return ResponseEntity.ok(topIds);
+
+        response.put("recommendations", topIds);
+        response.put("message", "Successfully retrieved recommendations for user: " + userDetails.getId());
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(response);
     }
 
-    // ---------------------------------------------------------------------------------------------------------------------------------------
-    // ---------------------------------------------------------------------------------------------------------------------------------------
-
     @PostMapping("/getMatchInfoByID/{id}")
-    public ResponseEntity<?> getMatchInfoByID(
-            @AuthenticationPrincipal UserDetails userDetails,
+    public ResponseEntity<Map<String, Object>> getMatchInfoByID(
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
             @PathVariable Long id) {
 
-        User currentUser = userService.getUserByEmail(userDetails);
+        User currentUser = userService.getUserById(userDetails.getId());
         User candidate = userService.getUserById(id);
         MatchingFilter filter = currentUser.getMatchingFilter();
-
+        Map<String, Object> response = new HashMap<>();
         if (filter == null) {
-            return ResponseEntity.badRequest().body("Matching filter not found for this user.");
+            response.put("error", "Matching filter not found for this user with id: " + userDetails.getId());
+            return ResponseEntity.status(HttpStatus.OK)
+                    .body(response);
         }
 
         // NamedLocation currentUserLocation = currentUser.getLocation();
@@ -157,21 +160,29 @@ public class MatchingController {
                 filter.getPersonalityScore(),
                 filter.getPurposeScore());
 
-        return ResponseEntity.ok(matchDetail);
+        response.put("matchInfo", matchDetail);
+        response.put("message", "Successfully retrieved match info for user id: " + userDetails.getId()
+                + " and candidate id: " + candidate.getId());
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(response);
     }
 
     // ---------------------------------------------------------------------------------------------------------------------------------------
     // ---------------------------------------------------------------------------------------------------------------------------------------
 
     @PostMapping("/updateMatchingFilter")
-    public ResponseEntity<?> updateDataForFilter(
-            @AuthenticationPrincipal UserDetails userDetails,
+    public ResponseEntity<Map<String, Object>> updateDataForFilter(
+            @AuthenticationPrincipal UserDetailsImpl userDetails,
             @RequestBody UserMatchingFilterDTO points) {
 
-        User currentUser = userService.getUserByEmail(userDetails);
+        User currentUser = userService.getUserById(userDetails.getId());
         UserMatchingFilterDTO updated = algorithm.updateMatchingFilter(currentUser, points);
 
-        return ResponseEntity.ok(updated);
+        Map<String, Object> response = new HashMap<>();
+        response.put("updatedMatchingFilter", updated);
+        response.put("message", "Successfully updated matchingFilter for user with id: " + currentUser.getId());
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(response);
     }
 
     // ---------------------------------------------------------------------------------------------------------------------------------------

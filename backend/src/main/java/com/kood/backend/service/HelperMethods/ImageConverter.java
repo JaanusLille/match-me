@@ -21,12 +21,12 @@ public class ImageConverter {
 
     public File processImage(File incomingImage) throws IOException {
 
-        final long MAX_FILE_SIZE_BYTES = 2 * 1024 * 1024; // 5 MB
+        final long MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
         validateFileSize(incomingImage, MAX_FILE_SIZE_BYTES);
 
         Tika tika = new Tika();
         String mimeType = tika.detect(incomingImage);// Check the file type
-
+        System.out.println("Detected MIME type: " + mimeType);
         if (!mimeType.startsWith("image/")) {
             throw new IllegalArgumentException("Only image files are allowed.");
         }
@@ -42,7 +42,6 @@ public class ImageConverter {
         File output = new File(outputDir, uniqueName);
         try {
             Thumbnails.of(incomingImage)
-                    .scale(1)
                     .size(400, 400)
                     .outputQuality(0.80)
                     .toFile(output);// This is the thing that actually creates the image in the output path
