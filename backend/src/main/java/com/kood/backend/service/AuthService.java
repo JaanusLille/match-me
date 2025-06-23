@@ -15,9 +15,6 @@ import com.kood.backend.exceptions.UsernameAndEmailAlreadyExistException;
 import com.kood.backend.repository.AuthRepository;
 import com.kood.backend.repository.GenderRepository;
 import com.kood.backend.repository.UserRepository;
-import com.kood.backend.service.HelperMethods.DateUtilities;
-
-import java.util.Optional;
 
 import java.util.Optional;
 

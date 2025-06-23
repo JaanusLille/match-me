@@ -11,8 +11,10 @@ import com.kood.backend.repository.UserRepository;
 import com.kood.backend.repository.LocationRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.Period;
+import java.time.ZoneId;
 import java.util.AbstractMap;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -48,11 +50,11 @@ public class Algorithm {
         // ---------------------------------------------------------------------------------------------------------------------------------------
         // ---------------------------------------------------------------------------------------------------------------------------------------
 
-        private boolean ageMatches(LocalDate birthDate, Integer highestAge, Integer lowestAge) {
+        private boolean ageMatches(Instant birthDate, Integer highestAge, Integer lowestAge) {
                 if (birthDate == null)
                         return false;
-
-                int age = Period.between(birthDate, LocalDate.now()).getYears();
+                LocalDate birthDateLocal = birthDate.atZone(ZoneId.systemDefault()).toLocalDate();
+                int age = Period.between(birthDateLocal, LocalDate.now()).getYears();
 
                 if (lowestAge != null && age < lowestAge)
                         return false;
@@ -204,7 +206,8 @@ public class Algorithm {
                                 (sharedPersonalities.size() * personalityScore) +
                                 sharedPurposeScore;
 
-                int age = Period.between(candidate.getBirthDate(), LocalDate.now()).getYears();
+                LocalDate candidateLocal = candidate.getBirthDate().atZone(ZoneId.systemDefault()).toLocalDate();
+                int age = Period.between(candidateLocal, LocalDate.now()).getYears();
 
                 return new UserMatchDetailDTO(
                                 candidate.getId(),
@@ -309,10 +312,15 @@ public class Algorithm {
                                                         .orElse(0.0) / 1000.0;
 
                                         double distance = (int) distanceA;
+
+                                        LocalDate candidateLocal = candidate.getBirthDate()
+                                                        .atZone(ZoneId.systemDefault()).toLocalDate();
+
                                         return new UserMatchDetailDTO(
                                                         candidate.getId(),
                                                         candidate.getUsername(),
-                                                        Period.between(candidate.getBirthDate(), LocalDate.now())
+
+                                                        Period.between(candidateLocal, LocalDate.now())
                                                                         .getYears(),
                                                         candidate.getGender() != null ? candidate.getGender().getName()
                                                                         : null,

@@ -43,10 +43,6 @@ public class UserService {
     public UserService(
             UserRepository userRepository,
             GenderRepository genderRepository,
-
-    public UserService(
-            UserRepository userRepository,
-            GenderRepository genderRepository,
             NationalityRepository nationalityRepository,
             PersonalityService personalityService,
             InterestService interestService,
@@ -56,7 +52,6 @@ public class UserService {
         this.nationalityRepository = nationalityRepository;
         this.personalityService = personalityService;
         this.interestService = interestService;
-        this.purposeService = purposeService;
         this.purposeService = purposeService;
     }
 
