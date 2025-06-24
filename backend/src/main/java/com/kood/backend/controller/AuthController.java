@@ -65,10 +65,19 @@ public class AuthController {
 
     @PostMapping("/register")
     public ResponseEntity<Map<String, String>> register(@RequestBody RegisterDTO request) {
-        System.err.println(request);
         try {
             authService.registerUser(request);
-            return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("message", "Registration successful"));
+
+            Authentication authentication = authenticationManager.authenticate(
+                    new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword()));
+
+            SecurityContextHolder.getContext().setAuthentication(authentication);
+            String jwt = jwtUtils.generateJwtToken(authentication);
+            UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
+
+            return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
+                    "token", jwt,
+                    "username", userDetails.getUsername()));
         } catch (UsernameAlreadyExistsException e) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", e.getMessage()));
         } catch (EmailAlreadyExistsException e) {
@@ -83,4 +92,5 @@ public class AuthController {
                     .body(Map.of("error", "Registration failed due to an unexpected error"));
         }
     }
+    
 }
