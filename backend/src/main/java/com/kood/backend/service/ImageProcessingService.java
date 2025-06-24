@@ -98,20 +98,35 @@ public class ImageProcessingService {
         }
     }
 
+    public String resetImage(Long userId) {
+
+        User user = userService.getUserById(userId);
+        String oldProfileImageName = user.getProfileImageName();
+
+        if (oldProfileImageName != null && !oldProfileImageName.equals("default-user.jpg")) {
+            System.err.println("ImageName for user id: " + userId + " still exists, proceeding to delete old data");
+            deleteImage(oldProfileImageName);
+        }
+        user.setProfileImageName("default-user.jpg");
+        userRepository.save(user);
+        return user.getProfileImageName();
+    }
+
     public void deleteImage(String filename) {
         if (filename == null || filename.trim().isEmpty()) {
             throw new FileDeletionException("Filename cannot be empty.");
         }
-        Path filePathToDelete = MEDIA_BASE_PATH.resolve(filename).normalize();
+        Path privateMediaBasePath = MEDIA_BASE_PATH.resolve("private").normalize();
+        Path filePathToDelete = privateMediaBasePath.resolve(filename).normalize();
 
-        if (!filePathToDelete.startsWith(MEDIA_BASE_PATH)) {
+        if (!filePathToDelete.startsWith(privateMediaBasePath)) {
             throw new FileDeletionException("Invalid file path: " + filename + ". Path traversal attempt detected.");
         }
         if (!Files.exists(filePathToDelete)) {
-            throw new FileDeletionException("File not found: " + filename);
+            return; // Nothing to delete
         }
-        if (Files.isRegularFile(filePathToDelete)) { // Such as .txt / .jpg / .mp4 and not a folder or other special
-                                                     // type
+        if (!Files.isRegularFile(filePathToDelete)) { // Such as .txt / .jpg / .mp4 and not a folder or other special
+                                                      // type
             throw new FileDeletionException("Path is not a regular file: " + filename);
         }
 

@@ -8,6 +8,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.kood.backend.security.UserDetailsImpl;
 import com.kood.backend.service.ImageProcessingService;
+import com.kood.backend.service.UserService;
 
 import java.net.MalformedURLException;
 import java.nio.file.Path;
@@ -34,9 +35,11 @@ import org.springframework.web.bind.annotation.PutMapping;
 public class ImageController {
 
     private final ImageProcessingService imageProcessingService;
+    private final UserService userService;
 
-    public ImageController(ImageProcessingService imageProcessingService) {
+    public ImageController(ImageProcessingService imageProcessingService, UserService userService) {
         this.imageProcessingService = imageProcessingService;
+        this.userService = userService;
     }
 
     @Value("${media.storage.location}")
@@ -81,12 +84,52 @@ public class ImageController {
         }
     }
 
+    @GetMapping("/public/{filename}")
+    public ResponseEntity<Resource> getPublicMedia(@AuthenticationPrincipal UserDetailsImpl user,
+            @PathVariable String filename) {
+        if (user == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        try {
+            Path publicDir = Paths.get(mediaStorageLocation, "public").toAbsolutePath().normalize();
+            Path file = publicDir.resolve(filename).normalize();
+            Resource resource = new UrlResource(file.toUri());
+
+            if (!file.startsWith(publicDir)) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+            }
+
+            if (!resource.exists()) {
+                return ResponseEntity.notFound().build();
+            }
+
+            return ResponseEntity.ok()
+                    .contentType(MediaTypeFactory.getMediaType(resource)
+                            .orElse(MediaType.APPLICATION_OCTET_STREAM))
+                    .body(resource);
+        } catch (MalformedURLException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+    }
+
     @PutMapping("/update")
     public ResponseEntity<Map<String, String>> updateImage(@AuthenticationPrincipal UserDetailsImpl userDetails,
             @RequestPart("file") MultipartFile file) {
         String createdImageName = imageProcessingService.updateImage(userDetails.getId(), file);
         Map<String, String> response = new HashMap<>();
         response.put("imageName", createdImageName);
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(response);
+    }
+
+    @DeleteMapping("/reset")
+    public ResponseEntity<Map<String, String>> resetToDefaultImage(
+            @AuthenticationPrincipal UserDetailsImpl userDetails) {
+        String newImageName = imageProcessingService.resetImage(userDetails.getId());
+        Map<String, String> response = new HashMap<>();
+        response.put("imageName", newImageName);
+        response.put("message", "User profile Image has been reset to default");
         return ResponseEntity.status(HttpStatus.OK)
                 .body(response);
     }
