@@ -10,8 +10,6 @@ import com.kood.backend.entity.MatchingFilter;
 import com.kood.backend.entity.User;
 import com.kood.backend.exceptions.EmailAlreadyExistsException;
 import com.kood.backend.exceptions.EmailNotFoundException;
-import com.kood.backend.exceptions.UsernameAlreadyExistsException;
-import com.kood.backend.exceptions.UsernameAndEmailAlreadyExistException;
 import com.kood.backend.repository.AuthRepository;
 import com.kood.backend.repository.GenderRepository;
 import com.kood.backend.repository.UserRepository;
@@ -36,15 +34,8 @@ public class AuthService {
 
     // public User registerUser(String email, String username, String rawPassword) {
     public User registerUser(RegisterDTO userData) {
-        if ((userRepository.existsByEmail(userData.getEmail()))
-                && (userRepository.existsByUsername(userData.getUsername()))) {
-            throw new UsernameAndEmailAlreadyExistException("This username and this email are already registered.");
-        }
         if (userRepository.existsByEmail(userData.getEmail())) {
             throw new EmailAlreadyExistsException("This email is already registered.");
-        }
-        if (userRepository.existsByUsername(userData.getUsername())) {
-            throw new UsernameAlreadyExistsException("This username is already registered.");
         }
 
         String hashedPassword = passwordEncoder.encode(userData.getPassword());
