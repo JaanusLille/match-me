@@ -3,8 +3,6 @@ package com.kood.backend.controller;
 import com.kood.backend.dto.AuthDTOs.LoginDTO;
 import com.kood.backend.dto.AuthDTOs.RegisterDTO;
 import com.kood.backend.exceptions.EmailAlreadyExistsException;
-import com.kood.backend.exceptions.UsernameAlreadyExistsException;
-import com.kood.backend.exceptions.UsernameAndEmailAlreadyExistException;
 import com.kood.backend.security.UserDetailsImpl;
 import com.kood.backend.security.jwtconfig.JwtUtils;
 import com.kood.backend.service.AuthService;
@@ -78,11 +76,7 @@ public class AuthController {
             return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
                     "token", jwt,
                     "username", userDetails.getUsername()));
-        } catch (UsernameAlreadyExistsException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", e.getMessage()));
         } catch (EmailAlreadyExistsException e) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", e.getMessage()));
-        } catch (UsernameAndEmailAlreadyExistException e) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", e.getMessage()));
         } catch (IllegalArgumentException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("error", e.getMessage()));
