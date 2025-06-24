@@ -67,7 +67,7 @@ const findNameById = (list, id) => list?.find(item => item.id === id)?.name || '
             interests: (profile.interestIds || []).map(id => findNameById(allInterests, id)),
             personalities: (profile.personalityIds || []).map(id => findNameById(allPersonalities, id)),
             nationality: [findNameById(allNationalities, profile.nationalityId)],
-            aboutMe: profile.aboutMe ? [profile.aboutMe] : [],
+            aboutMeText: profile.aboutMeText ? [profile.aboutMeText] : [],
         };
 
         
@@ -89,7 +89,7 @@ const findNameById = (list, id) => list?.find(item => item.id === id)?.name || '
                         <ProfilePictureDataBlock imageUrl={secureImageUrl} size={240} user = {user.name} />
                     </div>
                       <div className="profile-section abo">
-                        <ProfileDataBlock header="About Me" items="I'm a software developer with a love for clean UI and good tea. I hate coffee!" />
+                        <ProfileDataBlock header="About Me" items={user.aboutMeText} />
                     </div>
                     <div className="profile-section age">
                         <ProfileDataBlock header="Age" items={user.age} />

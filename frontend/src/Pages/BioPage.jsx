@@ -38,7 +38,8 @@ function BioPage() {
     const { personalities: allPersonalities, interests: allInterests, nationalities: allNationalities, purposes: allPurposes, genders: allGenders } = useOptions();
     const { profile, loading, error } = useProfile();
     const secureImageUrl = useSecureImage(profile?.profileImageName);
-    console.log("profile:", profile)
+    
+    console.log("4. Final profile:", profile)
     const sortedInterests = useMemo(() => {
       return [...allInterests].sort((a, b) => a.name.localeCompare(b.name));
     }, [allInterests]);
@@ -64,20 +65,17 @@ useEffect(() => {
 
     setDob(profile.birthDate || '');
 
-
     setGender(allGenders.find(g => g.id === profile.genderId) || null);
 
     setNationality(allNationalities.find(n => n.id === profile.nationalityId) || null);
 
     setPurpose(allPurposes.find(p => p.id === profile.purposeId) || null);
 
-    setAboutMeText("")
+    setAboutMeText(profile.aboutMeText || "")
 
     setLocation({}); 
     setNamedLocationId(profile.namedLocationId)
     setLocationId(profile.locationId)
-    console.log("profile locationId:", locationId)
-    console.log("profile namedLocationId:", namedLocationId)
   
     setInterests(
       (profile.interestIds || [])
@@ -228,6 +226,7 @@ useEffect(() => {
                   profilePic,
                   namedLocationId,
                   locationId,
+                  aboutMeText,
                   navigate
                 })
               }

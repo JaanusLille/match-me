@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import './RegisterModal.css';
 import api from '../../api/api';
+import { useNavigate } from 'react-router-dom';
 
 function RegisterModal({onClose}) {
     const [formData, setFormData] = useState({
@@ -12,6 +13,7 @@ function RegisterModal({onClose}) {
 
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(false);
+    const navigate = useNavigate();
 
     const handleChange = (e) => {
         setFormData(prev => ({
@@ -38,7 +40,8 @@ function RegisterModal({onClose}) {
                 password: formData.password
             });
 
-            alert("Registration successful!");
+            // alert("Registration successful!");
+            navigate('/bio');
             onClose();
         }   catch(err) {
             setError(err.message);

@@ -13,7 +13,7 @@ export async function handleProfileSubmit({
   locationId,
   profilePic,
   namedLocationId,
-
+  aboutMeText,
   navigate,
 }) {
   const isNewProfile = originalData === null;
@@ -30,6 +30,7 @@ export async function handleProfileSubmit({
     profileImageName: null,  // to be set after upload if needed
     personalityIds: personalities.map(p => p.id),
     interestIds: interests.map(i => i.id),
+    userDescription: aboutMeText || null,
   };
 console.log(payload)
 
@@ -47,6 +48,7 @@ console.log("Location payload",locationPayload)
   if (isNewProfile || (gender?.id ?? null) !== (originalData.genderId ?? null)) changedFields.genderId = payload.genderId;
   if (isNewProfile || (nationality?.id ?? null) !== (originalData.nationalityId ?? null)) changedFields.nationalityId = payload.nationalityId;
   if (isNewProfile || (purpose?.id ?? null) !== (originalData.purposeId ?? null)) changedFields.purposeId = payload.purposeId;
+  if (isNewProfile || aboutMeText !== originalData.userDescription) changedFields.aboutMeText = payload.userDescription;
   const locationChanged = isNewProfile || (location?.id ?? null) !== (originalData.locationId ?? null);
 
 
@@ -92,7 +94,7 @@ console.log("Location payload",locationPayload)
     changedFields.profileImageURL = null;
   }
 
-
+console.log("Final profile payload:", changedFields);
 
 if (isNewProfile) {
     await api.createProfile(changedFields);

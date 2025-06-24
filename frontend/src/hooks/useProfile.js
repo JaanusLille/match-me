@@ -16,21 +16,25 @@ export default function useProfile(authToken) {
     async function fetchProfile() {
       console.log("fetching profile...")
       try {
-        const [userDataResponse, bioDataResponse] = await Promise.all([
+        const [userDataResponse, bioDataResponse, profileDataResponse] = await Promise.all([
           api.fetchMeById(),
           api.fetchMeBio(),
+          api.fetchMeProfile(),
         ]);
 
         const userData = userDataResponse.bio || {}; // extract bio from userDataResponse
         const bioData = bioDataResponse.bio || bioDataResponse;
+        const profileData = profileDataResponse.profile || profileDataResponse
 
-        console.log('userData:', userData);
-        console.log('bioData:', bioData);
+        console.log('1. userData:', userData);
+        console.log('2. bioData:', bioData);
+        console.log('3. profileData:', profileData);
 
         setProfile({
           ...bioData,
           username: userData.username,
           profileImageName: userData.profileImageName,
+          aboutMeText: profileData.userDescription,
         });
       } catch (err) {
         setError(err);
