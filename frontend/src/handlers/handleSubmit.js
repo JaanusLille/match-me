@@ -70,7 +70,7 @@ console.log("Location payload",locationPayload)
     changedFields.interestIds = payload.interestIds;
   }
   //handle time conversion to ms
-  changedFields.birthDate = (new Date(changedFields.birthDate)).getTime();
+  changedFields.birthDate = (new Date(changedFields.birthDate)).toISOString();
 
   // Handle profile picture upload
   let uploadedPicUrl = profilePic;

@@ -40,7 +40,7 @@ public class Algorithm {
         private boolean matchesGenderPreference(User candidate, String genderPreference) {
                 if (candidate.getGender() == null) {
                         System.err.println("Skipping candidate with ID " + candidate.getId() + ": gender is null.");
-                        return false;                           // Skip the user with null gender
+                        return false; // Skip the user with null gender
                 }
 
                 return switch (genderPreference.toLowerCase()) {
@@ -48,7 +48,7 @@ public class Algorithm {
                         case "lookingforwomen" -> "female".equalsIgnoreCase(candidate.getGender().getName());
                         case "lookingforother" -> "other".equalsIgnoreCase(candidate.getGender().getName());
                         case "lookingforall" -> true;
-                        default -> false;                       // Invalid preference, exclude by default
+                        default -> false; // Invalid preference, exclude by default
                 };
         }
 

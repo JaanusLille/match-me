@@ -18,7 +18,10 @@ public class DateUtilities {
         }
 
         try {
+
             LocalDate convertedDate = convertToLocalDate(birthDate);
+            System.out.println("Received Instant: " + birthDate);
+            System.out.println("Converted LocalDate: " + convertToLocalDate(birthDate));
 
             // Check if the birthdate is in the future
             if (convertedDate.isAfter(LocalDate.now())) {
@@ -26,7 +29,7 @@ public class DateUtilities {
             }
 
             // Check if the year is within a reasonable range
-            if (convertedDate.getYear() < 1900) {
+            if (convertedDate.getYear() <= 1900) {
                 throw new IllegalArgumentException("Birthdate year must be after 1900.");
             }
             return true;
