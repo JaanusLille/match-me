@@ -34,11 +34,12 @@ function RegisterModal({onClose}) {
         setError('');
 
         try {
-            await api.registerUser({
-                username: formData.username,
-                email: formData.email,
-                password: formData.password
-            });
+const data = await api.registerUser({
+    username: formData.username,
+    email: formData.email,
+    password: formData.password
+});
+localStorage.setItem('Authorization', 'Bearer ' + data.token);
 
             // alert("Registration successful!");
             navigate('/bio');
