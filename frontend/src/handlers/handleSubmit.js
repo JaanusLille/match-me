@@ -48,7 +48,7 @@ console.log("Location payload",locationPayload)
   if (isNewProfile || (gender?.id ?? null) !== (originalData.genderId ?? null)) changedFields.genderId = payload.genderId;
   if (isNewProfile || (nationality?.id ?? null) !== (originalData.nationalityId ?? null)) changedFields.nationalityId = payload.nationalityId;
   if (isNewProfile || (purpose?.id ?? null) !== (originalData.purposeId ?? null)) changedFields.purposeId = payload.purposeId;
-  if (isNewProfile || aboutMeText !== originalData.userDescription) changedFields.aboutMeText = payload.userDescription;
+  if (isNewProfile || aboutMeText !== originalData.userDescription) changedFields.userDescription = payload.userDescription;
   const locationChanged = isNewProfile || (location?.id ?? null) !== (originalData.locationId ?? null);
 
 
