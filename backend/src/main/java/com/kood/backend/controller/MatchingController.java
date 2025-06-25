@@ -114,7 +114,6 @@ public class MatchingController {
                 filter.getRadius());
 
         response.put("recommendations", topIds);
-        response.put("message", "Successfully retrieved recommendations for user: " + userDetails.getId());
         return ResponseEntity.status(HttpStatus.OK)
                 .body(response);
     }
