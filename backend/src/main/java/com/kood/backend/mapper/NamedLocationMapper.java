@@ -20,6 +20,8 @@ public interface NamedLocationMapper {
 
         return NamedLocationDTO.builder()
                 .id(entity.getId())
+                .name(entity.getName())
+                .timestamp(entity.getTimestamp())
                 .point(point)
                 .accuracy(entity.getAccuracy())
                 .build();

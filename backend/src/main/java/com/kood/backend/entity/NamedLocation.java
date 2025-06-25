@@ -1,6 +1,6 @@
 package com.kood.backend.entity;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 import org.locationtech.jts.geom.Point;
 
@@ -39,6 +39,6 @@ public class NamedLocation {
 
     private double accuracy;
 
-    private LocalDateTime timestamp;
+    private Instant timestamp;
 
 }
