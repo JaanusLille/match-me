@@ -257,7 +257,7 @@ public class LocationService {
             LocationDTO foundLocationDTO = LocationMapper.toDTO(existingLocation.get());
             return foundLocationDTO;
         }
-        throw new BadRequestException("Location with the id: " + id + "not found.");
+        throw new BadRequestException("Location with the id: " + id + " not found.");
     }
 
     public UserLocation getUserLocationById(Long id) {
@@ -267,7 +267,7 @@ public class LocationService {
             UserLocation foundLocation = existingLocation.get();
             return foundLocation;
         }
-        throw new BadRequestException("UserLocation with the id: " + id + "not found.");
+        throw new BadRequestException("UserLocation with the id: " + id + " not found.");
     }
 
     // Update

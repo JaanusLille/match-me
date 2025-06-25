@@ -39,6 +39,4 @@ public class NamedLocation {
 
     private double accuracy;
 
-    private Instant timestamp;
-
 }

@@ -21,24 +21,24 @@ public interface NamedLocationMapper {
         return NamedLocationDTO.builder()
                 .id(entity.getId())
                 .name(entity.getName())
-                .timestamp(entity.getTimestamp())
                 .point(point)
                 .accuracy(entity.getAccuracy())
                 .build();
     }
 
-    public static NamedLocation toEntity(NamedLocationDTO NamedLocationDTO) {
-        if (NamedLocationDTO == null) {
+    public static NamedLocation toEntity(NamedLocationDTO namedLocationDTO) {
+        if (namedLocationDTO == null) {
             return null;
         }
         NamedLocation location = new NamedLocation();
-        location.setId(NamedLocationDTO.getId());
-        LocationPoint coords = NamedLocationDTO.getPoint();
+        location.setId(namedLocationDTO.getId());
+        LocationPoint coords = namedLocationDTO.getPoint();
         Coordinate coordinate = new Coordinate(coords.getLongitude(), coords.getLatitude());
         Point point = new GeometryFactory().createPoint(coordinate);
         point.setSRID(4326);
         location.setPoint(point);
-        location.setAccuracy(NamedLocationDTO.getAccuracy());
+        location.setAccuracy(namedLocationDTO.getAccuracy());
+        location.setName(namedLocationDTO.getName());
         return location;
     }
 

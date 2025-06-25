@@ -13,7 +13,9 @@ import com.kood.backend.dto.UserDTO;
 import com.kood.backend.dto.UserLocationDTO;
 import com.kood.backend.dto.LocationDTOs.LocationDTO;
 import com.kood.backend.dto.UserControllerDTOs.UserBioDTO;
+import com.kood.backend.dto.UserControllerDTOs.UserFullDTO;
 import com.kood.backend.dto.UserControllerDTOs.UserProfileDTO;
+import com.kood.backend.dto.UserControllerDTOs.UserSmallDTO;
 import com.kood.backend.entity.User;
 import com.kood.backend.mapper.LocationMapper;
 import com.kood.backend.mapper.UserMapper;
@@ -55,7 +57,7 @@ public class UserController {
                         response.put("message", "User with the ID: " + userDetails.getId() + " not found");
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
-                response.put("profile", retrievedUser);
+                response.put("user", userMapper.toSmallDTO(retrievedUser));
                 response.put("message", "Successfully retrieved <user> with ID: " + userDetails.getId());
                 return ResponseEntity.status(HttpStatus.OK)
                                 .body(response);
@@ -71,7 +73,7 @@ public class UserController {
                         response.put("message", "User with the ID: " + userDetails.getId() + " not found");
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
-                response.put("profile", retrievedUser);
+                response.put("profile", userMapper.toBioDTO(retrievedUser));
                 response.put("message", "Successfully retrieved bio for <user> with ID: " + userDetails.getId());
                 return ResponseEntity.status(HttpStatus.OK)
                                 .body(response);
@@ -81,7 +83,7 @@ public class UserController {
         public ResponseEntity<Map<String, Object>> getUserProfileById(
                         @AuthenticationPrincipal UserDetailsImpl userDetails,
                         @PathVariable Long id) {
-                UserDTO retrievedUser = userMapper.toFullDTO(userService.getUserById(id));
+                UserProfileDTO retrievedUser = userMapper.toProfileDTO(userService.getUserById(id));
                 Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
                         response.put("message", "User with the ID: " + userDetails.getId() + " not found");
@@ -96,7 +98,7 @@ public class UserController {
         @GetMapping("/me")
         public ResponseEntity<Map<String, Object>> getMe(
                         @AuthenticationPrincipal UserDetailsImpl userDetails) {
-                UserDTO retrievedUser = userMapper.toDTO(userService.getUserById(userDetails.getId()));
+                UserSmallDTO retrievedUser = userMapper.toSmallDTO(userService.getUserById(userDetails.getId()));
                 Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
                         response.put("message", "User with the ID: " + userDetails.getId() + " not found");
@@ -179,9 +181,9 @@ public class UserController {
         @PatchMapping("/me/profile")
         public ResponseEntity<Map<String, Object>> updateProfile(@AuthenticationPrincipal UserDetailsImpl userDetails,
                         @RequestBody UserDTO userData) {
-                UserDTO updatedUser = userService.updateProfile(userDetails, userData);
+                UserFullDTO updatedUser = userService.updateProfile(userDetails, userData);
                 Map<String, Object> response = new HashMap<>();
-                response.put("me/profile", updatedUser);
+                response.put("fullProfile", updatedUser);
                 response.put("message", "Successfully updated user data");
                 System.err.println("User data patch successfully completed");
                 return ResponseEntity.status(HttpStatus.OK)
