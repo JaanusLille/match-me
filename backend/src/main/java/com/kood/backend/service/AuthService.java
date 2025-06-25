@@ -1,6 +1,7 @@
 package com.kood.backend.service;
 
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.kood.backend.dto.AuthDTOs.LoginDTO;
@@ -23,7 +24,7 @@ import java.util.Optional;
 public class AuthService {
 
     private final UserRepository userRepository;
-    private final BCryptPasswordEncoder passwordEncoder;
+    private final PasswordEncoder passwordEncoder;
     private final AuthRepository authRepository;
     private final GenderRepository genderRepository;
 

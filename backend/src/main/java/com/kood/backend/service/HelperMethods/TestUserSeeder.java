@@ -51,12 +51,12 @@ public class TestUserSeeder implements CommandLineRunner {
     private final InterestService interestService;
     private final PersonalityService personalityService; // This runs automatically when the app starts, so a 100 new
                                                          // random users on each startup
-    private UserRepository userRepository;
-    private GenderRepository genderRepository;
-    private NationalityRepository nationalityRepository;
-    private PersonalityRepository personalityRepository;
-    private InterestRepository interestRepository;
-    private PurposeRepository purposeRepository;
+    private final UserRepository userRepository;
+    private final GenderRepository genderRepository;
+    private final NationalityRepository nationalityRepository;
+    private final PersonalityRepository personalityRepository;
+    private final InterestRepository interestRepository;
+    private final PurposeRepository purposeRepository;
 
     private final Random random = new Random();
     private final Faker faker = new Faker();
