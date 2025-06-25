@@ -15,7 +15,7 @@ export function useRecommendations() {
 
             try{
 
-                const recommendedIds = await api.fetchRecommendations();
+                const { recommendations: recommendedIds } = await api.fetchRecommendations();
 
                 const usersData = await Promise.all(
                     recommendedIds.map(async (id) => {
@@ -24,7 +24,9 @@ export function useRecommendations() {
                             api.fetchUserBioById(id),
                             api.fetchUsersMatchingInfoById(id),
                         ])
-
+                        console.log('bio: ', user)
+                        console.log('bio: ', bio)
+                        console.log('bio: ', matchingInfo)
                         return {
                             id: user.id,
                             username: user.username,

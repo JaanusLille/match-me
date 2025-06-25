@@ -13,7 +13,8 @@ const ConnectionsPage = () => {
     const [connections, setConnections] = useState([])
     const [showNavLinks, setShowNavLinks] = useState(false);
     const { recommendations, loading, error } = useRecommendations();
-
+  
+  console.log(`Fetched algorithm users ids and data: `, recommendations)
 
   const pendingUsersList = [
       {
