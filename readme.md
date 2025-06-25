@@ -17,7 +17,8 @@ Once that is done you can start backend in skip users mode with <mvn spring-boot
 this will allow you to create the necessary entities via Postman and after the database is prepared - run <mvn spring-boot:run -Dspring-boot.run.profiles=dev> and it will
 generate users until it has 100 in the repository.
 
-If you need to wipe the database clean, first ensure backend is not running,
-then follow the same steps, but after entering as postgres user, instead of <CREATE DATABASE>, write <DROP DATABASE "match-me";> -- this will return <DROP DATABASE>
+If you need to wipe the database clean, first ensure backend is not running, and if you are already connected to match-me database, write <\c postgres> to connect to your user outside
+of the database and proceed with the following instructions. If you were not connected, then log into your postgre user manually.
+After entering as postgres user, instead of <CREATE DATABASE>, write <DROP DATABASE "match-me";> -- this will return <DROP DATABASE>
 which means it has been successfully deleted.
-After this proceed as normal with <CREATE DATABASE "match-me";> and inside it <CREATE EXTENSION postgis;>.
+After this proceed as normal with <CREATE DATABASE "match-me";> and inside it <CREATE EXTENSION postgis;> and prepare it again.
