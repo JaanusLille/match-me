@@ -58,15 +58,6 @@ public class JwtUtils {
                 .getSubject();
     }
 
-    // public Long getUserIdFromJwtToken(String token) {
-    //     return Jwts.parser()
-    //             .verifyWith(getSigningKey())
-    //             .build()
-    //             .parseSignedClaims(token)
-    //             .getPayload()
-    //             .get("id", Long.class);
-    // }
-
     public Long getUserIdFromJwtToken(String token) {
         return Long.valueOf(Jwts.parser()
                 .verifyWith(getSigningKey())

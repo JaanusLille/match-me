@@ -30,8 +30,8 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class Algorithm {
 
-        private UserRepository userRepository;
-        private LocationRepository locationRepository;
+        private final UserRepository userRepository;
+        private final LocationRepository locationRepository;
 
         // ---------------------------------------------------------------------------------------------------------------------------------------
         // ---------------------------------------------------------------------------------------------------------------------------------------

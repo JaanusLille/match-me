@@ -27,7 +27,7 @@ public class UserLocationMapperImpl implements UserLocationMapper {
         }
         return UserLocationDTO.builder()
                 .id(location.getId())
-                .locationId(location.getId())
+                .locationId(location.getLocation().getId())
                 .userId(location.getUser().getId())
                 .build();
     }

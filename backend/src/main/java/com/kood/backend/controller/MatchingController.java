@@ -90,7 +90,7 @@ public class MatchingController {
     // This is the endpoint, that the instructions asked for
 
     @GetMapping("/recommendations")
-    public ResponseEntity<Map<String, Object>> algorithm_token_IDs(
+    public ResponseEntity<Map<String, Object>> getRecommendations(
             @AuthenticationPrincipal UserDetailsImpl userDetails) {
 
         User currentUser = userService.getUserById(userDetails.getId());
@@ -125,7 +125,9 @@ public class MatchingController {
             @PathVariable Long id) {
 
         User currentUser = userService.getUserById(userDetails.getId());
+        System.err.println("found current User");
         User candidate = userService.getUserById(id);
+        System.err.println("found candidate User");
         MatchingFilter filter = currentUser.getMatchingFilter();
         Map<String, Object> response = new HashMap<>();
         if (filter == null) {
