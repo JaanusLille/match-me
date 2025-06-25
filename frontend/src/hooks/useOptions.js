@@ -11,6 +11,8 @@ export default function useOptions() {
     locations: [],
   });
 
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     async function fetchOptions() {
       try {
@@ -32,11 +34,13 @@ export default function useOptions() {
         });
       } catch (err) {
         console.error('Failed to fetch options:', err);
+      } finally {
+        setLoading(false);
       }
     }
 
     fetchOptions();
   }, []);
 
-  return options;
+  return { ...options, loading };
 }

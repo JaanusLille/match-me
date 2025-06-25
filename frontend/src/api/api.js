@@ -99,7 +99,7 @@ const api = {
     body: JSON.stringify(data),
     }).then(res => res.json()),
 
-    createProfile: (data) => postJSON(`${API_BASE_URL}/users/me/profile`, data), //post NOT USED
+    createProfile: (data) => postJSON(`${API_BASE_URL}/users/me/profile`, data),
 
     fetchPersonalities: () => fetchJSON(`${API_BASE_URL}/matching/getAllPersonalities`),
     fetchNationalities: () => fetchJSON(`${API_BASE_URL}/matching/getAllNationalities`),
@@ -109,7 +109,9 @@ const api = {
     fetchLocations: () => fetchJSON(`${API_BASE_URL}/matching/getAllNamedLocations`),
 
     fetchRecommendations: () => fetchJSON(`${API_BASE_URL}/matching/recommendations`),
-    fetchMatchedUsers: (data) => postJSON(`${API_BASE_URL}/matchedUsers`, data), //Chat list basically
+    fetchUsersMatchingInfoById: (userId) => fetchJSON(`${API_BASE_URL}/matching/getMatchInfoByID/${userId}`),
+
+    fetchMatchedUsers: (data) => postJSON(`${API_BASE_URL}/matchedUsers`, data), 
 
     fetchUserById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}`),
     fetchUserBioById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}/bio`),
@@ -118,7 +120,7 @@ const api = {
     fetchMeById: () => fetchJSON(`${API_BASE_URL}/users/me`),
     fetchMeBio: () => fetchJSON(`${API_BASE_URL}/users/me/bio`),
     fetchMeProfile: () => fetchJSON(`${API_BASE_URL}/users/me/profile`),
-    fetchMeLocation: () => fetchJSON(`${API_BASE_URL}/getLocation/${userId}`),
+    fetchMeLocation: () => fetchJSON(`${API_BASE_URL}/getLocation/me`),
 
     uploadProfilePicture: (formData) => putFormData(`${API_BASE_URL}/image/update`, formData),
 

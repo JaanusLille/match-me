@@ -23,15 +23,16 @@ const ProfileModal = ({user, onClose}) => {
                     alt={user.name}
                     className="connections-tab-profile-modal-image"
                 />  
-                        <h2>{user.name}</h2>
-                        <p><strong>Sex:</strong> {user.bio.sex}</p>
+                        <h2>{user.username}</h2>
+                        <p><strong>Sex:</strong> {user.bio.gender}</p>
                         <p><strong>Age:</strong> {user.bio.age}</p>
                         <p><strong>Purpose:</strong> {user.bio.purpose}</p>
-                        <p><strong>Location:</strong> {user.bio.location}</p>
+                        <p><strong>Nationality:</strong> {user.bio.nationality}</p>
                         <p><strong>Interests:</strong> {user.bio.interests.join(", ")}</p>
                         <p><strong>Personalities:</strong> {user.bio.personalities.join(", ")}</p>
-                        <p><strong>🎯 Matching Interests:</strong> {user.bio.matchingInterests}</p>
-                        <p><strong>💡 Matching Personalities:</strong> {user.bio.matchingPersonalities}</p>
+                        <p><strong>🎯 Matching Interests:</strong> {user.bio.sharedInterests}</p>
+                        <p><strong>💡 Matching Personalities:</strong> {user.bio.sharedPersonalities}</p>
+                        <p><strong>🗺️ User Distance from your location in KMs:</strong> {user.bio.distance}</p>
 
                         <div className="connections-tab-profile-modal-actions">
                             <button className="connections-tab-match-button" onClick={handleMatch}>Match ✅</button>

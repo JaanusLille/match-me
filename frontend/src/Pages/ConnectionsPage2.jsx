@@ -8,11 +8,15 @@ import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
 import DashBoard from "../components/UiComponents/CombinedComponents/DashBoard";
 import {useRecommendations} from '../hooks/useRecommendations';
 
+
 const ConnectionsPage = () => {
 
     const [connections, setConnections] = useState([])
     const [showNavLinks, setShowNavLinks] = useState(false);
     const { recommendations, loading, error } = useRecommendations();
+
+
+
   
   console.log(`Fetched algorithm users ids and data: `, recommendations)
 
