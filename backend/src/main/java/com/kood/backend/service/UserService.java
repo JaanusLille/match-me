@@ -25,8 +25,11 @@ import com.kood.backend.repository.NationalityRepository;
 import com.kood.backend.repository.UserRepository;
 import com.kood.backend.service.HelperMethods.DateUtilities;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
 @Transactional
+@RequiredArgsConstructor
 public class UserService {
 
     private final UserRepository userRepository;
@@ -39,21 +42,6 @@ public class UserService {
 
     @Autowired
     private UserMapper userMapper;
-
-    public UserService(
-            UserRepository userRepository,
-            GenderRepository genderRepository,
-            NationalityRepository nationalityRepository,
-            PersonalityService personalityService,
-            InterestService interestService,
-            PurposeService purposeService) {
-        this.userRepository = userRepository;
-        this.genderRepository = genderRepository;
-        this.nationalityRepository = nationalityRepository;
-        this.personalityService = personalityService;
-        this.interestService = interestService;
-        this.purposeService = purposeService;
-    }
 
     // // Create
     // public UserDTO createUser(UserDTO userData) {

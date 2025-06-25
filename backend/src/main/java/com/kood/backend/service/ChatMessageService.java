@@ -21,17 +21,14 @@ import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.NotFoundException;
 
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class ChatMessageService {
 
     private final ChatMessageRepository chatMessageRepository;
     private final ConnectionRepository connectionRepository;
-
-    public ChatMessageService(ChatMessageRepository chatMessageRepository, ConnectionRepository connectionRepository) {
-        this.chatMessageRepository = chatMessageRepository;
-        this.connectionRepository = connectionRepository;
-    }
 
     // Create
     public ChatMessage createChatMessage(ChatMessageDTO newChatMessage) {
@@ -59,9 +56,6 @@ public class ChatMessageService {
         }
         throw new BadRequestException("ChatMessage with the id: " + id + "not found.");
     }
-
-    // public Set<ChatMessage> getAllChatMessagesOfUse() {
-    // }
 
     // Update
 

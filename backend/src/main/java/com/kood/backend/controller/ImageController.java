@@ -8,7 +8,8 @@ import org.springframework.web.multipart.MultipartFile;
 
 import com.kood.backend.security.UserDetailsImpl;
 import com.kood.backend.service.ImageProcessingService;
-import com.kood.backend.service.UserService;
+
+import lombok.RequiredArgsConstructor;
 
 import java.net.MalformedURLException;
 import java.nio.file.Path;
@@ -32,15 +33,10 @@ import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 @RequestMapping("/api/image")
+@RequiredArgsConstructor
 public class ImageController {
 
     private final ImageProcessingService imageProcessingService;
-    private final UserService userService;
-
-    public ImageController(ImageProcessingService imageProcessingService, UserService userService) {
-        this.imageProcessingService = imageProcessingService;
-        this.userService = userService;
-    }
 
     @Value("${media.storage.location}")
     private String mediaStorageLocation;

@@ -16,19 +16,15 @@ import com.kood.backend.exceptions.InvalidImageException;
 import com.kood.backend.repository.UserRepository;
 import com.kood.backend.service.HelperMethods.ImageConverter;
 
+import lombok.RequiredArgsConstructor;
+
 @Service
+@RequiredArgsConstructor
 public class ImageProcessingService {
 
     private final ImageConverter imageConverter;
     private final UserService userService;
     private final UserRepository userRepository;
-
-    public ImageProcessingService(ImageConverter imageConverter, UserService userService,
-            UserRepository userRepository) {
-        this.imageConverter = imageConverter;
-        this.userService = userService;
-        this.userRepository = userRepository;
-    }
 
     final Path MEDIA_BASE_PATH = Paths.get("../../media").normalize().toAbsolutePath();
 

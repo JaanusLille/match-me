@@ -1,4 +1,5 @@
 package com.kood.backend.chatConfig;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.server.ServerHttpRequest;
@@ -9,8 +10,6 @@ import org.springframework.web.socket.server.HandshakeInterceptor;
 import org.springframework.stereotype.Component;
 
 import java.util.Map;
-import java.util.List;
-
 import com.kood.backend.security.jwtconfig.JwtUtils;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -23,12 +22,11 @@ public class JwtHandshakeInterceptor implements HandshakeInterceptor {
 
     @Override
     public boolean beforeHandshake(ServerHttpRequest request,
-                                   ServerHttpResponse response,
-                                   WebSocketHandler wsHandler,
-                                   Map<String, 
-                                   Object> attributes) 
-                                   throws Exception {
-                                    
+            ServerHttpResponse response,
+            WebSocketHandler wsHandler,
+            Map<String, Object> attributes)
+            throws Exception {
+
         if (request instanceof ServletServerHttpRequest servletRequest) {
             HttpServletRequest servlet = servletRequest.getServletRequest();
             String token = servlet.getParameter("token");
@@ -46,9 +44,9 @@ public class JwtHandshakeInterceptor implements HandshakeInterceptor {
 
     @Override
     public void afterHandshake(ServerHttpRequest request,
-                               ServerHttpResponse response,
-                               WebSocketHandler wsHandler,
-                               Exception exception) {
+            ServerHttpResponse response,
+            WebSocketHandler wsHandler,
+            Exception exception) {
         // Nothings here
     }
 }

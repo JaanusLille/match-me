@@ -8,6 +8,9 @@ import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.MatchingFilter;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.repository.UserRepository;
+
+import lombok.RequiredArgsConstructor;
+
 import com.kood.backend.repository.LocationRepository;
 import org.springframework.stereotype.Service;
 
@@ -24,15 +27,11 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
+@RequiredArgsConstructor
 public class Algorithm {
 
         private UserRepository userRepository;
         private LocationRepository locationRepository;
-
-        public Algorithm(UserRepository userRepository, LocationRepository locationRepository) {
-                this.locationRepository = locationRepository;
-                this.userRepository = userRepository;
-        }
 
         // ---------------------------------------------------------------------------------------------------------------------------------------
         // ---------------------------------------------------------------------------------------------------------------------------------------

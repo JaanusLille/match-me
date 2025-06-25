@@ -15,15 +15,13 @@ import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.GenderMapper;
 import com.kood.backend.repository.GenderRepository;
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class GenderService {
 
     private final GenderRepository genderRepository;
-
-    public GenderService(GenderRepository genderRepository) {
-        this.genderRepository = genderRepository;
-    }
 
     // Create
     public void createGender(GenderDTO newGender) {

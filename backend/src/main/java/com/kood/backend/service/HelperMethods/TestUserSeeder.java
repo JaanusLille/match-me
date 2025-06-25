@@ -40,8 +40,11 @@ import com.kood.backend.service.InterestService;
 import com.kood.backend.service.LocationService;
 import com.kood.backend.service.PersonalityService;
 
+import lombok.RequiredArgsConstructor;
+
 @Component
 @Profile("dev")
+@RequiredArgsConstructor
 public class TestUserSeeder implements CommandLineRunner {
 
     private final LocationService locationService;
@@ -57,21 +60,6 @@ public class TestUserSeeder implements CommandLineRunner {
 
     private final Random random = new Random();
     private final Faker faker = new Faker();
-
-    TestUserSeeder(PersonalityService personalityService, InterestService interestService,
-            LocationService locationService, UserRepository userRepository, GenderRepository genderRepository,
-            NationalityRepository nationalityRepository, PersonalityRepository personalityRepository,
-            InterestRepository interestRepository, PurposeRepository purposeRepository) {
-        this.personalityService = personalityService;
-        this.interestService = interestService;
-        this.locationService = locationService;
-        this.userRepository = userRepository;
-        this.genderRepository = genderRepository;
-        this.nationalityRepository = nationalityRepository;
-        this.personalityRepository = personalityRepository;
-        this.interestRepository = interestRepository;
-        this.purposeRepository = purposeRepository;
-    }
 
     @Value("${mockUsers.skip:false}")
     private boolean skipMockUsers;

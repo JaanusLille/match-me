@@ -15,15 +15,13 @@ import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.NationalityMapper;
 import com.kood.backend.repository.NationalityRepository;
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class NationalityService {
 
     private final NationalityRepository nationalityRepository;
-
-    public NationalityService(NationalityRepository nationalityRepository) {
-        this.nationalityRepository = nationalityRepository;
-    }
 
     // Create
     public void createNationality(NationalityDTO newNationality) {

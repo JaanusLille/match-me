@@ -16,15 +16,13 @@ import com.kood.backend.mapper.PurposeMapper;
 import com.kood.backend.repository.PurposeRepository;
 
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class PurposeService {
 
     private final PurposeRepository purposeRepository;
-
-    public PurposeService(PurposeRepository purposeRepository) {
-        this.purposeRepository = purposeRepository;
-    }
 
     // Create
     public void createPurpose(PurposeDTO purpose) {

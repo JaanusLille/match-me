@@ -19,7 +19,10 @@ import com.kood.backend.service.NationalityService;
 import com.kood.backend.service.PersonalityService;
 import com.kood.backend.service.PurposeService;
 
+import lombok.RequiredArgsConstructor;
+
 @Component
+@RequiredArgsConstructor
 public class UserMapperImpl implements UserMapper {
 
     private final GenderService genderService;
@@ -29,19 +32,6 @@ public class UserMapperImpl implements UserMapper {
     private final PersonalityService personalityService;
     private final LocationService locationService;
     private final AuthService authService;
-
-    public UserMapperImpl(GenderService genderService, InterestService interestService,
-            NationalityService nationalityService,
-            PurposeService purposeService, PersonalityService personalityService,
-            LocationService locationService, AuthService authService) {
-        this.genderService = genderService;
-        this.interestService = interestService;
-        this.nationalityService = nationalityService;
-        this.purposeService = purposeService;
-        this.personalityService = personalityService;
-        this.locationService = locationService;
-        this.authService = authService;
-    }
 
     @Override
     public UserDTO toDTO(User user) {

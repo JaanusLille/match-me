@@ -22,6 +22,7 @@ public class ChatMessage {
     private Connection connection;
 
     private Long sender;
+
     private Long receiver;
 
     private String content;

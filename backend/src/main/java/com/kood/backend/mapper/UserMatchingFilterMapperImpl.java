@@ -1,39 +1,43 @@
 package com.kood.backend.mapper;
 
+import org.springframework.stereotype.Component;
+
 import com.kood.backend.dto.algorithmDTOs.UserMatchingFilterDTO;
 import com.kood.backend.entity.MatchingFilter;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.repository.UserRepository;
 
+import lombok.RequiredArgsConstructor;
+
+@Component
+@RequiredArgsConstructor
 public class UserMatchingFilterMapperImpl implements UserMatchingFilterMapper {
 
     private final UserRepository userRepository;
 
-    public UserMatchingFilterMapperImpl(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
-
     @Override
     public UserMatchingFilterDTO toDTO(MatchingFilter entity) {
-        if (entity == null) return null;
+        if (entity == null)
+            return null;
 
         return UserMatchingFilterDTO.builder()
-            .id(entity.getId())
-            .userId(entity.getUser().getId())
-            .match_limit(entity.getMatch_limit())
-            .genderPreference(entity.getGenderPreference())
-            .interestScore(entity.getInterestScore())
-            .personalityScore(entity.getPersonalityScore())
-            .purposeScore(entity.getPurposeScore())
-            .lowestAge(entity.getLowestAge())
-            .highestAge(entity.getHighestAge())
-            .radius(entity.getRadius())
-            .build();
+                .id(entity.getId())
+                .userId(entity.getUser().getId())
+                .match_limit(entity.getMatch_limit())
+                .genderPreference(entity.getGenderPreference())
+                .interestScore(entity.getInterestScore())
+                .personalityScore(entity.getPersonalityScore())
+                .purposeScore(entity.getPurposeScore())
+                .lowestAge(entity.getLowestAge())
+                .highestAge(entity.getHighestAge())
+                .radius(entity.getRadius())
+                .build();
     }
 
     @Override
     public MatchingFilter toEntity(UserMatchingFilterDTO dto) {
-        if (dto == null) return null;
+        if (dto == null)
+            return null;
 
         MatchingFilter filter = new MatchingFilter();
         filter.setId(dto.getId());
@@ -47,12 +51,11 @@ public class UserMatchingFilterMapperImpl implements UserMatchingFilterMapper {
         filter.setRadius(dto.getRadius());
 
         userRepository.findById(dto.getUserId())
-            .ifPresentOrElse(filter::setUser, () -> {
-                throw new BadRequestException("User not found with id: " + dto.getUserId());
-            });
+                .ifPresentOrElse(filter::setUser, () -> {
+                    throw new BadRequestException("User not found with id: " + dto.getUserId());
+                });
 
         return filter;
     }
-
 
 }

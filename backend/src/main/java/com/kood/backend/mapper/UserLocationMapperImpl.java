@@ -12,16 +12,14 @@ import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.repository.LocationRepository;
 import com.kood.backend.repository.UserRepository;
 
+import lombok.RequiredArgsConstructor;
+
 @Component
+@RequiredArgsConstructor
 public class UserLocationMapperImpl implements UserLocationMapper {
 
     private final LocationRepository locationRepository;
     private final UserRepository userRepository;
-
-    public UserLocationMapperImpl(LocationRepository locationRepository, UserRepository userRepository) {
-        this.locationRepository = locationRepository;
-        this.userRepository = userRepository;
-    }
 
     public UserLocationDTO toDTO(UserLocation location) {
         if (location == null) {

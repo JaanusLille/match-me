@@ -22,6 +22,8 @@ import com.kood.backend.service.PurposeService;
 import com.kood.backend.service.UserService;
 import com.kood.backend.service.matching.Algorithm;
 
+import lombok.RequiredArgsConstructor;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -37,7 +39,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/matching")
 @CrossOrigin(origins = "http://localhost:5173")
-
+@RequiredArgsConstructor
 public class MatchingController {
 
     private final UserService userService;
@@ -47,19 +49,6 @@ public class MatchingController {
     private final NationalityService nationalityService;
     private final GenderService genderService;
     private final NamedLocationService namedLocationService;
-
-    public MatchingController(UserService userService, PersonalityService personalityService,
-            InterestService interestService,
-            PurposeService purposeService, NationalityService nationalityService,
-            GenderService genderService, NamedLocationService namedLocationService) {
-        this.userService = userService;
-        this.personalityService = personalityService;
-        this.interestService = interestService;
-        this.purposeService = purposeService;
-        this.nationalityService = nationalityService;
-        this.genderService = genderService;
-        this.namedLocationService = namedLocationService;
-    }
 
     @Autowired
     AuthenticationManager authenticationManager;// What is this for? Imported and all but not used anywhere here

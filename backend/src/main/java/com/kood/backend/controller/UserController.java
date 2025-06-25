@@ -20,9 +20,11 @@ import com.kood.backend.mapper.UserMapper;
 import com.kood.backend.security.UserDetailsImpl;
 import com.kood.backend.service.LocationService;
 import com.kood.backend.service.UserService;
-import org.springframework.web.bind.annotation.GetMapping;
+
+import lombok.RequiredArgsConstructor;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api/users")
 public class UserController {
 
@@ -31,11 +33,6 @@ public class UserController {
 
         @Autowired
         private UserMapper userMapper;
-
-        public UserController(UserService userService, LocationService locationService) {
-                this.userService = userService;
-                this.locationService = locationService;
-        }
 
         @GetMapping("/getLocation/{id}")
         public ResponseEntity<Map<String, Object>> getMethodName(@AuthenticationPrincipal UserDetailsImpl userDetails,

@@ -14,23 +14,18 @@ import com.kood.backend.repository.AuthRepository;
 import com.kood.backend.repository.GenderRepository;
 import com.kood.backend.repository.UserRepository;
 
+import lombok.RequiredArgsConstructor;
+
 import java.util.Optional;
 
 @Service
+@RequiredArgsConstructor
 public class AuthService {
 
     private final UserRepository userRepository;
     private final BCryptPasswordEncoder passwordEncoder;
     private final AuthRepository authRepository;
     private final GenderRepository genderRepository;
-
-    public AuthService(UserRepository userRepository, AuthRepository authRepository,
-            GenderRepository genderRepository) {
-        this.userRepository = userRepository;
-        this.passwordEncoder = new BCryptPasswordEncoder();
-        this.authRepository = authRepository;
-        this.genderRepository = genderRepository;
-    }
 
     // public User registerUser(String email, String username, String rawPassword) {
     public User registerUser(RegisterDTO userData) {

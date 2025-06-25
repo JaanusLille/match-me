@@ -18,15 +18,13 @@ import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.NamedLocationMapper;
 import com.kood.backend.repository.NamedLocationRepository;
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class NamedLocationService {
 
     private final NamedLocationRepository namedLocationRepository;
-
-    public NamedLocationService(NamedLocationRepository namedLocationRepository) {
-        this.namedLocationRepository = namedLocationRepository;
-    }
 
     // Create
     public NamedLocation createNamedLocation(NamedLocationDTO newNamedLocation) {

@@ -8,6 +8,7 @@ import com.kood.backend.security.jwtconfig.JwtUtils;
 import com.kood.backend.service.AuthService;
 
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 
 import java.util.Map;
 
@@ -22,13 +23,10 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
+@RequiredArgsConstructor
 public class AuthController {
 
     private final AuthService authService;
-
-    public AuthController(AuthService authService) {
-        this.authService = authService;
-    }
 
     @Autowired
     AuthenticationManager authenticationManager;
@@ -86,5 +84,5 @@ public class AuthController {
                     .body(Map.of("error", "Registration failed due to an unexpected error"));
         }
     }
-    
+
 }

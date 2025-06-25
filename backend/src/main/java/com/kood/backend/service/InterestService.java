@@ -15,15 +15,13 @@ import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.InterestMapper;
 import com.kood.backend.repository.InterestRepository;
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class InterestService {
 
     private final InterestRepository InterestRepository;
-
-    public InterestService(InterestRepository InterestRepository) {
-        this.InterestRepository = InterestRepository;
-    }
 
     // Create
     public void createInterest(InterestDTO newInterest) {

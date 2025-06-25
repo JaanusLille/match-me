@@ -26,22 +26,16 @@ import com.kood.backend.repository.UserRepository;
 import com.kood.backend.security.UserDetailsImpl;
 
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class LocationService {
 
     private final LocationRepository locationRepository;
     private final UserRepository userRepository;
     private final UserLocationRepository userLocationRepository;
     private final UserLocationMapper userLocationMapper;
-
-    public LocationService(LocationRepository locationRepository, UserRepository userRepository,
-            UserLocationRepository userLocationRepository, UserLocationMapper userLocationMapper) {
-        this.locationRepository = locationRepository;
-        this.userRepository = userRepository;
-        this.userLocationRepository = userLocationRepository;
-        this.userLocationMapper = userLocationMapper;
-    }
 
     // Create
     public Location createLocation(LocationDTO newLocation) {

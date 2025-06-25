@@ -15,15 +15,13 @@ import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.PersonalityMapper;
 import com.kood.backend.repository.PersonalityRepository;
 import jakarta.transaction.Transactional;
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class PersonalityService {
 
     private final PersonalityRepository personalityRepository;
-
-    public PersonalityService(PersonalityRepository personalityRepository) {
-        this.personalityRepository = personalityRepository;
-    }
 
     // Create
     public void createPersonality(PersonalityDTO newPersonality) {
