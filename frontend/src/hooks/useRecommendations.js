@@ -66,7 +66,7 @@ const getPersonalityNames = (ids = []) =>
               return {
                 id: user.id,
                 username: user.username,
-                profilePicture: user.profilePicture || '',
+                profilePicture: user.profileImageName  || 'no picture',
                 bio: {
                   gender: getGenderName(bio.genderId),
                   age: bio.birthDate,

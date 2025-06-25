@@ -1,9 +1,13 @@
 import React from "react";
 import "./ProfileModal.css";
+import { useSecureImage } from '../../hooks/useSecureImage';
 
 const ProfileModal = ({user, onClose}) => {
     if (!user) return null;
 
+    const profileSecureImageUrl = useSecureImage(user.profilePicture);
+    console.log("modal image", user.profilePicture)
+    console.log("user prop in modal:", user);
         const handleMatch = () => {
         console.log("Matched with:", user.name);
         onClose();
@@ -14,12 +18,14 @@ const ProfileModal = ({user, onClose}) => {
         onClose();
     };
 
+    
+
     return (
         <div className="connections-tab-profile-modal-overlay" onClick={onClose}>
             <div className="connections-tab-profile-modal-content" onClick={(e)=> e.stopPropagation()}>
                 <button className="connections-tab-profile-modal-close" onClick={onClose}>×</button>
                 <img
-                    src={user.profilePicture || "https://via.placeholder.com/300"}
+                    src={profileSecureImageUrl}
                     alt={user.name}
                     className="connections-tab-profile-modal-image"
                 />  
