@@ -106,6 +106,7 @@ const api = {
     fetchPurposes: () => fetchJSON(`${API_BASE_URL}/matching/getAllPurposes`),
     fetchInterests: () => fetchJSON(`${API_BASE_URL}/matching/getAllInterests`),
     fetchGenders: () => fetchJSON(`${API_BASE_URL}/matching/getAllGenders`),
+    fetchLocations: () => fetchJSON(`${API_BASE_URL}/matching/getAllNamedLocations`),
 
     fetchRecommendations: () => fetchJSON(`${API_BASE_URL}/matching/recommendations`),
     fetchMatchedUsers: (data) => postJSON(`${API_BASE_URL}/matchedUsers`, data), //Chat list basically
