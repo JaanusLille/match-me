@@ -59,7 +59,7 @@ public class MatchingController {
     @Autowired
     Algorithm algorithm;
 
-    @PostMapping("/recommendationsTestDetails")
+    @GetMapping("/recommendationsTestDetails")
     public ResponseEntity<Map<String, Object>> getMatchDetails(@AuthenticationPrincipal UserDetailsImpl userDetails) {
         User viewer = userService.getUserById(userDetails.getId());
         MatchingFilter filter = viewer.getMatchingFilter();
@@ -89,7 +89,7 @@ public class MatchingController {
 
     // This is the endpoint, that the instructions asked for
 
-    @PostMapping("/recommendations")
+    @GetMapping("/recommendations")
     public ResponseEntity<Map<String, Object>> algorithm_token_IDs(
             @AuthenticationPrincipal UserDetailsImpl userDetails) {
 
@@ -119,7 +119,7 @@ public class MatchingController {
                 .body(response);
     }
 
-    @PostMapping("/getMatchInfoByID/{id}")
+    @GetMapping("/getMatchInfoByID/{id}")
     public ResponseEntity<Map<String, Object>> getMatchInfoByID(
             @AuthenticationPrincipal UserDetailsImpl userDetails,
             @PathVariable Long id) {
@@ -159,7 +159,7 @@ public class MatchingController {
     // ---------------------------------------------------------------------------------------------------------------------------------------
     // ---------------------------------------------------------------------------------------------------------------------------------------
 
-    @PostMapping("/updateMatchingFilter")
+    @PatchMapping("/updateMatchingFilter")
     public ResponseEntity<Map<String, Object>> updateDataForFilter(
             @AuthenticationPrincipal UserDetailsImpl userDetails,
             @RequestBody UserMatchingFilterDTO points) {

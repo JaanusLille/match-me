@@ -7,7 +7,7 @@ import lombok.Data;
 @Builder
 @Data
 @AllArgsConstructor
-public class UserDTO {
+public class UserSmallDTO {
     // Builder for other DTOs that might have more fields for ease of use?
     // Seems neat to use
     // Putting here only the fields that the user themselves can update
@@ -16,4 +16,5 @@ public class UserDTO {
     private String username;
 
     private String profileImageName;
+
 }

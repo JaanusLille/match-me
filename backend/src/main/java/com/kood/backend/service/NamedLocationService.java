@@ -39,7 +39,6 @@ public class NamedLocationService {
             createdNamedLocation.setName(newNamedLocation.getName());
             createdNamedLocation.setPoint(point);
             createdNamedLocation.setAccuracy(newNamedLocation.getAccuracy());
-            createdNamedLocation.setTimestamp(newNamedLocation.getTimestamp());
 
             namedLocationRepository.save(createdNamedLocation);
             return createdNamedLocation;

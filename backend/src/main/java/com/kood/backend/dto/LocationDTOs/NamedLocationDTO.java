@@ -1,7 +1,5 @@
 package com.kood.backend.dto.LocationDTOs;
 
-import java.time.Instant;
-
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -14,5 +12,4 @@ public class NamedLocationDTO {
     private String name;
     private LocationPoint point;
     private double accuracy;
-    private Instant timestamp;
 }

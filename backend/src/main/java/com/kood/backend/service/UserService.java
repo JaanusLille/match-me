@@ -11,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.kood.backend.dto.UserDTO;
+import com.kood.backend.dto.UserControllerDTOs.UserFullDTO;
 import com.kood.backend.entity.Gender;
 import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.Nationality;
@@ -75,13 +76,13 @@ public class UserService {
             User foundUser = existingUser.get();
             return foundUser;
         }
-        throw new BadRequestException("User with the id: " + id + "not found.");
+        throw new BadRequestException("User with the id: " + id + " not found.");
     }
 
     public void getUserByIdCheck(Long id) {
         Optional<User> existingUser = userRepository.findById(id);
         if (existingUser.isPresent()) {
-            throw new BadRequestException("User with the id: " + id + "already exists.");
+            throw new BadRequestException("User with the id: " + id + " already exists.");
         }
     }
 
@@ -109,7 +110,7 @@ public class UserService {
 
     // Update
     @Transactional
-    public UserDTO updateProfile(UserDetails userDetails, UserDTO userData) {
+    public UserFullDTO updateProfile(UserDetails userDetails, UserDTO userData) {
         User existingUser = getUserByEmail(userDetails);
         if (existingUser != null) {
             if (userData.getUsername() != null && !userData.getUsername().isBlank()) {
@@ -165,7 +166,7 @@ public class UserService {
 
             userRepository.save(existingUser);
             System.out.println("User data updated in database for id: " + existingUser.getId());
-            UserDTO savedUser = userMapper.toFullDTO(existingUser);
+            UserFullDTO savedUser = userMapper.toFullDTO(existingUser);
             return savedUser;
         } else {
             throw new UsernameNotFoundException("User with email :" + userData.getEmail() + " - not found");
