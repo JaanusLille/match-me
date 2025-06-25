@@ -53,7 +53,7 @@
 // .body(response);
 // }
 
-// @GetMapping("/getLocation/{id}")
+// @GetMapping("/{id}")
 // public ResponseEntity<Map<String, Object>>
 // getMethodName(@AuthenticationPrincipal UserDetailsImpl userDetails,
 // @PathVariable Long id) {
@@ -82,7 +82,7 @@
 // .collect(Collectors.toList());
 // }
 
-// @DeleteMapping("/deleteEntity/{id}")
+// @DeleteMapping("/delete/{id}")
 // public ResponseEntity<Object> deleteEntityById(
 // @AuthenticationPrincipal UserDetailsImpl userDetails,
 // @PathVariable Long id) {

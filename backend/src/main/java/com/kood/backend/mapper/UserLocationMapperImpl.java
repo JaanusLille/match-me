@@ -37,7 +37,7 @@ public class UserLocationMapperImpl implements UserLocationMapper {
             return null;
         }
         UserLocation userLocation = new UserLocation();
-        userLocation.setId(locationDTO.getId());
+        userLocation.setId(locationDTO.getLocationId());
         Optional<User> existingUser = userRepository.findById(locationDTO.getUserId());
         if (existingUser.isPresent()) {
             userLocation.setUser(existingUser.get());
