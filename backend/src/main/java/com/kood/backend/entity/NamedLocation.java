@@ -1,7 +1,5 @@
 package com.kood.backend.entity;
 
-import java.time.Instant;
-
 import org.locationtech.jts.geom.Point;
 
 import jakarta.persistence.Column;
