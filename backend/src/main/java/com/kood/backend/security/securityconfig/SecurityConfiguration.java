@@ -37,7 +37,7 @@ public class SecurityConfiguration {
     @Autowired
     private AuthEntryPointJwt unauthorizedHandler;
 
-    private static final String[] WHITE_LIST_URL = { "/api/auth/**", "/api/test/**", "/api/matching/**", "/media/public" };
+    private static final String[] WHITE_LIST_URL = { "/api/auth/**", "/api/test/**", "/media/public" };
     // These are the endpoints that are
     // accessible by anyone (** means every endpoint in auth route is accessible)
     // If you want to add any other paths they must be the complete path, otherwise
@@ -84,7 +84,8 @@ public class SecurityConfiguration {
                 // Should be modified not disabled
                 .authorizeHttpRequests(req -> req
 
-                        // .requestMatchers("/ws/**", "/app/**", "/topic/**", "/queue/**", "/actuator/**", "/error").permitAll()
+                        // .requestMatchers("/ws/**", "/app/**", "/topic/**", "/queue/**",
+                        // "/actuator/**", "/error").permitAll()
                         .requestMatchers("/ws/**", "/info", "/sockjs-node/**").permitAll()
 
                         .requestMatchers(WHITE_LIST_URL).permitAll()
