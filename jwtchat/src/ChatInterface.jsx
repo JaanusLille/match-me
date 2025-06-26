@@ -46,7 +46,7 @@ useEffect(() => {
         '/app/chat.send',
         {},
         JSON.stringify({
-          receiver: 2,
+          receiver: 101,
           content: message,
         })
       );

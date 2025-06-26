@@ -28,8 +28,8 @@ public class ChatMessageController {
             @RequestParam int page,
             @RequestParam int size) {
 
-        Connection connection = connectionService.findById(connectionId)
-                .orElseThrow(() -> new RuntimeException("Connection not found"));
+        Connection connection = connectionService.getConnectionById(connectionId);
+                // .orElseThrow(() -> new RuntimeException("Connection not found"));
 
         return chatMessageService.getChatHistory(connection, PageRequest.of(page, size))
                 .map(ChatMessageMapper::toDTO);
@@ -40,8 +40,8 @@ public class ChatMessageController {
     public void markMessagesAsRead(@RequestParam Long connectionId, @RequestParam Long userId) {
         // @RequestParam Long userId asemele võib panna @AuthenticationPrincipal kui
         // kasutame Spring Security + JWT
-        Connection connection = connectionService.findById(connectionId)
-                .orElseThrow(() -> new RuntimeException("Connection not found"));
+        Connection connection = connectionService.getConnectionById(connectionId);
+                // .orElseThrow(() -> new RuntimeException("Connection not found"));
 
         chatMessageService.markMessagesAsRead(connection, userId);
     }

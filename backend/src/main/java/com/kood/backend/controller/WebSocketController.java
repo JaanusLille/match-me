@@ -38,16 +38,9 @@ public class WebSocketController {
 
         Long receiverId = dto.getReceiver();
 
-        // 1. Find or create a connection between sender and receiver
+        // 1. Find a connection between sender and receiver
         Connection connection = connectionService
-                .findByUsers(senderId, receiverId)
-                .orElseGet(() -> {
-                    Connection newConn = new Connection();
-                    newConn.setSender(senderId);
-                    newConn.setReceiver(receiverId);
-                    newConn.setStatus("active");
-                    return connectionService.save(newConn);
-                });
+                .getExistingAcceptedConnection(senderId, receiverId);
 
         // 2. Create and store the message
         ChatMessage messageEntity = new ChatMessage();
