@@ -4,6 +4,7 @@ import com.kood.backend.dto.ConnectionDTOs.ConnectionDTO;
 import com.kood.backend.entity.Connection;
 import com.kood.backend.entity.ConnectionStatus;
 import com.kood.backend.exceptions.BadRequestException;
+import com.kood.backend.exceptions.DuplicateResourceException;
 import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.ConnectionMapper;
 import com.kood.backend.repository.ConnectionRepository;
@@ -61,6 +62,12 @@ public class ConnectionService {
     // Create
     public Connection createConnection(ConnectionDTO newConnection) {
         if (newConnection != null) {
+            Optional<Connection> existingConnection = connectionRepository
+                    .findBySenderAndReceiver(newConnection.getSender(), newConnection.getReceiver());
+            if (existingConnection.isPresent()) {
+                throw new DuplicateResourceException("A connection for user ids: " + newConnection.getSender() + " and "
+                        + newConnection.getReceiver() + " already exists.");
+            }
             Connection createdConnection = new Connection();
             createdConnection.setSender(newConnection.getSender());
             createdConnection.setReceiver(newConnection.getReceiver());

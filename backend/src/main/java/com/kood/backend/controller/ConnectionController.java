@@ -48,7 +48,7 @@ public class ConnectionController {
 
         response.put("connection", newConnection);
         response.put("message", "Connection successfully created for user ids: " +
-                userDetails.getId() + "  /  " + connectionData.getReceiver() + " (sender/receiver)");
+                connectionData.getSender() + "  /  " + connectionData.getReceiver() + " (sender/receiver)");
         return ResponseEntity.status(HttpStatus.OK)
                 .body(response);
     }
@@ -86,7 +86,8 @@ public class ConnectionController {
         Map<String, Object> response = new HashMap<>();
         ConnectionDTO updatedConnection = connectionService.updateConnection(incomingConnection);
         response.put("connection", updatedConnection);
-        response.put("message", "Connection updated successfully");
+        response.put("message", "Connection updated successfully for users: " + incomingConnection.getSender() + "  /  "
+                + incomingConnection.getReceiver() + " (sender/receiver)");
         return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
