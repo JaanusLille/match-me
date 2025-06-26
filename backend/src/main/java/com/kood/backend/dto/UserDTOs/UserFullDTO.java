@@ -1,4 +1,4 @@
-package com.kood.backend.dto.UserControllerDTOs;
+package com.kood.backend.dto.UserDTOs;
 
 import java.time.Instant;
 import java.util.HashSet;

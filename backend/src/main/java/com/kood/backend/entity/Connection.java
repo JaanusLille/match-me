@@ -33,7 +33,8 @@ public class Connection {
 
     private Instant lastMessageTimestamp;
 
-    private String status;
+    @Enumerated
+    private ConnectionStatus status;
 
     @PrePersist // Runs before persisting(saving) to the database
     protected void onCreate() {

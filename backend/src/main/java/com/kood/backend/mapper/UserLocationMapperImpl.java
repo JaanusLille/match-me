@@ -4,7 +4,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Component;
 
-import com.kood.backend.dto.UserLocationDTO;
+import com.kood.backend.dto.LocationDTOs.UserLocationDTO;
 import com.kood.backend.entity.Location;
 import com.kood.backend.entity.User;
 import com.kood.backend.entity.UserLocation;

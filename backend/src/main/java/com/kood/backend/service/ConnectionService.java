@@ -1,7 +1,8 @@
 package com.kood.backend.service;
 
-import com.kood.backend.dto.ChatDTOs.ConnectionDTO;
+import com.kood.backend.dto.ConnectionDTOs.ConnectionDTO;
 import com.kood.backend.entity.Connection;
+import com.kood.backend.entity.ConnectionStatus;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.ConnectionMapper;
@@ -19,10 +20,6 @@ import java.util.Optional;
 public class ConnectionService {
 
     private final ConnectionRepository connectionRepository;
-
-    // public ConnectionService(ConnectionRepository connectionRepository) {
-    // this.connectionRepository = connectionRepository;
-    // }
 
     public Optional<Connection> findConnection(Long userAId, Long userBId) {
         return connectionRepository.findBySenderAndReceiver(userAId, userBId)
@@ -67,9 +64,10 @@ public class ConnectionService {
             Connection createdConnection = new Connection();
             createdConnection.setSender(newConnection.getSender());
             createdConnection.setReceiver(newConnection.getReceiver());
-            // createdConnection.setConnectionDate(LocalDateTime.now()); this is done inside
+            // createdConnection.setCreatedAt(Instant.now()); this is done inside
             // the entity via PrePersist
-            createdConnection.setStatus(newConnection.getStatus());
+            createdConnection.setLastMessageTimestamp(null);
+            createdConnection.setStatus(ConnectionStatus.fromValue(newConnection.getStatus()));
             connectionRepository.save(createdConnection);
             return createdConnection;
         } else {
@@ -87,27 +85,26 @@ public class ConnectionService {
         throw new BadRequestException("Connection with the id: " + id + "not found.");
     }
 
-    // public Set<Connection> getAllConnections() {
-    // }
-
     // Update
 
     @Transactional
     public ConnectionDTO updateConnection(ConnectionDTO incomingConnection) {
-        if (incomingConnection.getId() != null) {
-            Optional<Connection> existingConnection = connectionRepository.findById(incomingConnection.getId());
+        if (incomingConnection != null) {
+            Optional<Connection> existingConnection = connectionRepository
+                    .findBySenderAndReceiver(incomingConnection.getSender(), incomingConnection.getReceiver());
             if (existingConnection.isPresent()) {
+                // need to check direction here? or since connections between users are always
+                // unique only status changes
                 Connection updatedConnection = existingConnection.get();
-                updatedConnection.setCreatedAt(incomingConnection.getCreatedAt());
+                updatedConnection.setStatus(ConnectionStatus.fromValue(incomingConnection.getStatus()));
                 connectionRepository.save(updatedConnection);
                 return ConnectionMapper.toDTO(updatedConnection);
             } else {
-                createConnection(incomingConnection);
-                return incomingConnection;
+                Connection createdConnection = createConnection(incomingConnection);
+                return ConnectionMapper.toDTO(createdConnection);
             }
         } else {
-            createConnection(incomingConnection);
-            return incomingConnection;
+            throw new BadRequestException("Incoming connection data is null @updateConnection");
         }
     }
 

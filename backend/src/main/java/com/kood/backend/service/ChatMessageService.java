@@ -124,7 +124,8 @@ public class ChatMessageService {
                 .map(message -> {
                     boolean sentByCurrentUser = message.getSender().equals(currentUserId);
                     String prefix = sentByCurrentUser ? "You: " : "Them: "; // or use usernames if you have access
-                    return prefix + message.getContent();
+                    return prefix + message.getContent(); // probably good to have a character limit as well for
+                                                          // frontend
                 })
                 .orElse("No messages yet");
     }
