@@ -1,7 +1,7 @@
 .profile-grid {
-  background: rgba(255, 255, 255, 0.85); /* light neutral background */
   border-radius: 20px;
   padding: 3rem;
+  background-color: rgba(0, 0, 0, 0.2);
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
   border: 2px solid orange;
   font-family: 'Georgia', 'Times New Roman', Times, serif;
@@ -29,7 +29,7 @@
 }
 
 .profile-edit-btn {
-  background-color: orange;
+  background-color: rgba(0, 0, 0, 0.2);
   color: white;
   font-weight: bold;
   padding: 0.75rem 1.5rem;
@@ -42,7 +42,7 @@
 }
 
 .profile-edit-btn:hover {
-  background-color: darkorange;
+  background-color: rgba(0, 0, 0, 0.5);
 }
 
 .button-wrapper {

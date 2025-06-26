@@ -7,6 +7,7 @@ import './DashBoard.css'
 import ConnectionsTab from './ConnectionsTab';
 import PendingConnectionsTab from './PendingConnectionsTab';
 import IncomingConnectionsTab from './IncomingConnectionsTab';
+import FilterTab from './FilterTab';
 
 const DashBoard = ({
         matchedUsersList = null,
@@ -30,21 +31,30 @@ const DashBoard = ({
     const renderContent = () => {
         switch (activeTab) {
             case 'chat':
-                return <ChatTab             
-                    user={{ name: "Mr. Workaholic" }}
-                    matchedUsersList={matchedUsersList} />;
+            return <ChatTab             
+                user={{ name: "Mr. Workaholic" }}
+                matchedUsersList={matchedUsersList} />;
+            
+            case 'filter':
+            return <FilterTab
+                    onChange={(data) => console.log("Filter updated", data)}
+                    />
+
             case 'connections':
             return <ConnectionsTab
                     recommendedUsersList= {recommendedUsersList}
             />
+
             case 'pending':
             return <PendingConnectionsTab
                     pendingUsersList={pendingUsersList}
                 />
+
             case 'incoming':
             return <IncomingConnectionsTab
                     incomingUsersList={incomingUsersList}
             />
+
             default:
                 return null;
     }

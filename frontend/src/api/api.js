@@ -64,6 +64,22 @@ async function putData(url, data) {
     return response.json();
 }
 
+async function patchJSON(url, data) {
+    const response = await fetch(url, {
+        method: 'Patch',
+        headers: {
+            'Authorization': getToken(),
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+    });
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Request failed');
+    }
+    return response.json();
+}
+
 export async function loadImageWithToken(url) {
     const response = await fetch(url, {
         headers: {
@@ -112,6 +128,8 @@ const api = {
     fetchUsersMatchingInfoById: (userId) => fetchJSON(`${API_BASE_URL}/matching/getMatchInfoByID/${userId}`),
 
     fetchMatchedUsers: (data) => postJSON(`${API_BASE_URL}/matchedUsers`, data), 
+
+    patchMatchingFilter: (data) => patchJSON(`${API_BASE_URL}/matching/updateMatchingFilter`, data), 
 
     fetchUserById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}`),
     fetchUserBioById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}/bio`),
