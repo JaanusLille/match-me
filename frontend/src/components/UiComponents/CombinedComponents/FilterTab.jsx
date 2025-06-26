@@ -125,7 +125,9 @@ export default function FilterTab({onChange}) {
                 />
             </label>
                  <Button 
-                    onClick={() => api.patchMatchingFilter(filterData)}
+                    onClick={() => api.patchMatchingFilter(filterData, console.log("Filter submitted"))
+                
+                    }
                     text="SUBMIT"
                     className="filter-submit"
                 />

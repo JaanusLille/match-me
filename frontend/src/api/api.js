@@ -66,7 +66,7 @@ async function putData(url, data) {
 
 async function patchJSON(url, data) {
     const response = await fetch(url, {
-        method: 'Patch',
+        method: 'PATCH',
         headers: {
             'Authorization': getToken(),
             'Content-Type': 'application/json',
