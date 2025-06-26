@@ -2,6 +2,7 @@ package com.kood.backend.dto.ChatDTOs;
 
 import java.time.Instant;
 
+import jakarta.persistence.Lob;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,7 +21,7 @@ public class ChatMessageDTO {
     private Long sender;
 
     private Long receiver;
-
+    @Lob
     private String content;
 
     private String status; // SENT, READ

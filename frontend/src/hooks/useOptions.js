@@ -8,17 +8,21 @@ export default function useOptions() {
     nationalities: [],
     purposes: [],
     genders: [],
+    locations: [],
   });
+
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     async function fetchOptions() {
       try {
-        const [personalitiesRes, interestsRes, nationalitiesRes, purposesRes, gendersRes] = await Promise.all([
+        const [personalitiesRes, interestsRes, nationalitiesRes, purposesRes, gendersRes, locationsRes] = await Promise.all([
           api.fetchPersonalities(),
           api.fetchInterests(),
           api.fetchNationalities(),
           api.fetchPurposes(),
           api.fetchGenders(),
+          api.fetchLocations(),
         ]);
         setOptions({ 
           personalities: personalitiesRes.personalities || [],
@@ -26,14 +30,17 @@ export default function useOptions() {
           nationalities: nationalitiesRes.nationalities || [],
           purposes: purposesRes.purposes || [],
           genders: gendersRes.genders || [],
+          locations: locationsRes.namedLocations || [],
         });
       } catch (err) {
         console.error('Failed to fetch options:', err);
+      } finally {
+        setLoading(false);
       }
     }
 
     fetchOptions();
   }, []);
 
-  return options;
+  return { ...options, loading };
 }

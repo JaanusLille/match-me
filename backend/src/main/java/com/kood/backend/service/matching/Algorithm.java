@@ -30,7 +30,6 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class Algorithm {
 
-
         private final UserRepository userRepository;
         private final LocationRepository locationRepository;
 
@@ -83,7 +82,8 @@ public class Algorithm {
                         return false;
 
                 Double distanceInMeters = locationRepository
-                                .calculateDistanceBetween(viewerLocation.getId(), candidateLocation.getId())
+                                .calculateDistanceBetween(viewerLocation.getLocation().getId(), candidateLocation
+                                                .getLocation().getId())
                                 .orElse(null);
 
                 if (distanceInMeters == null)
@@ -201,7 +201,8 @@ public class Algorithm {
                 }
 
                 Double distanceInMeters = locationRepository
-                                .calculateDistanceBetween(currentUserLocation.getId(), candidateLocation.getId())
+                                .calculateDistanceBetween(currentUserLocation.getLocation().getId(),
+                                                candidateLocation.getLocation().getId())
                                 .orElse(null);
 
                 double distanceA = distanceInMeters / 1000.0;

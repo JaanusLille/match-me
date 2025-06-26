@@ -35,7 +35,14 @@ function BioPage() {
     //hooks
    
     const { profile: originalData, loading: profileLoading } = useProfile(); //loading screen?
-    const { personalities: allPersonalities, interests: allInterests, nationalities: allNationalities, purposes: allPurposes, genders: allGenders } = useOptions();
+    const { personalities: allPersonalities,
+            interests: allInterests,
+            nationalities: allNationalities,
+            purposes: allPurposes,
+            genders: allGenders,
+            locations: allLocations 
+          } = useOptions();
+
     const { profile, loading, error } = useProfile();
     const secureImageUrl = useSecureImage(profile?.profileImageName);
     
@@ -55,6 +62,10 @@ function BioPage() {
     const sortedPurposes = useMemo(() => {
       return [...allPurposes].sort((a, b) => a.name.localeCompare(b.name));
     }, [allPurposes]);
+
+        const sortedLocations = useMemo(() => {
+      return [...allLocations].sort((a, b) => a.name.localeCompare(b.name));
+    }, [allLocations]);
 
     const [interests, setInterests] = useState([]);
     const [personalities, setPersonalities] = useState([]);
@@ -91,7 +102,7 @@ useEffect(() => {
 
     setProfilePic(secureImageUrl); 
   }
-}, [profile, allGenders, allNationalities, allPurposes, allInterests, allPersonalities]);
+}, [profile, allGenders, allNationalities, allPurposes, allInterests, allPersonalities, allLocations]);
 
   if (
     loading ||
@@ -128,7 +139,7 @@ useEffect(() => {
             <Selector
             type='profilePicture'
             header='Set Profile Picture'
-            selectedValues={profilePic}
+            selectedValues={profile?.profileImageName}
             onChange={(file) => setProfilePic(file)}
             />
           </div>
@@ -204,8 +215,9 @@ useEffect(() => {
           </div>
           <div className='selector-location'>
             <Selector
-              header='Use My Location'
+              header="Set Your Location"
               type="location"
+              options={sortedLocations}
               selectedValues={location}
               onChange={setLocation}
             />

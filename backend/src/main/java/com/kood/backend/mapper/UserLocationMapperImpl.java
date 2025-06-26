@@ -4,7 +4,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Component;
 
-import com.kood.backend.dto.UserLocationDTO;
+import com.kood.backend.dto.LocationDTOs.UserLocationDTO;
 import com.kood.backend.entity.Location;
 import com.kood.backend.entity.User;
 import com.kood.backend.entity.UserLocation;
@@ -27,7 +27,7 @@ public class UserLocationMapperImpl implements UserLocationMapper {
         }
         return UserLocationDTO.builder()
                 .id(location.getId())
-                .locationId(location.getId())
+                .locationId(location.getLocation().getId())
                 .userId(location.getUser().getId())
                 .build();
     }
@@ -37,7 +37,7 @@ public class UserLocationMapperImpl implements UserLocationMapper {
             return null;
         }
         UserLocation userLocation = new UserLocation();
-        userLocation.setId(locationDTO.getId());
+        userLocation.setId(locationDTO.getLocationId());
         Optional<User> existingUser = userRepository.findById(locationDTO.getUserId());
         if (existingUser.isPresent()) {
             userLocation.setUser(existingUser.get());

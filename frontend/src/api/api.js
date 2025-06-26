@@ -64,6 +64,22 @@ async function putData(url, data) {
     return response.json();
 }
 
+async function patchJSON(url, data) {
+    const response = await fetch(url, {
+        method: 'PATCH',
+        headers: {
+            'Authorization': getToken(),
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+    });
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Request failed');
+    }
+    return response.json();
+}
+
 export async function loadImageWithToken(url) {
     const response = await fetch(url, {
         headers: {
@@ -99,16 +115,21 @@ const api = {
     body: JSON.stringify(data),
     }).then(res => res.json()),
 
-    createProfile: (data) => postJSON(`${API_BASE_URL}/users/me/profile`, data), //post NOT USED
+    createProfile: (data) => postJSON(`${API_BASE_URL}/users/me/profile`, data),
 
     fetchPersonalities: () => fetchJSON(`${API_BASE_URL}/matching/getAllPersonalities`),
     fetchNationalities: () => fetchJSON(`${API_BASE_URL}/matching/getAllNationalities`),
     fetchPurposes: () => fetchJSON(`${API_BASE_URL}/matching/getAllPurposes`),
     fetchInterests: () => fetchJSON(`${API_BASE_URL}/matching/getAllInterests`),
     fetchGenders: () => fetchJSON(`${API_BASE_URL}/matching/getAllGenders`),
+    fetchLocations: () => fetchJSON(`${API_BASE_URL}/matching/getAllNamedLocations`),
 
     fetchRecommendations: () => fetchJSON(`${API_BASE_URL}/matching/recommendations`),
-    fetchMatchedUsers: (data) => postJSON(`${API_BASE_URL}/matchedUsers`, data), //Chat list basically
+    fetchUsersMatchingInfoById: (userId) => fetchJSON(`${API_BASE_URL}/matching/getMatchInfoByID/${userId}`),
+
+    fetchMatchedUsers: (data) => postJSON(`${API_BASE_URL}/matchedUsers`, data), 
+
+    patchMatchingFilter: (data) => patchJSON(`${API_BASE_URL}/matching/updateMatchingFilter`, data), 
 
     fetchUserById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}`),
     fetchUserBioById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}/bio`),
@@ -117,7 +138,7 @@ const api = {
     fetchMeById: () => fetchJSON(`${API_BASE_URL}/users/me`),
     fetchMeBio: () => fetchJSON(`${API_BASE_URL}/users/me/bio`),
     fetchMeProfile: () => fetchJSON(`${API_BASE_URL}/users/me/profile`),
-    fetchMeLocation: () => fetchJSON(`${API_BASE_URL}/getLocation/${userId}`),
+    fetchMeLocation: () => fetchJSON(`${API_BASE_URL}/getLocation/me`),
 
     uploadProfilePicture: (formData) => putFormData(`${API_BASE_URL}/image/update`, formData),
 

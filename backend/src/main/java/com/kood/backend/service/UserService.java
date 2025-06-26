@@ -10,8 +10,8 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.kood.backend.dto.UserDTO;
-import com.kood.backend.dto.UserControllerDTOs.UserFullDTO;
+import com.kood.backend.dto.UserDTOs.UserDTO;
+import com.kood.backend.dto.UserDTOs.UserFullDTO;
 import com.kood.backend.entity.Gender;
 import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.Nationality;

@@ -42,7 +42,7 @@ console.log(payload)
 
 console.log("Location payload",locationPayload)
 
-  // Only set fields if new or changed (you can adapt this logic)
+
   if (isNewProfile || idName !== originalData.username) changedFields.username = payload.username;
   if (isNewProfile || dob !== originalData.birthDate) changedFields.birthDate = payload.birthDate;
   if (isNewProfile || (gender?.id ?? null) !== (originalData.genderId ?? null)) changedFields.genderId = payload.genderId;
@@ -70,7 +70,9 @@ console.log("Location payload",locationPayload)
     changedFields.interestIds = payload.interestIds;
   }
   //handle time conversion to ms
+  if (changedFields.birthDate) {
   changedFields.birthDate = (new Date(changedFields.birthDate)).toISOString();
+  }
 
   // Handle profile picture upload
   let uploadedPicUrl = profilePic;

@@ -11,12 +11,10 @@ const Selector = ({
     header = "'header' is empty",
 z
 }) => {
+    const [locationMode, setLocationMode] = useState('geo'); // 'geo' or 'list'
     const [searchTerm, setSearchTerm] = useState('');
-    const [rangeValue, setRangeValue] = useState(
-    Array.isArray(selectedValues) && selectedValues.length ? selectedValues : [18]
-    );
-
-
+    const locationOptions = options || []; 
+    const [geoSuccess, setGeoSuccess] = useState(false);
 
     const handleSelect = (option) => {
         const optionName = option?.name || option;
@@ -75,12 +73,14 @@ z
                     accuracy: position.coords.accuracy,
                     timestamp: new Date(position.timestamp).getTime(),
                 };
-                onChange(payload); 
+                onChange(payload);
+                setGeoSuccess(true); 
                 console.log("Location payload:", payload);
             },
             (error) => {
                 alert("Unable to retrieve your location.");
                 console.error(error);
+                setGeoSuccess(false);
             }
         );
     };
@@ -179,18 +179,67 @@ z
             )}
 
             {type === 'location' && (
-                <div className="selector-location">
-                    
-                    <button className="location-button" onClick={handleGetLocation}>
+                <div className="selector-location compact-location-selector">
+                    <div className="location-toggle-buttons">
+                    <button 
+                        className={`toggle-button ${locationMode === 'geo' ? 'active' : ''}`}
+                        onClick={() => setLocationMode('geo')}
+                    >
                         📍 Use My Location
                     </button>
-                    {selectedValues && selectedValues.latitude && (
+                    <button 
+                        className={`toggle-button ${locationMode === 'list' ? 'active' : ''}`}
+                        onClick={() => setLocationMode('list')}
+                    >
+                        📂 Choose from List
+                    </button>
+                    </div>
+
+                    {locationMode === 'geo' && (
+                    <>
+                        <button className="location-button" onClick={handleGetLocation}>
+                        Detect Location
+                        </button>
+                        {selectedValues?.latitude && (
                         <p className="location-coords">
                             Lat: {selectedValues.latitude.toFixed(4)}, Lng: {selectedValues.longitude.toFixed(4)}
                         </p>
+                        )}
+                        {geoSuccess && (
+                            <p className="location-success-message">✅ Location detected successfully.</p>
+                            )}
+                    </>
+                    )}
+
+                    {locationMode === 'list' && (
+                    <>
+                        <input 
+                        type="text"
+                        className="location-search-input"
+                        placeholder="Search location..."
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        />
+                        <ul className="location-options-list">
+                        {locationOptions
+                            .filter(loc => loc.name.toLowerCase().includes(searchTerm.toLowerCase()))
+                            .map(loc => (
+                            <li 
+                                key={loc.id}
+                                className="location-option"
+                                onClick={() => onChange(loc)}
+                            >
+                                {loc.name}
+                            </li>
+                            ))}
+                        </ul>
+                        {selectedValues?.name && (
+                        <p className="selected-location">Selected: {selectedValues.name}</p>
+                        )}
+                    </>
                     )}
                 </div>
-            )}
+                )}
             
             {type === 'optionsSelector' && (
                 <>

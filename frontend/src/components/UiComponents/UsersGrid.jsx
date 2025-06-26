@@ -13,15 +13,18 @@ const UserGrid = ({ users = [], classPrefix }) => {
             className={`${classPrefix}-profile-card`}
             onClick={() => setSelectedUser(user)}
           >
-            <h2 className={`${classPrefix}-profile-name`}>{user.name}</h2>
-            <p>{user.bio.sex}, {user.bio.age}</p>
+            <h2 className={`${classPrefix}-profile-name`}>{user.username}</h2>
+            <p>{user.bio.gender}, {user.bio.age}</p>
             <p>Purpose: {user.bio.purpose}</p>
-            <p>Location: {user.bio.location}</p>
+            <p>Nationality: {user.bio.nationality}</p>
             <p className={`${classPrefix}-match-info`}>
-              🎯 {user.bio.matchingInterests} matching interests
+              🎯 {user.bio.sharedInterests} matching interests
             </p>
             <p className={`${classPrefix}-match-info`}>
-              💡 {user.bio.matchingPersonalities} matching personalities
+              💡 {user.bio.sharedPersonalities} matching personalities
+            </p>
+            <p className={`${classPrefix}-match-info`}>
+              🗺️ {user.bio.distance} km from your location.
             </p>
           </div>
         ))}

@@ -4,6 +4,7 @@ import com.kood.backend.dto.ChatDTOs.ChatMessageDTO;
 import com.kood.backend.dto.ChatDTOs.SendMessageDTO;
 import com.kood.backend.entity.ChatMessage;
 import com.kood.backend.entity.Connection;
+import com.kood.backend.entity.ConnectionStatus;
 import com.kood.backend.mapper.ChatMessageMapper;
 import com.kood.backend.service.ChatMessageService;
 import com.kood.backend.service.ConnectionService;

@@ -5,11 +5,11 @@ import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Component;
 
-import com.kood.backend.dto.UserDTO;
-import com.kood.backend.dto.UserControllerDTOs.UserBioDTO;
-import com.kood.backend.dto.UserControllerDTOs.UserFullDTO;
-import com.kood.backend.dto.UserControllerDTOs.UserProfileDTO;
-import com.kood.backend.dto.UserControllerDTOs.UserSmallDTO;
+import com.kood.backend.dto.UserDTOs.UserBioDTO;
+import com.kood.backend.dto.UserDTOs.UserDTO;
+import com.kood.backend.dto.UserDTOs.UserFullDTO;
+import com.kood.backend.dto.UserDTOs.UserProfileDTO;
+import com.kood.backend.dto.UserDTOs.UserSmallDTO;
 import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.User;
@@ -38,28 +38,28 @@ public class UserMapperImpl implements UserMapper {
     @Override
     public UserDTO toDTO(User user) { // This will return full object anyway because Lombok and Jackson auto-serialize
                                       // it
-        UserDTO.UserDTOBuilder builder = UserDTO.builder()
+        return UserDTO.builder()
                 .id(user.getId())
-                .username(user.getUsername());
-        builder.profileImageName(user.getProfileImageName());
-        return builder.build();
+                .username(user.getUsername())
+                .profileImageName(user.getProfileImageName())
+                .build();
     }
 
     @Override
     public UserSmallDTO toSmallDTO(User user) {
-        UserSmallDTO.UserSmallDTOBuilder builder = UserSmallDTO.builder()
+        return UserSmallDTO.builder()
                 .id(user.getId())
                 .username(user.getUsername())
-                .profileImageName(user.getProfileImageName());
-        return builder.build();
+                .profileImageName(user.getProfileImageName())
+                .build();
     }
 
     @Override
     public UserProfileDTO toProfileDTO(User user) {
-        UserProfileDTO.UserProfileDTOBuilder builder = UserProfileDTO.builder()
+        return UserProfileDTO.builder()
                 .id(user.getId())
-                .userDescription(user.getUserDescription());
-        return builder.build();
+                .userDescription(user.getUserDescription())
+                .build();
     }
 
     @Override
