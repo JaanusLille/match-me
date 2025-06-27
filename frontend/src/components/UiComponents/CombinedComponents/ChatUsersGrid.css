@@ -77,3 +77,49 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+
+
+
+/* -------------------BUTTON DESIGN:----------- */
+
+.chat-users-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+.chat-user-box {
+  padding: 10px;
+  border-radius: 8px;
+  background-color: #f0f0f0;
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+.chat-user-box:hover {
+  background-color: #e0e0e0;
+}
+
+.chat-user-box.active {
+  background-color: #cce4ff;
+}
+
+.chat-username {
+  font-weight: 600;
+}
+
+.unread-badge {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  background: red;
+  color: white;
+  font-size: 12px;
+  border-radius: 50%;
+  padding: 4px 8px;
+}
+
+/* -------------------:BUTTON DESIGN----------- */

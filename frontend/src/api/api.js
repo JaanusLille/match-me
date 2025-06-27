@@ -144,6 +144,9 @@ const api = {
 
     updateUserLocation: (data) => putData(`${API_BASE_URL}/users/me/profile/updateUserLocation`, data),
     createUserLocation: (data) => postJSON(`${API_BASE_URL}/users/me/profile/createUserLocation`, data),
+
+    fetchFriendConnections: () => fetchJSON(`${API_BASE_URL}/connections/friend-liszt`),
+
 };
 
 export default api;

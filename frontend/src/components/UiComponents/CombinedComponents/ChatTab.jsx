@@ -3,7 +3,7 @@ import ChatBox from "../ChatBox";
 import NavLinksWindow from "../NavLinksWindow";
 import RecommendationGrid from "./ChatUsersGrid";
 import api from "../../../api/api";
-import './ChatTab.css'; 
+import './ChatTab.css';
 import ChatUsersGrid from "./ChatUsersGrid";
 
 const ChatTab = ({ user, matchedUsersList }) => {
@@ -56,6 +56,13 @@ const ChatTab = ({ user, matchedUsersList }) => {
     m => m.sender === activeChatUser || m.sender === "me"
   );
 
+  useEffect(() => {
+    api.fetchFriendConnections()
+      .then(setConnections)
+      .catch((err) => {
+        console.error("Failed to load connections:", err);
+      });
+  }, []);
 
   return (
     <>
@@ -63,7 +70,7 @@ const ChatTab = ({ user, matchedUsersList }) => {
       <div className="page-grid">
         <aside className="sidebar">
           <ChatUsersGrid
-            matchedUsersList={matchedUsersList}
+            connections={connections}
             unreadCounts={unreadCounts}
             activeUserId={activeChatUser}
             onUserClick={openChatWith}
