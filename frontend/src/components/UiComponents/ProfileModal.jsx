@@ -25,13 +25,15 @@ const ProfileModal = ({user, onClose, classPrefix}) => {
         };
 
         const handleReject = async () => {
-            try {
-                if (isPendingTab) {
+            try {if (isPendingTab) {
+                    await api.deleteConnection(user.id);
+                    console.log("Canceled pending connection to", user.username);
+                } else if(isPendingTab ) {
                     await api.rejectConnection(user.id);
-                    console.log("Rejected connection from", user.username);
+                    console.log("Rejected incoming connection from", user.username);
                 } else {
-                    await api.createConnection(user.id);
-                    console.log("Matched with", user.username);
+                    await api.blockConnection(user.id);
+                    console.log("Blocked user", user.username);
                 }
             } catch (error) {
                 console.error("Error rejecting connection:", error.message);
@@ -72,11 +74,11 @@ const ProfileModal = ({user, onClose, classPrefix}) => {
                         Match ✅
                         </button>
                         )}
-                        {!isIncomingTab && (
+                        
                         <button className="connections-tab-reject-button" onClick={handleReject}>
-                        Reject ❌
+                        {isPendingTab ? "Cancel ❌" : "Reject ❌"}
                         </button>
-                        )}
+                        
                         </div>
             </div>
         </div>

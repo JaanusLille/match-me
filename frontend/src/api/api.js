@@ -64,6 +64,22 @@ async function putData(url, data) {
     return response.json();
 }
 
+async function deleteData(url) {
+    const response = await fetch(url, {
+        method: 'DELETE',
+        headers: {
+            'Authorization': getToken()
+        }
+    });
+
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.message || 'Delete request failed');
+    }
+
+    return response.json(); // or response.text() if API returns no JSON
+}
+
 async function patchJSON(url, data) {
     const response = await fetch(url, {
         method: 'PATCH',
@@ -150,6 +166,7 @@ const api = {
     blockConnection:  (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/block`),
     acceptConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/accept`),
     rejectConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/reject`),
+    deleteConnection: (userId) => deleteData(`${API_BASE_URL}/connections/${userId}`),
 
     fetchOutgoingPendingConnections: () => fetchJSON(`${API_BASE_URL}/connections/pending`),
     fetchIncomingPendingConnections: () => fetchJSON(`${API_BASE_URL}/connections/incoming`),
