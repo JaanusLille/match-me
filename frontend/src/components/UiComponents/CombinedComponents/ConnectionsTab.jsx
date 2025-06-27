@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import "./ConnectionsTab.css";
-import ProfileModal from "../ProfileModal";
 import UserGrid from "../UsersGrid";
 
 

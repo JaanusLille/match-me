@@ -6,19 +6,19 @@ const findNameById = (list, id) => list?.find(item => item.id === id)?.name || '
 
 export function useUserProfiles({ userIds = null, fetchFromRecommendations = true } = {}) {
 
-const { purposes, genders, nationalities, interests, personalities, loading: optionsLoading } = useOptions();
+  const { purposes, genders, nationalities, interests, personalities, loading: optionsLoading } = useOptions();
 
-const getPurposeName = (id) => findNameById(purposes, id);
-const getGenderName = (id) => findNameById(genders, id);
-const getNationalityName = (id) => findNameById(nationalities, id);
-const getInterestNames = (ids = []) =>
-  Array.isArray(ids)
-    ? ids.map(id => findNameById(interests, id))
-    : [];
-const getPersonalityNames = (ids = []) =>
-  Array.isArray(ids)
-    ? ids.map(id => findNameById(personalities, id))
-    : [];
+  const getPurposeName = (id) => findNameById(purposes, id);
+  const getGenderName = (id) => findNameById(genders, id);
+  const getNationalityName = (id) => findNameById(nationalities, id);
+  const getInterestNames = (ids = []) =>
+    Array.isArray(ids)
+      ? ids.map(id => findNameById(interests, id))
+      : [];
+  const getPersonalityNames = (ids = []) =>
+    Array.isArray(ids)
+      ? ids.map(id => findNameById(personalities, id))
+      : [];
 
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true)
@@ -50,7 +50,7 @@ const getPersonalityNames = (ids = []) =>
                   ids = recommendations;
                 }
 
-                // 🛑 Safeguard: no IDs to fetch
+                
                 if (!Array.isArray(ids) || ids.length === 0) {
                   if (isMounted) {
                     setUsers([]);

@@ -19,7 +19,7 @@
   font-weight: 500;
   color: #555;
   font-family: Arial, sans-serif;
-  background-color: rgb(0, 0, 0, 0.1);
+  background-color: rgba(0, 0, 0, 0.1);
 }
 
 .pending-connections-tab-container {
@@ -40,7 +40,7 @@
 }
 
 .pending-connections-tab-profile-card {
-  background-color: rgb(0, 0, 0, 0.1);
+  background-color: rgba(255, 234, 0, 0.4);
   border-radius: 12px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
   padding: 16px;

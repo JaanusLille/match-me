@@ -30,7 +30,11 @@ const UserGrid = ({ users = [], classPrefix }) => {
         ))}
       </div>
 
-      <ProfileModal user={selectedUser} onClose={() => setSelectedUser(null)} />
+      <ProfileModal 
+        user={selectedUser}
+        onClose={() => setSelectedUser(null)}
+        classPrefix={classPrefix}
+      />
     </div>
   );
 };

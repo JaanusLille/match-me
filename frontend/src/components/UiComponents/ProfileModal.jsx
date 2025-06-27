@@ -3,15 +3,20 @@ import "./ProfileModal.css";
 import { useSecureImage } from '../../hooks/useSecureImage';
 import api from '../../api/api';
 
-const ProfileModal = ({user, onClose}) => {
+const ProfileModal = ({user, onClose, classPrefix}) => {
     if (!user) return null;
 
     const profileSecureImageUrl = useSecureImage(user.profilePicture);
 
         const handleMatch = async () => {
             try {
-                await api.createConnection(user.id);
-                console.log("Matched with", user.username)
+                if (isIncomingTab) {
+                    await api.acceptConnection(user.id);
+                    console.log("Accepted connection from", user.username);
+                } else {
+                    await api.createConnection(user.id);
+                    console.log("Matched with", user.username);
+                }
             } catch (error) {
                 console.error("Error accepting connection:", error.message);
             }finally {
@@ -21,14 +26,23 @@ const ProfileModal = ({user, onClose}) => {
 
         const handleReject = async () => {
             try {
-                await api.blockConnection(user.id);
-                console.log("Rejected:", user.name);
+                if (isPendingTab) {
+                    await api.rejectConnection(user.id);
+                    console.log("Rejected connection from", user.username);
+                } else {
+                    await api.createConnection(user.id);
+                    console.log("Matched with", user.username);
+                }
             } catch (error) {
                 console.error("Error rejecting connection:", error.message);
             } finally {
                 onClose();
             }
         };
+
+        const isIncomingTab = classPrefix === "incoming-connections-tab";
+        const isPendingTab = classPrefix === "pending-connections-tab";
+
 
     
 
@@ -53,8 +67,16 @@ const ProfileModal = ({user, onClose}) => {
                         <p><strong>🗺️ User Distance from your location in KMs:</strong> {user.bio.distance}</p>
 
                         <div className="connections-tab-profile-modal-actions">
-                            <button className="connections-tab-match-button" onClick={handleMatch}>Match ✅</button>
-                            <button className="connections-tab-reject-button" onClick={handleReject}>Reject ❌</button>
+                        {!isPendingTab && (
+                        <button className="connections-tab-match-button" onClick={handleMatch}>
+                        Match ✅
+                        </button>
+                        )}
+                        {!isIncomingTab && (
+                        <button className="connections-tab-reject-button" onClick={handleReject}>
+                        Reject ❌
+                        </button>
+                        )}
                         </div>
             </div>
         </div>
