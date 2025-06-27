@@ -12,14 +12,13 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
 public class ConnectionServiceImpl implements ConnectionService {
 
     private final ConnectionRepository connectionRepository;
-
-
 
     // --------------------------------------------------------------------------------------------------------------
 
@@ -38,17 +37,6 @@ public class ConnectionServiceImpl implements ConnectionService {
 
         // Create a new pending connection and save it.
         Connection connection = new Connection();
-
-
-        // System.out.println("-------------------------------------");
-        // System.out.println("senderId: ");
-        // System.out.println(senderId);
-        // System.out.println("-------------------------------------");
-        // System.out.println("receiverId: ");
-        // System.out.println(receiverId);
-        // System.out.println("-------------------------------------");
-
-
 
         connection.setSender(senderId);
         connection.setReceiver(receiverId);
@@ -86,7 +74,7 @@ public class ConnectionServiceImpl implements ConnectionService {
 
     @Override
     public List<Connection> getConnectionsByStatus(Long userId, ConnectionStatus status) {
-        
+
         List<Connection> A1 = connectionRepository.findByReceiverAndStatus(userId, status);
         List<Connection> A2 = connectionRepository.findBySenderAndStatus(userId, status);
 
@@ -101,13 +89,13 @@ public class ConnectionServiceImpl implements ConnectionService {
         return all;
     }
 
-    // Incoming  connections: status is PENDING, and userId is reciever
+    // Incoming connections: status is PENDING, and userId is reciever
     public List<Connection> getAllIncomingConnections(Long userId) {
         List<Connection> A1 = connectionRepository.findByReceiverAndStatus(userId, ConnectionStatus.PENDING);
         return A1;
     }
 
-    // Outgoing  connections: status is PENDING, and userId is sender
+    // Outgoing connections: status is PENDING, and userId is sender
     public List<Connection> getAllOutgoingConnections(Long userId) {
         List<Connection> A1 = connectionRepository.findBySenderAndStatus(userId, ConnectionStatus.PENDING);
         return A1;
@@ -116,7 +104,6 @@ public class ConnectionServiceImpl implements ConnectionService {
     // :GET
 
     // --------------------------------------------------------------------------------------------------------------
-
 
     @Override
     public Connection acceptConnection(Long userId, Long connectionId) {
@@ -136,13 +123,18 @@ public class ConnectionServiceImpl implements ConnectionService {
 
     @Override
     public Connection blockConnection(Long userId, Long connectionId) {
-        // Retrieve the connection or fail.
-        Connection connection = connectionRepository.findById(connectionId)
-                .orElseThrow(EntityNotFoundException::new);
-
+        // Retrieve the connection or fail. // The connectionId here is actually the
+        // userId, not the connectionId
+        Optional<Connection> existingConnection = connectionRepository.findById(connectionId);
+        Connection connection = new Connection();
+        if (!existingConnection.isPresent()) {
+            connection = createConnection(userId, connectionId);
+        } else {
+            connection = existingConnection.get();
+        }
         // Only participants of the connection can block the other user.
         if (!connection.getReceiver().equals(userId) &&
-            !connection.getSender().equals(userId)) {
+                !connection.getSender().equals(userId)) {
             throw new SecurityException("Only involved users can block the connection");
         }
 
@@ -151,7 +143,7 @@ public class ConnectionServiceImpl implements ConnectionService {
         return connectionRepository.save(connection);
     }
 
-    public Connection rejectConnection(Long userId, Long connectionId)  {
+    public Connection rejectConnection(Long userId, Long connectionId) {
         // Retrieve the connection or fail.
         Connection connection = connectionRepository.findById(connectionId)
                 .orElseThrow(EntityNotFoundException::new);
@@ -165,10 +157,6 @@ public class ConnectionServiceImpl implements ConnectionService {
         connection.setStatus(ConnectionStatus.REJECTED);
         return connectionRepository.save(connection);
     }
-
-
-
-
 
     @Override
     public void deleteConnectionIfNoMessages(Long userId, Long connectionId) {
@@ -203,10 +191,11 @@ public class ConnectionServiceImpl implements ConnectionService {
 
         // First delete all associated messages.
 
-        // chatMessageRepository.deleteAllByConnection(connection);                                                // this will delete all messages in this connection
+        // chatMessageRepository.deleteAllByConnection(connection); // this will delete
+        // all messages in this connection
 
         // Then delete the connection itself.
-        connectionRepository.delete(connection);                                                                // this will delete the connection itself
+        connectionRepository.delete(connection); // this will delete the connection itself
     }
 
     @Override
@@ -224,6 +213,6 @@ public class ConnectionServiceImpl implements ConnectionService {
     // Helper method to check if a user is part of a given connection.
     private boolean isUserInConnection(Long userId, Connection connection) {
         return connection.getReceiver().equals(userId) ||
-               connection.getSender().equals(userId);
+                connection.getSender().equals(userId);
     }
 }

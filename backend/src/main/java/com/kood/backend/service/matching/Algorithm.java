@@ -19,7 +19,6 @@ import java.time.LocalDate;
 import java.time.Period;
 import java.time.ZoneId;
 import java.util.AbstractMap;
-import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -210,22 +209,12 @@ public class Algorithm {
                                 (sharedPersonalities.size() * personalityScore) +
                                 sharedPurposeScore;
 
-                LocalDate candidateLocal = candidate.getBirthDate().atZone(ZoneId.systemDefault()).toLocalDate();
-                int age = Period.between(candidateLocal, LocalDate.now()).getYears();
-
                 return new UserMatchDetailDTO(
                                 candidate.getId(),
-                                candidate.getUsername(),
-                                age,
-                                candidate.getGender().getName(),
-                                candidate.getNationality().getName(),
                                 distance,
                                 score,
                                 sharedInterests.size(),
-                                sharedPersonalities.size(),
-                                new ArrayList<>(candidateInterests),
-                                new ArrayList<>(candidatePersonalities),
-                                candidate.getPurpose().getName());
+                                sharedPersonalities.size());
         }
 
         // ---------------------------------------------------------------------------------------------------------------------------------------
@@ -236,6 +225,7 @@ public class Algorithm {
 
                 if (filter == null) {
                         filter = new MatchingFilter();
+                        filter.setUser(user);
                         user.setMatchingFilter(filter);
                 }
 
@@ -317,29 +307,12 @@ public class Algorithm {
 
                                         double distance = (int) distanceA;
 
-                                        LocalDate candidateLocal = candidate.getBirthDate()
-                                                        .atZone(ZoneId.systemDefault()).toLocalDate();
-
                                         return new UserMatchDetailDTO(
                                                         candidate.getId(),
-                                                        candidate.getUsername(),
-
-                                                        Period.between(candidateLocal, LocalDate.now())
-                                                                        .getYears(),
-                                                        candidate.getGender() != null ? candidate.getGender().getName()
-                                                                        : null,
-                                                        candidate.getNationality() != null
-                                                                        ? candidate.getNationality().getName()
-                                                                        : null,
                                                         distance,
                                                         score,
                                                         sharedInterests.size(),
-                                                        sharedPersonalities.size(),
-                                                        new ArrayList<>(candidateInterests),
-                                                        new ArrayList<>(candidatePersonalities),
-                                                        candidate.getPurpose() != null
-                                                                        ? candidate.getPurpose().getName()
-                                                                        : null);
+                                                        sharedPersonalities.size());
                                 })
                                 .sorted((a, b) -> Integer.compare(b.getScore(), a.getScore()))
                                 .limit(match_limit)
