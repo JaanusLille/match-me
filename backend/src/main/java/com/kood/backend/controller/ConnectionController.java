@@ -20,7 +20,6 @@ import com.kood.backend.service.ConnectionService;
 
 import lombok.RequiredArgsConstructor;
 
-
 @RestController
 @RequestMapping("/api/connections")
 @CrossOrigin(origins = "http://localhost:5173")
@@ -31,18 +30,19 @@ public class ConnectionController {
 
     // --------------------------------------------------------------------------------------------------------------
 
-    // CREATE: 
+    // CREATE:
 
-    // Endpoint to create a new connection (friend request) from the logged-in user to a receiver
+    // Endpoint to create a new connection (friend request) from the logged-in user
+    // to a receiver
     @PostMapping("/create/{receiverId}")
     public ResponseEntity<Connection> create(@AuthenticationPrincipal UserDetailsImpl sender,
-                                             @PathVariable Long receiverId) {
+            @PathVariable Long receiverId) {
         return ResponseEntity.ok(connectionService.createConnection(sender.getId(), receiverId));
     }
 
     // --------------------------------------------------------------------------------------------------------------
 
-    // GET: 
+    // GET:
 
     // Get all connections involving the logged-in user
     // This is the equivalent of a friendship liszt
@@ -52,13 +52,15 @@ public class ConnectionController {
     }
 
     // A Liszt to return Friends for Chat window
-    @GetMapping("/friend-liszt")
-    public ResponseEntity<List<FriendConnectionDTO>> getFriendConnections(@AuthenticationPrincipal UserDetailsImpl user) {
-        List<Connection> acceptedConnections = connectionService.getConnectionsByStatus(user.getId(), ConnectionStatus.ACCEPTED);
-        List<FriendConnectionDTO> dtoLiszt = acceptedConnections.stream().map(connection -> new FriendConnectionDTO(connection, user.getId())).toList();
+    @GetMapping("/friend-list")
+    public ResponseEntity<List<FriendConnectionDTO>> getFriendConnections(
+            @AuthenticationPrincipal UserDetailsImpl user) {
+        List<Connection> acceptedConnections = connectionService.getConnectionsByStatus(user.getId(),
+                ConnectionStatus.ACCEPTED);
+        List<FriendConnectionDTO> dtoLiszt = acceptedConnections.stream()
+                .map(connection -> new FriendConnectionDTO(connection, user.getId())).toList();
         return ResponseEntity.ok(dtoLiszt);
     }
-
 
     // Get all accepted connections for the logged-in user
     @GetMapping("/accepted")
@@ -98,26 +100,28 @@ public class ConnectionController {
 
     // --------------------------------------------------------------------------------------------------------------
 
-    // POST: 
+    // POST:
 
-    // Accept a friend request if the logged-in user is the receiver of the connection
+    // Accept a friend request if the logged-in user is the receiver of the
+    // connection
     @PostMapping("/{connectionId}/accept")
     public ResponseEntity<Connection> accept(@AuthenticationPrincipal UserDetailsImpl user,
-                                             @PathVariable Long connectionId) {
+            @PathVariable Long connectionId) {
         return ResponseEntity.ok(connectionService.acceptConnection(user.getId(), connectionId));
     }
 
     // Block a user in a connection if the logged-in user is part of that connection
     @PostMapping("/{connectionId}/block")
     public ResponseEntity<Connection> block(@AuthenticationPrincipal UserDetailsImpl user,
-                                            @PathVariable Long connectionId) {
+            @PathVariable Long connectionId) {
         return ResponseEntity.ok(connectionService.blockConnection(user.getId(), connectionId));
     }
 
-    // Reject a user in a connection if the logged-in user is part of that connection
+    // Reject a user in a connection if the logged-in user is part of that
+    // connection
     @PostMapping("/{connectionId}/reject")
     public ResponseEntity<Connection> reject(@AuthenticationPrincipal UserDetailsImpl user,
-                                            @PathVariable Long connectionId) {
+            @PathVariable Long connectionId) {
         return ResponseEntity.ok(connectionService.rejectConnection(user.getId(), connectionId));
     }
 
@@ -126,7 +130,7 @@ public class ConnectionController {
     // Delete a connection only if there are no associated messages
     @DeleteMapping("/{connectionId}")
     public ResponseEntity<?> deleteIfNoMessages(@AuthenticationPrincipal UserDetailsImpl user,
-                                                @PathVariable Long connectionId) {
+            @PathVariable Long connectionId) {
         connectionService.deleteConnectionIfNoMessages(user.getId(), connectionId);
         return ResponseEntity.noContent().build();
     }
@@ -134,7 +138,7 @@ public class ConnectionController {
     // Force delete a connection along with its messages
     @DeleteMapping("/{connectionId}/force")
     public ResponseEntity<?> forceDelete(@AuthenticationPrincipal UserDetailsImpl user,
-                                         @PathVariable Long connectionId) {
+            @PathVariable Long connectionId) {
         connectionService.forceDeleteConnection(user.getId(), connectionId);
         return ResponseEntity.noContent().build();
     }
