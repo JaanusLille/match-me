@@ -30,12 +30,17 @@ public class ImageConverter {
         if (!mimeType.startsWith("image/")) {
             throw new IllegalArgumentException("Only image files are allowed.");
         }
+        File publicDir = new File(mediaStorageLocation + "/public");
+        File privateDir = new File(mediaStorageLocation + "/private");
 
+        if (!publicDir.exists()) {
+            publicDir.mkdirs();
+        }
+        if (!privateDir.exists()) {
+            privateDir.mkdirs();
+        }
         String fullPath = mediaStorageLocation + "/private/";
         File outputDir = new File(fullPath);
-        if (!outputDir.exists()) {
-            outputDir.mkdirs();
-        }
 
         String datePrefix = LocalDate.now().toString();
         String uniqueName = datePrefix + "_" + UUID.randomUUID().toString() + ".jpg";
@@ -47,6 +52,7 @@ public class ImageConverter {
                     .toFile(output);// This is the thing that actually creates the image in the output path
         } catch (IOException e) {
             e.printStackTrace();
+            throw e;
         }
         return output;
     }
