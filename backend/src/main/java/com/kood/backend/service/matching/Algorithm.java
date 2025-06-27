@@ -82,8 +82,7 @@ public class Algorithm {
                         return false;
 
                 Double distanceInMeters = locationRepository
-                                .calculateDistanceBetween(viewerLocation.getLocation().getId(), candidateLocation
-                                                .getLocation().getId())
+                                .calculateDistanceBetween(viewerLocation.getId(), candidateLocation.getId())
                                 .orElse(null);
 
                 if (distanceInMeters == null)
@@ -201,8 +200,7 @@ public class Algorithm {
                 }
 
                 Double distanceInMeters = locationRepository
-                                .calculateDistanceBetween(currentUserLocation.getLocation().getId(),
-                                                candidateLocation.getLocation().getId())
+                                .calculateDistanceBetween(currentUserLocation.getId(), candidateLocation.getId())
                                 .orElse(null);
 
                 double distanceA = distanceInMeters / 1000.0;

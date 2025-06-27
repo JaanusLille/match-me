@@ -13,8 +13,11 @@ import com.kood.backend.entity.User;
 import com.kood.backend.entity.UserLocation;
 import com.kood.backend.security.UserDetailsImpl;
 import com.kood.backend.security.jwtconfig.JwtUtils;
+import com.kood.backend.service.ChatMessageService;
+import com.kood.backend.service.ConnectionService;
 import com.kood.backend.service.GenderService;
 import com.kood.backend.service.InterestService;
+import com.kood.backend.service.LocationService;
 import com.kood.backend.service.NamedLocationService;
 import com.kood.backend.service.NationalityService;
 import com.kood.backend.service.PersonalityService;
@@ -49,6 +52,22 @@ public class MatchingController {
     private final NationalityService nationalityService;
     private final GenderService genderService;
     private final NamedLocationService namedLocationService;
+
+        //     public MatchingController(UserService userService,
+        //                                 PersonalityService personalityService,
+        //                                 InterestService interestService,
+        //                                 PurposeService purposeService,
+        //                                 NationalityService nationalityService,
+        //                                 GenderService genderService,
+        //                                 NamedLocationService namedLocationService) {
+        //         this.userService = userService;
+        //         this.personalityService = personalityService;
+        //         this.interestService = interestService;
+        //         this.purposeService = purposeService;
+        //         this.nationalityService = nationalityService;
+        //         this.genderService = genderService;
+        //         this.namedLocationService = namedLocationService;
+        // }
 
     @Autowired
     AuthenticationManager authenticationManager;// What is this for? Imported and all but not used anywhere here
