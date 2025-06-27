@@ -145,6 +145,7 @@ const api = {
 
     fetchMatchedUsers: (data) => postJSON(`${API_BASE_URL}/matchedUsers`, data), 
 
+    fetchMatchingFilter: () => fetchJSON(`${API_BASE_URL}/matching/filter`),
     patchMatchingFilter: (data) => patchJSON(`${API_BASE_URL}/matching/updateMatchingFilter`, data), 
 
     fetchUserById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}`),

@@ -16,72 +16,16 @@ const ConnectionsPage = () => {
 
    
     const [showNavLinks, setShowNavLinks] = useState(false);
-    const { users: recommendations, loading, error } = useUserProfiles();
     const { profile, loading: profileLoading, error: profileError } = useProfile();
     console.log("profile",profile)
     const profileSecureImageUrl = useSecureImage(profile?.profileImageName);
 
-
-    const [incomingIds, setIncomingIds] = useState(null);
-    
-    const [outgoingIds, setOutgoingIds] = useState(null);
-      // 🔄 Load receiver IDs from incoming connections
-  useEffect(() => {
-    async function fetchIncoming() {
-      try {
-        const data = await api.fetchIncomingPendingConnections();
-        const ids = data.map(conn => conn.receiver);
-        setIncomingIds(ids);
-      } catch (err) {
-        console.error("Failed to fetch incoming connections", err);
-      }
-    }
-
-    fetchIncoming();
-  }, []);
-
-    useEffect(() => {
-    async function fetchOutgoing() {
-      try {
-        const data = await api.fetchOutgoingPendingConnections();
-        console.log("Outgoing: ", data)
-        const ids = data.map(conn => conn.receiver);
-        setOutgoingIds(ids);
-      } catch (err) {
-        console.error("Failed to fetch incoming connections", err);
-      }
-    }
-
-    fetchOutgoing();
-  }, []);
-
-  
-  const {
-    users: incomingUsersList,
-    loading: incomingLoading,
-    error: incomingError
-  } = useUserProfiles({ userIds: incomingIds, fetchFromRecommendations: false });
-
-
-    const {
-    users: outgoingUsersList,
-    loading: outgoingLoading,
-    error: outgoingError
-  } = useUserProfiles({ userIds: outgoingIds, fetchFromRecommendations: false });
-
-
-
-  if (loading || profileLoading || incomingLoading || outgoingLoading) {
-    return <div className="loading-container">Loading your connections...</div>;
+  if (profileLoading ) {
+    return <div className="loading-container">Loading your profile...</div>;
   }
 
-  console.log("🟢 Recommendations:", recommendations);
-  console.log("📥 Incoming:", incomingUsersList);
-  console.log("📤 Outgoing:", outgoingUsersList);
-
-
-  if (error || profileError || incomingError || outgoingError) {
-    return <div className="error-container">Failed to load data.</div>;
+  if (profileError) {
+    return <div className="error-container">Failed to load profile data.</div>;
   }
 
 const matchedUsersList = [
@@ -102,11 +46,7 @@ const matchedUsersList = [
         onToggleNavLinks={() => setShowNavLinks(prev => !prev)} />
         {showNavLinks && (<NavLinksWindow/>)}
         <div className="page-wrapper">
-          <DashBoard 
-            matchedUsersList={matchedUsersList}
-            recommendedUsersList={recommendations}
-            pendingUsersList={outgoingUsersList}
-            incomingUsersList={incomingUsersList} 
+          <DashBoard
           />
         </div>
       </>
