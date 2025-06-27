@@ -147,6 +147,7 @@ const api = {
 
     //Connection accept and decline
     createConnection:  (userId) => postJSON(`${API_BASE_URL}/connections/create/${userId}`),
+    blockConnection:  (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/block`),
     acceptConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/accept`),
     rejectConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/reject`),
 
