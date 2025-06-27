@@ -1,5 +1,5 @@
 import React from "react";
-import "./ChatUsersGrid.css"; // optional styles
+import "./ChatUsersGrid.css";
 
 const ChatUsersGrid = ({ connections, unreadCounts, activeUserId, onUserClick }) => {
   return (
@@ -18,12 +18,18 @@ const ChatUsersGrid = ({ connections, unreadCounts, activeUserId, onUserClick })
               onClick={() => onUserClick(conn.friendId)}
             >
               <div className="chat-username">
-                {conn.friendId || `User #${conn.friendId}`}
+                {conn.friendUsername || `User #${conn.friendId}`}
               </div>
+
               <div className="chat-subline">
-                Last message: {conn.lastMessageTimestamp ? new Date(conn.lastMessageTimestamp).toLocaleString() : "N/A"}
+                Last message: {conn.lastMessageTimestamp
+                  ? new Date(conn.lastMessageTimestamp).toLocaleString()
+                  : "N/A"}
               </div>
-              {unread > 0 && <div className="unread-badge">{unread}</div>}
+
+              {unread > 0 && (
+                <div className="unread-badge">{unread}</div>
+              )}
             </div>
           );
         })

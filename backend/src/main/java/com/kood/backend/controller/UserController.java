@@ -47,6 +47,16 @@ public class UserController {
                                 .body(response);
         }
 
+        @GetMapping("/get-username/{userId}")
+        public ResponseEntity<Map<String, String>> getUsernameById(@AuthenticationPrincipal UserDetailsImpl userDetails,
+                        @PathVariable Long userId) {
+                User user = userService.getUserById(userId);
+
+                Map<String, String> response = new HashMap<>();
+                response.put("username", user.getUsername());
+                return ResponseEntity.ok(response);
+        }
+
         @GetMapping("/{id}")
         public ResponseEntity<Map<String, Object>> getUserById(
                         @AuthenticationPrincipal UserDetailsImpl userDetails,

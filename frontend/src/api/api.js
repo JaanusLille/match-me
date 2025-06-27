@@ -146,6 +146,7 @@ const api = {
     createUserLocation: (data) => postJSON(`${API_BASE_URL}/users/me/profile/createUserLocation`, data),
 
     fetchFriendConnections: () => fetchJSON(`${API_BASE_URL}/connections/friend-liszt`),
+    fetchUserNameById: (userId) => fetchJSON(`${API_BASE_URL}/users/get-username/${userId}`)
 
 };
 
