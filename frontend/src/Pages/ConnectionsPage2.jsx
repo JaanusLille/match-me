@@ -9,6 +9,7 @@ import DashBoard from "../components/UiComponents/CombinedComponents/DashBoard";
 import {useUserProfiles} from '../hooks/useUserProfiles';
 import useProfile from '../hooks/useProfile';
 import { useSecureImage } from '../hooks/useSecureImage';
+import api from '../api/api';
 
 
 const ConnectionsPage = () => {
@@ -20,83 +21,70 @@ const ConnectionsPage = () => {
     console.log("profile",profile)
     const profileSecureImageUrl = useSecureImage(profile?.profileImageName);
 
-    // Show loading state
-  if (loading || profileLoading) {
-    return (
-      <div className="loading-container">
-        <p>Loading your connections...</p>
-      </div>
-    );
-  }
 
-  // Show error state
-  if (error || profileError) {
-    return (
-      <div className="error-container">
-        <p>Failed to load data. Please try again later.</p>
-      </div>
-    );
-  }
+    const [incomingIds, setIncomingIds] = useState(null);
+    
+    const [outgoingIds, setOutgoingIds] = useState(null);
+      // 🔄 Load receiver IDs from incoming connections
+  useEffect(() => {
+    async function fetchIncoming() {
+      try {
+        const data = await api.fetchIncomingPendingConnections();
+        const ids = data.map(conn => conn.receiver);
+        setIncomingIds(ids);
+      } catch (err) {
+        console.error("Failed to fetch incoming connections", err);
+      }
+    }
+
+    fetchIncoming();
+  }, []);
+
+    useEffect(() => {
+    async function fetchOutgoing() {
+      try {
+        const data = await api.fetchOutgoingPendingConnections();
+        console.log("Outgoing: ", data)
+        const ids = data.map(conn => conn.receiver);
+        setOutgoingIds(ids);
+      } catch (err) {
+        console.error("Failed to fetch incoming connections", err);
+      }
+    }
+
+    fetchOutgoing();
+  }, []);
 
   
-  console.log(`Fetched algorithm users ids and data: `, recommendations)
+  const {
+    users: incomingUsersList,
+    loading: incomingLoading,
+    error: incomingError
+  } = useUserProfiles({ userIds: incomingIds, fetchFromRecommendations: false });
 
-  const pendingUsersList = [
-      {
-    id: 1,
-    username: "Jill",
-    profilePicture: "",
-    bio: {
-      genderId: 1,
-      age: 26,
-      purpose: "Networking",
-      location: "New York",
-      interests: ["Music", "Travel", "Tech", "Cooking", "Books"],
-      personalities: ["Introvert", "Empathetic", "Thinker", "Creative", "Logical"],
-      matchingInterests: 3,
-      matchingPersonalities: 2,
-    },
+
+    const {
+    users: outgoingUsersList,
+    loading: outgoingLoading,
+    error: outgoingError
+  } = useUserProfiles({ userIds: outgoingIds, fetchFromRecommendations: false });
+
+
+
+  if (loading || profileLoading || incomingLoading || outgoingLoading) {
+    return <div className="loading-container">Loading your connections...</div>;
   }
-  ];
-  const incomingUsersList = [
-      {
-    id: 1,
-    username: "Rosfield",
-    profilePicture: "",
-    bio: {
-      genderId: 1,
-      age: 26,
-      purpose: "Networking",
-      location: "New York",
-      interests: ["Music", "Travel", "Tech", "Cooking", "Books"],
-      personalities: ["Introvert", "Empathetic", "Thinker", "Creative", "Logical"],
-      matchingInterests: 3,
-      matchingPersonalities: 2,
-    },
+
+  console.log("🟢 Recommendations:", recommendations);
+  console.log("📥 Incoming:", incomingUsersList);
+  console.log("📤 Outgoing:", outgoingUsersList);
+
+
+  if (error || profileError || incomingError || outgoingError) {
+    return <div className="error-container">Failed to load data.</div>;
   }
-  ];
 
 const matchedUsersList = [
-  { id: 1, name: "Alice Johnsonn", profilePicture: "" },
-  { id: 2, name: "Bob Smith", profilePicture: "" }, // No picture
-  { id: 3, name: "Charlie Brown", profilePicture: "" },
-  { id: 4, name: "Diana Prince", profilePicture: "" },
-  { id: 5, name: "Ethan Hunt", profilePicture: "" }, // No picture
-  { id: 6, name: "Fiona Gallagher", profilePicture: "" },
-  { id: 7, name: "George Martin", profilePicture: "" },
-  { id: 8, name: "Hannah Baker", profilePicture: "" }, // No picture
-  { id: 9, name: "Isaac Newton", profilePicture: "" },
-  { id: 10, name: "Julia Roberts", profilePicture: "" },
-  { id: 11, name: "Kevin Hart", profilePicture: "" }, // No picture
-  { id: 12, name: "Laura Palmer", profilePicture: "" },
-  { id: 13, name: "Michael Scott", profilePicture: "" },
-  { id: 14, name: "Nancy Drew", profilePicture: "" },
-  { id: 15, name: "Oscar Wilde", profilePicture: "" }, // No picture
-  { id: 16, name: "Pam Beesly", profilePicture: "" },
-  { id: 17, name: "Quentin Tarantino", profilePicture: "" },
-  { id: 18, name: "Rachel Green", profilePicture: "" }, // No picture
-  { id: 19, name: "Steve Rogers", profilePicture: "" },
-  { id: 20, name: "Tony Stark", profilePicture: "" },
 ];
 
 //Algorithm users list -----------------------
@@ -117,7 +105,7 @@ const matchedUsersList = [
           <DashBoard 
             matchedUsersList={matchedUsersList}
             recommendedUsersList={recommendations}
-            pendingUsersList={pendingUsersList}
+            pendingUsersList={outgoingUsersList}
             incomingUsersList={incomingUsersList} 
           />
         </div>

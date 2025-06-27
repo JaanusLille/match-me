@@ -37,10 +37,27 @@ const getPersonalityNames = (ids = []) =>
               let ids = userIds;
 
 
-            if (fetchFromRecommendations && !userIds) {
-              const { recommendations } = await api.fetchRecommendations();
-              ids = recommendations;
-            }
+              if (!ids && !fetchFromRecommendations) {
+                if (isMounted) {
+                  setUsers([]);
+                  setLoading(false);
+                }
+                return;
+              }
+
+                if (fetchFromRecommendations && !userIds) {
+                  const { recommendations } = await api.fetchRecommendations();
+                  ids = recommendations;
+                }
+
+                // 🛑 Safeguard: no IDs to fetch
+                if (!Array.isArray(ids) || ids.length === 0) {
+                  if (isMounted) {
+                    setUsers([]);
+                    setLoading(false);
+                  }
+                  return;
+                }
 
           const usersData = await Promise.all(
             ids.map(async (id) => {
@@ -101,7 +118,7 @@ const getPersonalityNames = (ids = []) =>
     return () => {
       isMounted = false;
     };
-  }, [optionsLoading, userIds]);
+  }, [optionsLoading, userIds?.join(',')]);
 
   return { users, loading, error };
 }
