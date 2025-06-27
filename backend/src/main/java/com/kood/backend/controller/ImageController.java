@@ -112,11 +112,23 @@ public class ImageController {
     @PutMapping("/update")
     public ResponseEntity<Map<String, String>> updateImage(@AuthenticationPrincipal UserDetailsImpl userDetails,
             @RequestPart("file") MultipartFile file) {
-        String createdImageName = imageProcessingService.updateImage(userDetails.getId(), file);
-        Map<String, String> response = new HashMap<>();
-        response.put("imageName", createdImageName);
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(response);
+        try {
+            System.err.println("Starting image update for user " + userDetails.getId() + ", file name: "
+                    + file.getOriginalFilename() + ", size: " + file.getSize());
+
+            String createdImageName = imageProcessingService.updateImage(userDetails.getId(), file);
+            Map<String, String> response = new HashMap<>();
+            response.put("imageName", createdImageName);
+            return ResponseEntity.ok(response);
+        } catch (IllegalArgumentException e) {
+            // For known errors like validation
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        } catch (Exception e) {
+            // Log unexpected errors with full stacktrace
+            System.err.println(("Failed to update image for user " + userDetails.getId()));
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body(Map.of("error", "An unexpected error occurred during image upload."));
+        }
     }
 
     @DeleteMapping("/reset")
