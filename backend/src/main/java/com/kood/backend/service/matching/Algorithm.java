@@ -2,6 +2,7 @@ package com.kood.backend.service.matching;
 
 import com.kood.backend.entity.User;
 import com.kood.backend.entity.UserLocation;
+import com.kood.backend.mapper.UserMatchingFilterMapperImpl;
 import com.kood.backend.dto.algorithmDTOs.UserMatchDetailDTO;
 import com.kood.backend.dto.algorithmDTOs.UserMatchingFilterDTO;
 import com.kood.backend.entity.Interest;
@@ -31,6 +32,7 @@ public class Algorithm {
 
         private final UserRepository userRepository;
         private final LocationRepository locationRepository;
+        private final UserMatchingFilterMapperImpl userMatchingFilterMapperImpl;
 
         // ---------------------------------------------------------------------------------------------------------------------------------------
         // ---------------------------------------------------------------------------------------------------------------------------------------
@@ -240,8 +242,7 @@ public class Algorithm {
                 filter.setRadius(points.getRadius());
 
                 userRepository.save(user);
-
-                return points;
+                return userMatchingFilterMapperImpl.toDTO(filter);
         }
 
         // ---------------------------------------------------------------------------------------------------------------------------------------
