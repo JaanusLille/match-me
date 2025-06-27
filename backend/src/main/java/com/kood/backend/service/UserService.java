@@ -12,8 +12,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.kood.backend.dto.UserDTOs.UserDTO;
 import com.kood.backend.dto.UserDTOs.UserFullDTO;
+import com.kood.backend.dto.algorithmDTOs.UserMatchingFilterDTO;
 import com.kood.backend.entity.Gender;
 import com.kood.backend.entity.Interest;
+import com.kood.backend.entity.MatchingFilter;
 import com.kood.backend.entity.Nationality;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.Purpose;
@@ -21,9 +23,12 @@ import com.kood.backend.entity.User;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.UserMapper;
+import com.kood.backend.mapper.UserMatchingFilterMapperImpl;
 import com.kood.backend.repository.GenderRepository;
+import com.kood.backend.repository.MatchingFilterRepository;
 import com.kood.backend.repository.NationalityRepository;
 import com.kood.backend.repository.UserRepository;
+import com.kood.backend.security.UserDetailsImpl;
 import com.kood.backend.service.HelperMethods.DateUtilities;
 
 import lombok.RequiredArgsConstructor;
@@ -36,6 +41,7 @@ public class UserService {
     private final UserRepository userRepository;
     private final GenderRepository genderRepository;
     private final NationalityRepository nationalityRepository;
+    private final MatchingFilterRepository matchingFilterRepository;
 
     private final PersonalityService personalityService;
     private final InterestService interestService;
@@ -44,30 +50,8 @@ public class UserService {
     @Autowired
     private UserMapper userMapper;
 
-    // // Create
-    // public UserDTO createUser(UserDTO userData) {
-    // User newUser = new User();
-    // newUser.setBirthDate(DateUtilities.convertToLocalDate(userData.getBirthDate()));
-    // newUser.setEmail(userData.getEmail());
-    // newUser.setUsername(userData.getUsername());
-    // newUser.setPasswordHash(userData.getPasswordHash());
-
-    // newUser.setPersonalities(null);
-    // newUser.setInterests(null);
-    // newUser.setPurpose(null);
-    // newUser.setGender(null);
-    // newUser.setNationality(null);
-    // newUser.setLocation(null);
-
-    // String defaultImageName = ("default-user.jpg");
-    // newUser.setProfileImageName(defaultImageName);
-
-    // userRepository.save(newUser);
-    // System.out.println("User saved in database");
-    // UserDTO savedUser = userMapper.toCompleteDTO(newUser);
-
-    // return savedUser;
-    // }
+    @Autowired
+    private UserMatchingFilterMapperImpl userMatchingFilterMapperImpl;
 
     // Retrieve
     public User getUserById(Long id) {
@@ -108,10 +92,19 @@ public class UserService {
         }
     }
 
+    public UserMatchingFilterDTO getUserMatchingFilter(UserDetailsImpl userDetails) {
+        Optional<MatchingFilter> existingFilter = matchingFilterRepository.findByUserId(userDetails.getId());
+        if (existingFilter.isPresent()) {
+            return userMatchingFilterMapperImpl.toDTO(existingFilter.get());
+        } else {
+            throw new NotFoundException("Matching filter not found for user ID: " + userDetails.getId());
+        }
+    }
+
     // Update
     @Transactional
-    public UserFullDTO updateProfile(UserDetails userDetails, UserDTO userData) {
-        User existingUser = getUserByEmail(userDetails);
+    public UserFullDTO updateProfile(UserDetailsImpl userDetails, UserDTO userData) {
+        User existingUser = getUserById(userDetails.getId());
         if (existingUser != null) {
             if (userData.getUsername() != null && !userData.getUsername().isBlank()) {
                 String incomingUsername = userData.getUsername();
@@ -172,11 +165,6 @@ public class UserService {
             throw new UsernameNotFoundException("User with email :" + userData.getEmail() + " - not found");
         }
     }
-
-    // @Transactional
-    // public UserDTO updateUserLocationId(LocationDTO locationData) {
-    // return
-    // }
 
     // Delete
     public void deleteUserById(Long id) {

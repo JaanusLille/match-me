@@ -14,9 +14,11 @@ import java.util.List;
 import java.util.Random;
 import java.util.Set;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Profile;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
 import com.github.javafaker.Faker;
@@ -24,6 +26,7 @@ import com.kood.backend.dto.LocationDTOs.LocationDTO;
 import com.kood.backend.entity.Gender;
 import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.Location;
+import com.kood.backend.entity.MatchingFilter;
 import com.kood.backend.entity.Nationality;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.entity.Purpose;
@@ -64,6 +67,9 @@ public class TestUserSeeder implements CommandLineRunner {
     @Value("${mockUsers.skip:false}")
     private boolean skipMockUsers;
 
+    @Autowired
+    private PasswordEncoder passwordEncoder;
+
     @Override
     public void run(String... args) {
 
@@ -100,11 +106,26 @@ public class TestUserSeeder implements CommandLineRunner {
             user.setLastSeen(getRandomLastSeenDate(LocalDate.now().minusDays(30), LocalDate.now()));
             user.setGender(getRandomGender());
             user.setNationality(getRandomNationality());
-            user.setPasswordHash("testHashedPassword");
+            String rawPassword = "test";
+            user.setPasswordHash(passwordEncoder.encode(rawPassword));
             user.setProfileImageName(defaultImageName);
             user.setInterests(getRandomInterests());
             user.setPersonalities(getRandomPersonalities());
             user.setPurpose(getRandomPurpose());
+
+            MatchingFilter filter = new MatchingFilter();
+            filter.setUser(user);
+            user.setMatchingFilter(filter);
+
+            filter.setMatch_limit(9);
+            filter.setGenderPreference("lookingforall");
+            filter.setNationalityScore(1);
+            filter.setInterestScore(1);
+            filter.setPersonalityScore(1);
+            filter.setPurposeScore(1);
+            filter.setHighestAge(100);
+            filter.setLowestAge(0);
+            filter.setRadius(100000000);
 
             userRepository.save(user);
             locationService.createMockUserLocation(getRandomLocation(), user.getEmail());
@@ -245,23 +266,3 @@ public class TestUserSeeder implements CommandLineRunner {
         return preparedLocation;
     }
 }
-
-// For multiple purposes of use just in case
-//
-// // public Set<PurposeOfUse> getRandomPurposes() {
-// int randomPurposeCount = getRandomCount(1, 1);
-// List<PurposeOfUse> allPurposes = purposeOfUseRepository.findAll();
-// Long minPurposes = (long) 1;
-// Long maxPurposes = (long) allPurposes.size();
-// Set<Long> randomSetIntegers = pickMultipleRandom(minPurposes, maxPurposes,
-// randomPurposeCount);
-
-// Set<PurposeOfUse> aSetOfRandomPurposes = new HashSet<>();for(
-// Long randomID:randomSetIntegers)
-// {
-// PurposeOfUse newPurpose = purposeOfUseService.getPurposeOfUseById(randomID);
-// if (newPurpose != null) {
-// aSetOfRandomPurposes.add(newPurpose);
-// }
-// }return aSetOfRandomPurposes;
-// }

@@ -44,28 +44,27 @@ const ConnectionsPage = () => {
   const pendingUsersList = [
       {
     id: 1,
-    username: "Jill Warrick",
+    username: "Jill",
     profilePicture: "",
     bio: {
-      genderId: 2,
+      genderId: 1,
       age: 26,
-      purposeId: 4,
-      nationalityId: 53,
-      interestsIds: [10, 32, 56, 6, 5],
-      personalityIds: [120, 2, 6, 86, 45],
+      purpose: "Networking",
+      location: "New York",
+      interests: ["Music", "Travel", "Tech", "Cooking", "Books"],
+      personalities: ["Introvert", "Empathetic", "Thinker", "Creative", "Logical"],
       matchingInterests: 3,
       matchingPersonalities: 2,
-      distanceFromUser: 10,
     },
   }
   ];
   const incomingUsersList = [
       {
     id: 1,
-    name: "Clive Rosfield",
+    username: "Rosfield",
     profilePicture: "",
     bio: {
-      sex: "Male",
+      genderId: 1,
       age: 26,
       purpose: "Networking",
       location: "New York",

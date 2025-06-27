@@ -145,6 +145,11 @@ const api = {
     updateUserLocation: (data) => putData(`${API_BASE_URL}/users/me/profile/updateUserLocation`, data),
     createUserLocation: (data) => postJSON(`${API_BASE_URL}/users/me/profile/createUserLocation`, data),
 
+    //Connection accept and decline
+    createConnection:  (userId) => postJSON(`${API_BASE_URL}/connections/create/${userId}`),
+    acceptConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/accept`),
+    rejectConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/reject`),
+
     fetchFriendConnections: () => fetchJSON(`${API_BASE_URL}/connections/friend-liszt`),
     fetchUserNameById: (userId) => fetchJSON(`${API_BASE_URL}/users/get-username/${userId}`)
 

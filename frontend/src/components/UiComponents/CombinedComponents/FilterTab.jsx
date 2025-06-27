@@ -6,14 +6,14 @@ import api from '../../../api/api';
 
 export default function FilterTab({onChange}) {
     const[filterData, setFilterData] = useState({
-        genderPreference: 'notImportant',
+        genderPreference: 'lookingforall',
         nationalityScore: 1,
         interestScore: 1,
         personalityScore: 1,
-        purposeScore: 10,
+        purposeScore: 1,
         highestAge: 99,
         lowestAge: 29,
-        radius: 5000000
+        radius: 20000
     })
 
     const handleChange = (field, value) => {
@@ -39,10 +39,10 @@ export default function FilterTab({onChange}) {
                 value={filterData.genderPreference}
                 onChange={(e) => handleChange('genderPreference', e.target.value)}
                 >
-                <option value="lookingformale">Male</option>
-                <option value="lookingforfemale">Female</option>
+                <option value="lookingformen">Male</option>
+                <option value="lookingforwomen">Female</option>
                 <option value="lookingforother">Other</option>
-                <option value="lookingformale">Not important</option>
+                <option value="lookingforall">Not important</option>
                 </select>
             </label>
 
@@ -114,18 +114,18 @@ export default function FilterTab({onChange}) {
             </label>
 
             <label>
-                Radius (meters): {filterData.radius.toLocaleString()}
+                Radius (Kilometers): {filterData.radius.toLocaleString()}
                 <input
                 type="range"
-                min="1000"
-                max="20000000"
-                step="1000"
+                min="5"
+                max="20000"
+                step="5"
                 value={filterData.radius}
                 onChange={(e) => handleChange('radius', parseInt(e.target.value))}
                 />
             </label>
                  <Button 
-                    onClick={() => api.patchMatchingFilter(filterData, console.log("Filter submitted"))
+                    onClick={() => api.patchMatchingFilter(filterData, console.log("Filter submitted", filterData))
                 
                     }
                     text="SUBMIT"
