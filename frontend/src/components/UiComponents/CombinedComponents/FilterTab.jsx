@@ -117,9 +117,9 @@ export default function FilterTab({onChange}) {
                 Radius (meters): {filterData.radius.toLocaleString()}
                 <input
                 type="range"
-                min="1000"
-                max="20000000"
-                step="1000"
+                min="5"
+                max="20000"
+                step="5"
                 value={filterData.radius}
                 onChange={(e) => handleChange('radius', parseInt(e.target.value))}
                 />

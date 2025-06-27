@@ -1,22 +1,34 @@
 import React from "react";
 import "./ProfileModal.css";
 import { useSecureImage } from '../../hooks/useSecureImage';
+import api from '../../api/api';
 
 const ProfileModal = ({user, onClose}) => {
     if (!user) return null;
 
     const profileSecureImageUrl = useSecureImage(user.profilePicture);
-    console.log("modal image", user.profilePicture)
-    console.log("user prop in modal:", user);
-        const handleMatch = () => {
-        console.log("Matched with:", user.name);
-        onClose();
-    };
 
-    const handleReject = () => {
-        console.log("Rejected:", user.name);
-        onClose();
-    };
+        const handleMatch = async () => {
+            try {
+                await api.acceptConnection(user.id);
+                console.log("Matched with", user.username)
+            } catch (error) {
+                console.error("Error accepting connection:", error.message);
+            }finally {
+                onClose();
+            }
+        };
+
+        const handleReject = async () => {
+            try {
+                await api.rejectConnection(user.id);
+                console.log("Rejected:", user.name);
+            } catch (error) {
+                console.error("Error rejecting connection:", error.message);
+            } finally {
+                onClose();
+            }
+        };
 
     
 
