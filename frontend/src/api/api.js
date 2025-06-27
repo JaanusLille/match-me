@@ -151,6 +151,9 @@ const api = {
     acceptConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/accept`),
     rejectConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/reject`),
 
+    fetchOutgoingPendingConnections: () => fetchJSON(`${API_BASE_URL}/connections/pending`),
+    fetchIncomingPendingConnections: () => fetchJSON(`${API_BASE_URL}/connections/incoming`),
+
     fetchFriendConnections: () => fetchJSON(`${API_BASE_URL}/connections/friend-liszt`),
     fetchUserNameById: (userId) => fetchJSON(`${API_BASE_URL}/users/get-username/${userId}`)
 

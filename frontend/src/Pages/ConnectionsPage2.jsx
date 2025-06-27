@@ -6,7 +6,7 @@ import './PagesCSS/Pages.css'
 import Header from "../components/UiComponents/CombinedComponents/Header";
 import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
 import DashBoard from "../components/UiComponents/CombinedComponents/DashBoard";
-import {useRecommendations} from '../hooks/useRecommendations';
+import {useUserProfiles} from '../hooks/useUserProfiles';
 import useProfile from '../hooks/useProfile';
 import { useSecureImage } from '../hooks/useSecureImage';
 
@@ -15,7 +15,7 @@ const ConnectionsPage = () => {
 
    
     const [showNavLinks, setShowNavLinks] = useState(false);
-    const { recommendations, loading, error } = useRecommendations();
+    const { users: recommendations, loading, error } = useUserProfiles();
     const { profile, loading: profileLoading, error: profileError } = useProfile();
     console.log("profile",profile)
     const profileSecureImageUrl = useSecureImage(profile?.profileImageName);

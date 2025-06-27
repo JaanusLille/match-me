@@ -1,36 +1,26 @@
 import { useState, useEffect } from 'react';
 import api from '../api/api';
-import useOptions from '../hooks/useOptions';
+import useOptions from './useOptions';
 
 const findNameById = (list, id) => list?.find(item => item.id === id)?.name || 'Fetch error';
 
-export function useRecommendations() {
+export function useUserProfiles({ userIds = null, fetchFromRecommendations = true } = {}) {
 
 const { purposes, genders, nationalities, interests, personalities, loading: optionsLoading } = useOptions();
 
 const getPurposeName = (id) => findNameById(purposes, id);
 const getGenderName = (id) => findNameById(genders, id);
 const getNationalityName = (id) => findNameById(nationalities, id);
-
 const getInterestNames = (ids = []) =>
   Array.isArray(ids)
     ? ids.map(id => findNameById(interests, id))
     : [];
-
 const getPersonalityNames = (ids = []) =>
   Array.isArray(ids)
     ? ids.map(id => findNameById(personalities, id))
     : [];
 
-// const getLocationNames = (ids = []) =>
-//   Array.isArray(ids)
-//     ? ids.map(id => findNameById(locations, id))
-//     : [];
-
-
-
-
-    const [recommendations, setRecommendations] = useState([])
+    const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null)
 
@@ -44,10 +34,16 @@ const getPersonalityNames = (ids = []) =>
             setError(null);
 
             try{
-                const { recommendations: recommendedIds } = await api.fetchRecommendations();
+              let ids = userIds;
 
-           const usersData = await Promise.all(
-          recommendedIds.map(async (id) => {
+
+            if (fetchFromRecommendations && !userIds) {
+              const { recommendations } = await api.fetchRecommendations();
+              ids = recommendations;
+            }
+
+          const usersData = await Promise.all(
+            ids.map(async (id) => {
             try {
               console.log(`🔄 Fetching data for user ID: ${id}`);
 
@@ -86,12 +82,10 @@ const getPersonalityNames = (ids = []) =>
           })
         );
 
-  
-
         const filteredUsers = usersData.filter(Boolean); // Remove null entries
 
         if (isMounted) {
-          setRecommendations(filteredUsers );
+          setUsers(filteredUsers );
           setLoading(false);
         }
       } catch (err) {
@@ -107,7 +101,7 @@ const getPersonalityNames = (ids = []) =>
     return () => {
       isMounted = false;
     };
-  }, [optionsLoading]);
+  }, [optionsLoading, userIds]);
 
-  return { recommendations, loading, error };
+  return { users, loading, error };
 }
