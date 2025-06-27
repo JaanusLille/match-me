@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.kood.backend.dto.FriendConnectionDTO;
 import com.kood.backend.entity.Connection;
 import com.kood.backend.entity.ConnectionStatus;
 import com.kood.backend.service.ConnectionService;
@@ -44,11 +45,20 @@ public class ConnectionController {
     // GET: 
 
     // Get all connections involving the logged-in user
-    // This is the equivalent of a friendship list
+    // This is the equivalent of a friendship liszt
     @GetMapping("/all")
     public ResponseEntity<List<Connection>> getAll(@AuthenticationPrincipal UserDetailsImpl user) {
         return ResponseEntity.ok(connectionService.getAllConnections(user.getId()));
     }
+
+    // A Liszt to return Friends for Chat window
+    @GetMapping("/friend-liszt")
+    public ResponseEntity<List<FriendConnectionDTO>> getFriendConnections(@AuthenticationPrincipal UserDetailsImpl user) {
+        List<Connection> acceptedConnections = connectionService.getConnectionsByStatus(user.getId(), ConnectionStatus.ACCEPTED);
+        List<FriendConnectionDTO> dtoLiszt = acceptedConnections.stream().map(connection -> new FriendConnectionDTO(connection, user.getId())).toList();
+        return ResponseEntity.ok(dtoLiszt);
+    }
+
 
     // Get all accepted connections for the logged-in user
     @GetMapping("/accepted")
