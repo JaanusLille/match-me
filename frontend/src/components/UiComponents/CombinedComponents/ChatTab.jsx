@@ -58,11 +58,23 @@ const ChatTab = ({ user, matchedUsersList }) => {
 
   useEffect(() => {
     api.fetchFriendConnections()
-      .then(setConnections)
-      .catch((err) => {
-        console.error("Failed to load connections:", err);
-      });
+      .then(async (conns) => {
+        const withNames = await Promise.all(
+          conns.map(async conn => {
+            try {
+              const res = await api.fetchUserNameById(conn.friendId); 
+              return { ...conn, friendUsername: res.username };
+            } catch (err) {
+              console.error(`Could not load username for ID ${conn.friendId}: ${err.message}`);
+              return { ...conn, friendUsername: `User #${conn.friendId}` };
+            }
+          })
+        );
+        setConnections(withNames);
+      })
+      .catch(console.error);
   }, []);
+
 
   return (
     <>

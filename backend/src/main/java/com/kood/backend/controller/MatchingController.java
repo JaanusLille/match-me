@@ -35,6 +35,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
 
 @RestController
 @RequestMapping("/api/matching")
@@ -159,6 +160,17 @@ public class MatchingController {
 
     // ---------------------------------------------------------------------------------------------------------------------------------------
     // ---------------------------------------------------------------------------------------------------------------------------------------
+
+    @GetMapping("/filter")
+    public ResponseEntity<Map<String, Object>> getUserMatchingFilter(
+            @AuthenticationPrincipal UserDetailsImpl userDetails) {
+        UserMatchingFilterDTO retrievedFilter = userService.getUserMatchingFilter(userDetails);
+        Map<String, Object> response = new HashMap<>();
+        response.put("matchingFilter", retrievedFilter);
+        response.put("message", "Successfully retrieved matchingFilter for user id: " + userDetails.getId());
+        return ResponseEntity.status(HttpStatus.OK)
+                .body(response);
+    }
 
     @PatchMapping("/updateMatchingFilter")
     public ResponseEntity<Map<String, Object>> updateDataForFilter(
