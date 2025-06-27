@@ -21,7 +21,7 @@ const ProfileModal = ({user, onClose}) => {
 
         const handleReject = async () => {
             try {
-                await api.rejectConnection(user.id);
+                await api.blockConnection(user.id);
                 console.log("Rejected:", user.name);
             } catch (error) {
                 console.error("Error rejecting connection:", error.message);
