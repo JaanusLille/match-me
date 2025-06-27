@@ -10,7 +10,7 @@ const ProfileModal = ({user, onClose}) => {
 
         const handleMatch = async () => {
             try {
-                await api.acceptConnection(user.id);
+                await api.createConnection(user.id);
                 console.log("Matched with", user.username)
             } catch (error) {
                 console.error("Error accepting connection:", error.message);
