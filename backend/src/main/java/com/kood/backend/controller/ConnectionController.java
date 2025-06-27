@@ -52,7 +52,7 @@ public class ConnectionController {
     }
 
     // A Liszt to return Friends for Chat window
-    @GetMapping("/friend-list")
+    @GetMapping("/friend-liszt")
     public ResponseEntity<List<FriendConnectionDTO>> getFriendConnections(
             @AuthenticationPrincipal UserDetailsImpl user) {
         List<Connection> acceptedConnections = connectionService.getConnectionsByStatus(user.getId(),
