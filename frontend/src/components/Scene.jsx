@@ -12,7 +12,7 @@ import Text from './ThreejsComponents/Text';
 
 const Background = () => {
     const { scene } = useThree();
-    const texture = useLoader(THREE.TextureLoader, '/textures/2k_stars_milky_way.jpg');
+    const texture = useLoader(THREE.TextureLoader, '/textures/image.jpg');
   
     useEffect(() => {
       scene.background = texture;

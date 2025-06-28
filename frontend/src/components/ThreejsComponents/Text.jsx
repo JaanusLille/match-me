@@ -4,7 +4,7 @@ import { Text } from '@react-three/drei';
 const SceneText =  ({ visible = true }) => {
     return (
 <group visible={visible}>
-  <Text position={[0, 3, 0]} fontSize={0.36} color="#00ffff" anchorX="center" anchorY="middle">
+  <Text position={[0, 2.5, 0]} fontSize={0.36} color="#00ffff" anchorX="center" anchorY="middle">
     Energetic?
   </Text>
 
