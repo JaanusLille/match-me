@@ -72,7 +72,6 @@ public class AuthController {
             UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
 
             return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(
-                    "token", jwt,
                     "username", userDetails.getUsername()));
         } catch (EmailAlreadyExistsException e) {
             return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", e.getMessage()));

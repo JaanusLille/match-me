@@ -25,7 +25,7 @@ public class ConnectionServiceImpl implements ConnectionService {
     // CREATE:
 
     @Override
-    public Connection createConnection(Long receiverId, Long senderId) {
+    public Connection createConnection(Long senderId, Long receiverId) {
 
         if (receiverId.equals(senderId)) {
             throw new IllegalArgumentException("You cannot create a connection with yourself.");
