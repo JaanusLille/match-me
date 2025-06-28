@@ -27,6 +27,9 @@ public class ConnectionServiceImpl implements ConnectionService {
     @Override
     public Connection createConnection(Long senderId, Long receiverId) {
 
+        if (senderId.equals(receiverId)) {
+            throw new IllegalArgumentException("You cannot create a connection with yourself.");
+        }
         // Prevent duplicate friend requests.
         if (connectionRepository.findBySenderAndReceiver(senderId, receiverId).isPresent()) {
             throw new IllegalStateException("Friend request already sent");
