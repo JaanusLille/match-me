@@ -70,6 +70,12 @@ function BioPage() {
     const [interests, setInterests] = useState([]);
     const [personalities, setPersonalities] = useState([]);
 
+  useEffect(() => {
+    if (profile && secureImageUrl) {
+      setProfilePic(secureImageUrl);
+    }
+  }, [profile, secureImageUrl]);
+
 useEffect(() => {
   if (profile) {
     setIdName(profile.username || '');
@@ -139,7 +145,7 @@ useEffect(() => {
             <Selector
             type='profilePicture'
             header='Set Profile Picture'
-            selectedValues={profile?.profileImageName}
+            selectedValues={profilePic}
             onChange={(file) => setProfilePic(file)}
             />
           </div>

@@ -5,10 +5,15 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  transform: scale(0.8); /* Scale down */
+  transform: scale(0.8); 
   transform-origin: top center;
-  padding-top: 58px;
+  padding: 15px;
   box-sizing: border-box;
+  background-color: rgba(0, 0, 0, 0.2);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  border: 2px solid orange;
+  border-radius: 20px;
+  margin-top: 90px;
 }
 
 .biopage-grid {
@@ -21,9 +26,7 @@
     gap: 15px;
     padding: 20px;
     box-sizing: border-box;
-    overflow: visible; /* or hidden if you don't want scrollbars */
-    
-    
+    overflow: visible; 
   }
 
   .selector-container {
@@ -40,7 +43,7 @@
     box-shadow: 1px 2px 10px rgba(0, 0, 0, 0.55);
   }
   
-  /* Placement classes */
+  /*Placement*/
 
 .selector-name {
   grid-column: 1 / span 4;
@@ -53,7 +56,7 @@
 }
 
 .selector-aboutme {
-  grid-column: 5 / span 4; /* Adjust this if you want it wider or narrower */
+  grid-column: 5 / span 4; 
   grid-row: 1 / span 2;
 }
 

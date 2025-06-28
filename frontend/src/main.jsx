@@ -4,10 +4,10 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import './index.css'
 import Frontpage from './Pages/Frontpage.jsx'
 import BioPage from './Pages/BioPage.jsx'
+
 import ConnectionsPage from './Pages/ConnectionsPage.jsx'
-import ConnectionsPage2 from './Pages/ConnectionsPage2.jsx'
-import ProfilePage2 from './Pages/ProfilePage2.jsx'
-import ChatPage from './Pages/ChatPage.jsx'
+import ProfilePage from './Pages/ProfilePage.jsx'
+
 import ProtectedRoute from './components/SecurityComponents/ProtectedRoute.jsx'
 
 createRoot(document.getElementById('root')).render(
@@ -17,8 +17,8 @@ createRoot(document.getElementById('root')).render(
         <Route path="/" element={<Frontpage />} />
         {/* <Route element={<ProtectedRoute />}> */}
         <Route path="/bio" element={<BioPage />} />
-        <Route path="/profile" element={<ProfilePage2 />} />
-        <Route path="/connections" element={<ConnectionsPage2 />} />
+        <Route path="/profile" element={<ProfilePage />} />
+        <Route path="/connections" element={<ConnectionsPage />} />
         {/* </Route> */}
       </Routes>
     </BrowserRouter>

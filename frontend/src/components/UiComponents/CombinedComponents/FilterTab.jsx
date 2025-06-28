@@ -1,20 +1,44 @@
-import React, {useState} from "react";
+import React, {useState, useEffect} from "react";
 import './FilterTab.css';
 import Button from "../Button";
 import api from '../../../api/api';
 
 
 export default function FilterTab({onChange}) {
-    const[filterData, setFilterData] = useState({
-        genderPreference: 'lookingforall',
-        nationalityScore: 1,
-        interestScore: 1,
-        personalityScore: 1,
-        purposeScore: 1,
-        highestAge: 99,
-        lowestAge: 29,
-        radius: 20000
-    })
+    const [filterData, setFilterData] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+    async function loadFilter() {
+        try {
+        const response = await api.fetchMatchingFilter();
+        const filter = response.matchingFilter;
+
+        // Fill in missing/null values with sensible defaults
+        const filled = {
+            genderPreference: filter.genderPreference || 'lookingforall',
+            nationalityScore: filter.nationalityScore ?? 1,
+            interestScore: filter.interestScore ?? 1,
+            personalityScore: filter.personalityScore ?? 1,
+            purposeScore: filter.purposeScore ?? 1,
+            highestAge: filter.highestAge ?? 99,
+            lowestAge: filter.lowestAge ?? 18,
+            radius: filter.radius ?? 20000,
+        };
+
+        setFilterData(filled);
+        if (onChange) onChange(filled);
+        } catch (err) {
+        console.error("Failed to load filter:", err);
+        setError(err);
+        } finally {
+        setLoading(false);
+        }
+    }
+
+    loadFilter();
+    }, []);
 
     const handleChange = (field, value) => {
         const updated = {...filterData, [field]: value};
@@ -28,6 +52,9 @@ export default function FilterTab({onChange}) {
         { value: 1, label: "Normal"},
         { value: 2, label: "Very Important"}
     ];
+
+    if (loading) return <div className="loading-container">Loading filter...</div>;
+    if (error) return <div className="error-container">Failed to load filter.</div>;
 
     return (
 

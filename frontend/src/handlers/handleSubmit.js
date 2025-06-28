@@ -16,6 +16,8 @@ export async function handleProfileSubmit({
   aboutMeText,
   navigate,
 }) {
+
+  try {
   const isNewProfile = originalData === null;
   const changedFields = {};
 
@@ -119,5 +121,11 @@ if (isNewProfile) {
     }
   } else {
     console.log("Skipping location submission – no valid location payload.");
+  }
+
+  navigate('/profile');
+
+  } catch (err) {
+    console.error("Profile submission failed:", err);
   }
 }
