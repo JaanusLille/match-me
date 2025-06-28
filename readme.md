@@ -12,7 +12,7 @@ How to setup PostgreSQL Database for Backend
 
 That is it, your database is now prepared for backend.
 
-Before running backend make sure your database server is running by either using linux command <sudo start postgresql service> or <sudo systemctl start postgresql>.
+Before running backend make sure your database server is running by either using linux command <sudo servuce postgresql start> or <sudo systemctl start postgresql>.
 Once that is done you can start backend in skip users mode with <mvn spring-boot:run -Dspring-boot.run.profiles=dev -Dspring-boot.run.arguments="--mockUsers.skip=true">,
 this will allow you to create the necessary entities via Postman and after the database is prepared - run <mvn spring-boot:run -Dspring-boot.run.profiles=dev> and it will
 generate users until it has 100 in the repository.

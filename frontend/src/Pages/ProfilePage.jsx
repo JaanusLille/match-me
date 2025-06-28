@@ -15,7 +15,7 @@ import { useSecureImage } from '../hooks/useSecureImage';
 
 const findNameById = (list, id) => list?.find(item => item.id === id)?.name || 'Fetch error';
     
-    const ProfilePage2 = () => {
+    const ProfilePage = () => {
 
         const { profile, loading, error } = useProfile();
         console.log("Here is profile: ", profile)
@@ -109,8 +109,13 @@ const findNameById = (list, id) => list?.find(item => item.id === id)?.name || '
                     <div className="profile-section int">
                         <ProfileDataBlock header="Interests" items={user.interests} />
                     </div>
+                    <div className="editButton">
+                    <div className="button-wrapper">
+                        <Button onClick={handleEdit} text={'Edit'} className="profile-edit-btn" />
+                    </div>
                 </div>
-                <Button onClick={handleEdit} text={'Edit'} className="profile-edit-btn"/>
+                </div>
+                
                 </div>
             </div>
             </>
@@ -120,4 +125,4 @@ const findNameById = (list, id) => list?.find(item => item.id === id)?.name || '
 
 
 
-export default ProfilePage2;
+export default ProfilePage;

@@ -41,6 +41,47 @@ body {
 }
 
 
+/* Connections page */
+  .main-container {
+  display: flex;
+  flex-direction: row;
+  flex-grow: 1;
+  overflow: visible; 
+  gap: 2rem;
+  padding: 1rem;
+}
+
+/* Sidebar styles */
+.sidebar {
+  width: 400px;
+  height: 90vh; 
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  min-height: 0; 
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 1rem;
+  border-radius: 8px;
+  border: solid rgba(0, 0, 0, 0.1);
+  box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+}
+
+.sidebar > * {
+  flex-shrink: 1;
+  min-height: 0;
+}
+/* ----------- */
+
+.profile-content {
+  flex-grow: 1;
+}
+
+/* Optional: Adjust layout within sidebar */
+.sidebar .recommendation-grid,
+.sidebar .x-buttons-grid {
+  margin-bottom: 2rem;
+}
+
 
 
 
