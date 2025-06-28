@@ -5,10 +5,12 @@ import com.kood.backend.entity.UserLocation;
 import com.kood.backend.mapper.UserMatchingFilterMapperImpl;
 import com.kood.backend.dto.algorithmDTOs.UserMatchDetailDTO;
 import com.kood.backend.dto.algorithmDTOs.UserMatchingFilterDTO;
+import com.kood.backend.entity.Connection;
 import com.kood.backend.entity.Interest;
 import com.kood.backend.entity.MatchingFilter;
 import com.kood.backend.entity.Personality;
 import com.kood.backend.repository.UserRepository;
+import com.kood.backend.service.ConnectionService;
 
 import lombok.RequiredArgsConstructor;
 
@@ -31,6 +33,7 @@ import java.util.stream.Collectors;
 public class Algorithm {
 
         private final UserRepository userRepository;
+        private final ConnectionService connectionService;
         private final LocationRepository locationRepository;
         private final UserMatchingFilterMapperImpl userMatchingFilterMapperImpl;
 
@@ -95,6 +98,18 @@ public class Algorithm {
         // ---------------------------------------------------------------------------------------------------------------------------------------
         // ---------------------------------------------------------------------------------------------------------------------------------------
 
+        private Set<Long> getConnectedUserIds(User viewer) {
+                List<Connection> viewerConnections = connectionService.getAllConnections(viewer.getId());
+
+                return viewerConnections.stream()
+                                .map(conn -> conn.getSender().equals(viewer.getId()) ? conn.getReceiver()
+                                                : conn.getSender())
+                                .collect(Collectors.toSet());
+        }
+
+        // ---------------------------------------------------------------------------------------------------------------------------------------
+        // ---------------------------------------------------------------------------------------------------------------------------------------
+
         public List<Long> getTopMatchingUsersIDs(
                         User viewer,
                         Integer match_limit,
@@ -107,11 +122,14 @@ public class Algorithm {
                         Integer lowestAge,
                         Integer radius) {
 
+                Set<Long> connectedUserIds = getConnectedUserIds(viewer);
+
                 return userRepository.findAll().stream()
                                 .filter(candidate -> !candidate.getId().equals(viewer.getId()))
                                 .filter(candidate -> matchesGenderPreference(candidate, genderPreference))
                                 .filter(candidate -> ageMatches(candidate.getBirthDate(), highestAge, lowestAge))
                                 .filter(candidate -> radiusMatches(candidate, viewer, radius))
+                                .filter(candidate -> !connectedUserIds.contains(candidate.getId()))
 
                                 .map(candidate -> {
                                         Set<String> viewerInterests = viewer.getInterests().stream()
@@ -260,11 +278,14 @@ public class Algorithm {
                         Integer lowestAge,
                         Integer radius) {
 
+                Set<Long> connectedUserIds = getConnectedUserIds(viewer);
+
                 return userRepository.findAll().stream()
                                 .filter(candidate -> !candidate.getId().equals(viewer.getId()))
                                 .filter(candidate -> matchesGenderPreference(candidate, genderPreference))
                                 .filter(candidate -> ageMatches(candidate.getBirthDate(), highestAge, lowestAge))
                                 .filter(candidate -> radiusMatches(candidate, viewer, radius))
+                                .filter(candidate -> !connectedUserIds.contains(candidate.getId()))
                                 .map(candidate -> {
 
                                         Set<String> viewerInterests = viewer.getInterests().stream()
