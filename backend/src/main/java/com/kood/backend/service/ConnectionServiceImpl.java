@@ -25,9 +25,9 @@ public class ConnectionServiceImpl implements ConnectionService {
     // CREATE:
 
     @Override
-    public Connection createConnection(Long senderId, Long receiverId) {
+    public Connection createConnection(Long receiverId, Long senderId) {
 
-        if (senderId.equals(receiverId)) {
+        if (receiverId.equals(senderId)) {
             throw new IllegalArgumentException("You cannot create a connection with yourself.");
         }
         // Prevent duplicate friend requests.
@@ -76,30 +76,30 @@ public class ConnectionServiceImpl implements ConnectionService {
     }
 
     @Override
-    public List<Connection> getConnectionsByStatus(Long userId, ConnectionStatus status) {
+    public List<Connection> getConnectionsByStatus(Long userId, ConnectionStatus status, boolean acceptedView) {
+        List<Connection> result = new ArrayList<>();
+        if (acceptedView) {
+            result.addAll(connectionRepository.findByReceiverAndStatus(userId, status));
+            result.addAll(connectionRepository.findBySenderAndStatus(userId, status));
+        } else {
+            result.addAll(connectionRepository.findByReceiverAndStatus(userId, status));
+        }
 
-        List<Connection> A1 = connectionRepository.findByReceiverAndStatus(userId, status);
-        List<Connection> A2 = connectionRepository.findBySenderAndStatus(userId, status);
+        result.removeIf(conn -> conn.getSender().equals(userId) && conn.getReceiver().equals(userId));
 
-        // Combine both lists
-        List<Connection> all = new ArrayList<>();
-        all.addAll(A1);
-        all.addAll(A2);
-
-        all.sort(Comparator.comparing(Connection::getCreatedAt));
-
-        // Return all connections for the user filtered by status.
-        return all;
+        return result;
     }
 
-    // Incoming connections: status is PENDING, and userId is reciever
+    // Incoming connections: status is PENDING, and userId is receiver
     public List<Connection> getAllIncomingConnections(Long userId) {
+        System.err.println("Fetching incoming connections for userId: " + userId);
         List<Connection> A1 = connectionRepository.findByReceiverAndStatus(userId, ConnectionStatus.PENDING);
         return A1;
     }
 
     // Outgoing connections: status is PENDING, and userId is sender
     public List<Connection> getAllOutgoingConnections(Long userId) {
+        System.err.println("Fetching outgoing connections for userId: " + userId);
         List<Connection> A1 = connectionRepository.findBySenderAndStatus(userId, ConnectionStatus.PENDING);
         return A1;
     }
@@ -109,13 +109,13 @@ public class ConnectionServiceImpl implements ConnectionService {
     // --------------------------------------------------------------------------------------------------------------
 
     @Override
-    public Connection acceptConnection(Long userId, Long connectionId) {
+    public Connection acceptConnection(Long receiverId, Long senderId) {
         // Find the connection or throw if not found.
-        Connection connection = connectionRepository.findById(connectionId)
+        Connection connection = connectionRepository.findBySenderAndReceiver(senderId, receiverId)
                 .orElseThrow(EntityNotFoundException::new);
 
         // Only the receiver can accept this request.
-        if (!connection.getReceiver().equals(userId)) {
+        if (!connection.getReceiver().equals(receiverId)) {
             throw new SecurityException("Only the receiver can accept this request");
         }
 
@@ -125,19 +125,19 @@ public class ConnectionServiceImpl implements ConnectionService {
     }
 
     @Override
-    public Connection blockConnection(Long userId, Long connectionId) {
+    public Connection blockConnection(Long receiverId, Long senderId) {
         // Retrieve the connection or fail. // The connectionId here is actually the
         // userId, not the connectionId
-        Optional<Connection> existingConnection = connectionRepository.findById(connectionId);
+        Optional<Connection> existingConnection = connectionRepository.findBySenderAndReceiver(senderId, receiverId);
         Connection connection = new Connection();
         if (!existingConnection.isPresent()) {
-            connection = createConnection(userId, connectionId);
+            connection = createConnection(receiverId, senderId);
         } else {
             connection = existingConnection.get();
         }
         // Only participants of the connection can block the other user.
-        if (!connection.getReceiver().equals(userId) &&
-                !connection.getSender().equals(userId)) {
+        if (!connection.getReceiver().equals(receiverId) &&
+                !connection.getSender().equals(senderId)) {
             throw new SecurityException("Only involved users can block the connection");
         }
 
@@ -146,13 +146,13 @@ public class ConnectionServiceImpl implements ConnectionService {
         return connectionRepository.save(connection);
     }
 
-    public Connection rejectConnection(Long userId, Long connectionId) {
+    public Connection rejectConnection(Long receiverId, Long senderId) {
         // Retrieve the connection or fail.
-        Connection connection = connectionRepository.findById(connectionId)
+        Connection connection = connectionRepository.findBySenderAndReceiver(senderId, receiverId)
                 .orElseThrow(EntityNotFoundException::new);
 
         // Only the receiver can reject this request.
-        if (!connection.getReceiver().equals(userId)) {
+        if (!connection.getReceiver().equals(receiverId)) {
             throw new SecurityException("Only the receiver can accept this request");
         }
 
@@ -162,13 +162,13 @@ public class ConnectionServiceImpl implements ConnectionService {
     }
 
     @Override
-    public void deleteConnectionIfNoMessages(Long userId, Long connectionId) {
+    public void deleteConnectionIfNoMessages(Long receiverId, Long senderId) {
         // Get the connection.
-        Connection connection = connectionRepository.findById(connectionId)
+        Connection connection = connectionRepository.findBySenderAndReceiver(senderId, receiverId)
                 .orElseThrow(EntityNotFoundException::new);
 
         // Ensure the user is either requester or receiver.
-        if (!isUserInConnection(userId, connection)) {
+        if (!isUserInConnection(receiverId, connection)) {
             throw new SecurityException("User not authorized to delete this connection");
         }
         // Check if there are any messages.
@@ -182,13 +182,13 @@ public class ConnectionServiceImpl implements ConnectionService {
     }
 
     @Override
-    public void forceDeleteConnection(Long userId, Long connectionId) {
+    public void forceDeleteConnection(Long receiverId, Long senderId) {
         // Retrieve the connection.
-        Connection connection = connectionRepository.findById(connectionId)
+        Connection connection = connectionRepository.findBySenderAndReceiver(senderId, receiverId)
                 .orElseThrow(EntityNotFoundException::new);
 
         // Ensure user is one of the two participants.
-        if (!isUserInConnection(userId, connection)) {
+        if (!isUserInConnection(receiverId, connection)) {
             throw new SecurityException("User not authorized to delete this connection");
         }
 
@@ -210,7 +210,7 @@ public class ConnectionServiceImpl implements ConnectionService {
     @Override
     public Connection getConnectionById(Long connectionId) {
         return connectionRepository.findById(connectionId)
-                .orElseThrow(() -> new EntityNotFoundException("Connection not found with ID: " + connectionId));
+                .orElseThrow(() -> new EntityNotFoundException("No connection with the id: " + connectionId));
     }
 
     // Helper method to check if a user is part of a given connection.

@@ -52,12 +52,13 @@ public class ConnectionController {
     }
 
     // A Liszt to return Friends for Chat window
-    // That is, thoese users who have a connection with the logged-in user, and the connection has the status ACCEPTED
+    // That is, thoese users who have a connection with the logged-in user, and the
+    // connection has the status ACCEPTED
     @GetMapping("/friend-liszt")
     public ResponseEntity<List<FriendConnectionDTO>> getFriendConnections(
             @AuthenticationPrincipal UserDetailsImpl user) {
         List<Connection> acceptedConnections = connectionService.getConnectionsByStatus(user.getId(),
-                ConnectionStatus.ACCEPTED);
+                ConnectionStatus.ACCEPTED, true);
         List<FriendConnectionDTO> dtoLiszt = acceptedConnections.stream()
                 .map(connection -> new FriendConnectionDTO(connection, user.getId())).toList();
         return ResponseEntity.ok(dtoLiszt);
@@ -66,25 +67,30 @@ public class ConnectionController {
     // Get all accepted connections for the logged-in user
     @GetMapping("/accepted")
     public ResponseEntity<List<Connection>> getAllAccepted(@AuthenticationPrincipal UserDetailsImpl user) {
-        return ResponseEntity.ok(connectionService.getConnectionsByStatus(user.getId(), ConnectionStatus.ACCEPTED));
+        return ResponseEntity
+                .ok(connectionService.getConnectionsByStatus(user.getId(), ConnectionStatus.ACCEPTED, true));
     }
 
-    // Get all pending connections for the logged-in user
+    // Get all pending connections for the logged-in user --- only really useful for
+    // counting total connections in waiting
     @GetMapping("/pending")
     public ResponseEntity<List<Connection>> getAllPending(@AuthenticationPrincipal UserDetailsImpl user) {
-        return ResponseEntity.ok(connectionService.getConnectionsByStatus(user.getId(), ConnectionStatus.PENDING));
+        return ResponseEntity
+                .ok(connectionService.getConnectionsByStatus(user.getId(), ConnectionStatus.PENDING, false));
     }
 
     // Get all blocked connections for the logged-in user
     @GetMapping("/blocked")
     public ResponseEntity<List<Connection>> getAllBlocked(@AuthenticationPrincipal UserDetailsImpl user) {
-        return ResponseEntity.ok(connectionService.getConnectionsByStatus(user.getId(), ConnectionStatus.BLOCKED));
+        return ResponseEntity
+                .ok(connectionService.getConnectionsByStatus(user.getId(), ConnectionStatus.BLOCKED, false));
     }
 
     // Get all rejected connections for the logged-in user
     @GetMapping("/rejected")
     public ResponseEntity<List<Connection>> getAllRejected(@AuthenticationPrincipal UserDetailsImpl user) {
-        return ResponseEntity.ok(connectionService.getConnectionsByStatus(user.getId(), ConnectionStatus.REJECTED));
+        return ResponseEntity
+                .ok(connectionService.getConnectionsByStatus(user.getId(), ConnectionStatus.REJECTED, false));
     }
 
     // INCOMING
@@ -105,42 +111,42 @@ public class ConnectionController {
 
     // Accept a friend request if the logged-in user is the receiver of the
     // connection
-    @PostMapping("/{connectionId}/accept")
+    @PostMapping("/{userId}/accept")
     public ResponseEntity<Connection> accept(@AuthenticationPrincipal UserDetailsImpl user,
-            @PathVariable Long connectionId) {
-        return ResponseEntity.ok(connectionService.acceptConnection(user.getId(), connectionId));
+            @PathVariable Long userId) {
+        return ResponseEntity.ok(connectionService.acceptConnection(user.getId(), userId));
     }
 
     // Block a user in a connection if the logged-in user is part of that connection
-    @PostMapping("/{connectionId}/block")
+    @PostMapping("/{userId}/block")
     public ResponseEntity<Connection> block(@AuthenticationPrincipal UserDetailsImpl user,
-            @PathVariable Long connectionId) {
-        return ResponseEntity.ok(connectionService.blockConnection(user.getId(), connectionId));
+            @PathVariable Long userId) {
+        return ResponseEntity.ok(connectionService.blockConnection(user.getId(), userId));
     }
 
     // Reject a user in a connection if the logged-in user is part of that
     // connection
-    @PostMapping("/{connectionId}/reject")
+    @PostMapping("/{userId}/reject")
     public ResponseEntity<Connection> reject(@AuthenticationPrincipal UserDetailsImpl user,
-            @PathVariable Long connectionId) {
-        return ResponseEntity.ok(connectionService.rejectConnection(user.getId(), connectionId));
+            @PathVariable Long userId) {
+        return ResponseEntity.ok(connectionService.rejectConnection(user.getId(), userId));
     }
 
     // --------------------------------------------------------------------------------------------------------------
 
     // Delete a connection only if there are no associated messages
-    @DeleteMapping("/{connectionId}")
+    @DeleteMapping("/{userId}")
     public ResponseEntity<?> deleteIfNoMessages(@AuthenticationPrincipal UserDetailsImpl user,
-            @PathVariable Long connectionId) {
-        connectionService.deleteConnectionIfNoMessages(user.getId(), connectionId);
+            @PathVariable Long userId) {
+        connectionService.deleteConnectionIfNoMessages(user.getId(), userId);
         return ResponseEntity.noContent().build();
     }
 
     // Force delete a connection along with its messages
-    @DeleteMapping("/{connectionId}/force")
+    @DeleteMapping("/{userId}/force")
     public ResponseEntity<?> forceDelete(@AuthenticationPrincipal UserDetailsImpl user,
-            @PathVariable Long connectionId) {
-        connectionService.forceDeleteConnection(user.getId(), connectionId);
+            @PathVariable Long userId) {
+        connectionService.forceDeleteConnection(user.getId(), userId);
         return ResponseEntity.noContent().build();
     }
 

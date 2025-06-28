@@ -169,7 +169,7 @@ const api = {
     rejectConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/reject`),
     deleteConnection: (userId) => deleteData(`${API_BASE_URL}/connections/${userId}`),
 
-    fetchOutgoingPendingConnections: () => fetchJSON(`${API_BASE_URL}/connections/pending`),
+    fetchOutgoingPendingConnections: () => fetchJSON(`${API_BASE_URL}/connections/outgoing`),
     fetchIncomingPendingConnections: () => fetchJSON(`${API_BASE_URL}/connections/incoming`),
 
     fetchFriendConnections: () => fetchJSON(`${API_BASE_URL}/connections/friend-liszt`),
