@@ -20,6 +20,10 @@ const ChatUsersGrid = ({ connections, unreadCounts, activeUserId, onUserClick })
               <div className="chat-username">
                 {conn.friendUsername || `User #${conn.friendId}`}
               </div>
+{/* 
+              <div className="chat-username">
+                {conn.id || `User #${conn.friendId}`}
+              </div> */}
 
               <div className="chat-subline">
                 Last message: {conn.lastMessageTimestamp

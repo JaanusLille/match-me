@@ -7,7 +7,10 @@ import com.kood.backend.entity.MessageStatus;
 import com.kood.backend.repository.ChatMessageRepository;
 import com.kood.backend.repository.ConnectionRepository;
 import com.kood.backend.mapper.ChatMessageMapper;
+
+import org.springframework.data.domain.Sort;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
@@ -55,6 +58,12 @@ public class ChatMessageService {
             return foundChatMessageDTO;
         }
         throw new BadRequestException("ChatMessage with the id: " + id + "not found.");
+    }
+
+    // This method delievers chat history to frontend chat Tab
+    public Page<ChatMessage> getChatHistory(Connection connection, int page, int size) {
+        Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "timestamp"));
+        return chatMessageRepository.findByConnection(connection, pageable);
     }
 
     // Update

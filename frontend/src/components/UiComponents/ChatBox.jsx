@@ -42,34 +42,6 @@ const formatDate = (date) => {
     setInput('');
   };
 
-//   useSocket({
-//   onMessage: (data) => {
-//     if (data.message) {
-//       const { fromId, text, time } = data.message;
-//       receiveMessage(fromId, text, time);
-//     }
-
-//     if (data.presence) {
-//       // Update presence in user list (pass callback to `ChatUsersGrid` or lift state up)
-//     }
-//   }
-// });
-
-// const sendMessage = (text) => {
-//   const timestamp = new Date();
-//   setMessages(prev => [
-//     ...prev,
-//     { sender: "me", text, timestamp, read: true }
-//   ]);
-
-//   sendSocketMessage({
-//     type: 'chat',
-//     to: activeChatUser,
-//     text,
-//     time: timestamp.toISOString()
-//   });
-// };
-
 const handleKeyDown = (e) => {
   if(e.key === 'Enter' && !e.shiftKey) {
     e.preventDefault();
