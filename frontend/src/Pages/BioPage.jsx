@@ -148,6 +148,10 @@ useEffect(() => {
             selectedValues={profilePic}
             onChange={(file) => setProfilePic(file)}
             />
+            <Button   onClick={() =>
+                handleProfileSubmit({})
+              }
+              />
           </div>
           <div className="selector-aboutme">
             <Selector

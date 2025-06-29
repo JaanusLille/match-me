@@ -20,11 +20,12 @@ async function fetchJSON(url) {
 async function postJSON(url, data) {
     const response = await fetch(url, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json',
-                    'Authorization': getToken()
-         },
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': getToken()
+        },
         body: JSON.stringify(data),
-      
+
     });
     if (!response.ok) {
         const error = await response.json();
@@ -173,7 +174,9 @@ const api = {
     fetchIncomingPendingConnections: () => fetchJSON(`${API_BASE_URL}/connections/incoming`),
 
     fetchFriendConnections: () => fetchJSON(`${API_BASE_URL}/connections/friend-liszt`),
-    fetchUserNameById: (userId) => fetchJSON(`${API_BASE_URL}/users/get-username/${userId}`)
+    fetchUserNameById: (userId) => fetchJSON(`${API_BASE_URL}/users/get-username/${userId}`),
+    fetchChatHistory: (connectionId, page = 0, size = 20) =>
+        fetchJSON(`${API_BASE_URL}/chat/history?connectionId=${connectionId}&page=${page}&size=${size}`)
 
 };
 

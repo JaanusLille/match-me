@@ -25,10 +25,11 @@
 }
 
 .sub-header-button:hover {
-    background-color: #dbeafe; /* Tailwind's blue-100 */
+    background: #dbeafe; /* Tailwind's blue-100 */
+    box-shadow: 6px 6px 6px rgba(0, 0, 0, 0.45);
 }
 
 .sub-header-button.active {
-    background-color: #3b82f6; /* Tailwind's blue-500 */
-    color: white;
+    background: #fbac01; /* Tailwind's blue-500 */
+    box-shadow: 6px 6px 6px rgba(0, 0, 0, 0.45);
 }

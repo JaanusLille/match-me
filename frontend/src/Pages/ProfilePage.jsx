@@ -16,7 +16,6 @@ import { useSecureImage } from '../hooks/useSecureImage';
 const findNameById = (list, id) => list?.find(item => item.id === id)?.name || 'Fetch error';
     
     const ProfilePage = () => {
-
         const { profile, loading, error } = useProfile();
         console.log("Here is profile: ", profile)
         const secureImageUrl = useSecureImage(profile?.profileImageName);

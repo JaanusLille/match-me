@@ -90,6 +90,7 @@ export function useUserProfiles({ userIds = null, fetchFromRecommendations = tru
                   sharedInterests: matchingInfo.sharedInterests,
                   sharedPersonalities: matchingInfo.sharedPersonalities,
                   distance: matchingInfo.distance,
+                  score: matchingInfo.score
                 }
               };
             } catch (err) {
