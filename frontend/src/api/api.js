@@ -174,6 +174,7 @@ const api = {
     fetchMeLocation: () => fetchJSON(`${API_BASE_URL}/getLocation/me`),
 
     uploadProfilePicture: (formData) => putFormData(`${API_BASE_URL}/image/update`, formData),
+    resetProfilePicture: () => deleteData(`${API_BASE_URL}/image/reset`),
 
     updateUserLocation: (data) => putData(`${API_BASE_URL}/users/me/profile/updateUserLocation`, data),
     createUserLocation: (data) => postJSON(`${API_BASE_URL}/users/me/profile/createUserLocation`, data),

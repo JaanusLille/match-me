@@ -21,9 +21,9 @@
 }
 
 .profile-picture {
-  border-radius: 50%;
+  border-radius: 0;
   object-fit: cover;
-  border: 2px solid orange;
+  border: 1px solid orange;
 }
 
 .profile-picture-placeholder {

@@ -12,6 +12,7 @@ import useOptions from '../hooks/useOptions';
 import { handleProfileSubmit } from '../handlers/handleSubmit';
 import { useSecureImage } from '../hooks/useSecureImage';
 import { useNavigate } from 'react-router-dom';
+import api from '../api/api'
 
 
 function BioPage() {
@@ -45,6 +46,16 @@ function BioPage() {
 
     const { profile, loading, error } = useProfile();
     const secureImageUrl = useSecureImage(profile?.profileImageName);
+
+    const handleResetProfilePicture = async () => {
+      try {
+        await api.resetProfilePicture();
+        setProfilePic("default-user.jpg"); 
+      } catch (error) {
+        alert('Failed to reset profile picture');
+        console.error(error);
+      }
+    };
     
     console.log("4. Final profile:", profile)
     const sortedInterests = useMemo(() => {
@@ -70,11 +81,11 @@ function BioPage() {
     const [interests, setInterests] = useState([]);
     const [personalities, setPersonalities] = useState([]);
 
-  useEffect(() => {
-    if (profile && secureImageUrl) {
-      setProfilePic(secureImageUrl);
-    }
-  }, [profile, secureImageUrl]);
+useEffect(() => {
+  if (profile && secureImageUrl && !profilePic) {
+    setProfilePic(secureImageUrl);
+  }
+}, [profile, secureImageUrl, profilePic]);
 
 useEffect(() => {
   if (profile) {
@@ -147,11 +158,8 @@ useEffect(() => {
             header='Set Profile Picture'
             selectedValues={profilePic}
             onChange={(file) => setProfilePic(file)}
+            onResetPicture={handleResetProfilePicture}
             />
-            <Button   onClick={() =>
-                handleProfileSubmit({})
-              }
-              />
           </div>
           <div className="selector-aboutme">
             <Selector
