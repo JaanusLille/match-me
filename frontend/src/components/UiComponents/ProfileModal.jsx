@@ -67,6 +67,7 @@ const ProfileModal = ({user, onClose, classPrefix}) => {
                         <p><strong>🎯 Matching Interests:</strong> {user.bio.sharedInterests}</p>
                         <p><strong>💡 Matching Personalities:</strong> {user.bio.sharedPersonalities}</p>
                         <p><strong>🗺️ User Distance from your location in KMs:</strong> {user.bio.distance}</p>
+                        <p><strong>{"⭐".repeat(user.bio.score > 9 ? 3 : user.bio.score > 4 ? 2 : 1)} Matching score:</strong> {user.bio.score}.</p>
 
                         <div className="connections-tab-profile-modal-actions">
                         {!isPendingTab && (

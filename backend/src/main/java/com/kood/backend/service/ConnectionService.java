@@ -15,13 +15,18 @@ public interface ConnectionService {
     // Retrieve all connections (any status) that involve the given user
     List<Connection> getAllConnections(Long userId);
 
-    // Retrieve all connections with a specific status (e.g., PENDING, ACCEPTED) for the given user
-    List<Connection> getConnectionsByStatus(Long userId, ConnectionStatus status);
+    // Retrieve all connections with a specific status (e.g., PENDING, ACCEPTED) for
+    // the given user
+    List<Connection> getConnectionsByStatus(Long userId, ConnectionStatus status, boolean acceptedView);
+
     List<Connection> getAllIncomingConnections(Long userId);
+
     List<Connection> getAllOutgoingConnections(Long userId);
 
     Connection acceptConnection(Long userId, Long connectionId);
+
     Connection blockConnection(Long userId, Long connectionId);
+
     Connection rejectConnection(Long userId, Long connectionId);
 
     // Delete the connection only if it has no associated messages

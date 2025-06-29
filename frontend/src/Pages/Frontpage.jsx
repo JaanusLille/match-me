@@ -12,6 +12,7 @@ import LoginModal from '../components/Modals/LoginModal';
 import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
 import useProfile from '../hooks/useProfile';
 import Header from '../components/UiComponents/CombinedComponents/Header';
+import { useSecureImage } from '../hooks/useSecureImage';
 
 const TOTAL_SECTIONS = 5;
 
@@ -31,11 +32,11 @@ function Frontpage() {
 
   const { profile, loading, error } = useProfile(authToken); 
 
+  const secureImageUrl = useSecureImage(profile?.profileImageName);
 
-  
   const user = profile ? {
-  username: profile.username,
-  profilePicture: profile.profilePictureUrl,
+    username: profile.username,
+    profilePicture: profile.profilePictureUrl,
   } : null;
 
 
@@ -78,15 +79,18 @@ function Frontpage() {
       document.body.classList.remove('front-mode');
     };
   }, []);
+  
   return (
     <>
-
-      <Header
-        user={user}
-        onRegisterClick={() => setShowRegister(true)}
-        onLoginClick={() => setShowLogin(true)}
-        onToggleNavLinks={() => setShowNavLinks(prev => !prev)}
-      />
+    <Header
+      user={user ? {
+        name: user.username,
+        imageUrl: secureImageUrl,
+      } : null}
+      onRegisterClick={() => setShowRegister(true)}
+      onLoginClick={() => setShowLogin(true)}
+      onToggleNavLinks={() => setShowNavLinks(prev => !prev)}
+    />
   {showNavLinks && ( <NavLinksWindow/> )}
       
 <Scene    earthVisible={currentPage === 3}
