@@ -130,13 +130,13 @@ public class ConnectionServiceImpl implements ConnectionService {
     }
 
     @Override
-    public Connection blockConnection(Long receiverId, Long senderId) {
+    public Connection blockConnection(Long senderId, Long receiverId) {
         // Retrieve the connection or fail. // The connectionId here is actually the
         // userId, not the connectionId
         Optional<Connection> existingConnection = connectionRepository.findBySenderAndReceiver(senderId, receiverId);
         Connection connection = new Connection();
         if (!existingConnection.isPresent()) {
-            connection = createConnection(receiverId, senderId);
+            connection = createConnection(senderId, receiverId);
         } else {
             connection = existingConnection.get();
         }
@@ -167,13 +167,13 @@ public class ConnectionServiceImpl implements ConnectionService {
     }
 
     @Override
-    public void deleteConnectionIfNoMessages(Long receiverId, Long senderId) {
+    public void deleteConnectionIfNoMessages(Long userId, Long candidateId) {
         // Get the connection.
-        Connection connection = connectionRepository.findBySenderAndReceiver(senderId, receiverId)
+        Connection connection = connectionRepository.findBySenderAndReceiver(userId, candidateId)
                 .orElseThrow(EntityNotFoundException::new);
 
         // Ensure the user is either requester or receiver.
-        if (!isUserInConnection(receiverId, connection)) {
+        if (!isUserInConnection(userId, connection)) {
             throw new SecurityException("User not authorized to delete this connection");
         }
         // Check if there are any messages.

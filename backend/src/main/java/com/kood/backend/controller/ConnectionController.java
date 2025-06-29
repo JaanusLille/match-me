@@ -135,7 +135,7 @@ public class ConnectionController {
     // --------------------------------------------------------------------------------------------------------------
 
     // Delete a connection only if there are no associated messages
-    @DeleteMapping("/{userId}")
+    @DeleteMapping("/{userId}/delete")
     public ResponseEntity<?> deleteIfNoMessages(@AuthenticationPrincipal UserDetailsImpl user,
             @PathVariable Long userId) {
         connectionService.deleteConnectionIfNoMessages(user.getId(), userId);
