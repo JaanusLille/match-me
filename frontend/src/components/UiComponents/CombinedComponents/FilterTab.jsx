@@ -15,7 +15,6 @@ export default function FilterTab({onChange}) {
         const response = await api.fetchMatchingFilter();
         const filter = response.matchingFilter;
 
-        // Fill in missing/null values with sensible defaults
         const filled = {
             genderPreference: filter.genderPreference || 'lookingforall',
             nationalityScore: filter.nationalityScore ?? 1,
@@ -26,7 +25,7 @@ export default function FilterTab({onChange}) {
             lowestAge: filter.lowestAge ?? 18,
             radius: filter.radius ?? 20000,
         };
-
+        console.log(filter)
         setFilterData(filled);
         if (onChange) onChange(filled);
         } catch (err) {
