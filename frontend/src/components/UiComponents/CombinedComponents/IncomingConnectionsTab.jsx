@@ -7,6 +7,7 @@ import api from '../../../api/api';
 const IncomingConnectionsTab = () => {
 
   const [incomingIds, setIncomingIds] = useState(null);
+  const [users, setUsers] = useState([]);
 
  
     useEffect(() => {
@@ -29,12 +30,23 @@ const IncomingConnectionsTab = () => {
       error
     } = useUserProfiles({ userIds: incomingIds, fetchFromRecommendations: false });
 
+        useEffect(() => {
+        if (incomingUsersList) {
+          setUsers(incomingUsersList);
+        }
+      }, [incomingUsersList]);
+    
+      const removeUserFromList = (userId) => {
+        setUsers(prev => prev.filter(user => user.id !== userId));
+      };
+    
+
     if (loading) return <div className='incoming-connections-tab-container'>Loading incoming connections...</div>;
     if (error) return <div className='incoming-connections-tab-container'>Failed to load incoming connections</div>;
 
     if (!incomingUsersList || incomingUsersList.length === 0) {
     return (
-      <div className='incoming-connections-tab-container'>
+      <div className='incoming-connections-tab-container-message'>
         <h2>No incoming connections</h2>
       </div>
     );
@@ -42,8 +54,9 @@ const IncomingConnectionsTab = () => {
 
   return (
     <UserGrid
-      users={incomingUsersList}
+      users={users}
       classPrefix="incoming-connections-tab"
+      onUserRemoved={removeUserFromList}
     />
   );
 };

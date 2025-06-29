@@ -10,6 +10,16 @@
   background-color: rgb(0, 0, 0, 0.1);
 }
 
+.incoming-connections-tab-container-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  min-height: 300px;
+  text-align: center;
+  font-family: Arial, sans-serif;  
+}
+
 .incoming-connections-tab-container {
   padding: 0px;
   font-family: Arial, sans-serif;

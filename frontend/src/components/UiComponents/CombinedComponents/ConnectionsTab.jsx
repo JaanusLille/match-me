@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./ConnectionsTab.css";
 import UserGrid from "../UsersGrid";
 import {useUserProfiles} from '../../../hooks/useUserProfiles';
@@ -6,13 +6,29 @@ import {useUserProfiles} from '../../../hooks/useUserProfiles';
 
 
 const ConnectionsTab = () => {
-      const { users: recommendedUsersList, loading, error } = useUserProfiles();
+
+    const [refreshTrigger, setRefreshTrigger] = useState(0);
+    const { users: fetchedUsers, loading, error } = useUserProfiles({ refreshKey: refreshTrigger });
+    const [users, setUsers] = useState([]);
+
+    useEffect(() => {
+      setUsers(fetchedUsers);
+    }, [fetchedUsers]);
+
+    const removeUserFromList = (userId) => {
+      setUsers(prevUsers => prevUsers.filter(user => user.id !== userId));
+      setRefreshTrigger(prev => prev + 1);
+    };
+
+    console.log(users)
 
     if (loading) return <div>Loading recommendations...</div>;
     if (error) return <div>Failed to load recommendations.</div>;
 
   return (
-    <UserGrid users={recommendedUsersList} classPrefix="connections-tab" />
+    <UserGrid users={users}
+    classPrefix="connections-tab"
+    onUserRemoved={removeUserFromList} />
   );
 };
 

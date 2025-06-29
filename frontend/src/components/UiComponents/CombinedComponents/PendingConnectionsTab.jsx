@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import './PendingConnectionsTab.css';
 import UserGrid from '../UsersGrid';
 import {useUserProfiles} from '../../../hooks/useUserProfiles';
@@ -9,7 +9,7 @@ const PendingConnectionsTab = () => {
 
 
     const [outgoingIds, setOutgoingIds] = useState(null);
-
+    const [users, setUsers] = useState([]);
  
   useEffect(() => {
     async function fetchOutgoing() {
@@ -29,17 +29,31 @@ const PendingConnectionsTab = () => {
     fetchOutgoing();
   }, []);
 
-    const {
-    users: pendingUsersList,
-    loading,
-    error
+  const {
+    users:  pendingUsersList,
+            loading,
+              error
   } = useUserProfiles({ userIds: outgoingIds, fetchFromRecommendations: false });
+
+
+useEffect(() => {
+  if (pendingUsersList) {
+    setUsers(pendingUsersList);
+  }
+}, [pendingUsersList]);
+
+  const removeUserFromList = (userId) => {
+    console.log("Removing user with ID:", userId);
+    setUsers(prev => prev.filter(user => user.id !== userId));
+  };
+  console.log(users)
+
 
     if (loading) return <div className='pending-connections-tab-container'>Loading pending connections...</div>;
     if (error) return <div className='pending-connections-tab-container'>Failed to load pending connections</div>;
-    if (!pendingUsersList || pendingUsersList.length === 0) {
+    if (!users || users.length === 0) {
     return (
-      <div className='pending-connections-tab-container'>
+      <div className='pending-connections-tab-container-message'>
         <h2>No pending connections</h2>
       </div>
     );
@@ -47,8 +61,9 @@ const PendingConnectionsTab = () => {
 
   return (
     <UserGrid
-      users={pendingUsersList}
+      users={users}
       classPrefix="pending-connections-tab"
+      onUserRemoved={removeUserFromList}
     />
   );
 };

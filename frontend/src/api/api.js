@@ -1,6 +1,6 @@
 const API_BASE_URL = 'http://localhost:8080/api';
 
-function getToken() { // In function to request it when needed.
+function getToken() { 
     return localStorage.getItem('Authorization');
 }
 
@@ -16,7 +16,7 @@ async function fetchJSON(url) {
     }
     return response.json();
 }
-// Authorization must be be in headers not body
+
 async function postJSON(url, data) {
     const response = await fetch(url, {
         method: 'POST',
@@ -74,11 +74,26 @@ async function deleteData(url) {
     });
 
     if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message || 'Delete request failed');
+        let errorMessage = 'Delete request failed';
+        try {
+            const error = await response.json();
+            errorMessage = error.message || errorMessage;
+        } catch {
+            // response body was empty or not JSON
+        }
+        throw new Error(errorMessage);
     }
 
-    return response.json(); // or response.text() if API returns no JSON
+    // No content expected? Return early
+    if (response.status === 204 || response.headers.get("Content-Length") === "0") {
+        return null;
+    }
+
+    try {
+        return await response.json();
+    } catch {
+        return null; // if no JSON body is returned
+    }
 }
 
 async function patchJSON(url, data) {

@@ -4,7 +4,7 @@ import useOptions from './useOptions';
 
 const findNameById = (list, id) => list?.find(item => item.id === id)?.name || 'Fetch error';
 
-export function useUserProfiles({ userIds = null, fetchFromRecommendations = true } = {}) {
+export function useUserProfiles({ userIds = null, fetchFromRecommendations = true, refreshKey = 0 } = {}) {
 
   const { purposes, genders, nationalities, interests, personalities, loading: optionsLoading } = useOptions();
 
@@ -119,7 +119,7 @@ export function useUserProfiles({ userIds = null, fetchFromRecommendations = tru
     return () => {
       isMounted = false;
     };
-  }, [optionsLoading, userIds?.join(',')]);
+  }, [optionsLoading, userIds?.join(','), fetchFromRecommendations, refreshKey]);
 
-  return { users, loading, error };
+  return { users, loading, error};
 }

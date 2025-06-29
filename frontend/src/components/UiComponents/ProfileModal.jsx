@@ -3,7 +3,7 @@ import "./ProfileModal.css";
 import { useSecureImage } from '../../hooks/useSecureImage';
 import api from '../../api/api';
 
-const ProfileModal = ({user, onClose, classPrefix}) => {
+const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
     if (!user) return null;
 
     const profileSecureImageUrl = useSecureImage(user.profilePicture);
@@ -17,6 +17,7 @@ const ProfileModal = ({user, onClose, classPrefix}) => {
                     await api.createConnection(user.id);
                     console.log("Matched with", user.username);
                 }
+                onUserRemoved?.(user.id);
             } catch (error) {
                 console.error("Error accepting connection:", error.message);
             }finally {
@@ -35,6 +36,7 @@ const ProfileModal = ({user, onClose, classPrefix}) => {
                     await api.blockConnection(user.id);
                     console.log("Blocked user", user.username);
                 }
+                onUserRemoved?.(user.id);
             } catch (error) {
                 console.error("Error rejecting connection:", error.message);
             } finally {
@@ -52,11 +54,13 @@ const ProfileModal = ({user, onClose, classPrefix}) => {
         <div className="connections-tab-profile-modal-overlay" onClick={onClose}>
             <div className="connections-tab-profile-modal-content" onClick={(e)=> e.stopPropagation()}>
                 <button className="connections-tab-profile-modal-close" onClick={onClose}>×</button>
-                <img
-                    src={profileSecureImageUrl}
-                    alt={user.name}
-                    className="connections-tab-profile-modal-image"
-                />  
+                    <div className="connections-tab-profile-modal-image-container">
+                    <img
+                        src={profileSecureImageUrl}
+                        alt={user.name}
+                        className="connections-tab-profile-modal-image"
+                    />
+                    </div>
                         <h2>{user.username}</h2>
                         <p><strong>Sex:</strong> {user.bio.gender}</p>
                         <p><strong>Age:</strong> {user.bio.age}</p>
@@ -66,7 +70,7 @@ const ProfileModal = ({user, onClose, classPrefix}) => {
                         <p><strong>Personalities:</strong> {user.bio.personalities.join(", ")}</p>
                         <p><strong>🎯 Matching Interests:</strong> {user.bio.sharedInterests}</p>
                         <p><strong>💡 Matching Personalities:</strong> {user.bio.sharedPersonalities}</p>
-                        <p><strong>🗺️ User Distance from your location in KMs:</strong> {user.bio.distance}</p>
+                        <p><strong>🗺️ Distance from your location in KMs:</strong> {user.bio.distance}</p>
                         <p><strong>{"⭐".repeat(user.bio.score > 9 ? 3 : user.bio.score > 4 ? 2 : 1)} Matching score:</strong> {user.bio.score}.</p>
 
                         <div className="connections-tab-profile-modal-actions">

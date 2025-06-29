@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import ProfileModal from "./ProfileModal";
 
-const UserGrid = ({ users = [], classPrefix }) => {
+const UserGrid = ({ users = [], classPrefix, onUserRemoved }) => {
   const [selectedUser, setSelectedUser] = useState(null);
 
   return (
@@ -37,6 +37,7 @@ const UserGrid = ({ users = [], classPrefix }) => {
         user={selectedUser}
         onClose={() => setSelectedUser(null)}
         classPrefix={classPrefix}
+        onUserRemoved={onUserRemoved}
       />
     </div>
   );

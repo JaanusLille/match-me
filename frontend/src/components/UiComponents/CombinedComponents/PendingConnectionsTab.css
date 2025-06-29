@@ -9,23 +9,31 @@
   font-family: Arial, sans-serif;
   background-color: rgb(0, 0, 0, 0.1);
 }
-
-.pending-connections-tab-connections-container {
-  height: calc(100vh); /* Adjust based on header + subheader height */
+.pending-connections-tab-container-message {
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 24px;
-  font-weight: 500;
-  color: #555;
-  font-family: Arial, sans-serif;
-  background-color: rgba(0, 0, 0, 0.1);
+  height: 100%;
+  min-height: 300px;
+  text-align: center;
+  font-family: Arial, sans-serif;  
 }
 
 .pending-connections-tab-container {
   padding: 0px;
   font-family: Arial, sans-serif;
   
+}
+
+.pending-connections-tab-grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 40px;
+  
+  padding: 80px;
+  justify-items: center;
+  align-items: center;
 }
 
 .pending-connections-tab-profile-name {
