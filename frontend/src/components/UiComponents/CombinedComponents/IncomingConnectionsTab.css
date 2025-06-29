@@ -28,12 +28,26 @@
 }
 
 .incoming-connections-tab-profile-card {
-  background-color: rgba(255, 234, 0, 0.4);
+  max-width: 280px;
+  min-width: 280px;
+  background-color: rgb(0, 0, 0, 0.1);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px rgba(222, 170, 48, 0.588) solid;
+  box-shadow:  4.0px 8.0px 8.0px rgba(252, 181, 17, 0.493);
   padding: 16px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   cursor: pointer;
+}
+
+.incoming-connections-tab-profile-name {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  white-space: nowrap;          
+  overflow: hidden;             
+  text-overflow: ellipsis;      
+  max-width: 100%;              
+  display: block;               
 }
 
 .incoming-connections-tab-profile-card:hover {

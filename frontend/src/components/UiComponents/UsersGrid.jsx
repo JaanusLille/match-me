@@ -26,6 +26,9 @@ const UserGrid = ({ users = [], classPrefix }) => {
             <p className={`${classPrefix}-match-info`}>
               🗺️ {user.bio.distance} km from your location.
             </p>
+            <p className={`${classPrefix}-match-info`}>
+              {"⭐".repeat(user.bio.score > 9 ? 3 : user.bio.score > 4 ? 2 : 1)} Matching score: {user.bio.score}.
+            </p>
           </div>
         ))}
       </div>
