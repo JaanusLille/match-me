@@ -168,7 +168,7 @@ const api = {
     blockConnection:  (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/block`),
     acceptConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/accept`),
     rejectConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/reject`),
-    deleteConnection: (userId) => deleteData(`${API_BASE_URL}/connections/${userId}`),
+    deleteConnection: (userId) => deleteData(`${API_BASE_URL}/connections/${userId}/delete`),
 
     fetchOutgoingPendingConnections: () => fetchJSON(`${API_BASE_URL}/connections/outgoing`),
     fetchIncomingPendingConnections: () => fetchJSON(`${API_BASE_URL}/connections/incoming`),

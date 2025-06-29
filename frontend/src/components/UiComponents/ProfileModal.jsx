@@ -28,7 +28,7 @@ const ProfileModal = ({user, onClose, classPrefix}) => {
             try {if (isPendingTab) {
                     await api.deleteConnection(user.id);
                     console.log("Canceled pending connection to", user.username);
-                } else if(isPendingTab ) {
+                } else if(isIncomingTab ) {
                     await api.rejectConnection(user.id);
                     console.log("Rejected incoming connection from", user.username);
                 } else {
