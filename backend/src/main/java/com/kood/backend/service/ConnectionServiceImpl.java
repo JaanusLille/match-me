@@ -57,6 +57,9 @@ public class ConnectionServiceImpl implements ConnectionService {
     // --------------------------------------------------------------------------------------------------------------
     // GET
 
+    // Get all connections of logged-in user
+    // Regardless of status
+
     @Override
     public List<Connection> getAllConnections(Long userId) {
         // Fetch all where user is the sender
@@ -74,6 +77,8 @@ public class ConnectionServiceImpl implements ConnectionService {
 
         return all;
     }
+
+    // Get all connections of logged-in user, that have specified status
 
     @Override
     public List<Connection> getConnectionsByStatus(Long userId, ConnectionStatus status, boolean acceptedView) {
