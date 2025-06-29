@@ -22,42 +22,50 @@ const ChatTab = ({ user, matchedUsersList }) => {
     const connection = connections.find(c => c.friendId === userId);
     if (!connection) return;
 
-    const connectionId = connection.connectionId;
+    setActiveChatUser(prevId => {
+      const newId = prevId === userId ? null : userId;
 
-    // Always starts with page=0
-    api.fetchChatHistory(connectionId, 0, 20)
-      .then(history => {
-        // console.log("History From Backend Without Editings : ", history);
-        // Convert timestamp strings to Date objects for frontnde display
+      if (newId) {
+        // Load history only if selected
+        api.fetchChatHistory(connection.connectionId, 0, 20)
+          .then(history => {
+            // console.log("History From Backend Without Editings : ", history);
+            // Convert timestamp strings to Date objects for frontnde display
+            const rawToken = localStorage.getItem("Authorization");
+            const payload = JSON.parse(atob(rawToken.split('.')[1]));
+            const viewerId = payload.id;
 
-        const rawToken = localStorage.getItem("Authorization");
-        const payload = JSON.parse(atob(rawToken.split('.')[1]));
-        const viewerId = payload.id;
+            const formatted = history.content
+              .map(msg => ({
+                ...msg,
+                sender: msg.sender === viewerId ? 'me' : 'friend',
+                text: msg.content,
+                timestamp: new Date(msg.timestamp),
+              }))
+              .reverse();
 
-        const formatted = history.content.map(msg => ({
-          ...msg,
-          sender: msg.sender === viewerId ? 'me' : 'friend',
-          text: msg.content,
-          timestamp: new Date(msg.timestamp),
-        }));
+            setMessages(formatted);
 
-        setMessages(formatted);
-        setActiveChatUser(userId);
+            // console.log("Viewer ID from tokkken : ", viewerId);
+            // console.log("Formattted messages: ", formatted);
+          })
+          .catch(err => {
+            console.error("Failed to fetch chat history:", err);
+          });
 
-        // console.log("Viewer ID from tokkken : ", viewerId);
-        // console.log("Formattted messages: ", formatted);
+        setUnreadCounts(prev => {
+          const newCounts = { ...prev };
+          delete newCounts[userId];
+          return newCounts;
+        });
+      } else {
+        setMessages([]);                            // Clear messages if unselecting
+      }
 
-      })
-      .catch(err => {
-        console.error("Failed to fetch chat history : ", err);
-      });
-
-    setUnreadCounts(prev => {
-      const newCounts = { ...prev };
-      delete newCounts[userId];
-      return newCounts;
+      return newId;
     });
   };
+
 
   const receiveMessage = (fromUser, text) => {
     const timestamp = new Date();
@@ -135,7 +143,7 @@ const ChatTab = ({ user, matchedUsersList }) => {
         });
       },
       (error) => {
-        console.error("Connection error : ", error); 
+        console.error("Connection error : ", error);
         // 1. What excactly is the difference between console.error and console.log (Check when have time)
         // 2. Discount on Peaches at Grossi. Must buy Today !!! 
         //    Tomatoes: 1 kg = 1.08 €
@@ -164,11 +172,13 @@ const ChatTab = ({ user, matchedUsersList }) => {
           />
         </aside>
         <main className="chat-main">
-          <ChatBox
-            messages={filteredMessages}
-            onSendMessage={sendMessage}
-            activeChatUser={activeChatUser}
-          />
+          {activeChatUser && (
+            <ChatBox
+              messages={messages}
+              onSendMessage={sendMessage}
+              activeChatUser={activeChatUser}
+            />
+          )}
         </main>
       </div>
     </>
