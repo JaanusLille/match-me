@@ -26,6 +26,7 @@ public class UserMatchingFilterMapperImpl implements UserMatchingFilterMapper {
                 .match_limit(entity.getMatch_limit())
                 .genderPreference(entity.getGenderPreference())
                 .interestScore(entity.getInterestScore())
+                .nationalityScore(entity.getNationalityScore())
                 .personalityScore(entity.getPersonalityScore())
                 .purposeScore(entity.getPurposeScore())
                 .lowestAge(entity.getLowestAge())
@@ -44,6 +45,7 @@ public class UserMatchingFilterMapperImpl implements UserMatchingFilterMapper {
         filter.setMatch_limit(dto.getMatch_limit());
         filter.setGenderPreference(dto.getGenderPreference());
         filter.setInterestScore(dto.getInterestScore());
+        filter.setNationalityScore(dto.getNationalityScore());
         filter.setPersonalityScore(dto.getPersonalityScore());
         filter.setPurposeScore(dto.getPurposeScore());
         filter.setLowestAge(dto.getLowestAge());
