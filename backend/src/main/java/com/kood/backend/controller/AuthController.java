@@ -43,10 +43,7 @@ public class AuthController {
         // This bindingResult catches error messages that come from @Valid annotation
         // and we use it to return the message to frontend
         if (bindingResult.hasErrors()) {
-            List<String> errorMessages = bindingResult.getAllErrors().stream()
-                    .map(error -> error.getDefaultMessage()).collect(Collectors.toList());
-
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("errors", errorMessages));
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("error", "Invalid Email or password"));
         }
         try {
             Authentication authentication = authenticationManager.authenticate(
