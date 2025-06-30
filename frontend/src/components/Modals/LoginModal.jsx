@@ -5,24 +5,33 @@ import { useNavigate } from 'react-router-dom';
 
 function LoginModal({onClose}) {
     const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
+    const [password, setPassword] = useState('')
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
+    
     
 
         const handleLogin = async (e) => {
             e.preventDefault();
+            setError('');
+            setLoading(true)
             try {
                 const data = await api.loginUser({ email, password });
 
                 localStorage.setItem('Authorization', "Bearer " + data.token);
 
-                // localStorage.setItem('user', JSON.stringify(data.user));
-                
                 console.log('Login success:', data);
                 onClose();
                 navigate('/bio');
-            } catch (err) {
-                alert(err.message);
+            } catch (error) {
+                    if (error.response && error.response.data && error.response.data.message) {
+                setError(error.response.data.message);
+            } else {
+                setError(error.message || 'An unexpected error occurred');
+            }
+            }finally{
+                setLoading(false);
             }
     };
 
@@ -32,9 +41,22 @@ function LoginModal({onClose}) {
                 <button className='modal-close' onClick={onClose}>X</button>
                 <h2>Log in to Your Account</h2>
                 <form className='register-form' onSubmit={handleLogin}>
-                    <input type='text' placeholder='email' value={email} onChange={(e) => setEmail(e.target.value)} required />
-                    <input type='password' placeholder='Password' value={password} onChange={(e) => setPassword(e.target.value)} required  />
-                    <button type='submit'>Login</button>
+                    <input 
+                    type='text'
+                     placeholder='email'
+                      value={email}
+                       onChange={(e) => setEmail(e.target.value)}
+                        required />
+                    <input
+                     type='password'
+                      placeholder='Password'
+                       value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                         required  />
+                    {error && <div className="error-text">{error}</div>}
+                    <button type='submit' disabled={loading}>
+                        {loading ? 'Logging in...' : 'Login'}
+                    </button>
                 </form>
             </div>
         </div>

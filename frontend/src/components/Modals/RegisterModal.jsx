@@ -45,7 +45,11 @@ localStorage.setItem('Authorization', 'Bearer ' + data.token);
             navigate('/bio');
             onClose();
         }   catch(err) {
-            setError(err.message);
+            if (err.response && err.response.data && err.response.data.error) {
+                setError(err.response.data.error); // <- Java backend sends { error: "..." }
+            } else {
+                setError(err.message || "Registration failed");
+            }
         } finally{
             setLoading(false);
         }
