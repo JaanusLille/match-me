@@ -51,8 +51,12 @@ public class UserController {
         public ResponseEntity<Map<String, String>> getUsernameById(@AuthenticationPrincipal UserDetailsImpl userDetails,
                         @PathVariable Long userId) {
                 User user = userService.getUserById(userId);
-
                 Map<String, String> response = new HashMap<>();
+                if (user == null) {
+                        response.put("message", "User with the ID: " + userId + " not found");
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+                }
+
                 response.put("username", user.getUsername());
                 return ResponseEntity.ok(response);
         }
@@ -64,7 +68,7 @@ public class UserController {
                 User retrievedUser = userService.getUserById(id);
                 Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
-                        response.put("message", "User with the ID: " + userDetails.getId() + " not found");
+                        response.put("message", "User with the ID: " + id + " not found");
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
                 response.put("user", userMapper.toSmallDTO(retrievedUser));
@@ -80,7 +84,7 @@ public class UserController {
                 User retrievedUser = userService.getUserById(id);
                 Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
-                        response.put("message", "User with the ID: " + userDetails.getId() + " not found");
+                        response.put("message", "User with the ID: " + id + " not found");
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
                 response.put("profile", userMapper.toBioDTO(retrievedUser));
@@ -96,7 +100,7 @@ public class UserController {
                 UserProfileDTO retrievedUser = userMapper.toProfileDTO(userService.getUserById(id));
                 Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
-                        response.put("message", "User with the ID: " + userDetails.getId() + " not found");
+                        response.put("message", "User with the ID: " + id + " not found");
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
                 response.put("profile", retrievedUser);
