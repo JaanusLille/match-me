@@ -37,10 +37,14 @@ public class UserController {
         private UserMapper userMapper;
 
         @GetMapping("/getLocation/{id}")
-        public ResponseEntity<Map<String, Object>> getMethodName(@AuthenticationPrincipal UserDetailsImpl userDetails,
+        public ResponseEntity<Map<String, Object>> getLocationById(@AuthenticationPrincipal UserDetailsImpl userDetails,
                         @PathVariable Long id) {
                 LocationDTO retrievedLocation = locationService.getLocationById(id);
                 Map<String, Object> response = new HashMap<>();
+                if (retrievedLocation == null) {
+                        response.put("message", "Location not found");
+                        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
+                }
                 response.put("location", retrievedLocation);
                 response.put("message", "Successfully retrieved <location> with ID: " + id);
                 return ResponseEntity.status(HttpStatus.OK)
@@ -53,7 +57,7 @@ public class UserController {
                 User user = userService.getUserById(userId);
                 Map<String, String> response = new HashMap<>();
                 if (user == null) {
-                        response.put("message", "User with the ID: " + userId + " not found");
+                        response.put("message", "User not found");
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
 
@@ -68,7 +72,7 @@ public class UserController {
                 User retrievedUser = userService.getUserById(id);
                 Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
-                        response.put("message", "User with the ID: " + id + " not found");
+                        response.put("message", "User not found");
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
                 response.put("user", userMapper.toSmallDTO(retrievedUser));
@@ -84,7 +88,7 @@ public class UserController {
                 User retrievedUser = userService.getUserById(id);
                 Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
-                        response.put("message", "User with the ID: " + id + " not found");
+                        response.put("message", "User not found");
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
                 response.put("profile", userMapper.toBioDTO(retrievedUser));
@@ -100,7 +104,7 @@ public class UserController {
                 UserProfileDTO retrievedUser = userMapper.toProfileDTO(userService.getUserById(id));
                 Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
-                        response.put("message", "User with the ID: " + id + " not found");
+                        response.put("message", "User not found");
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
                 response.put("profile", retrievedUser);
@@ -115,7 +119,7 @@ public class UserController {
                 UserSmallDTO retrievedUser = userMapper.toSmallDTO(userService.getUserById(userDetails.getId()));
                 Map<String, Object> response = new HashMap<>();
                 if (retrievedUser == null) {
-                        response.put("message", "User with the ID: " + userDetails.getId() + " not found");
+                        response.put("message", "User not found");
                         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
                 }
                 response.put("bio", retrievedUser);
