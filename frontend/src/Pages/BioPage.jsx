@@ -226,6 +226,16 @@ useEffect(() => {
             </div>
           </div>
 
+          <div className='selector-gender'>
+            <Selector
+              type="gender"
+              header="Select Gender"
+              options={allGenders}
+              selectedValues={gender}
+              onChange={setGender}
+            />
+          </div>
+
           <div className='selector-location'>
             <Selector
               header="Set Your Location"
