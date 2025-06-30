@@ -125,7 +125,7 @@ public class TestUserSeeder implements CommandLineRunner {
             filter.setPurposeScore(1);
             filter.setHighestAge(100);
             filter.setLowestAge(0);
-            filter.setRadius(100000000);
+            filter.setRadius(20000);
 
             userRepository.save(user);
             locationService.createMockUserLocation(getRandomLocation(), user.getEmail());
