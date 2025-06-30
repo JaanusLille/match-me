@@ -52,12 +52,12 @@ function BioPage() {
         await api.resetProfilePicture();
         setProfilePic("default-user.jpg"); 
       } catch (error) {
-        alert('Failed to reset profile picture');
+        alert('Failed to reset profile picture: ', error);
         console.error(error);
       }
     };
     
-    console.log("4. Final profile:", profile)
+
     const sortedInterests = useMemo(() => {
       return [...allInterests].sort((a, b) => a.name.localeCompare(b.name));
     }, [allInterests]);
@@ -132,6 +132,7 @@ useEffect(() => {
   ) {
     return <div className="loading-screen">Loading profile...</div>;
   }
+  if (error){<div className="loading-screen">Error Loading profile...</div>;}
     
     return (
       <>
@@ -179,58 +180,52 @@ useEffect(() => {
             />
           </div>
 
-          <div className='selector-gender'>
-            <Selector
-              type="gender"
-              header="Select Gender"
-              options={allGenders}
-              selectedValues={gender}
-              onChange={setGender}
-            />
-          </div>
-          <div className='selector-purposes' >
-            <Selector 
-            type="optionsSelector"
-            header="Select Purpose of Use"
-            options={sortedPurposes}
-            selectedValues={purpose}
-            onChange={setPurpose}
-            maxSelection={1}
-            />
+          <div className="pair-purposes-nationalities">
+            <div className='selector-purposes'>
+              <Selector 
+                type="optionsSelector"
+                header="Select Purpose of Use"
+                options={sortedPurposes}
+                selectedValues={purpose}
+                onChange={setPurpose}
+                maxSelection={1}
+              />
+            </div>
+            <div className='selector-nationality'>
+              <Selector 
+                type="optionsSelector"
+                header='Select Nationality'
+                options={sortedNationalities}
+                selectedValues={nationality}
+                onChange={setNationality}
+                maxSelection={1}
+              />
+            </div>
           </div>
 
-          <div className='selector-interests' >
-            <Selector 
-            type="optionsSelector"
-            header="Select Interests"
-            options={sortedInterests}
-            selectedValues={interests}
-            onChange={setInterests}
-            maxSelection={5}
-            />
+          <div className="pair-personalities-interests">
+            <div className='selector-interests'>
+              <Selector 
+                type="optionsSelector"
+                header="Select Interests"
+                options={sortedInterests}
+                selectedValues={interests}
+                onChange={setInterests}
+                maxSelection={5}
+              />
+            </div>
+            <div className='selector-personalities'>
+              <Selector 
+                type="optionsSelector"
+                header='Select Personality Traits'
+                options={sortedPersonalities}
+                selectedValues={personalities}
+                onChange={setPersonalities}
+                maxSelection={5}
+              />
+            </div>
           </div>
-          <div className='selector-personalities' >
-            <Selector 
-              type="optionsSelector"
-              header='Select Personalities'
-              options={sortedPersonalities}
-              selectedValues={personalities}
-              onChange={setPersonalities}
-              // searchFor='personalities'
-              maxSelection={5}
-            />
-          </div>
-          <div className='selector-nationality' >
-            <Selector 
-              type="optionsSelector"
-              header='Select Nationality'
-              options={sortedNationalities}
-              selectedValues={nationality}
-              onChange={setNationality}
-              maxSelection={1}
-              // searchFor='location'
-            />
-          </div>
+
           <div className='selector-location'>
             <Selector
               header="Set Your Location"
@@ -240,8 +235,6 @@ useEffect(() => {
               onChange={setLocation}
             />
           </div>
-
-        {/* button here */}
         <Button   onClick={() =>
                 handleProfileSubmit({
                   originalData,

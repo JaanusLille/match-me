@@ -8,7 +8,7 @@ const Heart = (props) => {
 
     useFrame(() => {
         if (heartRef.current) {
-          heartRef.current.rotation.y += 0.01;
+          heartRef.current.rotation.y += 0.00;
         }
       });
 

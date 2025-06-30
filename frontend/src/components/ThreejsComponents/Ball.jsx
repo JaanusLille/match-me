@@ -8,7 +8,7 @@ const Ball = (props) => {
 
     useFrame(() => {
         if(ballRef.current) {
-            ballRef.current.rotation.y += 0.005;
+            ballRef.current.rotation.y += 0.0;
         }
     });
 
@@ -16,7 +16,7 @@ const Ball = (props) => {
     <primitive
         object={ball.scene}
         ref={ballRef}
-        position={[-3 ,-1,-2]}
+        position={[3 ,-1,-2]}
         scale={[1.5,1.5,1.5]}
         {...props}
     />

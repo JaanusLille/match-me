@@ -38,7 +38,7 @@ const Background = () => {
     const earthRef = useRef();
     const glowRef = useRef();
 
-    // Tilt(23.5 degrees)
+    // Tilt(23.5 degrees)...
     useEffect(() => {
         if (earthRef.current) {
             earthRef.current.rotation.x = Math.PI / 180 * 23.5; // 23.5 degree tilt
@@ -47,21 +47,21 @@ const Background = () => {
 
     useFrame(() => {
         if (earthRef.current) {
-          earthRef.current.rotation.y += 0.002; // Adjust speed here
+          earthRef.current.rotation.y += 0.001; // Adjust speed here
         }
       });
 
     return (
         <group visible={visible}>
-        {/* Earth */}
-        <mesh ref={earthRef} position={[-2, 0, 0]}>
+        {/* Earth  settings*/}
+        <mesh ref={earthRef} position={[2, 0, 0]}>
           <icosahedronGeometry args={[2, 12]} />
           <meshStandardMaterial map={texture} />
         </mesh>
   
-        {/* Glow */}
-        <mesh ref={glowRef} position={[-2, 0, 0]}>
-          <icosahedronGeometry args={[2.01, 12]} /> {/* Slightly larger */}
+        {/* Glow settings */}
+        <mesh ref={glowRef} position={[2, 0, 0]}>
+          <icosahedronGeometry args={[2.001, 12]} /> 
           <meshBasicMaterial 
             color="#00ffff" 
             transparent 
@@ -86,7 +86,7 @@ const Scene = ({ earthVisible, heartVisible, ballVisible, pencilsVisible, textVi
       }}>
         <Canvas>
           <ambientLight intensity={0.8} />
-          <directionalLight position={[-10, 0.5, 12]} intensity={1.8} />
+          <directionalLight position={[-10, 0.5, 12]} intensity={1.0} />
           <Suspense fallback={null}>
           <Heart visible={heartVisible} />
           <Ball visible={ballVisible} />
