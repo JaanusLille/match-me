@@ -27,4 +27,4 @@ const ProfilePictureDataBlock = ({ imageUrl, altText = 'User profile picture', s
     );
 };
 
-    export default ProfilePictureDataBlock;
+export default ProfilePictureDataBlock;

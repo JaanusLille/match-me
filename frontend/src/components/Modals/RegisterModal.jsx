@@ -46,7 +46,7 @@ localStorage.setItem('Authorization', 'Bearer ' + data.token);
             onClose();
         }   catch(err) {
             if (err.response && err.response.data && err.response.data.error) {
-                setError(err.response.data.error); // <- Java backend sends { error: "..." }
+                setError(err.response.data.error); 
             } else {
                 setError(err.message || "Registration failed");
             }

@@ -13,11 +13,14 @@ import useProfile from '../hooks/useProfile';
 import useOptions from '../hooks/useOptions';
 import { useSecureImage } from '../hooks/useSecureImage';
 
-const findNameById = (list, id) => list?.find(item => item.id === id)?.name || 'Fetch error';
+const findNameById = (list, id) => {
+  if (!id || !Array.isArray(list)) return null;
+  const found = list.find(item => item.id === id);
+  return found?.name || null;
+};
     
     const ProfilePage = () => {
         const { profile, loading, error } = useProfile();
-        console.log("Here is profile: ", profile)
         const secureImageUrl = useSecureImage(profile?.profileImageName);
         const {
             personalities: allPersonalities = [],
@@ -68,9 +71,6 @@ const findNameById = (list, id) => list?.find(item => item.id === id)?.name || '
             nationality: [findNameById(allNationalities, profile.nationalityId)],
             aboutMeText: profile.aboutMeText ? [profile.aboutMeText] : [],
         };
-
-        
-        console.log(profile)
 
         return (
             <>

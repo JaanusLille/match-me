@@ -47,8 +47,9 @@
 .register-form button {
   padding: 0.8rem;
   border: none;
-  background-color: #007bff;
+  background: orange;
   color: white;
+  font-weight: bold;
   border-radius: 0.5rem;
   cursor: pointer;
 }
@@ -65,6 +66,7 @@
 
 .error-text {
   color: red;
+  font-weight: bold;
   margin-top: 0.5rem;
   font-size: 0.9rem;
 }
