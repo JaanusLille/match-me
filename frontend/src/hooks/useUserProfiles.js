@@ -76,13 +76,33 @@ export function useUserProfiles({ userIds = null, fetchFromRecommendations = tru
 
               console.log("✅ Data fetched:", { user, bio, matchingInfo });
 
+              function calculateAge(birthDateStringOrDate) {
+                if (!birthDateStringOrDate) return null;
+
+                const birthDate = new Date(birthDateStringOrDate);
+                if (isNaN(birthDate)) return null;
+
+                const today = new Date();
+                let age = today.getFullYear() - birthDate.getFullYear();
+
+                // Adjust age if birthday hasn't occurred yet this year
+                const monthDiff = today.getMonth() - birthDate.getMonth();
+                const dayDiff = today.getDate() - birthDate.getDate();
+
+                if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) {
+                  age--;
+                }
+
+                return age;
+              }
+
               return {
                 id: user.id,
                 username: user.username,
                 profilePicture: user.profileImageName  || 'no picture',
                 bio: {
                   gender: getGenderName(bio.genderId),
-                  age: bio.birthDate,
+                  age: calculateAge(bio.birthDate),
                   purpose: getPurposeName(bio.purposeId),
                   nationality: getNationalityName(bio.nationalityId),
                   interests: getInterestNames(bio.interestIds),
