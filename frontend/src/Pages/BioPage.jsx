@@ -226,7 +226,7 @@ useEffect(() => {
             </div>
           </div>
 
-          <div className='selector-gender'>
+                    <div className='selector-gender'>
             <Selector
               type="gender"
               header="Select Gender"

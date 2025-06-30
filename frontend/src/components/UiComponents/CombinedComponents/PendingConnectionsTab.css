@@ -35,7 +35,7 @@
   justify-items: center;
   align-items: center;
 
-    max-height: 95vh;
+  max-height: 95vh;
   overflow-y: auto; 
   overflow-x: hidden; 
 }
