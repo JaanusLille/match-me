@@ -16,7 +16,8 @@ public interface ChatMessageRepository extends JpaRepository<ChatMessage, Long> 
     Page<ChatMessage> findByConnectionOrderByTimestampDesc(Connection connection, Pageable pageable);
 
     // All unread messages for a user in a connection
-    List<ChatMessage> findByConnectionAndReceiverAndStatus(Connection connection, Long receiverId, MessageStatus status);
+    List<ChatMessage> findByConnectionAndReceiverAndStatus(Connection connection, Long receiverId,
+            MessageStatus status);
 
     // Count of unread messages in all chats for a user
     Long countByReceiverAndStatus(Long receiverId, MessageStatus status);
@@ -26,5 +27,7 @@ public interface ChatMessageRepository extends JpaRepository<ChatMessage, Long> 
     Long countByConnectionAndReceiverAndStatus(Connection connection, Long receiverId, MessageStatus status);
 
     Page<ChatMessage> findByConnection(Connection connection, Pageable pageable);
+
+    void deleteAllByConnection(Connection connection);
 
 }
