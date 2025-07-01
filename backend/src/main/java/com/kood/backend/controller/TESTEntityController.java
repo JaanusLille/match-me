@@ -20,7 +20,7 @@ import com.kood.backend.dto.EntityDTOs.PersonalityDTO;
 import com.kood.backend.dto.EntityDTOs.PurposeDTO;
 import com.kood.backend.dto.LocationDTOs.LocationDTO;
 import com.kood.backend.dto.LocationDTOs.NamedLocationDTO;
-import com.kood.backend.entity.User;
+import com.kood.backend.entity.UserEntities.User;
 import com.kood.backend.mapper.LocationMapper;
 import com.kood.backend.security.UserDetailsImpl;
 import com.kood.backend.service.*;

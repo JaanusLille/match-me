@@ -1,8 +1,9 @@
 package com.kood.backend.service;
 
-import com.kood.backend.entity.Connection;
-import com.kood.backend.entity.ConnectionStatus;
 import org.springframework.stereotype.Service;
+
+import com.kood.backend.entity.ConnectionEntities.Connection;
+import com.kood.backend.entity.ConnectionEntities.ConnectionStatus;
 
 import java.util.List;
 

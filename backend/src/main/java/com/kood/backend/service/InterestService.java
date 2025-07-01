@@ -8,7 +8,7 @@ import java.util.Set;
 import org.springframework.stereotype.Service;
 
 import com.kood.backend.dto.EntityDTOs.InterestDTO;
-import com.kood.backend.entity.Interest;
+import com.kood.backend.entity.Entities.Interest;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.DuplicateResourceException;
 import com.kood.backend.exceptions.NotFoundException;

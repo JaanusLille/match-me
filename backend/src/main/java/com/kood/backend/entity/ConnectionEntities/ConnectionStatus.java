@@ -1,4 +1,4 @@
-package com.kood.backend.entity;
+package com.kood.backend.entity.ConnectionEntities;
 
 public enum ConnectionStatus {
     // ACCEPTED,

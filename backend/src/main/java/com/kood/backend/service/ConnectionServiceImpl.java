@@ -1,7 +1,7 @@
 package com.kood.backend.service;
 
-import com.kood.backend.entity.Connection;
-import com.kood.backend.entity.ConnectionStatus;
+import com.kood.backend.entity.ConnectionEntities.Connection;
+import com.kood.backend.entity.ConnectionEntities.ConnectionStatus;
 import com.kood.backend.repository.ChatMessageRepository;
 import com.kood.backend.repository.ConnectionRepository;
 
@@ -101,14 +101,14 @@ public class ConnectionServiceImpl implements ConnectionService {
     // Incoming connections: status is PENDING, and userId is receiver
     public List<Connection> getAllIncomingConnections(Long userId) {
         System.err.println("Fetching incoming connections for userId: " + userId);
-        List<Connection> A1 = connectionRepository.findByReceiverAndStatus(userId, ConnectionStatus.PENDING);
+        List<Connection> A1 = connectionRepository.findByReceiverAndReceiverStatus(userId, ConnectionStatus.PENDING);
         return A1;
     }
 
     // Outgoing connections: status is PENDING, and userId is sender
     public List<Connection> getAllOutgoingConnections(Long userId) {
         System.err.println("Fetching outgoing connections for userId: " + userId);
-        List<Connection> A1 = connectionRepository.findBySenderAndStatus(userId, ConnectionStatus.PENDING);
+        List<Connection> A1 = connectionRepository.findBySenderAndSenderStatus(userId, ConnectionStatus.PENDING);
         return A1;
     }
 
@@ -128,9 +128,22 @@ public class ConnectionServiceImpl implements ConnectionService {
         }
 
         // Update status to accepted and save.
-        connection.setStatus(ConnectionStatus.ACCEPTED);
         connection.setSenderStatus(ConnectionStatus.ACCEPTED);
         connection.setReceiverStatus(ConnectionStatus.ACCEPTED);
+        return connectionRepository.save(connection);
+    }
+
+    public Connection rejectConnection(Long receiverId, Long senderId) {
+        // Retrieve the connection or fail.
+        Connection connection = connectionRepository.findBySenderAndReceiver(senderId, receiverId)
+                .orElseThrow(EntityNotFoundException::new);
+
+        // Only the receiver can reject this request.
+        if (!connection.getReceiver().equals(receiverId)) {
+            throw new SecurityException("Only the receiver can accept this request");
+        }
+
+        // Set status to rejected.
         return connectionRepository.save(connection);
     }
 
@@ -157,21 +170,6 @@ public class ConnectionServiceImpl implements ConnectionService {
             connection.setReceiverStatus(ConnectionStatus.REJECTED);
         }
 
-        return connectionRepository.save(connection);
-    }
-
-    public Connection rejectConnection(Long receiverId, Long senderId) {
-        // Retrieve the connection or fail.
-        Connection connection = connectionRepository.findBySenderAndReceiver(senderId, receiverId)
-                .orElseThrow(EntityNotFoundException::new);
-
-        // Only the receiver can reject this request.
-        if (!connection.getReceiver().equals(receiverId)) {
-            throw new SecurityException("Only the receiver can accept this request");
-        }
-
-        // Set status to rejected.
-        connection.setStatus(ConnectionStatus.REJECTED);
         return connectionRepository.save(connection);
     }
 

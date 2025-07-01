@@ -1,9 +1,10 @@
-package com.kood.backend.dto;
+package com.kood.backend.dto.ConnectionDTOs;
 
 import java.time.Instant;
 
-import com.kood.backend.entity.Connection;
-import com.kood.backend.entity.ConnectionStatus;
+import com.kood.backend.entity.ConnectionEntities.Connection;
+import com.kood.backend.entity.ConnectionEntities.ConnectionStatus;
+
 import lombok.Data;
 
 @Data
@@ -14,17 +15,19 @@ public class FriendConnectionDTO {
     private Instant createdAt;
     private Instant lastMessageTimestamp;
     private int numberOfMessages;
-    private ConnectionStatus status;
+    private ConnectionStatus senderStatus;
+    private ConnectionStatus receiverStatus;
 
     public FriendConnectionDTO(Connection connection, Long loggedInUserId) {
         this.connectionId = connection.getId();
         this.myId = loggedInUserId;
         this.friendId = connection.getSender().equals(loggedInUserId)
-            ? connection.getReceiver()
-            : connection.getSender();
+                ? connection.getReceiver()
+                : connection.getSender();
         this.createdAt = connection.getCreatedAt();
         this.lastMessageTimestamp = connection.getLastMessageTimestamp();
         this.numberOfMessages = connection.getNumberOfMessages();
-        this.status = connection.getStatus();
+        this.senderStatus = connection.getSenderStatus();
+        this.receiverStatus = connection.getReceiverStatus();
     }
 }

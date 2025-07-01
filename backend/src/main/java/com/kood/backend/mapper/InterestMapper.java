@@ -1,7 +1,7 @@
 package com.kood.backend.mapper;
 
 import com.kood.backend.dto.EntityDTOs.InterestDTO;
-import com.kood.backend.entity.Interest;
+import com.kood.backend.entity.Entities.Interest;
 
 public class InterestMapper {
     // static because there will be only one of these methods

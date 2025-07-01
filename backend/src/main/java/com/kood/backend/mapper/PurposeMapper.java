@@ -1,7 +1,7 @@
 package com.kood.backend.mapper;
 
 import com.kood.backend.dto.EntityDTOs.PurposeDTO;
-import com.kood.backend.entity.Purpose;
+import com.kood.backend.entity.Entities.Purpose;
 
 public interface PurposeMapper {
     // static because there will be only one of these methods

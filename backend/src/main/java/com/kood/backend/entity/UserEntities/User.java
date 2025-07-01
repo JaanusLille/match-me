@@ -1,10 +1,15 @@
-package com.kood.backend.entity;
+package com.kood.backend.entity.UserEntities;
 
 import java.time.Instant;
 import java.util.HashSet;
 import java.util.Set;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.kood.backend.entity.Entities.Gender;
+import com.kood.backend.entity.Entities.Interest;
+import com.kood.backend.entity.Entities.Nationality;
+import com.kood.backend.entity.Entities.Personality;
+import com.kood.backend.entity.Entities.Purpose;
 
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;

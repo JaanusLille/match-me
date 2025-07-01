@@ -13,9 +13,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.kood.backend.dto.FriendConnectionDTO;
-import com.kood.backend.entity.Connection;
-import com.kood.backend.entity.ConnectionStatus;
+import com.kood.backend.dto.ConnectionDTOs.FriendConnectionDTO;
+import com.kood.backend.entity.ConnectionEntities.Connection;
+import com.kood.backend.entity.ConnectionEntities.ConnectionStatus;
 import com.kood.backend.service.ConnectionService;
 
 import lombok.RequiredArgsConstructor;
@@ -79,7 +79,7 @@ public class ConnectionController {
                 .ok(connectionService.getConnectionsByStatus(user.getId(), ConnectionStatus.PENDING, false));
     }
 
-    // Get all blocked connections for the logged-in user
+    // Get all blocked connections for the logged-in user (where they block others)
     @GetMapping("/blocked")
     public ResponseEntity<List<Connection>> getAllBlocked(@AuthenticationPrincipal UserDetailsImpl user) {
         return ResponseEntity

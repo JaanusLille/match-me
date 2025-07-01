@@ -1,6 +1,5 @@
-package com.kood.backend.entity;
+package com.kood.backend.entity.LocationEntities;
 
-import java.time.Instant;
 import org.locationtech.jts.geom.Point;
 
 import jakarta.persistence.Column;
@@ -15,16 +14,18 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "location")
+@Table(name = "named_location")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Location {
+public class NamedLocation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    private String name;
 
     @Column(columnDefinition = "geography(Point,4326)")
     private Point point;
@@ -35,7 +36,5 @@ public class Location {
     // correctly on Earth coordinates.
 
     private double accuracy;
-
-    private Instant timestamp;
 
 }

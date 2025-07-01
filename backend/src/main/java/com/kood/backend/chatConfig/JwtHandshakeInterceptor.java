@@ -21,10 +21,10 @@ public class JwtHandshakeInterceptor implements HandshakeInterceptor {
     private JwtUtils jwtUtils;
 
     @Override
-    public boolean beforeHandshake(ServerHttpRequest request,
-            ServerHttpResponse response,
-            WebSocketHandler wsHandler,
-            Map<String, Object> attributes)
+    public boolean beforeHandshake(@SuppressWarnings("null") ServerHttpRequest request,
+            @SuppressWarnings("null") ServerHttpResponse response,
+            @SuppressWarnings("null") WebSocketHandler wsHandler,
+            @SuppressWarnings("null") Map<String, Object> attributes)
             throws Exception {
 
         if (request instanceof ServletServerHttpRequest servletRequest) {
@@ -43,10 +43,10 @@ public class JwtHandshakeInterceptor implements HandshakeInterceptor {
     }
 
     @Override
-    public void afterHandshake(ServerHttpRequest request,
-            ServerHttpResponse response,
-            WebSocketHandler wsHandler,
-            Exception exception) {
+    public void afterHandshake(@SuppressWarnings("null") ServerHttpRequest request,
+            @SuppressWarnings("null") ServerHttpResponse response,
+            @SuppressWarnings("null") WebSocketHandler wsHandler,
+            @SuppressWarnings("null") Exception exception) {
         // Nothings here
     }
 }

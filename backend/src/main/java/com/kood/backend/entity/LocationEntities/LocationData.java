@@ -1,4 +1,4 @@
-package com.kood.backend.entity;
+package com.kood.backend.entity.LocationEntities;
 
 import java.time.LocalDateTime;
 import org.locationtech.jts.geom.Point;
@@ -28,7 +28,7 @@ public class LocationData {
 
     @Column(columnDefinition = "geography(Point,4326)")
     private Point point;
-    
+
     // 4326 — this
     // is the SRID (Spatial Reference System Identifier), specifically:
     // 4326 = WGS 84, the standard used by GPS and browsers.

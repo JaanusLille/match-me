@@ -5,7 +5,7 @@ import com.kood.backend.dto.UserDTOs.UserDTO;
 import com.kood.backend.dto.UserDTOs.UserFullDTO;
 import com.kood.backend.dto.UserDTOs.UserProfileDTO;
 import com.kood.backend.dto.UserDTOs.UserSmallDTO;
-import com.kood.backend.entity.User;
+import com.kood.backend.entity.UserEntities.User;
 
 public interface UserMapper {
     User toEntity(UserDTO userDTO);

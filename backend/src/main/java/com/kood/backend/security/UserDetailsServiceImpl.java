@@ -7,7 +7,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.kood.backend.entity.User;
+import com.kood.backend.entity.UserEntities.User;
 import com.kood.backend.repository.UserRepository;
 
 ;

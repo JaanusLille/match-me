@@ -1,8 +1,8 @@
 package com.kood.backend.repository;
 
-import com.kood.backend.entity.Connection;
-import com.kood.backend.entity.ConnectionStatus;
-import com.kood.backend.entity.User;
+import com.kood.backend.entity.ConnectionEntities.Connection;
+import com.kood.backend.entity.ConnectionEntities.ConnectionStatus;
+import com.kood.backend.entity.UserEntities.User;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -30,7 +30,13 @@ public interface ConnectionRepository extends JpaRepository<Connection, Long> {
 
     // Find an accepted connection between two users regardless of sender/receiver
     // direction
-    @Query("SELECT c FROM Connection c WHERE c.status = 'ACCEPTED' AND ((c.sender = :id1 AND c.receiver = :id2) OR (c.sender = :id2 AND c.receiver = :id1))")
+    @Query(value = """
+                SELECT * FROM connection
+                WHERE sender_status = 'ACCEPTED'
+                  AND receiver_status = 'ACCEPTED'
+                  AND ((sender_id = :id1 AND receiver_id = :id2)
+                    OR (sender_id = :id2 AND receiver_id = :id1))
+            """, nativeQuery = true)
     Optional<Connection> findByAcceptedParticipants(@Param("id1") Long id1, @Param("id2") Long id2);
 
 }

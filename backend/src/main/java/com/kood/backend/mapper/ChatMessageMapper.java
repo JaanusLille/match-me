@@ -1,7 +1,7 @@
 package com.kood.backend.mapper;
 
 import com.kood.backend.dto.ChatDTOs.ChatMessageDTO;
-import com.kood.backend.entity.ChatMessage;
+import com.kood.backend.entity.ChatEntities.ChatMessage;
 
 public class ChatMessageMapper {
 

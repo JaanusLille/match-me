@@ -6,7 +6,7 @@ import org.locationtech.jts.geom.Point;
 
 import com.kood.backend.dto.LocationDTOs.LocationDTO;
 import com.kood.backend.dto.LocationDTOs.LocationPoint;
-import com.kood.backend.entity.Location;
+import com.kood.backend.entity.LocationEntities.Location;
 
 public interface LocationMapper {
     // static because there will be only one of these methods

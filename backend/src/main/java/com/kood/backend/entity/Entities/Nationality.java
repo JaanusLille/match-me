@@ -1,7 +1,9 @@
-package com.kood.backend.entity;
+package com.kood.backend.entity.Entities;
 
 import java.util.HashSet;
 import java.util.Set;
+
+import com.kood.backend.entity.UserEntities.User;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -19,7 +21,7 @@ import lombok.Setter;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class Gender {
+public class Nationality {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,7 +30,7 @@ public class Gender {
     @Column(unique = true)
     private String name;
 
-    @OneToMany(mappedBy = "gender")
+    @OneToMany(mappedBy = "nationality")
     private Set<User> users = new HashSet<>();
 
     @Override

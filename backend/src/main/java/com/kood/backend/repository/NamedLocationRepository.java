@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import com.kood.backend.entity.NamedLocation;
+import com.kood.backend.entity.LocationEntities.NamedLocation;
 
 public interface NamedLocationRepository extends JpaRepository<NamedLocation, Long> {
     @Query(value = """

@@ -1,14 +1,14 @@
 package com.kood.backend.service.matching;
 
-import com.kood.backend.entity.User;
-import com.kood.backend.entity.UserLocation;
+import com.kood.backend.entity.ConnectionEntities.Connection;
+import com.kood.backend.entity.Entities.Interest;
+import com.kood.backend.entity.Entities.Personality;
+import com.kood.backend.entity.UserEntities.MatchingFilter;
+import com.kood.backend.entity.UserEntities.User;
+import com.kood.backend.entity.UserEntities.UserLocation;
 import com.kood.backend.mapper.UserMatchingFilterMapperImpl;
 import com.kood.backend.dto.algorithmDTOs.UserMatchDetailDTO;
 import com.kood.backend.dto.algorithmDTOs.UserMatchingFilterDTO;
-import com.kood.backend.entity.Connection;
-import com.kood.backend.entity.Interest;
-import com.kood.backend.entity.MatchingFilter;
-import com.kood.backend.entity.Personality;
 import com.kood.backend.repository.UserRepository;
 import com.kood.backend.service.ConnectionService;
 

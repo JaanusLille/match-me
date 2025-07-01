@@ -2,21 +2,17 @@ package com.kood.backend.mapper;
 
 import com.kood.backend.dto.ConnectionDTOs.ConnectionDTO;
 import com.kood.backend.dto.ConnectionDTOs.ConnectionDetailedDTO;
-import com.kood.backend.entity.Connection;
-import com.kood.backend.entity.ConnectionStatus;
+import com.kood.backend.entity.ConnectionEntities.Connection;
 
 public class ConnectionMapper {
 
-    public static ConnectionDetailedDTO toDetailedDTO(Connection connection, String lastMessagePreview,
-            Long unreadCount) {
+    public static ConnectionDetailedDTO toDetailedDTO(Connection connection, String lastMessagePreview) {
         return ConnectionDetailedDTO.builder()
                 .id(connection.getId())
-                .sender(connection.getSender())
-                .receiver(connection.getReceiver())
-                .lastMessagePreview(lastMessagePreview)
-                .lastMessageTimestamp(connection.getLastMessageTimestamp())
-                .unreadCount(unreadCount)
-                .status(connection.getStatus().getValue())
+                .senderId(connection.getSender())
+                .receiverId(connection.getReceiver())
+                .senderStatus(connection.getSenderStatus())
+                .receiverStatus(connection.getReceiverStatus())
                 .createdAt(connection.getCreatedAt())
                 .build();
     }
@@ -27,9 +23,8 @@ public class ConnectionMapper {
         }
         return ConnectionDTO.builder()
                 .id(connection.getId())
-                .sender(connection.getSender())
-                .receiver(connection.getReceiver())
-                .status(connection.getStatus().getValue())
+                .senderId(connection.getSender())
+                .receiverId(connection.getReceiver())
                 .build();
     }
 
@@ -39,10 +34,11 @@ public class ConnectionMapper {
         }
         Connection connection = new Connection();
         connection.setId(connectionDTO.getId());
-        connection.setSender(connectionDTO.getSender());
-        connection.setReceiver(connectionDTO.getReceiver());
+        connection.setSender(connectionDTO.getSenderId());
+        connection.setReceiver(connectionDTO.getReceiverId());
         connection.setLastMessageTimestamp(connectionDTO.getLastMessageTimestamp());
-        connection.setStatus(ConnectionStatus.fromValue(connectionDTO.getStatus()));
+        connection.setSenderStatus((connectionDTO.getSenderStatus()));
+        connection.setReceiverStatus((connectionDTO.getReceiverStatus()));
         connection.setCreatedAt(connectionDTO.getCreatedAt());
         return connection;
     }

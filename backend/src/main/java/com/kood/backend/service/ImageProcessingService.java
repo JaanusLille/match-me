@@ -9,7 +9,7 @@ import java.nio.file.Paths;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.kood.backend.entity.User;
+import com.kood.backend.entity.UserEntities.User;
 import com.kood.backend.exceptions.FileDeletionException;
 import com.kood.backend.exceptions.ImageProcessingException;
 import com.kood.backend.exceptions.InvalidImageException;

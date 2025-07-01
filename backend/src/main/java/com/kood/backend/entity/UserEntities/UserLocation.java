@@ -1,4 +1,6 @@
-package com.kood.backend.entity;
+package com.kood.backend.entity.UserEntities;
+
+import com.kood.backend.entity.LocationEntities.Location;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

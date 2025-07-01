@@ -5,9 +5,9 @@ import org.springframework.stereotype.Service;
 
 import com.kood.backend.dto.AuthDTOs.LoginDTO;
 import com.kood.backend.dto.AuthDTOs.RegisterDTO;
-import com.kood.backend.entity.Gender;
-import com.kood.backend.entity.MatchingFilter;
-import com.kood.backend.entity.User;
+import com.kood.backend.entity.Entities.Gender;
+import com.kood.backend.entity.UserEntities.MatchingFilter;
+import com.kood.backend.entity.UserEntities.User;
 import com.kood.backend.exceptions.EmailAlreadyExistsException;
 import com.kood.backend.exceptions.EmailNotFoundException;
 import com.kood.backend.repository.AuthRepository;

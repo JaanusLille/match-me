@@ -9,9 +9,9 @@ import org.springframework.web.socket.server.support.DefaultHandshakeHandler;
 
 public class UserHandshakeHandler extends DefaultHandshakeHandler {
     @Override
-    protected Principal determineUser(ServerHttpRequest request,
-                                      WebSocketHandler wsHandler,
-                                      Map<String, Object> attributes) {
+    protected Principal determineUser(@SuppressWarnings("null") ServerHttpRequest request,
+            @SuppressWarnings("null") WebSocketHandler wsHandler,
+            @SuppressWarnings("null") Map<String, Object> attributes) {
         Long userId = (Long) attributes.get("userId");
         if (userId == null) {
             return null;

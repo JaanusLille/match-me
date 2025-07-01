@@ -1,7 +1,8 @@
 package com.kood.backend.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
-import com.kood.backend.entity.User;
+
+import com.kood.backend.entity.UserEntities.User;
 
 import java.util.Optional;
 
