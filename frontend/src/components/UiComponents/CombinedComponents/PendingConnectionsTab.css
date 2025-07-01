@@ -34,6 +34,10 @@
   padding: 80px;
   justify-items: center;
   align-items: center;
+
+  max-height: 95vh;
+  overflow-y: auto; 
+  overflow-x: hidden; 
 }
 
 .pending-connections-tab-profile-name {

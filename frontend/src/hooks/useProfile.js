@@ -22,7 +22,7 @@ export default function useProfile(authToken) {
           api.fetchMeProfile(),
         ]);
 
-        const userData = userDataResponse.bio || {}; // extract bio from userDataResponse
+        const userData = userDataResponse.bio || {}; 
         const bioData = bioDataResponse.bio || bioDataResponse;
         const profileData = profileDataResponse.profile || profileDataResponse
 

@@ -10,10 +10,10 @@ async function fetchJSON(url) {
             'Authorization': getToken()
         }
     });
-    if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message || 'Request failed');
-    }
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.error || error.message || 'Request failed');
+        }
     return response.json();
 }
 
@@ -27,10 +27,10 @@ async function postJSON(url, data) {
         body: JSON.stringify(data),
 
     });
-    if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message || 'Request failed');
-    }
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.error || error.message || 'Request failed');
+        }
     return response.json();
 }
 
@@ -42,10 +42,10 @@ async function putFormData(url, formData) {
         },
         body: formData,
     });
-    if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message || 'Request failed');
-    }
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.error || error.message || 'Request failed');
+        }
     return response.json();
 }
 
@@ -58,10 +58,10 @@ async function putData(url, data) {
         },
         body: JSON.stringify(data),
     });
-    if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message || 'Request failed');
-    }
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.error || error.message || 'Request failed');
+        }
     return response.json();
 }
 
@@ -77,14 +77,13 @@ async function deleteData(url) {
         let errorMessage = 'Delete request failed';
         try {
             const error = await response.json();
-            errorMessage = error.message || errorMessage;
+            errorMessage = error.error || error.message || errorMessage;
         } catch {
-            // response body was empty or not JSON
+            // response body empty
         }
         throw new Error(errorMessage);
     }
 
-    // No content expected? Return early
     if (response.status === 204 || response.headers.get("Content-Length") === "0") {
         return null;
     }
@@ -105,10 +104,10 @@ async function patchJSON(url, data) {
         },
         body: JSON.stringify(data),
     });
-    if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.message || 'Request failed');
-    }
+        if (!response.ok) {
+            const error = await response.json();
+            throw new Error(error.error || error.message || 'Request failed');
+        }
     return response.json();
 }
 
@@ -131,22 +130,8 @@ const api = {
     registerUser: (userData) => postJSON(`${API_BASE_URL}/auth/register`, userData),
     loginUser: (credentials) => postJSON(`${API_BASE_URL}/auth/login`, credentials),
 
-    updateProfile: (data) => fetch(`${API_BASE_URL}/users/me/profile`, {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json',
-         'Authorization': getToken(),
-     },
-    body: JSON.stringify(data),
-    }).then(res => res.json()),
-
-    patchProfile: (data) => fetch(`${API_BASE_URL}/users/me/profile`, {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json',
-         'Authorization': getToken(),
-     },
-    body: JSON.stringify(data),
-    }).then(res => res.json()),
-
+    updateProfile: (data) => putData(`${API_BASE_URL}/users/me/profile`, data),
+    patchProfile: (data) => patchJSON(`${API_BASE_URL}/users/me/profile`, data),
     createProfile: (data) => postJSON(`${API_BASE_URL}/users/me/profile`, data),
 
     fetchPersonalities: () => fetchJSON(`${API_BASE_URL}/matching/getAllPersonalities`),
@@ -174,11 +159,11 @@ const api = {
     fetchMeLocation: () => fetchJSON(`${API_BASE_URL}/getLocation/me`),
 
     uploadProfilePicture: (formData) => putFormData(`${API_BASE_URL}/image/update`, formData),
+    resetProfilePicture: () => deleteData(`${API_BASE_URL}/image/reset`),
 
     updateUserLocation: (data) => putData(`${API_BASE_URL}/users/me/profile/updateUserLocation`, data),
     createUserLocation: (data) => postJSON(`${API_BASE_URL}/users/me/profile/createUserLocation`, data),
 
-    //Connection accept and decline
     createConnection:  (userId) => postJSON(`${API_BASE_URL}/connections/create/${userId}`),
     blockConnection:  (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/block`),
     acceptConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/accept`),
@@ -191,7 +176,7 @@ const api = {
     fetchFriendConnections: () => fetchJSON(`${API_BASE_URL}/connections/friend-liszt`),
     fetchUserNameById: (userId) => fetchJSON(`${API_BASE_URL}/users/get-username/${userId}`),
     fetchChatHistory: (connectionId, page = 0, size = 20) =>
-        fetchJSON(`${API_BASE_URL}/chat/history?connectionId=${connectionId}&page=${page}&size=${size}`)
+    fetchJSON(`${API_BASE_URL}/chat/history?connectionId=${connectionId}&page=${page}&size=${size}`)
 
 };
 

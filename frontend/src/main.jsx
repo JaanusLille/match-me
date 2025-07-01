@@ -14,11 +14,11 @@ createRoot(document.getElementById('root')).render(
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Frontpage />} />
-        {/* <Route element={<ProtectedRoute />}> */}
+        <Route element={<ProtectedRoute />}>
         <Route path="/bio" element={<BioPage />} />
         <Route path="/profile" element={<ProfilePage />} />
         <Route path="/connections" element={<ConnectionsPage />} />
-        {/* </Route> */}
+        </Route>
       </Routes>
     </BrowserRouter>
   </StrictMode>,

@@ -9,12 +9,14 @@ const Selector = ({
     onChange, 
     maxSelection = 5, 
     header = "'header' is empty",
+    onResetPicture,
 z
 }) => {
     const [locationMode, setLocationMode] = useState('geo'); // 'geo' or 'list'
     const [searchTerm, setSearchTerm] = useState('');
     const locationOptions = options || []; 
     const [geoSuccess, setGeoSuccess] = useState(false);
+    const [loadingLocation, setLoadingLocation] = useState(false);
 
     const handleSelect = (option) => {
         const optionName = option?.name || option;
@@ -63,6 +65,8 @@ z
             return;
         }
 
+        setLoadingLocation(true);
+
         navigator.geolocation.getCurrentPosition(
             (position) => {
                 const payload = {
@@ -74,6 +78,7 @@ z
                     timestamp: new Date(position.timestamp).getTime(),
                 };
                 onChange(payload);
+                setLoadingLocation(false);
                 setGeoSuccess(true); 
                 console.log("Location payload:", payload);
             },
@@ -111,8 +116,8 @@ z
                     <img
                         src={
                         selectedValues instanceof File
-                            ? URL.createObjectURL(selectedValues) // ⬅️ Local file preview
-                            : selectedValues // ⬅️ Already-secured URL
+                            ? URL.createObjectURL(selectedValues) 
+                            : selectedValues 
                         }
                         alt="Profile Preview"
                         className="profile-picture-preview"
@@ -122,7 +127,7 @@ z
                     )}
 
                     <input
-                    className='selector-button'
+                    className="selector-button"
                     type="file"
                     accept="image/*"
                     onChange={(e) => {
@@ -132,6 +137,16 @@ z
                         }
                     }}
                     />
+
+                    {onResetPicture && (
+                    <button
+                        className="selector-button reset-button"
+                        type="button"
+                        onClick={onResetPicture}
+                    >
+                        Reset to Default Picture
+                    </button>
+                    )}
                 </div>
                 )}
 
@@ -142,7 +157,7 @@ z
                             id="aboutme-input"
                             className="aboutme-textarea"
                             rows={6}
-                            maxLength={500} // ⬅️ Limit to 500 characters
+                            maxLength={500}
                             value={selectedValues || ''}
                             placeholder="Tell us something about yourself..."
                             onChange={(e) => handleSingleSelect(e.target.value)}
@@ -200,6 +215,9 @@ z
                         <button className="location-button" onClick={handleGetLocation}>
                         Detect Location
                         </button>
+
+                        {loadingLocation && <p className="loading-indicator">⏳ Fetching location...</p>}
+
                         {selectedValues?.latitude && (
                         <p className="location-coords">
                             Lat: {selectedValues.latitude.toFixed(4)}, Lng: {selectedValues.longitude.toFixed(4)}

@@ -115,7 +115,7 @@ function Frontpage() {
         text="Choose why you're here — whether it's to make new friends, find collaborators, connect over shared hobbies, or explore something more. Your intent helps us find the right kind of people for you."
       />
       <InfoBox
-        side="right"
+        side="left"
         title="Interests"
         text="Let us know what you're into! From gaming and fitness to art and tech, your interests help us match you with people who genuinely vibe with your world."
       />
@@ -125,7 +125,7 @@ function Frontpage() {
         text="Pick a few personality tags that reflect who you are — like outgoing, chill, ambitious, or deep thinker. This adds a personal touch to your profile and helps others connect beyond surface level."
       />
       <InfoBox
-        side="right"
+        side="left"
         title="Location Range"
         text="Set how far you're willing to connect — whether you're looking for people nearby or open to long-distance chats. The location range keeps your connections practical and meaningful."
       />

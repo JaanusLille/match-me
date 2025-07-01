@@ -9,7 +9,7 @@ const Pencils = (props) => {
 
     useFrame(() => {
         if(pencilsRef.current) {
-            pencilsRef.current.rotation.y += 0.005;
+            pencilsRef.current.rotation.y += 0.00;
         }
     });
 
@@ -17,7 +17,7 @@ const Pencils = (props) => {
         <primitive
             object={pencils.scene}
             ref={pencilsRef}
-            position={[-5,0,0]}
+            position={[5,0,0]}
             scale={[1.5,1.5,1.5]}
             {...props}
         />
