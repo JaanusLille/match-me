@@ -1,22 +1,25 @@
 import React, { useEffect, useRef, useState } from "react";
 import ChatBox from "../ChatBox";
 import NavLinksWindow from "../NavLinksWindow";
-import RecommendationGrid from "./ChatUsersGrid";
 import api from "../../../api/api";
 import './ChatTab.css';
 import ChatUsersGrid from "./ChatUsersGrid";
 import SockJS from 'sockjs-client';
-import { CompatClient, Stomp } from '@stomp/stompjs';
-// check whyy Stomp recieves erreors that websocket not opening before the console reeror at line 30 fix
+import { Stomp } from '@stomp/stompjs';
 
 const ChatTab = ({ user, matchedUsersList }) => {
   const [connections, setConnections] = useState([]);
   const [messages, setMessages] = useState([]);
   const [unreadCounts, setUnreadCounts] = useState({});
   const [activeChatUser, setActiveChatUser] = useState(null);
+  const [activeConnectionId, setActiveConnectionId] = useState(null);
   const [showNavLinks, setShowNavLinks] = useState(false);
   const [stompClient, setStompClient] = useState(null);
   const stompClientRef = useRef(null);
+
+  const rawToken = localStorage.getItem("Authorization");
+  const payload = JSON.parse(atob(rawToken.split('.')[1]));
+  const viewerId = payload.id;
 
   const openChatWith = (userId) => {
     const connection = connections.find(c => c.friendId === userId);
@@ -26,59 +29,35 @@ const ChatTab = ({ user, matchedUsersList }) => {
       const newId = prevId === userId ? null : userId;
 
       if (newId) {
-        // Load history only if selected
         api.fetchChatHistory(connection.connectionId, 0, 20)
           .then(history => {
-            // console.log("History From Backend Without Editings : ", history);
-            // Convert timestamp strings to Date objects for frontnde display
-            const rawToken = localStorage.getItem("Authorization");
-            const payload = JSON.parse(atob(rawToken.split('.')[1]));
-            const viewerId = payload.id;
-
             const formatted = history.content
               .map(msg => ({
                 ...msg,
-                sender: msg.sender === viewerId ? 'me' : 'friend',
+                sender: msg.sender,
                 text: msg.content,
                 timestamp: new Date(msg.timestamp),
               }))
               .reverse();
-
             setMessages(formatted);
+            setActiveConnectionId(connection.connectionId);
 
-            // console.log("Viewer ID from tokkken : ", viewerId);
-            // console.log("Formattted messages: ", formatted);
+            setUnreadCounts(prev => {
+              const newCounts = { ...prev };
+              delete newCounts[userId];
+              return newCounts;
+            });
           })
           .catch(err => {
             console.error("Failed to fetch chat history:", err);
           });
-
-        setUnreadCounts(prev => {
-          const newCounts = { ...prev };
-          delete newCounts[userId];
-          return newCounts;
-        });
       } else {
-        setMessages([]);                            // Clear messages if unselecting
+        setMessages([]);
+        setActiveConnectionId(null);
       }
 
       return newId;
     });
-  };
-
-
-  const receiveMessage = (fromUser, text) => {
-    const timestamp = new Date();
-    setMessages(prev => [
-      ...prev,
-      { sender: fromUser, text, timestamp, read: activeChatUser === fromUser }
-    ]);
-    if (activeChatUser !== fromUser) {
-      setUnreadCounts(prev => ({
-        ...prev,
-        [fromUser]: (prev[fromUser] || 0) + 1
-      }));
-    }
   };
 
   const sendMessage = (text) => {
@@ -92,16 +71,10 @@ const ChatTab = ({ user, matchedUsersList }) => {
         content: text,
       })
     );
-
-    setMessages(prev => [
-      ...prev,
-      { sender: "me", text, timestamp: new Date(), read: true }
-    ]);
   };
 
-
   const filteredMessages = messages.filter(
-    m => m.sender === activeChatUser || m.sender === "me"
+    m => m.sender === activeChatUser || m.sender === viewerId
   );
 
   useEffect(() => {
@@ -124,7 +97,6 @@ const ChatTab = ({ user, matchedUsersList }) => {
   }, []);
 
   useEffect(() => {
-    const rawToken = localStorage.getItem("Authorization");
     const cleanedToken = rawToken?.replace("Bearer ", "");
     const socket = new SockJS(`http://localhost:8080/ws?token=${cleanedToken}`);
     const client = Stomp.over(socket);
@@ -132,22 +104,39 @@ const ChatTab = ({ user, matchedUsersList }) => {
     client.connect(
       { Authorization: `${localStorage.getItem("Authorization")}` },
       () => {
-        console.log(" Connected to WebSocket ");
+        console.log("Connected to WebSocket");
         setStompClient(client);
         stompClientRef.current = client;
 
         client.subscribe('/user/queue/messages', (msg) => {
           const body = JSON.parse(msg.body);
-          // console.log("message inckoming : ", body.content);
-          setMessages(prev => [...prev, { sender: body.senderUsername, text: body.content, timestamp: new Date() }]);
+
+          if (activeConnectionId) {
+            api.fetchChatHistory(activeConnectionId, 0, 20)
+              .then(history => {
+                const formatted = history.content
+                  .map(msg => ({
+                    ...msg,
+                    sender: msg.sender,
+                    text: msg.content,
+                    timestamp: new Date(msg.timestamp),
+                  }))
+                  .reverse();
+                setMessages(formatted);
+              })
+              .catch(err => {
+                console.error("Failed to fetch chat history after new message:", err);
+              });
+          } else {
+            setUnreadCounts(prev => ({
+              ...prev,
+              [body.senderId]: (prev[body.senderId] || 0) + 1
+            }));
+          }
         });
       },
       (error) => {
-        console.error("Connection error : ", error);
-        // 1. What excactly is the difference between console.error and console.log (Check when have time)
-        // 2. Discount on Peaches at Grossi. Must buy Today !!! 
-        //    Tomatoes: 1 kg = 1.08 €
-        // 
+        console.error("WebSocket connection error:", error);
       }
     );
 
@@ -156,8 +145,7 @@ const ChatTab = ({ user, matchedUsersList }) => {
         client.disconnect();
       }
     };
-  }, []);
-
+  }, [activeConnectionId, rawToken]);
 
   return (
     <>
@@ -174,9 +162,10 @@ const ChatTab = ({ user, matchedUsersList }) => {
         <main className="chat-main">
           {activeChatUser && (
             <ChatBox
-              messages={messages}
+              messages={filteredMessages}
               onSendMessage={sendMessage}
               activeChatUser={activeChatUser}
+              viewerId={viewerId}
             />
           )}
         </main>

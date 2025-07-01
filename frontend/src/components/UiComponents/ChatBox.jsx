@@ -1,39 +1,39 @@
-import React, { useRef, useState,  useEffect  } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import './ChatBox.css';
-// import { useSocket, sendSocketMessage } from '../../hooks/useSocket';
 
-export default function ChatBox({ messages, onSendMessage, activeChatUser }) {
-
-const [input, setInput] = useState('');
+export default function ChatBox({ messages, onSendMessage, activeChatUser, viewerId }) {
 
 
-const messagesEndRef = useRef(null);
-const textareaRef = useRef(null);
-const emojiList = ['😀', '😂', '😍', '👍', '🙏', '😢', '🔥', '💯', '🎉', '😎'];
+  const [input, setInput] = useState('');
 
-const scrollToBottom = () => {
-  messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-};
 
-useEffect(scrollToBottom, [messages]);
+  const messagesEndRef = useRef(null);
+  const textareaRef = useRef(null);
+  const emojiList = ['😀', '😂', '😍', '👍', '🙏', '😢', '🔥', '💯', '🎉', '😎'];
 
-useEffect(() => {
-  if (textareaRef.current) {
-    textareaRef.current.style.height = 'auto';
-    textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`
-  }
-}, [input]);
+  const scrollToBottom = () => {
+    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
 
-const formatDate = (date) => {
-  return date.toLocaleString('en-US', {
+  useEffect(scrollToBottom, [messages]);
+
+  useEffect(() => {
+    if (textareaRef.current) {
+      textareaRef.current.style.height = 'auto';
+      textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`
+    }
+  }, [input]);
+
+  const formatDate = (date) => {
+    return date.toLocaleString('en-US', {
       month: 'numeric',
       day: 'numeric',
       year: 'numeric',
       hour: 'numeric',
       minute: '2-digit',
       hour12: true,
-  });
-};
+    });
+  };
 
   const handleSend = () => {
     const trimmed = input.trim();
@@ -42,20 +42,20 @@ const formatDate = (date) => {
     setInput('');
   };
 
-const handleKeyDown = (e) => {
-  if(e.key === 'Enter' && !e.shiftKey) {
-    e.preventDefault();
-    handleSend();
-  }
-};
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleSend();
+    }
+  };
 
   return (
     <div className="chatbox">
       <div className="chatbox-messages">
         {messages.map((msg, i) => (
-          <div key={i} className={`chat-message ${msg.sender === 'me' ? 'user' : 'bot'}`}>
+          <div key={i} className={`chat-message ${msg.sender === viewerId ? 'user' : 'bot'}`}>
             <div className="chat-meta">
-              {msg.sender} — {formatDate(msg.timestamp)}
+              {msg.sender === viewerId ? 'You' : `User #${msg.sender}`} — {formatDate(msg.timestamp)}
             </div>
             <div className="chat-text">{msg.text}</div>
           </div>

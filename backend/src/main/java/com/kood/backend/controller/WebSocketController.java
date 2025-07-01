@@ -54,10 +54,10 @@ public class WebSocketController {
         ChatMessageDTO response = ChatMessageMapper.toDTO(saved);
 
         // 3. Send to both sender and receiver
-        messagingTemplate.convertAndSendToUser(
-                receiverId.toString(), "/queue/messages", response);
-        messagingTemplate.convertAndSendToUser(
-                senderId.toString(), "/queue/messages", response);
+
+        messagingTemplate.convertAndSendToUser(receiverId.toString(), "/queue/messages", response);
+        messagingTemplate.convertAndSendToUser(senderId.toString(), "/queue/messages", response);
+                
     }
 
 }
