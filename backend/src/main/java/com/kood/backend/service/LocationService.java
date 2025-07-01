@@ -174,7 +174,7 @@ public class LocationService {
         Optional<Location> foundLocation = locationRepository.findExistingLocation(
                 location.getPoint().getLongitude(),
                 location.getPoint().getLatitude(),
-                100);
+                1000);
         Optional<User> foundUser = userRepository.findByEmail(email);
 
         User dataBaseUser = new User();

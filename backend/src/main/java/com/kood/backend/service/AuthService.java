@@ -72,7 +72,7 @@ public class AuthService {
         filter.setPurposeScore(1);
         filter.setHighestAge(100);
         filter.setLowestAge(0);
-        filter.setRadius(20000); // infinite
+        filter.setRadius(10000); // 10000 km infinite
 
         return userRepository.save(user);
     }

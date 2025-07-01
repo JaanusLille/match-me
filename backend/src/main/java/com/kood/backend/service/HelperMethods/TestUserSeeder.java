@@ -125,11 +125,65 @@ public class TestUserSeeder implements CommandLineRunner {
             filter.setPurposeScore(1);
             filter.setHighestAge(100);
             filter.setLowestAge(0);
-            filter.setRadius(20000);
+            filter.setRadius(1000);// 1000 km
 
             userRepository.save(user);
-            locationService.createMockUserLocation(getRandomLocation(), user.getEmail());
+            String locationFlag = "default";
+            if (i >= 30 && i < 40) {
+                locationFlag = "lithuania";
+            } else if (i >= 40 && i < 50) {
+                locationFlag = "latvia";
+            } else if (i >= 50 && i < 60) {
+                locationFlag = "poland";
+            } else if (i >= 60 && i < 70) {
+                locationFlag = "germany";
+            } else if (i >= 70 && i < 100) {
+                locationFlag = "estonia";
+            }
+            locationService.createMockUserLocation(getRandomLocation(locationFlag), user.getEmail());
         }
+    }
+
+    public LocationDTO getRandomLocation(String locationFlag) {
+        double randomLatitude = 0;
+        double randomLongitude = 0;
+        double randomAccuracy = 5 + (95 * random.nextDouble());
+        if (locationFlag.equals("estonia")) {
+            randomLatitude = 57 + (60.5 - 57) * random.nextDouble();
+            randomLongitude = 21 + (28 - 21) * random.nextDouble();
+        } else if (locationFlag.equals("latvia")) {
+            randomLatitude = 55 + (58 - 55) * random.nextDouble();
+            randomLongitude = 21 + (28 - 21) * random.nextDouble();
+        } else if (locationFlag.equals("lithuania")) {
+            randomLatitude = 53 + (56 - 53) * random.nextDouble();
+            randomLongitude = 21 + (26 - 21) * random.nextDouble();
+        } else if (locationFlag.equals("germany")) {
+            randomLatitude = 47 + (55 - 47) * random.nextDouble();
+            randomLongitude = 5 + (15 - 5) * random.nextDouble();
+        } else if (locationFlag.equals("poland")) {
+            randomLatitude = 49 + (55 - 49) * random.nextDouble();
+            randomLongitude = 14 + (24 - 14) * random.nextDouble();
+        } else {
+            randomLatitude = 35 + (70 - 35) * random.nextDouble();
+            randomLongitude = -10 + (40 + 10) * random.nextDouble();
+        }
+
+        Instant now = Instant.now();
+        long randomMinutes = (long) (random.nextDouble() * 30 * 24 * 60);
+        // Random number of minutes between 0 and 30 days
+        Instant randomTimestamp = now.minus(randomMinutes, ChronoUnit.MINUTES);
+
+        Location randomLocationData = new Location();
+        Coordinate coordinate = new Coordinate(randomLongitude, randomLatitude);
+        Point randomPoint = new GeometryFactory().createPoint(coordinate);
+        randomPoint.setSRID(4326);
+
+        randomLocationData.setAccuracy(randomAccuracy);
+        randomLocationData.setPoint(randomPoint);
+        randomLocationData.setTimestamp(randomTimestamp);
+        LocationDTO preparedLocation = LocationMapper.toDTO(randomLocationData);
+        locationService.createLocation(preparedLocation);
+        return preparedLocation;
     }
 
     public Instant getRandomBirthDate(int fromYear, int toYear) {
@@ -243,26 +297,4 @@ public class TestUserSeeder implements CommandLineRunner {
         return allNationalities.get(random.nextInt(allNationalities.size()));
     }
 
-    public LocationDTO getRandomLocation() {
-        double randomLatitude = -90 + 180 * random.nextDouble();
-        double randomLongitude = -180 + 360 * random.nextDouble();
-        double randomAccuracy = 5 + (95 * random.nextDouble());
-
-        Instant now = Instant.now();
-        long randomMinutes = (long) (random.nextDouble() * 30 * 24 * 60);
-        // Random number of minutes between 0 and 30 days
-        Instant randomTimestamp = now.minus(randomMinutes, ChronoUnit.MINUTES);
-
-        Location randomLocationData = new Location();
-        Coordinate coordinate = new Coordinate(randomLatitude, randomLongitude);
-        Point randomPoint = new GeometryFactory().createPoint(coordinate);
-        randomPoint.setSRID(4326);
-
-        randomLocationData.setAccuracy(randomAccuracy);
-        randomLocationData.setPoint(randomPoint);
-        randomLocationData.setTimestamp(randomTimestamp);
-        LocationDTO preparedLocation = LocationMapper.toDTO(randomLocationData);
-        locationService.createLocation(preparedLocation);
-        return preparedLocation;
-    }
 }
