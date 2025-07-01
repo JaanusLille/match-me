@@ -1,7 +1,9 @@
-package com.kood.backend.entity;
+package com.kood.backend.entity.Entities;
 
 import java.util.HashSet;
 import java.util.Set;
+
+import com.kood.backend.entity.UserEntities.User;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

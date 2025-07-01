@@ -1,4 +1,4 @@
-package com.kood.backend.entity;
+package com.kood.backend.entity.ConnectionEntities;
 
 import java.time.Instant;
 
@@ -21,14 +21,14 @@ public class Connection {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @JoinColumn(name = "sender_id")
+    @Column(name = "sender_id")
     private Long sender;
 
-    @JoinColumn(name = "receiver_id")
+    @Column(name = "receiver_id")
     private Long receiver;
 
     @Column(name = "created_at", nullable = false, updatable = false)
-    @CreationTimestamp                                                      // What is this? Does this do the onCreate by itself?
+    @CreationTimestamp // What is this? Does this do the onCreate by itself?
     private Instant createdAt;
 
     private Instant lastMessageTimestamp;
@@ -36,9 +36,12 @@ public class Connection {
     private int numberOfMessages;
 
     @Enumerated(EnumType.STRING)
-    private ConnectionStatus status;                                        // ACCEPTED, REJECTED, PENDING, BLOCKED
+    private ConnectionStatus senderStatus;
 
-    @PrePersist                                                             // Runs before persisting(saving) to the database
+    @Enumerated(EnumType.STRING)
+    private ConnectionStatus receiverStatus;
+
+    @PrePersist // Runs before persisting(saving) to the database
     protected void onCreate() {
         createdAt = Instant.now();
     }

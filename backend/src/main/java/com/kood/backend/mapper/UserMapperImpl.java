@@ -10,9 +10,9 @@ import com.kood.backend.dto.UserDTOs.UserDTO;
 import com.kood.backend.dto.UserDTOs.UserFullDTO;
 import com.kood.backend.dto.UserDTOs.UserProfileDTO;
 import com.kood.backend.dto.UserDTOs.UserSmallDTO;
-import com.kood.backend.entity.Interest;
-import com.kood.backend.entity.Personality;
-import com.kood.backend.entity.User;
+import com.kood.backend.entity.Entities.Interest;
+import com.kood.backend.entity.Entities.Personality;
+import com.kood.backend.entity.UserEntities.User;
 import com.kood.backend.service.AuthService;
 import com.kood.backend.service.GenderService;
 import com.kood.backend.service.InterestService;
@@ -162,7 +162,7 @@ public class UserMapperImpl implements UserMapper {
                 userDTO.getPasswordHash(),
                 userDTO.getProfileImageName(),
                 personalityService.getPersonalitiesByIds(userDTO.getPersonalityIds()),
-                locationService.getUserLocationById(userDTO.getId()),
+                locationService.getUserLocationByUserId(userDTO.getId()),
                 interestService.getInterestsByIds(userDTO.getInterestIds()),
                 authService.getMatchingFilterByUserId(userDTO.getId()),
                 purposeService.getPurposeById(userDTO.getPurposeId()),

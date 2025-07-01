@@ -1,6 +1,6 @@
-package com.kood.backend.entity;
+package com.kood.backend.entity.LocationEntities;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 import org.locationtech.jts.geom.Point;
 
 import jakarta.persistence.Column;
@@ -15,12 +15,12 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "location_data")
+@Table(name = "location")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class LocationData {
+public class Location {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,7 +28,6 @@ public class LocationData {
 
     @Column(columnDefinition = "geography(Point,4326)")
     private Point point;
-    
     // 4326 — this
     // is the SRID (Spatial Reference System Identifier), specifically:
     // 4326 = WGS 84, the standard used by GPS and browsers.
@@ -37,6 +36,6 @@ public class LocationData {
 
     private double accuracy;
 
-    private LocalDateTime timestamp;
+    private Instant timestamp;
 
 }

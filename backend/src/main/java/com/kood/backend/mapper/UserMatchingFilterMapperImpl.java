@@ -3,7 +3,7 @@ package com.kood.backend.mapper;
 import org.springframework.stereotype.Component;
 
 import com.kood.backend.dto.algorithmDTOs.UserMatchingFilterDTO;
-import com.kood.backend.entity.MatchingFilter;
+import com.kood.backend.entity.UserEntities.MatchingFilter;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.repository.UserRepository;
 

@@ -1,9 +1,9 @@
 package com.kood.backend.service;
 
 import com.kood.backend.dto.ChatDTOs.ChatMessageDTO;
-import com.kood.backend.entity.ChatMessage;
-import com.kood.backend.entity.Connection;
-import com.kood.backend.entity.MessageStatus;
+import com.kood.backend.entity.ChatEntities.ChatMessage;
+import com.kood.backend.entity.ChatEntities.MessageStatus;
+import com.kood.backend.entity.ConnectionEntities.Connection;
 import com.kood.backend.repository.ChatMessageRepository;
 import com.kood.backend.repository.ConnectionRepository;
 import com.kood.backend.mapper.ChatMessageMapper;

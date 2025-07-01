@@ -1,12 +1,18 @@
 package com.kood.backend.repository;
 
-import org.springframework.data.jpa.repository.JpaRepository;
-import com.kood.backend.entity.User;
-
 import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.lang.NonNull;
+
+import com.kood.backend.entity.UserEntities.User;
 
 public interface UserRepository extends JpaRepository<User, Long> {
     Optional<User> findByEmail(String email);
+
+    @Override
+    @NonNull
+    Optional<User> findById(Long id);
 
     User findUserByEmail(String email); // This is used only by the algorithm
 

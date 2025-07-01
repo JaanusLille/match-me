@@ -1,4 +1,9 @@
-package com.kood.backend.entity;
+package com.kood.backend.entity.Entities;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import com.kood.backend.entity.UserEntities.User;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -7,23 +12,18 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(name = "user_location")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class UserLocation {
+public class Purpose {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @OneToOne
-    @JoinColumn(name = "user_id", nullable = false)
-    private User user;
-
-    @ManyToOne
-    @JoinColumn(name = "location_id", nullable = false)
-    private Location location;
+    private String name;
+    @OneToMany(mappedBy = "purpose")
+    private Set<User> users = new HashSet<>();
 
 }

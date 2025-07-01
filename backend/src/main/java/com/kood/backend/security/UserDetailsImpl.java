@@ -7,7 +7,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.kood.backend.entity.User;
+import com.kood.backend.entity.UserEntities.User;
 
 public class UserDetailsImpl implements UserDetails {
     // Bridge between User entity and Spring Security's expectations

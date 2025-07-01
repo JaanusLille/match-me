@@ -1,6 +1,6 @@
-package com.kood.backend.entity;
+package com.kood.backend.entity.UserEntities;
 
-import java.time.LocalDateTime;
+import com.kood.backend.entity.LocationEntities.Location;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -9,23 +9,23 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
+@Table(name = "user_location")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class UserActivity {
+public class UserLocation {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @OneToOne
-    @JoinColumn(name = "user_id")
+    @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    private boolean isOnline; // Check every 30 seconds?
+    @ManyToOne
+    @JoinColumn(name = "location_id", nullable = false)
+    private Location location;
 
-    private LocalDateTime lastSeen;
-
-    private boolean isTyping; // An update comes from Frontend the moment someone types to update this?
 }

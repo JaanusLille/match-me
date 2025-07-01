@@ -11,7 +11,6 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 public class ConnectionDTO {
     private Long id;
-    private Long sender;
-    private Long receiver;
-    private String status;
+    private Long senderId;
+    private Long receiverId;
 }

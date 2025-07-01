@@ -1,7 +1,7 @@
 package com.kood.backend.service;
 
-import com.kood.backend.entity.Connection;
-import com.kood.backend.entity.ConnectionStatus;
+import com.kood.backend.entity.ConnectionEntities.Connection;
+import com.kood.backend.entity.ConnectionEntities.ConnectionStatus;
 import com.kood.backend.repository.ChatMessageRepository;
 import com.kood.backend.repository.ConnectionRepository;
 
@@ -14,7 +14,6 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -26,7 +25,7 @@ public class ConnectionServiceImpl implements ConnectionService {
 
     // --------------------------------------------------------------------------------------------------------------
 
-    // CREATE:
+    // CREATE
 
     @Override
     public Connection createConnection(Long senderId, Long receiverId) {
@@ -50,13 +49,12 @@ public class ConnectionServiceImpl implements ConnectionService {
         connection.setCreatedAt(Instant.now());
         connection.setLastMessageTimestamp(null);
         connection.setNumberOfMessages(0);
-        connection.setStatus(ConnectionStatus.PENDING);
+        connection.setSenderStatus(ConnectionStatus.PENDING);
+        connection.setReceiverStatus(ConnectionStatus.PENDING);
         Connection saved = connectionRepository.save(connection);
 
         return saved;
     }
-
-    // :CREATE
 
     // --------------------------------------------------------------------------------------------------------------
     // GET
@@ -88,10 +86,10 @@ public class ConnectionServiceImpl implements ConnectionService {
     public List<Connection> getConnectionsByStatus(Long userId, ConnectionStatus status, boolean acceptedView) {
         List<Connection> result = new ArrayList<>();
         if (acceptedView) {
-            result.addAll(connectionRepository.findByReceiverAndStatus(userId, status));
-            result.addAll(connectionRepository.findBySenderAndStatus(userId, status));
+            result.addAll(connectionRepository.findByReceiverAndReceiverStatus(userId, status));
+            result.addAll(connectionRepository.findBySenderAndSenderStatus(userId, status));
         } else {
-            result.addAll(connectionRepository.findByReceiverAndStatus(userId, status));
+            result.addAll(connectionRepository.findByReceiverAndReceiverStatus(userId, status));
         }
 
         result.removeIf(conn -> conn.getSender().equals(userId) && conn.getReceiver().equals(userId));
@@ -102,14 +100,14 @@ public class ConnectionServiceImpl implements ConnectionService {
     // Incoming connections: status is PENDING, and userId is receiver
     public List<Connection> getAllIncomingConnections(Long userId) {
         System.err.println("Fetching incoming connections for userId: " + userId);
-        List<Connection> A1 = connectionRepository.findByReceiverAndStatus(userId, ConnectionStatus.PENDING);
+        List<Connection> A1 = connectionRepository.findByReceiverAndReceiverStatus(userId, ConnectionStatus.PENDING);
         return A1;
     }
 
     // Outgoing connections: status is PENDING, and userId is sender
     public List<Connection> getAllOutgoingConnections(Long userId) {
         System.err.println("Fetching outgoing connections for userId: " + userId);
-        List<Connection> A1 = connectionRepository.findBySenderAndStatus(userId, ConnectionStatus.PENDING);
+        List<Connection> A1 = connectionRepository.findBySenderAndSenderStatus(userId, ConnectionStatus.PENDING);
         return A1;
     }
 
@@ -129,29 +127,8 @@ public class ConnectionServiceImpl implements ConnectionService {
         }
 
         // Update status to accepted and save.
-        connection.setStatus(ConnectionStatus.ACCEPTED);
-        return connectionRepository.save(connection);
-    }
-
-    @Override
-    public Connection blockConnection(Long senderId, Long receiverId) {
-        // Retrieve the connection or fail. // The connectionId here is actually the
-        // userId, not the connectionId
-        Optional<Connection> existingConnection = connectionRepository.findBySenderAndReceiver(senderId, receiverId);
-        Connection connection = new Connection();
-        if (!existingConnection.isPresent()) {
-            connection = createConnection(senderId, receiverId);
-        } else {
-            connection = existingConnection.get();
-        }
-        // Only participants of the connection can block the other user.
-        if (!connection.getReceiver().equals(receiverId) &&
-                !connection.getSender().equals(senderId)) {
-            throw new SecurityException("Only involved users can block the connection");
-        }
-
-        // Set status to rejected.
-        connection.setStatus(ConnectionStatus.REJECTED);
+        connection.setSenderStatus(ConnectionStatus.ACCEPTED);
+        connection.setReceiverStatus(ConnectionStatus.ACCEPTED);
         return connectionRepository.save(connection);
     }
 
@@ -164,9 +141,33 @@ public class ConnectionServiceImpl implements ConnectionService {
         if (!connection.getReceiver().equals(receiverId)) {
             throw new SecurityException("Only the receiver can accept this request");
         }
-
+        connection.setReceiverStatus(ConnectionStatus.REJECTED);
+        connection.setSenderStatus(ConnectionStatus.REJECTED);
         // Set status to rejected.
-        connection.setStatus(ConnectionStatus.REJECTED);
+        return connectionRepository.save(connection);
+    }
+
+    @Override
+    public Connection blockConnection(Long meId, Long userId) {
+        // Retrieve the connection or fail. // The connectionId here is actually the
+        // userId, not the connectionId
+        Connection connection = connectionRepository.findBySenderAndReceiver(meId, userId)
+                .or(() -> connectionRepository.findBySenderAndReceiver(userId, meId))
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Connection does not exist between these users, unable to proceed."));
+
+        if (connection.getSender().equals(meId)) {
+            connection.setSenderStatus(ConnectionStatus.BLOCKED);
+            if (connection.getReceiverStatus() != ConnectionStatus.ACCEPTED) { // Skip if it is ACCEPTED
+                connection.setReceiverStatus(ConnectionStatus.REJECTED);
+            }
+        } else if (connection.getReceiver().equals(meId)) {
+            connection.setReceiverStatus(ConnectionStatus.BLOCKED);
+            if (connection.getSenderStatus() != ConnectionStatus.ACCEPTED) { // Skip if it is ACCEPTED
+                connection.setSenderStatus(ConnectionStatus.REJECTED);
+            }
+        }
+
         return connectionRepository.save(connection);
     }
 

@@ -16,7 +16,7 @@ import com.kood.backend.dto.UserDTOs.UserDTO;
 import com.kood.backend.dto.UserDTOs.UserFullDTO;
 import com.kood.backend.dto.UserDTOs.UserProfileDTO;
 import com.kood.backend.dto.UserDTOs.UserSmallDTO;
-import com.kood.backend.entity.User;
+import com.kood.backend.entity.UserEntities.User;
 import com.kood.backend.mapper.LocationMapper;
 import com.kood.backend.mapper.UserMapper;
 import com.kood.backend.security.UserDetailsImpl;

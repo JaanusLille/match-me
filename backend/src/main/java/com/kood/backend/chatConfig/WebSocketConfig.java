@@ -9,14 +9,9 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.socket.config.annotation.*;
 import org.springframework.web.socket.server.HandshakeInterceptor;
 
-import com.kood.backend.security.jwtconfig.JwtUtils;
-
 @Configuration
 @EnableWebSocketMessageBroker
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
-
-    @Autowired
-    private JwtUtils jwtUtils;
 
     @Autowired(required = false)
     private HandshakeInterceptor jwtHandshakeInterceptor;

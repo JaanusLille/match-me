@@ -5,7 +5,7 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.repository.query.Param;
 
-import com.kood.backend.entity.Purpose;
+import com.kood.backend.entity.Entities.Purpose;
 
 public interface PurposeRepository extends JpaRepository<Purpose, Long> {
 

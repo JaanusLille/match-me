@@ -1,4 +1,4 @@
-package com.kood.backend.entity;
+package com.kood.backend.entity.LocationEntities;
 
 import org.locationtech.jts.geom.Point;
 

@@ -12,9 +12,9 @@ import org.springframework.stereotype.Service;
 import com.kood.backend.dto.LocationDTOs.LocationDTO;
 import com.kood.backend.dto.LocationDTOs.LocationPoint;
 import com.kood.backend.dto.LocationDTOs.UserLocationDTO;
-import com.kood.backend.entity.Location;
-import com.kood.backend.entity.User;
-import com.kood.backend.entity.UserLocation;
+import com.kood.backend.entity.LocationEntities.Location;
+import com.kood.backend.entity.UserEntities.User;
+import com.kood.backend.entity.UserEntities.UserLocation;
 import com.kood.backend.exceptions.BadRequestException;
 import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.exceptions.UserLocationDataAlreadyExistsException;
@@ -238,9 +238,14 @@ public class LocationService {
         throw new BadRequestException("Location with the id: " + id + " not found.");
     }
 
-    public UserLocation getUserLocationById(Long id) {
+    public UserLocation getUserLocationByUserId(Long id) {
+        User user = new User();
+        Optional<User> existingUser = userRepository.findById(id);
+        if (existingUser.isPresent()) {
+            user = existingUser.get();
+        }
         Optional<UserLocation> existingLocation = userLocationRepository
-                .findByUser(userRepository.getById(id));
+                .findByUser(user);
         if (existingLocation.isPresent()) {
             UserLocation foundLocation = existingLocation.get();
             return foundLocation;

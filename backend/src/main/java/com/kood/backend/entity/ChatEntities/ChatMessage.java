@@ -1,6 +1,9 @@
-package com.kood.backend.entity;
+package com.kood.backend.entity.ChatEntities;
 
 import java.time.Instant;
+
+import com.kood.backend.entity.ConnectionEntities.Connection;
+
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
