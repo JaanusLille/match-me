@@ -2,9 +2,11 @@ package com.kood.backend.service;
 
 import com.kood.backend.entity.Connection;
 import com.kood.backend.entity.ConnectionStatus;
+import com.kood.backend.repository.ChatMessageRepository;
 import com.kood.backend.repository.ConnectionRepository;
 
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -16,9 +18,11 @@ import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
+@Transactional
 public class ConnectionServiceImpl implements ConnectionService {
 
     private final ConnectionRepository connectionRepository;
+    private final ChatMessageRepository chatMessageRepository;
 
     // --------------------------------------------------------------------------------------------------------------
 
@@ -189,21 +193,23 @@ public class ConnectionServiceImpl implements ConnectionService {
     @Override
     public void forceDeleteConnection(Long receiverId, Long senderId) {
         // Retrieve the connection.
-        Connection connection = connectionRepository.findBySenderAndReceiver(senderId, receiverId)
-                .orElseThrow(EntityNotFoundException::new);
+        Connection existingConnection = connectionRepository.findBySenderAndReceiver(senderId, receiverId)
+                .or(() -> connectionRepository.findBySenderAndReceiver(receiverId, senderId))
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Connection does not exist between these users, nothing to delete"));
 
         // Ensure user is one of the two participants.
-        if (!isUserInConnection(receiverId, connection)) {
+        if (!isUserInConnection(receiverId, existingConnection)) {
             throw new SecurityException("User not authorized to delete this connection");
         }
 
         // First delete all associated messages.
 
-        // chatMessageRepository.deleteAllByConnection(connection); // this will delete
+        chatMessageRepository.deleteAllByConnection(existingConnection); // this will delete
         // all messages in this connection
 
         // Then delete the connection itself.
-        connectionRepository.delete(connection); // this will delete the connection itself
+        connectionRepository.delete(existingConnection); // this will delete the connection itself
     }
 
     @Override
