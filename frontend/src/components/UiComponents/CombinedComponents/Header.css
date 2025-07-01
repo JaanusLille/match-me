@@ -188,3 +188,22 @@
     padding: 4px;
     opacity: 1;
   }
+
+  .multicolor-logo span {
+  display: inline-block;
+  transition: transform 0.2s ease;
+  text-shadow:
+    -2px -1px 0 #000,
+     2px -1px 0 #000,
+    -2px  2px 0 #000,
+     2px  2px 0 #000;
+}
+
+.c1 { color: #FF6B00; } /* vivid orange */
+.c2 { color: #FF9248; } /* light orange */
+.c3 { color: #FFA94D; } /* soft apricot */
+.c4 { color: #FFB347; } /* warm peach */
+.c5 { color: #FF7F11; } /* tangerine */
+.c6 { color: #FFAE42; } /* gold-ish */
+.c7 { color: #FFC66E; } /* pastel orange */
+.c8 { color: #FF8C42; } /* burnt orange */

@@ -85,7 +85,6 @@ export function useUserProfiles({ userIds = null, fetchFromRecommendations = tru
                 const today = new Date();
                 let age = today.getFullYear() - birthDate.getFullYear();
 
-                // Adjust age if birthday hasn't occurred yet this year
                 const monthDiff = today.getMonth() - birthDate.getMonth();
                 const dayDiff = today.getDate() - birthDate.getDate();
 

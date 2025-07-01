@@ -82,6 +82,17 @@ body {
   margin-bottom: 2rem;
 }
 
+.pending-connections-tab-container-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  min-height: 300px;
+  text-align: center;
+  font-family: Arial, sans-serif;  
+}
+
+
 
 
 
