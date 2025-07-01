@@ -111,7 +111,7 @@ function Frontpage() {
       >
       <InfoBox
         side="left"
-        title="Purpose of Use"
+        title="Welcome to WingLINK"
         text="Choose why you're here — whether it's to make new friends, find collaborators, connect over shared hobbies, or explore something more. Your intent helps us find the right kind of people for you."
       />
       <InfoBox

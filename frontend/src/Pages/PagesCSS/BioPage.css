@@ -51,6 +51,10 @@
   grid-row: 3 / span 2;
   display: flex;
   gap: 20px;
+
+    justify-content: space-between; /* optional depending on design */
+  align-items: stretch; /* optional */
+  width: 100%; /* <<< ensures full width of grid column is used */
 }
 
 .pair-purposes-nationalities {
@@ -78,21 +82,25 @@
 .selector-purposes {
   grid-column: 9 / span 2;
   grid-row: 1 / span 2;
+  width: 100%
 }
 
 .selector-nationality {
   grid-column: 11 / span 2;
   grid-row: 1 / span 1;
+  width: 100%
 }
 
 .selector-personalities {
   grid-column: 5 / span 4;
   grid-row: 3 / span 2;
+  width: 100%
 }
 
 .selector-interests {
   grid-column: 9 / span 4;
   grid-row: 3 / span 2;
+  width: 100%;
 }
 
 .selector-dob {
@@ -183,3 +191,4 @@
     padding: 10px;
   }
 }
+

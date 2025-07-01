@@ -16,7 +16,16 @@ const Header = ({
       <div className="header-content">
         <div className="logo-container">
           <Link to="/" className="logo-link">
-            <h1>Match ME</h1>
+            <h1 className="multicolor-logo">
+              <span className="c1">W</span>
+              <span className="c2">i</span>
+              <span className="c3">n</span>
+              <span className="c4">g</span>
+              <span className="c5">L</span>
+              <span className="c6">I</span>
+              <span className="c7">N</span>
+              <span className="c8">K</span>
+            </h1>
           </Link>
         </div>
         <div className="header-buttons">
