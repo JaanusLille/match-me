@@ -26,7 +26,7 @@ public class ConnectionServiceImpl implements ConnectionService {
 
     // --------------------------------------------------------------------------------------------------------------
 
-    // CREATE:
+    // CREATE
 
     @Override
     public Connection createConnection(Long senderId, Long receiverId) {
@@ -50,13 +50,12 @@ public class ConnectionServiceImpl implements ConnectionService {
         connection.setCreatedAt(Instant.now());
         connection.setLastMessageTimestamp(null);
         connection.setNumberOfMessages(0);
-        connection.setStatus(ConnectionStatus.PENDING);
+        connection.setSenderStatus(ConnectionStatus.PENDING);
+        connection.setReceiverStatus(ConnectionStatus.PENDING);
         Connection saved = connectionRepository.save(connection);
 
         return saved;
     }
-
-    // :CREATE
 
     // --------------------------------------------------------------------------------------------------------------
     // GET
@@ -88,10 +87,10 @@ public class ConnectionServiceImpl implements ConnectionService {
     public List<Connection> getConnectionsByStatus(Long userId, ConnectionStatus status, boolean acceptedView) {
         List<Connection> result = new ArrayList<>();
         if (acceptedView) {
-            result.addAll(connectionRepository.findByReceiverAndStatus(userId, status));
-            result.addAll(connectionRepository.findBySenderAndStatus(userId, status));
+            result.addAll(connectionRepository.findByReceiverAndReceiverStatus(userId, status));
+            result.addAll(connectionRepository.findBySenderAndSenderStatus(userId, status));
         } else {
-            result.addAll(connectionRepository.findByReceiverAndStatus(userId, status));
+            result.addAll(connectionRepository.findByReceiverAndReceiverStatus(userId, status));
         }
 
         result.removeIf(conn -> conn.getSender().equals(userId) && conn.getReceiver().equals(userId));
@@ -130,6 +129,8 @@ public class ConnectionServiceImpl implements ConnectionService {
 
         // Update status to accepted and save.
         connection.setStatus(ConnectionStatus.ACCEPTED);
+        connection.setSenderStatus(ConnectionStatus.ACCEPTED);
+        connection.setReceiverStatus(ConnectionStatus.ACCEPTED);
         return connectionRepository.save(connection);
     }
 
@@ -151,7 +152,11 @@ public class ConnectionServiceImpl implements ConnectionService {
         }
 
         // Set status to rejected.
-        connection.setStatus(ConnectionStatus.REJECTED);
+        connection.setSenderStatus(ConnectionStatus.BLOCKED);// how will this work
+        if (connection.getReceiverStatus() != ConnectionStatus.ACCEPTED) {
+            connection.setReceiverStatus(ConnectionStatus.REJECTED);
+        }
+
         return connectionRepository.save(connection);
     }
 

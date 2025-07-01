@@ -21,13 +21,15 @@ public interface ConnectionRepository extends JpaRepository<Connection, Long> {
     // Find all connections where the user is the receiver
     List<Connection> findAllByReceiver(Long receiverId);
 
-    List<Connection> findByReceiverAndStatus(Long receiver, ConnectionStatus status);
-    List<Connection> findBySenderAndStatus(Long sender, ConnectionStatus status);
+    List<Connection> findByReceiverAndReceiverStatus(Long receiver, ConnectionStatus status);
+
+    List<Connection> findBySenderAndSenderStatus(Long sender, ConnectionStatus status);
 
     @Query("SELECT c FROM Connection c WHERE (c.sender = :user OR c.receiver = :user)")
     List<Connection> findAllBySenderOrReceiver(@Param("user") User user);
 
-    // Find an accepted connection between two users regardless of sender/receiver direction
+    // Find an accepted connection between two users regardless of sender/receiver
+    // direction
     @Query("SELECT c FROM Connection c WHERE c.status = 'ACCEPTED' AND ((c.sender = :id1 AND c.receiver = :id2) OR (c.sender = :id2 AND c.receiver = :id1))")
     Optional<Connection> findByAcceptedParticipants(@Param("id1") Long id1, @Param("id2") Long id2);
 

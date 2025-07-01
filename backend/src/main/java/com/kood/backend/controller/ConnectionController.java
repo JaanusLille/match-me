@@ -52,7 +52,7 @@ public class ConnectionController {
     }
 
     // A Liszt to return Friends for Chat window
-    // That is, thoese users who have a connection with the logged-in user, and the
+    // That is, those users who have a connection with the logged-in user, and the
     // connection has the status ACCEPTED
     @GetMapping("/friend-liszt")
     public ResponseEntity<List<FriendConnectionDTO>> getFriendConnections(

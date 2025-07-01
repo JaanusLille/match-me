@@ -28,17 +28,18 @@ public class Connection {
     private Long receiver;
 
     @Column(name = "created_at", nullable = false, updatable = false)
-    @CreationTimestamp                                                      // What is this? Does this do the onCreate by itself?
+    @CreationTimestamp // What is this? Does this do the onCreate by itself?
     private Instant createdAt;
 
     private Instant lastMessageTimestamp;
 
     private int numberOfMessages;
 
-    @Enumerated(EnumType.STRING)
-    private ConnectionStatus status;                                        // ACCEPTED, REJECTED, PENDING, BLOCKED
+    @Enumerated
+    private ConnectionStatus senderStatus;
+    private ConnectionStatus receiverStatus;
 
-    @PrePersist                                                             // Runs before persisting(saving) to the database
+    @PrePersist // Runs before persisting(saving) to the database
     protected void onCreate() {
         createdAt = Instant.now();
     }
