@@ -1,6 +1,6 @@
 import React, {useState, useEffect} from "react";
 import './FilterTab.css';
-import Button from "../Button";
+import Button from "../GeneralUI/Button";
 import api from '../../../api/api';
 
 

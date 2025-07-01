@@ -16,8 +16,8 @@ const Ball = (props) => {
     <primitive
         object={ball.scene}
         ref={ballRef}
-        position={[3 ,-1,-2]}
-        scale={[1.5,1.5,1.5]}
+        position={[5 ,-1,-2]}
+        scale={[1.1,1.1,1.1]}
         {...props}
     />
     );

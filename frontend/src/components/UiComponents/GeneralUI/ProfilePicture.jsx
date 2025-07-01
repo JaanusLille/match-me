@@ -1,5 +1,4 @@
 import React from "react";
-import { useSecureImage } from "../../hooks/useSecureImage";
 
 const ProfilePicture = ({imageUrl, altText = 'User profile picture', size = 100}) => {
     const style = {

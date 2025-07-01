@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import SubHeader from './SubHeader';
-import ChatBox from '../ChatBox';
-import RecommendationGrid from './RecommendationGrid';
+
 import ChatTab from './ChatTab';
 import './DashBoard.css'
 import ConnectionsTab from './ConnectionsTab';

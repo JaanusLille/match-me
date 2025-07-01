@@ -1,8 +1,8 @@
 import React, {useState, useEffect } from "react";  
 import './PagesCSS/Pages.css'
-import Header from "../components/UiComponents/CombinedComponents/Header";
-import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
-import DashBoard from "../components/UiComponents/CombinedComponents/DashBoard";
+import Header from "../components/UiComponents/HeaderUI/Header";
+import NavLinksWindow from '../components/UiComponents/HeaderUI/NavLinksWindow';
+import DashBoard from "../components/UiComponents/ConnectionUI/DashBoard";
 import useProfile from '../hooks/useProfile';
 import { useSecureImage } from '../hooks/useSecureImage';
 import { useNavigate } from 'react-router-dom';

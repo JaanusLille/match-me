@@ -4,14 +4,14 @@
 import './PagesCSS/Pages.css'
 
 
-import InfoBox from '../components/UiComponents/InfoBox'
-import Scene from '../components/Scene';
+import InfoBox from '../components/UiComponents/FrontPageUI/InfoBox'
+import Scene from '../components/ThreejsComponents/Scene';
 import { useEffect, useState } from 'react';
 import RegisterModal from '../components/Modals/RegisterModal';
 import LoginModal from '../components/Modals/LoginModal';
-import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
+import NavLinksWindow from '../components/UiComponents/HeaderUI/NavLinksWindow';
 import useProfile from '../hooks/useProfile';
-import Header from '../components/UiComponents/CombinedComponents/Header';
+import Header from '../components/UiComponents/HeaderUI/Header';
 import { useSecureImage } from '../hooks/useSecureImage';
 
 const TOTAL_SECTIONS = 5;
@@ -98,7 +98,7 @@ function Frontpage() {
           ballVisible={currentPage === 1}
           pencilsVisible={currentPage === 1}
           textVisible={currentPage === 2}
-          /> {/* 3D Earth Background */}
+          /> 
 
             <div
         style={{
@@ -106,7 +106,7 @@ function Frontpage() {
           margin: '0 auto',
           padding: '2rem',
           position: 'relative',
-          zIndex: 1, // ← this ensures it goes over the canvas
+          zIndex: 1, 
         }}
       >
       <InfoBox
@@ -140,8 +140,8 @@ function Frontpage() {
         </InfoBox>
       
     </div>
-    {showRegister && <RegisterModal onClose={() => setShowRegister(false)} />} {/* 👈 Modal render */}
-    {showLogin && <LoginModal onClose={() => setShowLogin(false)} />} {/* 👈 Modal render */}
+    {showRegister && <RegisterModal onClose={() => setShowRegister(false)} />} 
+    {showLogin && <LoginModal onClose={() => setShowLogin(false)} />} 
     </>
   );
 }

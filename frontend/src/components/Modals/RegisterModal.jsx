@@ -41,7 +41,6 @@ const data = await api.registerUser({
 });
 localStorage.setItem('Authorization', 'Bearer ' + data.token);
 
-            // alert("Registration successful!");
             navigate('/bio');
             onClose();
         }   catch(err) {
@@ -58,17 +57,17 @@ localStorage.setItem('Authorization', 'Bearer ' + data.token);
         <div className='modal-overlay' onClick={onClose}>
             <div className='modal-content' onClick={(e) => e.stopPropagation()}>
                 <button className='modal-close' onClick={onClose}>X</button>
-                <h2>Create an Account</h2>
+                <h2 className='authentication-modal-header'>Create an Account</h2>
                 <form className='register-form' onSubmit={handleSubmit}>
-                    <input  type='text' name='username' placeholder='Username'
-                            value={formData.username} onChange={handleChange} required />
                     <input  type='email' name='email' placeholder='Email'
                             value={formData.email} onChange={handleChange} required />
                     <input  type='password' name='password' placeholder='Password'
                             value={formData.password} onChange={handleChange} required />
                     <input  type='password' name='confirmPassword' placeholder='Confirm password'
                             value={formData.confirmPassword} onChange={handleChange} required />
-                    {error && <div className="error-text">{error}</div>} {/* 👈 Show it here */}
+                    <input  type='text' name='username' placeholder='Username'
+                            value={formData.username} onChange={handleChange} required />
+                    {error && <div className="error-text">{error}</div>}
                     <button type='submit' disabled = {loading}>
                             {loading ? 'Registering...' : 'Register'}
                     </button>

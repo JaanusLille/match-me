@@ -1,7 +1,7 @@
 import React from "react";
 import "./ProfileModal.css";
-import { useSecureImage } from '../../hooks/useSecureImage';
-import api from '../../api/api';
+import { useSecureImage } from '../../../hooks/useSecureImage';
+import api from '../../../api/api';
 
 const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
     if (!user) return null;

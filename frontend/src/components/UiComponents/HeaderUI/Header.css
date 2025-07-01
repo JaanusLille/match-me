@@ -193,8 +193,8 @@
   display: inline-block;
   transition: transform 0.2s ease;
   text-shadow:
-    -2px -1px 0 #000,
-     2px -1px 0 #000,
+    -2px 5px 0 #000,
+     2px -2px 0 #000,
     -2px  2px 0 #000,
      2px  2px 0 #000;
 }

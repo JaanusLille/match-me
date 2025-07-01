@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
-import ChatBox from "../ChatBox";
-import NavLinksWindow from "../NavLinksWindow";
+import ChatBox from "./ChatBox";
+import NavLinksWindow from "../HeaderUI/NavLinksWindow";
 import api from "../../../api/api";
 import './ChatTab.css';
 import ChatUsersGrid from "./ChatUsersGrid";

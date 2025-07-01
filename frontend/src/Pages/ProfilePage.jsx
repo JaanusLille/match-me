@@ -1,14 +1,14 @@
 import './PagesCSS/Pages.css'
 
-import ProfilePicture from '../components/UiComponents/ProfilePicture';
-import ProfileDataBlock from '../components/UiComponents/ProfileDataBlock';
+import ProfilePicture from '../components/UiComponents/GeneralUI/ProfilePicture';
+import ProfileDataBlock from '../components/UiComponents/ProfilePageUI/ProfileDataBlock';
 import { useEffect, useState } from 'react';
-import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
-import Header from '../components/UiComponents/CombinedComponents/Header';
+import NavLinksWindow from '../components/UiComponents/HeaderUI/NavLinksWindow';
+import Header from '../components/UiComponents/HeaderUI/Header';
 import { useNavigate } from 'react-router-dom';
-import ProfilePictureDataBlock from '../components/UiComponents/ProfilePictureDataBlock';
+import ProfilePictureDataBlock from '../components/UiComponents/ProfilePageUI/ProfilePictureDataBlock';
 import './PagesCSS/ProfilePage.css'
-import Button from '../components/UiComponents/Button';
+import Button from '../components/UiComponents/GeneralUI/Button';
 import useProfile from '../hooks/useProfile';
 import useOptions from '../hooks/useOptions';
 import { useSecureImage } from '../hooks/useSecureImage';

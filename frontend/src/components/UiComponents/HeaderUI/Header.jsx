@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-import HamburgerWindow from "../HamburgerWindow";
-import ProfilePicture from "../ProfilePicture";
+import HamburgerWindow from "./HamburgerWindow";
+import ProfilePicture from "../GeneralUI/ProfilePicture";
 import './Header.css';
 
 const Header = ({

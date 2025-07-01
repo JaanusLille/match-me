@@ -18,7 +18,7 @@ const Pencils = (props) => {
             object={pencils.scene}
             ref={pencilsRef}
             position={[5,0,0]}
-            scale={[1.5,1.5,1.5]}
+            scale={[1.2,1.2,1.2]}
             {...props}
         />
         );

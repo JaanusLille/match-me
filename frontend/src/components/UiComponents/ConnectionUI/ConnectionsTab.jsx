@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import "./ConnectionsTab.css";
-import UserGrid from "../UsersGrid";
+import UserGrid from "./UsersGrid";
 import {useUserProfiles} from '../../../hooks/useUserProfiles';
 
 

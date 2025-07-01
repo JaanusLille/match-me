@@ -2,10 +2,10 @@ import './PagesCSS/Pages.css'
 import './PagesCSS/BioPage.css'
 
 import { useEffect, useState, useMemo } from 'react';
-import Selector from '../components/UiComponents/Selector';
-import Header from '../components/UiComponents/CombinedComponents/Header';
-import NavLinksWindow from '../components/UiComponents/NavLinksWindow';
-import Button from '../components/UiComponents/Button';
+import Selector from '../components/UiComponents/EditProfilePageUI/Selector';
+import Header from '../components/UiComponents/HeaderUI/Header';
+import NavLinksWindow from '../components/UiComponents/HeaderUI/NavLinksWindow';
+import Button from '../components/UiComponents/GeneralUI/Button';
 
 import useProfile from '../hooks/useProfile';
 import useOptions from '../hooks/useOptions';

@@ -3,10 +3,10 @@ import { Canvas, useLoader, useThree, useFrame } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { Suspense } from 'react';
 import * as THREE from 'three';
-import Heart from './ThreejsComponents/Heart';
-import Ball from './ThreejsComponents/Ball';
-import Pencils from './ThreejsComponents/Pencils';
-import Text from './ThreejsComponents/Text';
+import Heart from './Heart';
+import Ball from './Ball';
+import Pencils from './Pencils';
+import Text from './Text';
 
 
 
@@ -25,8 +25,8 @@ const Background = () => {
     const { camera } = useThree();
   
     useEffect(() => {
-      // Set the camera position (x, y, z)
-      camera.position.set(0, 0, 4.5); // higher and angled
+      
+      camera.position.set(0, 0, 8.5); // higher and angled
       camera.lookAt(0, 0, 0); // look at the center of the scene
     }, [camera]);
   
@@ -54,25 +54,27 @@ const Background = () => {
     return (
         <group visible={visible}>
         {/* Earth  settings*/}
-        <mesh ref={earthRef} position={[2, 0, 0]}>
+        <mesh ref={earthRef} position={[3, 0, 0] } scale={[0.7, 0.7, 0.7]}>
           <icosahedronGeometry args={[2, 12]} />
           <meshStandardMaterial map={texture} />
         </mesh>
   
-        {/* Glow settings */}
-        <mesh ref={glowRef} position={[2, 0, 0]}>
+        {/* Glow settings, not needed anymore */}
+        <mesh ref={glowRef} position={[3, 0, 0]} scale={[0.7, 0.7, 0.7]}>
           <icosahedronGeometry args={[2.001, 12]} /> 
           <meshBasicMaterial 
             color="#00ffff" 
             transparent 
             opacity={0.2} 
             blending={THREE.AdditiveBlending} 
-            side={THREE.BackSide} // Makes glow face outward
+            side={THREE.BackSide} 
           />
         </mesh>
       </group>
     );
 }
+
+
 
 const Scene = ({ earthVisible, heartVisible, ballVisible, pencilsVisible, textVisible }) => {
     return (

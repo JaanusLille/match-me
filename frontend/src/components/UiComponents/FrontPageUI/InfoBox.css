@@ -39,3 +39,7 @@
     cursor: pointer;
     transition: background-color 0.2s;
 }
+
+.infobox-title{
+    padding-bottom: 25px;
+}
