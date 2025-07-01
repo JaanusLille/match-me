@@ -24,17 +24,17 @@ public interface ConnectionService {
 
     List<Connection> getAllOutgoingConnections(Long userId);
 
-    Connection acceptConnection(Long userId, Long connectionId);
+    Connection acceptConnection(Long userId, Long candidateId);
 
-    Connection blockConnection(Long userId, Long connectionId);
+    Connection blockConnection(Long userId, Long candidateId);
 
-    Connection rejectConnection(Long userId, Long connectionId);
+    Connection rejectConnection(Long userId, Long candidateId);
 
     // Delete the connection only if it has no associated messages
-    void deleteConnectionIfNoMessages(Long userId, Long connectionId);
+    void deleteConnectionIfNoMessages(Long userId, Long candidateId);
 
     // Forcefully delete the connection and all its messages regardless of state
-    void forceDeleteConnection(Long userId, Long connectionId);
+    void forceDeleteConnection(Long userId, Long candidateId);
 
     public Connection getExistingAcceptedConnection(Long senderId, Long receiverId);
 

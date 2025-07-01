@@ -14,7 +14,6 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -142,32 +141,31 @@ public class ConnectionServiceImpl implements ConnectionService {
         if (!connection.getReceiver().equals(receiverId)) {
             throw new SecurityException("Only the receiver can accept this request");
         }
-
+        connection.setReceiverStatus(ConnectionStatus.REJECTED);
+        connection.setSenderStatus(ConnectionStatus.REJECTED);
         // Set status to rejected.
         return connectionRepository.save(connection);
     }
 
     @Override
-    public Connection blockConnection(Long senderId, Long receiverId) {
+    public Connection blockConnection(Long meId, Long userId) {
         // Retrieve the connection or fail. // The connectionId here is actually the
         // userId, not the connectionId
-        Optional<Connection> existingConnection = connectionRepository.findBySenderAndReceiver(senderId, receiverId);
-        Connection connection = new Connection();
-        if (!existingConnection.isPresent()) {
-            connection = createConnection(senderId, receiverId);
-        } else {
-            connection = existingConnection.get();
-        }
-        // Only participants of the connection can block the other user.
-        if (!connection.getReceiver().equals(receiverId) &&
-                !connection.getSender().equals(senderId)) {
-            throw new SecurityException("Only involved users can block the connection");
-        }
+        Connection connection = connectionRepository.findBySenderAndReceiver(meId, userId)
+                .or(() -> connectionRepository.findBySenderAndReceiver(userId, meId))
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Connection does not exist between these users, unable to proceed."));
 
-        // Set status to rejected.
-        connection.setSenderStatus(ConnectionStatus.BLOCKED);// how will this work
-        if (connection.getReceiverStatus() != ConnectionStatus.ACCEPTED) {
-            connection.setReceiverStatus(ConnectionStatus.REJECTED);
+        if (connection.getSender().equals(meId)) {
+            connection.setSenderStatus(ConnectionStatus.BLOCKED);
+            if (connection.getReceiverStatus() != ConnectionStatus.ACCEPTED) { // Skip if it is ACCEPTED
+                connection.setReceiverStatus(ConnectionStatus.REJECTED);
+            }
+        } else if (connection.getReceiver().equals(meId)) {
+            connection.setReceiverStatus(ConnectionStatus.BLOCKED);
+            if (connection.getSenderStatus() != ConnectionStatus.ACCEPTED) { // Skip if it is ACCEPTED
+                connection.setSenderStatus(ConnectionStatus.REJECTED);
+            }
         }
 
         return connectionRepository.save(connection);
