@@ -41,7 +41,7 @@ const data = await api.registerUser({
 });
 localStorage.setItem('Authorization', 'Bearer ' + data.token);
 
-            navigate('/bio');
+            navigate('/connections');
             onClose();
         }   catch(err) {
             if (err.response && err.response.data && err.response.data.error) {
