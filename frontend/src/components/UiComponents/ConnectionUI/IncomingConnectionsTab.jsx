@@ -45,12 +45,12 @@ const IncomingConnectionsTab = () => {
     if (error) return <div className='incoming-connections-tab-container'>Failed to load incoming connections</div>;
 
     if (!incomingUsersList || incomingUsersList.length === 0) {
-    return (
-      <div className='incoming-connections-tab-container-message'>
-        <h2>No incoming connections</h2>
-      </div>
-    );
-  }
+      return (
+        <div className='incoming-connections-tab-container-message'>
+          <h2>No incoming connections</h2>
+        </div>
+      );
+    }
 
   return (
     <UserGrid

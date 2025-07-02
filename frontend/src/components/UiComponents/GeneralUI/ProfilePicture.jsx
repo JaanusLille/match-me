@@ -8,7 +8,7 @@ const ProfilePicture = ({ imageUrl, altText = "User profile picture", size = 50 
   };
 
   return (
-    <div className="profile-picture" style={sizeStyle}>
+    <div className="header-profile-picture" style={sizeStyle}>
       {imageUrl ? (
         <img src={imageUrl} alt={altText} />
       ) : (

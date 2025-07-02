@@ -22,8 +22,16 @@ const ConnectionsTab = () => {
 
     console.log(users)
 
-    if (loading) return <div>Loading recommendations...</div>;
-    if (error) return <div>Failed to load recommendations.</div>;
+    if (loading) return <div className='connections-tab-container-message'><h2>Loading recommendations...</h2></div>;
+    if (error) return <div className='connections-tab-container-message'><h2>Failed to load recommendations</h2></div>;
+
+        if (!users || users.length === 0) {
+      return (
+        <div className='connections-tab-container-message'>
+          <h2>No incoming connections</h2>
+        </div>
+      );
+    }
 
   return (
     <UserGrid users={users}

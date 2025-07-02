@@ -34,7 +34,6 @@
   object-fit: cover;
   border: 2px solid orange;
   border-radius: 8px;
-  object-fit: cover; 
 }
 
 .profile-data-block-content {
