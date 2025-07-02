@@ -41,7 +41,9 @@ const renderContent = () => {
       return (
         <>
           {!profileImage && header && (
-            <h4 className="profile-data-block-header">{header}</h4>
+            <div className="profile-data-block-header-box">
+              <h4 className="profile-data-block-header">{header}</h4>
+            </div>
           )}
           <ul className="profile-data-block-list">
             {parsedItems.map((item, index) => (

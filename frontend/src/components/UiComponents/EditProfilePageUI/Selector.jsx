@@ -12,7 +12,7 @@ const Selector = ({
     onResetPicture,
 z
 }) => {
-    const [locationMode, setLocationMode] = useState('geo'); // 'geo' or 'list'
+    const [locationMode, setLocationMode] = useState('geo'); 
     const [searchTerm, setSearchTerm] = useState('');
     const locationOptions = options || []; 
     const [geoSuccess, setGeoSuccess] = useState(false);
@@ -110,45 +110,51 @@ z
             )}
 
 
-           {type === 'profilePicture' && (
-                <div className="profile-picture-label">
-                    {selectedValues ? (
-                    <img
-                        src={
-                        selectedValues instanceof File
-                            ? URL.createObjectURL(selectedValues) 
-                            : selectedValues 
-                        }
-                        alt="Profile Preview"
-                        className="profile-picture-preview"
-                    />
-                    ) : (
-                    <div className="profile-picture-placeholder">No image selected</div>
-                    )}
-
-                    <input
-                    className="selector-button"
-                    type="file"
-                    accept="image/*"
-                    onChange={(e) => {
-                        const file = e.target.files[0];
-                        if (file) {
-                        onChange(file);
-                        }
-                    }}
-                    />
-
-                    {onResetPicture && (
-                    <button
-                        className="selector-button reset-button"
-                        type="button"
-                        onClick={onResetPicture}
-                    >
-                        Reset to Default Picture
-                    </button>
-                    )}
-                </div>
+            {type === 'profilePicture' && (
+            <div className="profile-picture-label">
+                {selectedValues ? (
+                <img
+                    src={
+                    selectedValues instanceof File
+                        ? URL.createObjectURL(selectedValues)
+                        : selectedValues
+                    }
+                    alt="Profile Preview"
+                    className="profile-picture-preview"
+                />
+                ) : (
+                <div className="profile-picture-placeholder">No image selected</div>
                 )}
+
+                <input
+                className="selector-button"
+                type="file"
+                accept="image/*"
+                onChange={(e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                    const maxSizeMB = 5;
+                    if (file.size / 1024 / 1024 > maxSizeMB) {
+                        alert(`File size should not exceed ${maxSizeMB} MB.`);
+                        e.target.value = null; 
+                        return;
+                    }
+                    onChange(file);
+                    }
+                }}
+                />
+
+                {onResetPicture && (
+                <button
+                    className="selector-button reset-button"
+                    type="button"
+                    onClick={onResetPicture}
+                >
+                    Reset to Default Picture
+                </button>
+                )}
+            </div>
+            )}
 
                 {type === 'aboutMe' && (
                     <div className="aboutme-label">
@@ -174,7 +180,7 @@ z
                             className="dob-input"
                             value={selectedValues || ''}
                             onChange={(e) => handleSingleSelect(e.target.value)}
-                            max={new Date().toISOString().split("T")[0]} // Prevent selecting a future date
+                            max={new Date().toISOString().split("T")[0]} 
                         />
                     </div>
                 )}

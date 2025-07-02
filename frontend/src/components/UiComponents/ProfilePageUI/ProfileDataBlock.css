@@ -15,12 +15,17 @@
   width: 100%;
 }
 .profile-data-block-header-inside-image {
-  font-size: 2rem; /* Bigger header */
-  font-weight: 600;
+  font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+  font-weight: 600–700;
+  letter-spacing: 0.5px;
+  font-size: clamp(1.25rem, 10vw, 3rem);
   margin-bottom: 5rem;
-  text-align: center;
-  white-space: nowrap;
+  white-space: normal;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
+
+
 
 .profile-data-block-image {
   width: 100%;
@@ -29,6 +34,7 @@
   object-fit: cover;
   border: 2px solid orange;
   border-radius: 8px;
+  object-fit: cover; 
 }
 
 .profile-data-block-content {
