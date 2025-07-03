@@ -8,6 +8,7 @@ export default function FilterTab({onChange}) {
     const [filterData, setFilterData] = useState(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [buttonText, setButtonText] = useState("UPDATE");
 
     useEffect(() => {
     async function loadFilter() {
@@ -151,12 +152,27 @@ export default function FilterTab({onChange}) {
                 />
             </label>
                  <Button 
-                    onClick={() => api.patchMatchingFilter(filterData, console.log("Filter submitted", filterData))
-                
-                    }
-                    text="SUBMIT"
+                    onClick={async () => {
+                        try {
+                        await api.patchMatchingFilter(filterData);
+                        console.log("Filter updated", filterData);
+                        setButtonText("Filter updated");
+
+                        setTimeout(() => {
+                            setButtonText("UPDATE");
+                        }, 5000);
+                        } catch (err) {
+                        console.error("Error updating filter:", err);
+                        setButtonText("Error! Try again");
+
+                        setTimeout(() => {
+                            setButtonText("UPDATE");
+                        }, 5000);
+                        }
+                    }}
+                    text={buttonText}
                     className="filter-submit"
-                />
+                    />
             </div>
         </div>
     )

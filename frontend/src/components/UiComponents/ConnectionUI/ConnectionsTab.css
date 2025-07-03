@@ -14,6 +14,24 @@
   align-items: center;
 }
 
+.connections-tab-container-message {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  min-height: 300px;
+  text-align: center;
+  font-family: Arial, sans-serif; 
+  
+  animation: fadeInOut3 2s ease-in-out infinite;
+}
+
+@keyframes fadeInOut3 {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
 .connections-tab-profile-card {
   background-color: rgb(0, 0, 0, 0.1);
   border-radius: 12px;

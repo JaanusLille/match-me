@@ -79,8 +79,8 @@ const ConnectionsPage = () => {
     if (!isProfileComplete(profile)) {
     return (
       <div className="incomplete-profile-container">
-        <h2>Your profile is incomplete.</h2>
-        <p>Redirecting to bio page in {countdown} seconds...</p>
+        <h2>Complete your profile to start connecting with others!</h2>
+        <p>Hang tight — redirecting to your profile settings in {countdown} seconds...</p>
       </div>
     );
   }

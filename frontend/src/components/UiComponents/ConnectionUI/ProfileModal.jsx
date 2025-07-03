@@ -33,7 +33,7 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
                     await api.rejectConnection(user.id);
                     console.log("Rejected incoming connection from", user.username);
                 } else {
-                    await api.blockConnection(user.id);
+                    await api.rejectConnection(user.id);
                     console.log("Blocked user", user.username);
                 }
                 onUserRemoved?.(user.id);

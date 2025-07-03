@@ -20,6 +20,13 @@
   min-height: 300px;
   text-align: center;
   font-family: Arial, sans-serif;  
+  animation: fadeInOut1 2s ease-in-out infinite;
+}
+
+@keyframes fadeInOut1 {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
 }
 
 .incoming-connections-tab-container {
@@ -92,3 +99,4 @@
   font-weight: 500;
   margin-top: 4px;
 }
+

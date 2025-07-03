@@ -72,62 +72,62 @@ const findNameById = (list, id) => {
             aboutMeText: profile.aboutMeText ? [profile.aboutMeText] : [],
         };
 
-        return (
-            <>
+return (
+    <>
+      <Header
+        user={{ name: user.name, imageUrl: secureImageUrl }}
+        onToggleNavLinks={() => setShowNavLinks(prev => !prev)}
+      />
+      {showNavLinks && <NavLinksWindow />}
 
-        <Header user={{
-          name: user.name,
-          imageUrl: secureImageUrl,
-        }}
-        onToggleNavLinks={() => setShowNavLinks(prev => !prev)} />
-        {showNavLinks && (<NavLinksWindow/>)}
-            <div className="grid-container">
-                <div className='grid-container-wrapper'>
-                <div className='profile-grid'>
-                    <div className="profile-section profilePic">
-                        <ProfilePictureDataBlock imageUrl={secureImageUrl} size={240} user = {user.name} />
-                    </div>
-                   <div className="profile-section abo">
-                    <ProfileDataBlock header="About Me" items={user.aboutMeText} />
-                    </div>
-
-                    <div className="profile-section age">
-                    <ProfileDataBlock header="Age" items={user.age} />
-                    </div>
-                    <div className="profile-section gen">
-                    <ProfileDataBlock header="Gender" items={user.gender} />
-                    </div>
-
-                    <div className="profile-pair-purposes-nationalities">
-                    <div className="profile-section pou">
-                        <ProfileDataBlock header="Purpose of Use" items={user.purposeOfUse} />
-                    </div>
-                    <div className="profile-section nat">
-                        <ProfileDataBlock header="Nationality" items={user.nationality} />
-                    </div>
-                    </div>
-
-                    <div className="profile-pair-personalities-interests">
-                    <div className="profile-section per">
-                        <ProfileDataBlock header="Personalities" items={user.personalities} />
-                    </div>
-                    <div className="profile-section int">
-                        <ProfileDataBlock header="Interests" items={user.interests} />
-                    </div>
-                    </div>
-
-                    <div className="editButton">
-                    <div className="button-wrapper">
-                        <Button onClick={handleEdit} text={'Edit'} className="profile-edit-btn" />
-                    </div>
-                    </div>
-                </div>
-                
-                </div>
+      <div className="grid-container">
+        <div className="grid-container-wrapper">
+          <div className="profile-grid">
+            <div className="profile-section pic">
+              {/* <ProfilePictureDataBlock imageUrl={secureImageUrl} size={240} user={user.name} /> */}
+            
+            <ProfileDataBlock header={user.name} profileImage={secureImageUrl} displayMode="label-value" items={[]} />
             </div>
-            </>
-        )
-    }
+
+            <div className="profile-section abo">
+              <ProfileDataBlock header="About-Me" items={user.aboutMeText} displayMode="label-value" />
+            </div>
+            
+            <div className="profile-section age">
+              <ProfileDataBlock header="Age" items={user.age} displayMode="label-value" />
+            </div>
+
+            <div className="profile-section gen">
+              <ProfileDataBlock header="Gender" items={user.gender} displayMode="label-value" />
+            </div>
+
+            <div className="profile-section pou">
+              <ProfileDataBlock header="Purpose" items={user.purposeOfUse} displayMode="inline" />
+            </div>
+
+            <div className="profile-section nat">
+              <ProfileDataBlock header="Nationality" items={user.nationality} displayMode="inline" />
+            </div>
+            <div className="profile-section per">
+              <ProfileDataBlock header="Personalities" items={user.personalities} displayMode="inline" />
+            </div>
+
+            <div className="profile-section int">
+              <ProfileDataBlock header="Interests" items={user.interests} displayMode="inline" />
+            </div>
+          
+
+            <div className="edb">
+              <div className="button-wrapper">
+                <Button onClick={handleEdit} text="Edit" className="profile-edit-btn" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+};
 
 
 
