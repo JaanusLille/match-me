@@ -27,7 +27,7 @@ const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId
     const isAtBottom = e.target.scrollHeight - e.target.scrollTop === e.target.clientHeight;
     shouldAutoScrollRef.current = isAtBottom;
   };
-
+  
   // Scroll to bottom when new messages arrive if user was at bottom before
   useEffect(() => {
     if (shouldAutoScrollRef.current && messagesEndRef.current) {
@@ -69,8 +69,9 @@ const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId
     }
   };
 
-  const handleTyping = (e) => {
-  setNewMessage(e.target.value);
+const handleTyping = (e) => {
+  const value = e.target.value;
+  setInput(value);
 
   if (onTyping) {
     onTyping(true);
@@ -96,20 +97,21 @@ const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId
             <div className="chat-text">{msg.text}</div>
           </div>
         ))}
+
+            {isTyping && (
+              <div className="typing-indicator">
+                {`User is typing...`}
+              </div>
+            )}
+
         <div ref={messagesEndRef} />
       </div>
 
-      {isTyping && (
-        <div className="typing-indicator">
-          {`User is typing...`}
-        </div>
-      )}
-      
       <div className="chatbox-input">
         <textarea
           ref={textareaRef}
           value={input}
-          onChange={e => setInput(e.target.value)}
+          onChange={handleTyping}
           onKeyDown={handleKeyDown}
           placeholder="Type your message..."
           rows={1}

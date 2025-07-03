@@ -2,31 +2,22 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import SockJS from "sockjs-client";
 import { Stomp } from "@stomp/stompjs";
 
-const useTypingIndicatorSocket = ({ token }) => {
+const useTypingIndicatorSocket = ({ token, viewerId, onTypingUpdate }) => {
   const stompClientRef = useRef(null);
-  const [typingUsers, setTypingUsers] = useState(new Set());
 
-  const handleTypingMessage = useCallback((msg) => {
-    if (!msg.body) return;
-    try {
-      const { userId, typing } = JSON.parse(msg.body);
-
-      setTypingUsers(prev => {
-        const updated = new Set(prev);
-        if (typing) {
-          updated.add(userId);
-        } else {
-          updated.delete(userId);
-        }
-        return updated;
-      });
-    } catch (e) {
-      console.error("Failed to parse typing message:", e);
-    }
-  }, []);
+const handleTypingMessage = useCallback((msg) => {
+  if (!msg.body) return;
+  try {
+    const { senderId, typing } = JSON.parse(msg.body);
+    if (onTypingUpdate) onTypingUpdate({ userId: senderId, typing });
+    console.log("Typing update received:", { senderId, typing });
+  } catch (e) {
+    console.error("Failed to parse typing message:", e);
+  }
+}, [onTypingUpdate]);
 
   useEffect(() => {
-    if (!token) return;
+    if (!token || !viewerId) return;
 
     const cleanedToken = token.replace("Bearer ", "");
     const socket = new SockJS(`http://localhost:8080/ws?token=${cleanedToken}`);
@@ -36,7 +27,8 @@ const useTypingIndicatorSocket = ({ token }) => {
       { Authorization: token },
       () => {
         stompClientRef.current = client;
-        client.subscribe("/topic/typing", handleTypingMessage);
+        // Subscribe to user-specific queue for typing notifications
+        client.subscribe(`/user/${viewerId}/queue/typing`, handleTypingMessage);
       },
       (err) => {
         console.error("WebSocket error:", err);
@@ -46,9 +38,23 @@ const useTypingIndicatorSocket = ({ token }) => {
     return () => {
       if (client.connected) client.disconnect();
     };
-  }, [token, handleTypingMessage]);
+  }, [token, viewerId, handleTypingMessage]);
 
-  return { typingUsers, stompClientRef };
+  const sendTypingStatus = (receiverId, isTyping) => {
+    console.log(`Sending typing status to ${receiverId}:`, isTyping);
+    if (stompClientRef.current && stompClientRef.current.connected) {
+      stompClientRef.current.send(
+        "/app/chat.typing",
+        {},
+        JSON.stringify({
+          receiverId,
+          typing: isTyping,
+        })
+      );
+    }
+  };
+
+  return { sendTypingStatus, stompClientRef };
 };
 
 export default useTypingIndicatorSocket;

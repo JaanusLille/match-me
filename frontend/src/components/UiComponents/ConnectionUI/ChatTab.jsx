@@ -132,13 +132,15 @@ const ChatTab = ({ user, matchedUsersList }) => {
     },
   });
 
-  const { sendTypingStatus } = useTypingIndicatorSocket({
-    token: rawToken,
-    onTypingUpdate: ({ userId, typing }) => {
-      setTypingUsers(prev => {
-        const updated = new Set(prev);
-        typing ? updated.add(userId) : updated.delete(userId);
-        return updated;
+const { sendTypingStatus } = useTypingIndicatorSocket({
+  token: rawToken,
+  viewerId,          // <-- add this prop
+  onTypingUpdate: ({ userId, typing }) => {
+    setTypingUsers(prev => {
+      const updated = new Set(prev);
+      typing ? updated.add(userId) : updated.delete(userId);
+      console.log(`Sending typing status to ${receiverId}:`, isTyping);
+      return updated;
     });
   }
 });

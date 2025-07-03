@@ -18,6 +18,13 @@
   gap: 8px;
   min-height: 0; /* THIS is critical */
 }
+
+.typing-indicator {
+  padding: 6px 12px;
+  font-style: italic;
+  color: #777;
+  font-size: 0.9rem;
+}
   
 .chat-message {
   max-width: 70%;
