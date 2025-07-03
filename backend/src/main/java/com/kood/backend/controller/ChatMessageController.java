@@ -37,15 +37,12 @@ public class ChatMessageController {
                 return messagesPage.map(ChatMessageMapper::toDTO);
         }
 
-        // 3. Mark all messages in a conversation as read
-        @PostMapping("/read")
-        public void markMessagesAsRead(@RequestParam Long connectionId, @RequestParam Long userId) {
-                // @RequestParam Long userId asemele võib panna @AuthenticationPrincipal kui
-                // kasutame Spring Security + JWT
+        // Mark all messages in a conversation as read
+        @PatchMapping("/read")
+        public void markMessagesAsRead(@AuthenticationPrincipal UserDetailsImpl userDetails, @RequestParam Long connectionId) {
+                
                 Connection connection = connectionService.getConnectionById(connectionId);
-                // .orElseThrow(() -> new RuntimeException("Connection not found"));
 
-                chatMessageService.markMessagesAsRead(connection, userId);
-
+                chatMessageService.markMessagesAsRead(connection, userDetails.getId());
         }
 }

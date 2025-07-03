@@ -1,6 +1,6 @@
 const API_BASE_URL = 'http://localhost:8080/api';
 
-function getToken() { 
+function getToken() {
     return localStorage.getItem('Authorization');
 }
 
@@ -10,10 +10,10 @@ async function fetchJSON(url) {
             'Authorization': getToken()
         }
     });
-        if (!response.ok) {
-            const error = await response.json();
-            throw new Error(error.error || error.message || 'Request failed');
-        }
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || error.message || 'Request failed');
+    }
     return response.json();
 }
 
@@ -27,10 +27,10 @@ async function postJSON(url, data) {
         body: JSON.stringify(data),
 
     });
-        if (!response.ok) {
-            const error = await response.json();
-            throw new Error(error.error || error.message || 'Request failed');
-        }
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || error.message || 'Request failed');
+    }
     return response.json();
 }
 
@@ -42,10 +42,10 @@ async function putFormData(url, formData) {
         },
         body: formData,
     });
-        if (!response.ok) {
-            const error = await response.json();
-            throw new Error(error.error || error.message || 'Request failed');
-        }
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || error.message || 'Request failed');
+    }
     return response.json();
 }
 
@@ -58,10 +58,10 @@ async function putData(url, data) {
         },
         body: JSON.stringify(data),
     });
-        if (!response.ok) {
-            const error = await response.json();
-            throw new Error(error.error || error.message || 'Request failed');
-        }
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || error.message || 'Request failed');
+    }
     return response.json();
 }
 
@@ -104,10 +104,10 @@ async function patchJSON(url, data) {
         },
         body: JSON.stringify(data),
     });
-        if (!response.ok) {
-            const error = await response.json();
-            throw new Error(error.error || error.message || 'Request failed');
-        }
+    if (!response.ok) {
+        const error = await response.json();
+        throw new Error(error.error || error.message || 'Request failed');
+    }
     return response.json();
 }
 
@@ -144,15 +144,15 @@ const api = {
     fetchRecommendations: () => fetchJSON(`${API_BASE_URL}/matching/recommendations`),
     fetchUsersMatchingInfoById: (userId) => fetchJSON(`${API_BASE_URL}/matching/getMatchInfoByID/${userId}`),
 
-    fetchMatchedUsers: (data) => postJSON(`${API_BASE_URL}/matchedUsers`, data), 
+    fetchMatchedUsers: (data) => postJSON(`${API_BASE_URL}/matchedUsers`, data),
 
     fetchMatchingFilter: () => fetchJSON(`${API_BASE_URL}/matching/filter`),
-    patchMatchingFilter: (data) => patchJSON(`${API_BASE_URL}/matching/updateMatchingFilter`, data), 
+    patchMatchingFilter: (data) => patchJSON(`${API_BASE_URL}/matching/updateMatchingFilter`, data),
 
     fetchUserById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}`),
     fetchUserBioById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}/bio`),
     fetchUserProfileById: (userId) => fetchJSON(`${API_BASE_URL}/users/${userId}/profile`),
-    
+
     fetchMeById: () => fetchJSON(`${API_BASE_URL}/users/me`),
     fetchMeBio: () => fetchJSON(`${API_BASE_URL}/users/me/bio`),
     fetchMeProfile: () => fetchJSON(`${API_BASE_URL}/users/me/profile`),
@@ -164,8 +164,8 @@ const api = {
     updateUserLocation: (data) => putData(`${API_BASE_URL}/users/me/profile/updateUserLocation`, data),
     createUserLocation: (data) => postJSON(`${API_BASE_URL}/users/me/profile/createUserLocation`, data),
 
-    createConnection:  (userId) => postJSON(`${API_BASE_URL}/connections/create/${userId}`),
-    blockConnection:  (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/block`),
+    createConnection: (userId) => postJSON(`${API_BASE_URL}/connections/create/${userId}`),
+    blockConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/block`),
     acceptConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/accept`),
     rejectConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/reject`),
     deleteConnection: (userId) => deleteData(`${API_BASE_URL}/connections/${userId}/delete`),
@@ -176,7 +176,8 @@ const api = {
     fetchFriendConnections: () => fetchJSON(`${API_BASE_URL}/connections/friend-liszt`),
     fetchUserNameById: (userId) => fetchJSON(`${API_BASE_URL}/users/get-username/${userId}`),
     fetchChatHistory: (connectionId, page = 0, size = 20) =>
-    fetchJSON(`${API_BASE_URL}/chat/history?connectionId=${connectionId}&page=${page}&size=${size}`)
+        fetchJSON(`${API_BASE_URL}/chat/history?connectionId=${connectionId}&page=${page}&size=${size}`), 
+    setMessagesAsRead: (connectionId) => patchJSON(`${API_BASE_URL}/chat/read?connectionId=${connectionId}`)
 
 };
 

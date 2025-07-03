@@ -26,9 +26,9 @@ export default function useProfile(authToken) {
         const bioData = bioDataResponse.bio || bioDataResponse;
         const profileData = profileDataResponse.profile || profileDataResponse
 
-        console.log('1. userData:', userData);
-        console.log('2. bioData:', bioData);
-        console.log('3. profileData:', profileData);
+        // console.log('1. userData:', userData);
+        // console.log('2. bioData:', bioData);
+        // console.log('3. profileData:', profileData);
 
         setProfile({
           ...bioData,

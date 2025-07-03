@@ -120,7 +120,11 @@ public class ChatMessageService {
 
     public void markMessagesAsRead(Connection connection, Long receiverId) {
         List<ChatMessage> unreadMessages = getUnreadMessages(connection, receiverId);
-        unreadMessages.forEach(msg -> msg.setStatus(MessageStatus.READ));
+        unreadMessages.forEach(msg -> {
+            msg.setStatus(MessageStatus.READ);
+        });
+
+        // unreadMessages.forEach(msg -> msg.setStatus(MessageStatus.READ));
         chatMessageRepository.saveAll(unreadMessages);
     }
 

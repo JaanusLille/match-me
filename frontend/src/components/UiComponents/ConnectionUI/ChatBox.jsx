@@ -1,26 +1,43 @@
 import React, { useRef, useState, useEffect } from 'react';
 import './ChatBox.css';
 
-export default function ChatBox({ messages, onSendMessage, activeChatUser, viewerId }) {
-
+export default function ChatBox({ messages, onSendMessage, activeChatUser, viewerId, onLoadMore }) {
 
   const [input, setInput] = useState('');
 
-
+  const messagesContainerRef = useRef(null);
   const messagesEndRef = useRef(null);
   const textareaRef = useRef(null);
+
   const emojiList = ['😀', '😂', '😍', '👍', '🙏', '😢', '🔥', '💯', '🎉', '😎'];
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+  // Track whether we should auto-scroll (only when at bottom)
+  const shouldAutoScrollRef = useRef(true);
+
+  // Check scroll position to decide whether to auto-scroll on new messages
+  const handleScroll = (e) => {
+    if (e.target.scrollTop === 0) {
+      if (onLoadMore) {
+        onLoadMore();
+      }
+    }
+
+    const isAtBottom = e.target.scrollHeight - e.target.scrollTop === e.target.clientHeight;
+    shouldAutoScrollRef.current = isAtBottom;
   };
 
-  useEffect(scrollToBottom, [messages]);
+  // Scroll to bottom when new messages arrive if user was at bottom before
+  useEffect(() => {
+    if (shouldAutoScrollRef.current && messagesEndRef.current) {
+      messagesEndRef.current.scrollIntoView({ behavior: 'auto' });
+    }
+  }, [messages]);
 
+  // Auto-resize textarea as user types
   useEffect(() => {
     if (textareaRef.current) {
       textareaRef.current.style.height = 'auto';
-      textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`
+      textareaRef.current.style.height = `${textareaRef.current.scrollHeight}px`;
     }
   }, [input]);
 
@@ -51,7 +68,11 @@ export default function ChatBox({ messages, onSendMessage, activeChatUser, viewe
 
   return (
     <div className="chatbox">
-      <div className="chatbox-messages">
+      <div
+        className="chatbox-messages"
+        ref={messagesContainerRef}
+        onScroll={handleScroll}
+      >
         {messages.map((msg, i) => (
           <div key={i} className={`chat-message ${msg.sender === viewerId ? 'user' : 'bot'}`}>
             <div className="chat-meta">
