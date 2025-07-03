@@ -35,6 +35,7 @@ public class JwtHandshakeInterceptor implements HandshakeInterceptor {
             if (token != null && jwtUtils.validateJwtToken(token)) {
                 Long userId = jwtUtils.getUserIdFromJwtToken(token);
                 attributes.put("userId", userId);
+                System.out.println("Inside HandshakeInterceptor JWT WebSocket: userId=" + userId);
                 return true;
             }
         }
@@ -48,6 +49,6 @@ public class JwtHandshakeInterceptor implements HandshakeInterceptor {
             ServerHttpResponse response,
             WebSocketHandler wsHandler,
             @Nullable Exception exception) {
-        // Nothings here
+        // Does nothing for now
     }
 }

@@ -16,6 +16,12 @@ public class UserHandshakeHandler extends DefaultHandshakeHandler {
         if (userId == null) {
             return null;
         }
-        return () -> String.valueOf(userId);
+        System.out.println("Inside HandshakeHandler JWT WebSocket: userId=" + userId);
+        return new Principal() {
+            @Override
+            public String getName() {
+                return String.valueOf(userId);
+            }
+        };
     }
 }

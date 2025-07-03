@@ -2,6 +2,7 @@ package com.kood.backend.controller;
 
 import com.kood.backend.dto.ChatDTOs.ChatMessageDTO;
 import com.kood.backend.dto.ChatDTOs.SendMessageDTO;
+import com.kood.backend.dto.ChatDTOs.TypingStatus;
 import com.kood.backend.entity.ChatEntities.ChatMessage;
 import com.kood.backend.entity.ConnectionEntities.Connection;
 import com.kood.backend.mapper.ChatMessageMapper;
@@ -10,13 +11,17 @@ import com.kood.backend.service.ConnectionService;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.messaging.handler.annotation.MessageMapping;
+import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
-import org.springframework.messaging.simp.SimpMessageHeaderAccessor;
+import java.security.Principal;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
-import java.util.Map;
-
-import org.springframework.messaging.Message;
+import org.springframework.context.event.EventListener;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.socket.messaging.SessionConnectedEvent;
+import org.springframework.web.socket.messaging.SessionDisconnectEvent;
 
 @Controller
 @RequiredArgsConstructor
@@ -27,24 +32,8 @@ public class WebSocketController {
     private final SimpMessagingTemplate messagingTemplate;
 
     @MessageMapping("/chat.send")
-    public void handleMessage(SendMessageDTO dto, Message<?> message) {
-        // Extract session attributes (set by JwtHandshakeInterceptor)
-        SimpMessageHeaderAccessor accessor = SimpMessageHeaderAccessor.wrap(message);
-        Long senderId = null;
-        Map<String, Object> sessionAttributes = accessor.getSessionAttributes();
-
-        if (sessionAttributes != null) {
-            Object senderIdObject = sessionAttributes.get("userId");
-            if (senderIdObject instanceof Long) {
-                senderId = (Long) senderIdObject;
-            } else if (senderIdObject instanceof Integer) {
-                senderId = ((Integer) senderIdObject).longValue();
-            }
-        }
-        if (senderId == null) {
-            throw new RuntimeException("Unauthorized WebSocket session — missing userId");
-        }
-
+    public void handleMessage(SendMessageDTO dto, Principal principal) {
+        Long senderId = Long.parseLong(principal.getName());
         Long receiverId = dto.getReceiver();
 
         Connection connection = connectionService
@@ -64,4 +53,35 @@ public class WebSocketController {
 
     }
 
+    @MessageMapping("/chat.typing")
+    public void typingIndicator(@Payload TypingStatus typingStatus, Principal principal) {
+        messagingTemplate.convertAndSendToUser(
+                typingStatus.getReceiverId(), "/queue/typing", typingStatus);
+    }
+
+    @Component
+    public class PresenceEventListener {
+
+        private final Set<String> onlineUsers = ConcurrentHashMap.newKeySet();
+
+        @EventListener
+        public void handleSessionConnected(SessionConnectedEvent event) {
+            String userId = event.getUser().getName();
+            onlineUsers.add(userId);
+            System.out.println("WebSocket CONNECTED: " + event.getUser().getName());
+            broadcastOnlineUsers();
+        }
+
+        @EventListener
+        public void handleSessionDisconnected(SessionDisconnectEvent event) {
+            String userId = event.getUser().getName();
+            onlineUsers.remove(userId);
+            System.out.println("WebSocket DISCONNECTED: " + event.getUser().getName());
+            broadcastOnlineUsers();
+        }
+
+        private void broadcastOnlineUsers() {
+            messagingTemplate.convertAndSend("/topic/onlineUsers", onlineUsers);
+        }
+    }
 }
