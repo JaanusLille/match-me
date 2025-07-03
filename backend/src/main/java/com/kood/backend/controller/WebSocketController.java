@@ -66,6 +66,11 @@ public class WebSocketController {
 
         @EventListener
         public void handleSessionConnected(SessionConnectedEvent event) {
+            if (event.getUser() == null || event.getUser().getName() == null) {
+                System.out
+                        .println("WebSocket CONNECTED: User or username is null — connection rejected or unauthorized");
+                return; // skip adding to onlineUsers
+            }
             String userId = event.getUser().getName();
             onlineUsers.add(userId);
             System.out.println("WebSocket CONNECTED: " + event.getUser().getName());
@@ -74,6 +79,11 @@ public class WebSocketController {
 
         @EventListener
         public void handleSessionDisconnected(SessionDisconnectEvent event) {
+            if (event.getUser() == null || event.getUser().getName() == null) {
+                System.out
+                        .println("WebSocket CONNECTED: User or username is null — connection rejected or unauthorized");
+                return; // skip adding to onlineUsers
+            }
             String userId = event.getUser().getName();
             onlineUsers.remove(userId);
             System.out.println("WebSocket DISCONNECTED: " + event.getUser().getName());
