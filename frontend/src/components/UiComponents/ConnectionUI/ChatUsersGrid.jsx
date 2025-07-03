@@ -14,7 +14,8 @@ const ChatUsersGrid = ({ connections, unreadCounts, activeUserId, onUserClick, v
             : 0;
 
           // Check if friend is online
-          const isOnline = onlineUsers.has(conn.friendId);
+          // const isOnline = onlineUsers.has(conn.friendId);
+                    const isOnline = true
 
           return (
             <div

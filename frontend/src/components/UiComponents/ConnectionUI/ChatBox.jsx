@@ -1,8 +1,10 @@
 import React, { useRef, useState, useEffect } from 'react';
 import './ChatBox.css';
 
-export default function ChatBox({ messages, onSendMessage, activeChatUser, viewerId, onLoadMore }) {
+const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId, onTyping, isTyping }) => {
 
+  const [newMessage, setNewMessage] = useState("");
+  const typingTimeoutRef = useRef(null);
   const [input, setInput] = useState('');
 
   const messagesContainerRef = useRef(null);
@@ -57,6 +59,7 @@ export default function ChatBox({ messages, onSendMessage, activeChatUser, viewe
     if (!trimmed) return;
     onSendMessage(trimmed);
     setInput('');
+    if (onTyping) onTyping(false);
   };
 
   const handleKeyDown = (e) => {
@@ -65,6 +68,18 @@ export default function ChatBox({ messages, onSendMessage, activeChatUser, viewe
       handleSend();
     }
   };
+
+  const handleTyping = (e) => {
+  setNewMessage(e.target.value);
+
+  if (onTyping) {
+    onTyping(true);
+    clearTimeout(typingTimeoutRef.current);
+    typingTimeoutRef.current = setTimeout(() => {
+      onTyping(false);
+    }, 2000); // user is considered "done typing" after 2s of inactivity
+  }
+};
 
   return (
     <div className="chatbox">
@@ -83,6 +98,13 @@ export default function ChatBox({ messages, onSendMessage, activeChatUser, viewe
         ))}
         <div ref={messagesEndRef} />
       </div>
+
+      {isTyping && (
+        <div className="typing-indicator">
+          {`User is typing...`}
+        </div>
+      )}
+      
       <div className="chatbox-input">
         <textarea
           ref={textareaRef}
@@ -97,3 +119,5 @@ export default function ChatBox({ messages, onSendMessage, activeChatUser, viewe
     </div>
   );
 }
+
+export default ChatBox;

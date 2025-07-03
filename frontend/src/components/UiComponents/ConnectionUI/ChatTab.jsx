@@ -9,7 +9,8 @@ import { Stomp } from '@stomp/stompjs';
 import useFriendConnections from "../../../hooks/useFriendsConnections";
 import useChatSocket from "../../../hooks/useChatSocket";
 import { formatMessages } from "../../../handlers/formatMessages";
-import useOnlineUsersSocket from "../../../hooks/useOnlineUsersSocket";
+// import useOnlineUsersSocket from "../../../hooks/useOnlineUsersSocket";
+import useTypingIndicatorSocket from "../../../hooks/useTypingIndicatorSocket";
 
 const ChatTab = ({ user, matchedUsersList }) => {
   
@@ -31,13 +32,14 @@ const ChatTab = ({ user, matchedUsersList }) => {
   // WebSocket client instanze
   const [stompClient, setStompClient] = useState(null);
   const stompClientRef = useRef(null);
+  const [typingUsers, setTypingUsers] = useState(new Set());
 
   // Extract user ID from token
   const rawToken = localStorage.getItem("Authorization");
   const payload = JSON.parse(atob(rawToken.split('.')[1]));
   const viewerId = payload.id;
 
-  const { onlineUsers } = useOnlineUsersSocket({ token: rawToken });
+  // const { onlineUsers } = useOnlineUsersSocket({ token: rawToken });
   const {
           connections, unreadCounts,
           setConnections, setUnreadCounts,
@@ -130,6 +132,17 @@ const ChatTab = ({ user, matchedUsersList }) => {
     },
   });
 
+  const { sendTypingStatus } = useTypingIndicatorSocket({
+    token: rawToken,
+    onTypingUpdate: ({ userId, typing }) => {
+      setTypingUsers(prev => {
+        const updated = new Set(prev);
+        typing ? updated.add(userId) : updated.delete(userId);
+        return updated;
+    });
+  }
+});
+
   // Filter messages relevant to this chat
   const filteredMessages = messages.filter(
     m => m.sender === activeChatUser || m.sender === viewerId
@@ -146,7 +159,7 @@ const ChatTab = ({ user, matchedUsersList }) => {
             unreadCounts={unreadCounts}
             activeUserId={activeChatUser}
             onUserClick={openChatWith}
-            onlineUsers={onlineUsers}
+            // onlineUsers={onlineUsers}
           />
         </aside>
         <main className="chat-main">
@@ -157,6 +170,8 @@ const ChatTab = ({ user, matchedUsersList }) => {
               activeChatUser={activeChatUser}
               viewerId={viewerId}
               onLoadMore={loadOlderMessages}
+              onTyping={(isTyping) => sendTypingStatus(activeChatUser, isTyping)}
+              isTyping={typingUsers.has(activeChatUser)}
             />
           )}
         </main>

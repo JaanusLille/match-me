@@ -3,6 +3,7 @@ import SockJS from "sockjs-client";
 import { Stomp } from "@stomp/stompjs";
 
 const useOnlineUsersSocket = ({ token }) => {
+    console.log(token)
   const stompClientRef = useRef(null);
   const [onlineUsers, setOnlineUsers] = useState(new Set());
 
