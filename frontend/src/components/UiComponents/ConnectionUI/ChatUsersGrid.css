@@ -122,4 +122,20 @@
   padding: 4px 8px;
 }
 
-/* -------------------:BUTTON DESIGN----------- */
+.online-indicator {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+  background-color: gray; /* default offline */
+}
+
+.online-indicator.online {
+  background-color: #4caf50; /* green for online */
+}
+
+.online-indicator.offline {
+  background-color: #ccc; /* light gray for offline */
+}

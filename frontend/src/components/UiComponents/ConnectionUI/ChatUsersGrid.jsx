@@ -1,7 +1,7 @@
 import React from "react";
 import "./ChatUsersGrid.css";
 
-const ChatUsersGrid = ({ connections, unreadCounts, activeUserId, onUserClick, viewerId }) => {
+const ChatUsersGrid = ({ connections, unreadCounts, activeUserId, onUserClick, viewerId, onlineUsers }) => {
   return (
     <div className="chat-users-grid">
       {connections.length === 0 ? (
@@ -9,13 +9,12 @@ const ChatUsersGrid = ({ connections, unreadCounts, activeUserId, onUserClick, v
       ) : (
         connections.map((conn) => {
           const isActive = conn.friendId === activeUserId;
-          // console.log(conn);
-          // console.log(conn.numberOfMessages);
-
-          // Determine unread count; only show if this connection is for the viewer (not yourself)
           const unread = unreadCounts[conn.friendId] && conn.friendId !== viewerId
             ? unreadCounts[conn.friendId]
             : 0;
+
+          // Check if friend is online
+          const isOnline = onlineUsers.has(conn.friendId);
 
           return (
             <div
@@ -24,6 +23,11 @@ const ChatUsersGrid = ({ connections, unreadCounts, activeUserId, onUserClick, v
               onClick={() => onUserClick(conn.friendId)}
             >
               <div className="chat-username">
+                {/* Online/offline dot */}
+                <span
+                  className={`online-indicator ${isOnline ? "online" : "offline"}`}
+                  title={isOnline ? "Online" : "Offline"}
+                />
                 {conn.friendUsername || `User #${conn.friendId}`}
               </div>
 
@@ -31,10 +35,6 @@ const ChatUsersGrid = ({ connections, unreadCounts, activeUserId, onUserClick, v
                 Last message: {conn.lastMessageTimestamp
                   ? new Date(conn.lastMessageTimestamp).toLocaleString()
                   : "N/A"}
-              </div>
-
-              <div>
-                {`${conn.numberOfMessages} messages`}
               </div>
 
               <div>
@@ -51,5 +51,4 @@ const ChatUsersGrid = ({ connections, unreadCounts, activeUserId, onUserClick, v
     </div>
   );
 };
-
 export default ChatUsersGrid;
