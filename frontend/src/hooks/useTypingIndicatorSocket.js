@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, useCallback } from "react";
-import SockJS from "sockjs-client";
 import { Stomp } from "@stomp/stompjs";
 
 const useTypingIndicatorSocket = ({ token, viewerId, onTypingUpdate }) => {
@@ -20,8 +19,8 @@ const handleTypingMessage = useCallback((msg) => {
     if (!token || !viewerId) return;
 
     const cleanedToken = token.replace("Bearer ", "");
-    const socket = new SockJS(`http://localhost:8080/ws?token=${cleanedToken}`);
-    const client = Stomp.over(socket);
+    const socket = new WebSocket(`ws://localhost:8080/ws?token=${cleanedToken}`);
+    const client = Stomp.over(() => socket);
 
     client.connect(
       { Authorization: token },
@@ -40,13 +39,14 @@ const handleTypingMessage = useCallback((msg) => {
     };
   }, [token, viewerId, handleTypingMessage]);
 
-  const sendTypingStatus = (receiverId, isTyping) => {
-    console.log(`Sending typing status to ${receiverId}:`, isTyping);
+  const sendTypingStatus = (receiverId, isTyping, senderId,) => {
+    console.log("sendTypingStatus called with:", { senderId, receiverId, isTyping });
     if (stompClientRef.current && stompClientRef.current.connected) {
       stompClientRef.current.send(
         "/app/chat.typing",
         {},
         JSON.stringify({
+            senderId,
           receiverId,
           typing: isTyping,
         })

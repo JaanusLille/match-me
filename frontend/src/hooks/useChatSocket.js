@@ -1,6 +1,4 @@
-
 import { useEffect, useRef } from "react";
-import SockJS from "sockjs-client";
 import { Stomp } from "@stomp/stompjs";
 
 const useChatSocket = ({ token, onMessage }) => {
@@ -10,8 +8,9 @@ const useChatSocket = ({ token, onMessage }) => {
     if (!token) return;
 
     const cleanedToken = token.replace("Bearer ", "");
-    const socket = new SockJS(`http://localhost:8080/ws?token=${cleanedToken}`);
-    const client = Stomp.over(socket);
+    const socketUrl = `ws://localhost:8080/ws?token=${cleanedToken}`;
+
+    const client = Stomp.over(() => new WebSocket(socketUrl));
 
     client.connect(
       { Authorization: token },

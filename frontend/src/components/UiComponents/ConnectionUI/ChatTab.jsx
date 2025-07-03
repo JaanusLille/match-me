@@ -139,7 +139,6 @@ const { sendTypingStatus } = useTypingIndicatorSocket({
     setTypingUsers(prev => {
       const updated = new Set(prev);
       typing ? updated.add(userId) : updated.delete(userId);
-      console.log(`Sending typing status to ${receiverId}:`, isTyping);
       return updated;
     });
   }
@@ -172,7 +171,7 @@ const { sendTypingStatus } = useTypingIndicatorSocket({
               activeChatUser={activeChatUser}
               viewerId={viewerId}
               onLoadMore={loadOlderMessages}
-              onTyping={(isTyping) => sendTypingStatus(activeChatUser, isTyping)}
+              onTyping={(isTyping) => sendTypingStatus(activeChatUser, isTyping, viewerId)}
               isTyping={typingUsers.has(activeChatUser)}
             />
           )}
