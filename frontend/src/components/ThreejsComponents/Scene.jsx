@@ -26,7 +26,7 @@ const Background = () => {
   
     useEffect(() => {
       
-      camera.position.set(0, 0, 8.5); // higher and angled
+      camera.position.set(0, 0, 5.5); // higher and angled
       camera.lookAt(0, 0, 0); // look at the center of the scene
     }, [camera]);
   
@@ -87,8 +87,8 @@ const Scene = ({ earthVisible, heartVisible, ballVisible, pencilsVisible, textVi
         zIndex: -1,
       }}>
         <Canvas>
-          <ambientLight intensity={0.8} />
-          <directionalLight position={[-10, 0.5, 12]} intensity={1.0} />
+          <ambientLight intensity={1} />
+          <directionalLight position={[-200, 20, 200]} intensity={3.0} />
           <Suspense fallback={null}>
           <Heart visible={heartVisible} />
           <Ball visible={ballVisible} />

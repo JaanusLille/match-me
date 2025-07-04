@@ -4,13 +4,12 @@ import NavLinksWindow from "../HeaderUI/NavLinksWindow";
 import api from "../../../api/api";
 import './ChatTab.css';
 import ChatUsersGrid from "./ChatUsersGrid";
-import SockJS from 'sockjs-client';
-import { Stomp } from '@stomp/stompjs';
 import useFriendConnections from "../../../hooks/useFriendsConnections";
 import useChatSocket from "../../../hooks/useChatSocket";
 import { formatMessages } from "../../../handlers/formatMessages";
 // import useOnlineUsersSocket from "../../../hooks/useOnlineUsersSocket";
 import useTypingIndicatorSocket from "../../../hooks/useTypingIndicatorSocket";
+import { getStompClient } from "../../../socket/socket";
 
 const ChatTab = ({ user, matchedUsersList }) => {
   
@@ -111,11 +110,23 @@ const ChatTab = ({ user, matchedUsersList }) => {
     loadMessages(activeConnectionId, page);
   };
 
-  // Send new message to active friend
-  const sendMessage = (text) => {
-    if (!chatSocketRef.current || !activeChatUser) return;
 
-    chatSocketRef.current.send(
+  const sendMessage = (text) => {
+    const client = getStompClient();
+    if (!client || !client.connected || !activeChatUser) return;
+
+    const messageObj = {
+      sender: viewerId,
+      receiver: activeChatUser,
+      content: text,
+      timestamp: new Date().toISOString(), // Set local timestamp
+    };
+
+    // Optimistically update UI
+    setMessages(prev => [...prev, { ...messageObj, text: text }]);
+
+    // Send to server
+    client.send(
       "/app/chat.send",
       {},
       JSON.stringify({
@@ -125,7 +136,7 @@ const ChatTab = ({ user, matchedUsersList }) => {
     );
   };
 
-  const chatSocketRef = useChatSocket({
+  const chatSocketClientRef = useChatSocket({
     token: rawToken,
     onMessage: () => {
       if (activeConnectionId) loadMessages(activeConnectionId, 0);
