@@ -100,3 +100,48 @@
   margin-top: 4px;
 }
 
+@media (max-width: 600px) {
+  .incoming-connections-tab-container {
+    height: 100vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+  }
+
+  .incoming-connections-tab-grid-container {
+    grid-template-columns: 1fr; /* Single column */
+    grid-template-rows: auto;
+    gap: 20px;
+    padding: 20px 20px 100px 20px; /* Extra bottom padding to prevent cutoff */
+    overflow-y: auto;
+    max-height: unset; /* Allow it to grow with content on mobile */
+  }
+
+  .incoming-connections-tab-profile-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: auto;
+    padding: 12px;
+  }
+
+  .incoming-connections-tab-profile-image {
+    height: 140px;
+    margin-bottom: 10px;
+  }
+
+  .incoming-connections-tab-profile-name {
+    font-size: 16px;
+    white-space: normal;
+  }
+
+  .incoming-connections-tab-match-info {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  .incoming-connections-tab-container-message {
+    min-height: 200px;
+    padding: 10px;
+    font-size: 1rem;
+  }
+}

@@ -96,3 +96,47 @@
   font-weight: 500;
   margin-top: 4px;
 }
+
+@media (max-width: 600px) {
+  .pending-connections-tab-container {
+    height: 100vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    box-sizing: border-box;
+  }
+
+  .pending-connections-tab-grid-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    gap: 20px;
+    padding: 20px 20px 100px 20px; /* bottom padding added to avoid cutoff */
+  }
+
+  .pending-connections-tab-profile-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: auto;
+    padding: 12px;
+  }
+
+  .pending-connections-tab-profile-image {
+    height: 140px;
+    margin-bottom: 10px;
+  }
+
+  .pending-connections-tab-profile-name {
+    font-size: 16px;
+    white-space: normal;
+  }
+
+  .pending-connections-tab-match-info {
+    font-size: 14px;
+    margin-top: 6px;
+  }
+
+  .pending-connections-tab-container-message {
+    min-height: 200px;
+    padding: 10px;
+    font-size: 1rem;
+  }
+}

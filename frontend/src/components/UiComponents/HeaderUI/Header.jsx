@@ -16,6 +16,7 @@ const Header = ({
       <div className="header-content">
         <div className="logo-container">
           <Link to="/" className="logo-link">
+          <img src="/bird.png" alt="WingLink Logo" className="small-logo" />
             <h1 className="multicolor-logo">
               <span className="c1">W</span>
               <span className="c2">i</span>
