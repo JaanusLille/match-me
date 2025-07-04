@@ -14,7 +14,7 @@ import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import java.security.Principal;
-import java.util.Set;
+import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.springframework.context.event.EventListener;
@@ -31,10 +31,14 @@ public class WebSocketController {
     private final ConnectionService connectionService;
     private final SimpMessagingTemplate messagingTemplate;
 
-    @MessageMapping("/chat.send")
+    private final Map<String, String> onlineUsers = new ConcurrentHashMap<>();
+
+    @MessageMapping("/messages")
     public void handleMessage(SendMessageDTO dto, Principal principal) {
+        System.out.println("handleMessage called: from " + principal.getName() + " to " + dto.getReceiverId()
+                + " content: " + dto.getContent());
         Long senderId = Long.parseLong(principal.getName());
-        Long receiverId = dto.getReceiver();
+        Long receiverId = dto.getReceiverId();
 
         Connection connection = connectionService
                 .getExistingAcceptedConnection(senderId, receiverId);
@@ -53,16 +57,8 @@ public class WebSocketController {
 
     }
 
-    @MessageMapping("/chat.typing")
-    public void typingIndicator(@Payload TypingStatus typingStatus, Principal principal) {
-        messagingTemplate.convertAndSendToUser(
-                typingStatus.getReceiverId(), "/queue/typing", typingStatus);
-    }
-
     @Component
     public class PresenceEventListener {
-
-        private final Set<String> onlineUsers = ConcurrentHashMap.newKeySet();
 
         @EventListener
         public void handleSessionConnected(SessionConnectedEvent event) {
@@ -71,9 +67,17 @@ public class WebSocketController {
                         .println("WebSocket CONNECTED: User or username is null — connection rejected or unauthorized");
                 return; // skip adding to onlineUsers
             }
-            String userId = event.getUser().getName();
-            onlineUsers.add(userId);
-            System.out.println("WebSocket CONNECTED: " + event.getUser().getName());
+
+            Principal principal = event.getUser();
+            System.out.println("SessionConnected: Principal name = " + principal.getName());
+            if (principal == null || principal.getName() == null) {
+                System.out.println("WebSocket CONNECTED: user/principal null, skipping");
+                return;
+            }
+            String userId = principal.getName();
+            String sessionId = (String) event.getMessage().getHeaders().get("simpSessionId");
+            onlineUsers.put(userId, sessionId);
+            System.out.println("WebSocket CONNECTED: userId=" + userId + ", sessionId=" + sessionId);
             broadcastOnlineUsers();
         }
 
@@ -84,9 +88,15 @@ public class WebSocketController {
                         .println("WebSocket CONNECTED: User or username is null — connection rejected or unauthorized");
                 return; // skip adding to onlineUsers
             }
-            String userId = event.getUser().getName();
+            Principal principal = event.getUser();
+            if (principal == null || principal.getName() == null) {
+                System.out.println("WebSocket DISCONNECTED: user/principal null, skipping");
+                return;
+            }
+
+            String userId = principal.getName();
             onlineUsers.remove(userId);
-            System.out.println("WebSocket DISCONNECTED: " + event.getUser().getName());
+            System.out.println("WebSocket DISCONNECTED: userId=" + userId);
             broadcastOnlineUsers();
         }
 
@@ -94,4 +104,15 @@ public class WebSocketController {
             messagingTemplate.convertAndSend("/topic/onlineUsers", onlineUsers);
         }
     }
+
+    @MessageMapping("/typing")
+    public void typingIndicator(@Payload TypingStatus typingStatus, Principal principal) {
+        String receiverId = String.valueOf(typingStatus.getReceiverId());
+        if (onlineUsers.containsKey(receiverId)) {
+            messagingTemplate.convertAndSendToUser(receiverId, "/queue/typing", typingStatus);
+        } else {
+            System.out.println("No online user found for userId " + receiverId);
+        }
+    }
+
 }

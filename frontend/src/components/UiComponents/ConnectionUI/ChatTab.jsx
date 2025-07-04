@@ -5,16 +5,11 @@ import api from "../../../api/api";
 import './ChatTab.css';
 import ChatUsersGrid from "./ChatUsersGrid";
 import useFriendConnections from "../../../hooks/useFriendsConnections";
-import useChatSocket from "../../../hooks/useChatSocket";
 import { formatMessages } from "../../../handlers/formatMessages";
-// import useOnlineUsersSocket from "../../../hooks/useOnlineUsersSocket";
-import useTypingIndicatorSocket from "../../../hooks/useTypingIndicatorSocket";
-import { getStompClient } from "../../../socket/socket";
+import { useStomp } from "./StompProvider";
+import { useDebounce } from '../../../hooks/useDebounce';
 
 const ChatTab = ({ user, matchedUsersList }) => {
-  
-
-
   // State to hold messages for the active chat
   const [messages, setMessages] = useState([]);
   
@@ -28,22 +23,47 @@ const ChatTab = ({ user, matchedUsersList }) => {
   const [hasMore, setHasMore] = useState(true);
   // Toggle navigation links window
   const [showNavLinks, setShowNavLinks] = useState(false);
-  // WebSocket client instanze
-  const [stompClient, setStompClient] = useState(null);
-  const stompClientRef = useRef(null);
-  const [typingUsers, setTypingUsers] = useState(new Set());
+  // Track typing users locally for UI
+ const [typingUsers, setTypingUsers] = useState(new Set()); // Track who is typing
 
   // Extract user ID from token
   const rawToken = localStorage.getItem("Authorization");
   const payload = JSON.parse(atob(rawToken.split('.')[1]));
   const viewerId = payload.id;
 
-  // const { onlineUsers } = useOnlineUsersSocket({ token: rawToken });
+  // Your friend connections hook
   const {
-          connections, unreadCounts,
-          setConnections, setUnreadCounts,
-        } = useFriendConnections(viewerId);
+    connections, unreadCounts,
+    setConnections, setUnreadCounts,
+  } = useFriendConnections(viewerId);
 
+  // Get global state and send functions from StompProvider context
+  const {
+    messages: globalMessages,
+    typingStatus,
+    sendMessage: stompSendMessage,
+    sendTypingStatus: stompSendTypingStatus,
+  } = useStomp();
+
+  // Whenever global messages update, filter and set local messages for active chat
+  useEffect(() => {
+    if (!activeChatUser) {
+      setMessages([]);
+      return;
+    }
+    // Filter messages relevant to this chat
+    const filtered = globalMessages
+  .filter(m => m.sender === activeChatUser || m.sender === viewerId)
+  .map(m => ({
+    sender: m.sender,
+    receiver: m.receiver,
+    text: m.content || m.text || '',  // map content or text
+    timestamp: m.timestamp || m.time || '',
+  }));
+setMessages(filtered);
+  }, [globalMessages, activeChatUser, viewerId]);
+
+  // Load messages via API (pagination)
   const loadMessages = (connectionId, pageIndex = 0) => {
     api.fetchChatHistory(connectionId, pageIndex, 20)
       .then((history) => {
@@ -55,7 +75,7 @@ const ChatTab = ({ user, matchedUsersList }) => {
       .catch((err) => console.error("Failed to fetch messages:", err));
   };
 
-  // Handle selecting or deselecting a friend to chat with
+  // Handle chat user selection
   const openChatWith = (userId) => {
     const connection = connections.find((c) => c.friendId === userId);
     if (!connection) return;
@@ -66,7 +86,7 @@ const ChatTab = ({ user, matchedUsersList }) => {
         setActiveConnectionId(connection.connectionId);
         loadMessages(connection.connectionId, 0);
 
-        // Mark messages as read
+        // Mark messages as read and update connections/unread counts
         api.setMessagesAsRead(connection.connectionId)
           .then(() => {
             setUnreadCounts((prev) => {
@@ -104,63 +124,63 @@ const ChatTab = ({ user, matchedUsersList }) => {
     });
   };
 
+  const lastSentRef = useRef(0);
+
   // Load older messages when scrolling to top
   const loadOlderMessages = () => {
+    const now = Date.now();
+    if (now - lastSentRef.current < 500) {
+      console.log("Please wait before sending another message.");
+      return;
+    }
     if (!activeConnectionId || !hasMore) return;
     loadMessages(activeConnectionId, page);
   };
+  
+
+const sendMessage = (text) => {
+  if (!activeChatUser) return;
+
+  stompSendMessage(viewerId.toString(), activeChatUser.toString(), text);
+};
 
 
-  const sendMessage = (text) => {
-    const client = getStompClient();
-    if (!client || !client.connected || !activeChatUser) return;
+    // Typing timeout handling
+  const typingTimeouts = useRef({});
 
-    const messageObj = {
-      sender: viewerId,
-      receiver: activeChatUser,
-      content: text,
-      timestamp: new Date().toISOString(), // Set local timestamp
-    };
+  const handleTyping = (isTyping) => {
+    if (!activeChatUser || !viewerId) return;
 
-    // Optimistically update UI
-    setMessages(prev => [...prev, { ...messageObj, text: text }]);
+    if (isTyping) {
+      setTypingUsers((prev) => new Set(prev.add(activeChatUser))); // Add to typing users
+    } else {
+      setTypingUsers((prev) => {
+        const updated = new Set(prev);
+        updated.delete(activeChatUser); // Remove from typing users
+        return updated;
+      });
+    }
 
-    // Send to server
-    client.send(
-      "/app/chat.send",
-      {},
-      JSON.stringify({
-        receiver: activeChatUser,
-        content: text,
-      })
-    );
+    // Clear the previous timeout and set a new one
+    if (typingTimeouts.current[activeChatUser]) {
+      clearTimeout(typingTimeouts.current[activeChatUser]);
+    }
+
+    // Set timeout to remove the user from typing list after 2 seconds of inactivity
+    typingTimeouts.current[activeChatUser] = setTimeout(() => {
+      setTypingUsers((prev) => {
+        const updated = new Set(prev);
+        updated.delete(activeChatUser);
+        return updated;
+      });
+    }, 2000);
+
+    // Send the typing status to the server
+    stompSendTypingStatus(viewerId, activeChatUser, isTyping);
   };
 
-  const chatSocketClientRef = useChatSocket({
-    token: rawToken,
-    onMessage: () => {
-      if (activeConnectionId) loadMessages(activeConnectionId, 0);
-    },
-  });
-
-const { sendTypingStatus } = useTypingIndicatorSocket({
-  token: rawToken,
-  viewerId,          // <-- add this prop
-  onTypingUpdate: ({ userId, typing }) => {
-    setTypingUsers(prev => {
-      const updated = new Set(prev);
-      typing ? updated.add(userId) : updated.delete(userId);
-      return updated;
-    });
-  }
-});
-
-  // Filter messages relevant to this chat
-  const filteredMessages = messages.filter(
-    m => m.sender === activeChatUser || m.sender === viewerId
-  );
-
-
+  console.log("Typing status for user", activeChatUser, ":", typingStatus[activeChatUser]);
+const debouncedTypingStatus = useDebounce(typingStatus[activeChatUser], 1000);
   return (
     <>
       {showNavLinks && <NavLinksWindow />}
@@ -171,19 +191,20 @@ const { sendTypingStatus } = useTypingIndicatorSocket({
             unreadCounts={unreadCounts}
             activeUserId={activeChatUser}
             onUserClick={openChatWith}
-            // onlineUsers={onlineUsers}
+            // onlineUsers={onlineUsers} // can add if managed globally
           />
         </aside>
         <main className="chat-main">
+          
           {activeChatUser && (
             <ChatBox
-              messages={filteredMessages}
+              messages={messages}
               onSendMessage={sendMessage}
               activeChatUser={activeChatUser}
               viewerId={viewerId}
               onLoadMore={loadOlderMessages}
-              onTyping={(isTyping) => sendTypingStatus(activeChatUser, isTyping, viewerId)}
-              isTyping={typingUsers.has(activeChatUser)}
+              onTyping={handleTyping}
+              isTyping={debouncedTypingStatus}
             />
           )}
         </main>

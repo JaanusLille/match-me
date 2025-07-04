@@ -6,6 +6,7 @@ import DashBoard from "../components/UiComponents/ConnectionUI/DashBoard";
 import useProfile from '../hooks/useProfile';
 import { useSecureImage } from '../hooks/useSecureImage';
 import { useNavigate } from 'react-router-dom';
+import { StompProvider } from "../components/UiComponents/ConnectionUI/StompProvider";
 
 
 
@@ -88,6 +89,7 @@ const ConnectionsPage = () => {
   console.log(profile)
 
     return (
+       <StompProvider>
       <>
         <Header user={{
           name: profile.username,
@@ -96,10 +98,10 @@ const ConnectionsPage = () => {
         onToggleNavLinks={() => setShowNavLinks(prev => !prev)} />
         {showNavLinks && (<NavLinksWindow/>)}
         <div className="page-wrapper">
-          <DashBoard
-          />
+          <DashBoard/>
         </div>
       </>
+      </StompProvider>
     );
   }
 

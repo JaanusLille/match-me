@@ -68,18 +68,29 @@ const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId
       handleSend();
     }
   };
-
 const handleTyping = (e) => {
   const value = e.target.value;
   setInput(value);
 
-  if (onTyping) {
+  // Log the value of isTyping to see if it's updating correctly
+  console.log(`[handleTyping] isTyping: ${isTyping}, Typing: ${value}`);
+
+  // If the user is not already typing, send typing state as true
+  if (!isTyping && onTyping) {
+    console.log("[handleTyping] User is typing... Sending 'true'");
     onTyping(true);
-    clearTimeout(typingTimeoutRef.current);
-    typingTimeoutRef.current = setTimeout(() => {
-      onTyping(false);
-    }, 2000); // user is considered "done typing" after 2s of inactivity
   }
+
+  // Clear the previous timeout to reset inactivity period
+  clearTimeout(typingTimeoutRef.current);
+
+  // Set a timeout to change typing status back to false after 2 seconds
+  typingTimeoutRef.current = setTimeout(() => {
+    console.log("[handleTyping] 2 seconds of inactivity, sending 'false'");
+    if (onTyping) {
+      onTyping(false);
+    }
+  }, 2000); // After 2 seconds of inactivity, set typing status to false
 };
 
   return (
@@ -98,11 +109,11 @@ const handleTyping = (e) => {
           </div>
         ))}
 
-            {isTyping && (
-              <div className="typing-indicator">
-                {`User is typing...`}
-              </div>
-            )}
+        {isTyping && (
+            <div className="typing-indicator">
+              {`User is typing...`}
+            </div>
+          )}
 
         <div ref={messagesEndRef} />
       </div>
