@@ -9,6 +9,7 @@ import Ball from './Ball';
 import Pencils from './Pencils';
 import Text from './Text';
 import EarthMesh from './EarthMesh'; 
+import ConnectTextMesh from './ConnectText';
 
 
 const Background = () => {
@@ -34,7 +35,7 @@ const CameraController = () => {
   return null;
 };
 
-const Scene = ({ earthVisible, heartVisible, ballVisible, pencilsVisible, textVisible }) => {
+const Scene = ({ earthVisible, heartVisible, ballVisible, pencilsVisible, textVisible, connectTextVisible }) => {
   return (
     <div style={{
       position: 'fixed',
@@ -45,15 +46,16 @@ const Scene = ({ earthVisible, heartVisible, ballVisible, pencilsVisible, textVi
       zIndex: -1,
     }}>
       <Canvas>
-        <ambientLight intensity={1} />
+        <ambientLight intensity={2} />
         <directionalLight position={[-200, 20, 200]} intensity={1.0} />
         <Suspense fallback={null}>
           <Heart visible={heartVisible} />
           <Ball visible={ballVisible} />
           <Pencils visible={pencilsVisible} />
           <Text visible={textVisible} />
+          <ConnectTextMesh visible={connectTextVisible}/>
 
-          {earthVisible && <EarthMesh />}
+          <EarthMesh visible={earthVisible} />
 
           <Background />
           <CameraController />

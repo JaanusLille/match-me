@@ -1,10 +1,17 @@
 import React, { useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
+import { a, useSpring } from '@react-spring/three';
 
-const EarthMesh = (props) => {
+const EarthMesh = ({visible ,...props}) => {
     const earthmesh = useGLTF('/meshes/earthmesh.glb')
     const earthRef = useRef();
+
+    const { position, opacity } = useSpring({
+    position: visible ? [4.5, 0, -2] : [20, 0, -2], // move off screen right
+    opacity: visible ? 1 : 0,
+    config: { mass: 1, tension: 200, friction: 30 },
+  });
 
     useFrame(() => {
         if(earthRef.current) {
@@ -13,10 +20,10 @@ const EarthMesh = (props) => {
     });
 
     return(
-    <primitive
+    <a.primitive
         object={earthmesh.scene}
         ref={earthRef}
-        position={[5 , 0,-2]}
+        position={position}
         scale={[2, 2, 2]}
         {...props}
     />
