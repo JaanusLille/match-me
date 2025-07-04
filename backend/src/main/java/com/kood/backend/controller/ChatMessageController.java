@@ -9,7 +9,11 @@ import com.kood.backend.service.ChatMessageService;
 import com.kood.backend.service.ConnectionService;
 import lombok.RequiredArgsConstructor;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import org.springframework.data.domain.Page;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
@@ -39,10 +43,12 @@ public class ChatMessageController {
 
         // Mark all messages in a conversation as read
         @PatchMapping("/read")
-        public void markMessagesAsRead(@AuthenticationPrincipal UserDetailsImpl userDetails, @RequestParam Long connectionId) {
-                
+        public ResponseEntity<Map<String, String>> markMessagesAsRead(@AuthenticationPrincipal UserDetailsImpl userDetails, @RequestParam Long connectionId) {
                 Connection connection = connectionService.getConnectionById(connectionId);
-
                 chatMessageService.markMessagesAsRead(connection, userDetails.getId());
+
+                Map<String, String> response = new HashMap<>();
+                response.put("status", "success");
+                return ResponseEntity.ok(response);
         }
 }

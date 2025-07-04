@@ -98,6 +98,7 @@ function Frontpage() {
           ballVisible={currentPage === 1}
           pencilsVisible={currentPage === 1}
           textVisible={currentPage === 2}
+          connectTextVisible={currentPage === 4}
           /> 
 
             <div

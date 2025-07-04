@@ -102,10 +102,14 @@ const handleTyping = (e) => {
       >
         {messages.map((msg, i) => (
           <div key={i} className={`chat-message ${msg.sender === viewerId ? 'user' : 'bot'}`}>
+
             <div className="chat-meta">
               {msg.sender === viewerId ? 'You' : `User #${msg.sender}`} — {formatDate(msg.timestamp)}
+              {/* {msg.sender === viewerId && <span> • {msg.status}</span>} */}
             </div>
+
             <div className="chat-text">{msg.text}</div>
+
           </div>
         ))}
 
