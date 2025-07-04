@@ -30,7 +30,7 @@ const useChatSocket = ({ token, onMessage }) => {
     };
   }, [token, onMessage]);
 
-  return null; // or return getStompClient() if needed
+  return null; 
 };
 
 export default useChatSocket;

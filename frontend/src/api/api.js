@@ -91,7 +91,7 @@ async function deleteData(url) {
     try {
         return await response.json();
     } catch {
-        return null; // if no JSON body is returned
+        return null; 
     }
 }
 

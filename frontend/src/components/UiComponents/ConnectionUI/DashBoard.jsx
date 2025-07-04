@@ -11,14 +11,6 @@ import FilterTab from './FilterTab';
 const DashBoard = ({
         matchedUsersList = null,
     }
-    // unreadCounts= null, 
-    // activeChatUser = null, 
-    // openChatWith = null,
-
-    // filteredMessages=null,
-    // sendMessage=null,
-    // activeChatUser=null
-
 ) => {
 
     

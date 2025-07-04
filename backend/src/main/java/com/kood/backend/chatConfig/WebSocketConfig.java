@@ -30,7 +30,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
             endpoint.addInterceptors(jwtHandshakeInterceptor);
         }
 
-        endpoint.withSockJS();
+
     }
 
 }

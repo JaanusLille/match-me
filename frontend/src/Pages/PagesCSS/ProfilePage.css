@@ -19,7 +19,7 @@
   border-radius: 20px;
 }
 
-/* Make profile-grid flexible with repeat + minmax */
+
 .profile-grid {
   display: grid;
   min-height: 65vh;
@@ -39,10 +39,9 @@
   "pic pic pou per edb"; 
   width: 100%;
   padding: 40px;
-  /* background: white; */
   border-radius: 16px;
   
-  max-width: 100%; /* allow to fill wrapper */
+  max-width: 100%; 
 }
 .pic {
   grid-area: pic;
@@ -120,7 +119,6 @@
     height: auto;
   }
 
-  /* Make each block full width in vertical layout */
   .pic,
   .abo,
   .gen,
