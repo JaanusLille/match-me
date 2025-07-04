@@ -175,8 +175,8 @@ useEffect(() => {
             <Selector
               type="dob"
               header="Select Your Date of Birth"
-              selectedValues={dob}               // `dob` should be a string like "YYYY-MM-DD"
-              onChange={(val) => setDob(val)}    // update your dob state with the date string
+              selectedValues={dob}               
+              onChange={(val) => setDob(val)}    
             />
           </div>
 

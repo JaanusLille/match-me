@@ -1,8 +1,10 @@
 import React, { useRef, useState, useEffect } from 'react';
 import './ChatBox.css';
 
-export default function ChatBox({ messages, onSendMessage, activeChatUser, viewerId, onLoadMore }) {
+const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId, onTyping, isTyping }) => {
 
+  const [newMessage, setNewMessage] = useState("");
+  const typingTimeoutRef = useRef(null);
   const [input, setInput] = useState('');
 
   const messagesContainerRef = useRef(null);
@@ -25,7 +27,7 @@ export default function ChatBox({ messages, onSendMessage, activeChatUser, viewe
     const isAtBottom = e.target.scrollHeight - e.target.scrollTop === e.target.clientHeight;
     shouldAutoScrollRef.current = isAtBottom;
   };
-
+  
   // Scroll to bottom when new messages arrive if user was at bottom before
   useEffect(() => {
     if (shouldAutoScrollRef.current && messagesEndRef.current) {
@@ -57,6 +59,7 @@ export default function ChatBox({ messages, onSendMessage, activeChatUser, viewe
     if (!trimmed) return;
     onSendMessage(trimmed);
     setInput('');
+    if (onTyping) onTyping(false);
   };
 
   const handleKeyDown = (e) => {
@@ -65,6 +68,30 @@ export default function ChatBox({ messages, onSendMessage, activeChatUser, viewe
       handleSend();
     }
   };
+const handleTyping = (e) => {
+  const value = e.target.value;
+  setInput(value);
+
+  // Log the value of isTyping to see if it's updating correctly
+  console.log(`[handleTyping] isTyping: ${isTyping}, Typing: ${value}`);
+
+  // If the user is not already typing, send typing state as true
+  if (!isTyping && onTyping) {
+    console.log("[handleTyping] User is typing... Sending 'true'");
+    onTyping(true);
+  }
+
+  // Clear the previous timeout to reset inactivity period
+  clearTimeout(typingTimeoutRef.current);
+
+  // Set a timeout to change typing status back to false after 2 seconds
+  typingTimeoutRef.current = setTimeout(() => {
+    console.log("[handleTyping] 2 seconds of inactivity, sending 'false'");
+    if (onTyping) {
+      onTyping(false);
+    }
+  }, 2000); // After 2 seconds of inactivity, set typing status to false
+};
 
   return (
     <div className="chatbox">
@@ -85,13 +112,21 @@ export default function ChatBox({ messages, onSendMessage, activeChatUser, viewe
 
           </div>
         ))}
+
+        {isTyping && (
+            <div className="typing-indicator">
+              {`User is typing...`}
+            </div>
+          )}
+
         <div ref={messagesEndRef} />
       </div>
+
       <div className="chatbox-input">
         <textarea
           ref={textareaRef}
           value={input}
-          onChange={e => setInput(e.target.value)}
+          onChange={handleTyping}
           onKeyDown={handleKeyDown}
           placeholder="Type your message..."
           rows={1}
@@ -101,3 +136,5 @@ export default function ChatBox({ messages, onSendMessage, activeChatUser, viewe
     </div>
   );
 }
+
+export default ChatBox;

@@ -2,6 +2,7 @@ package com.kood.backend.controller;
 
 import com.kood.backend.dto.ChatDTOs.ChatMessageDTO;
 import com.kood.backend.dto.ChatDTOs.SendMessageDTO;
+import com.kood.backend.dto.ChatDTOs.TypingStatus;
 import com.kood.backend.entity.ChatEntities.ChatMessage;
 import com.kood.backend.entity.ConnectionEntities.Connection;
 import com.kood.backend.mapper.ChatMessageMapper;
@@ -10,13 +11,17 @@ import com.kood.backend.service.ConnectionService;
 import lombok.RequiredArgsConstructor;
 
 import org.springframework.messaging.handler.annotation.MessageMapping;
+import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
-import org.springframework.messaging.simp.SimpMessageHeaderAccessor;
-
+import java.security.Principal;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
-import org.springframework.messaging.Message;
+import org.springframework.context.event.EventListener;
+import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Controller;
+import org.springframework.web.socket.messaging.SessionConnectedEvent;
+import org.springframework.web.socket.messaging.SessionDisconnectEvent;
 
 @Controller
 @RequiredArgsConstructor
@@ -26,26 +31,14 @@ public class WebSocketController {
     private final ConnectionService connectionService;
     private final SimpMessagingTemplate messagingTemplate;
 
-    @MessageMapping("/chat.send")
-    public void handleMessage(SendMessageDTO dto, Message<?> message) {
-        // Extract session attributes (set by JwtHandshakeInterceptor)
-        SimpMessageHeaderAccessor accessor = SimpMessageHeaderAccessor.wrap(message);
-        Long senderId = null;
-        Map<String, Object> sessionAttributes = accessor.getSessionAttributes();
+    private final Map<String, String> onlineUsers = new ConcurrentHashMap<>();
 
-        if (sessionAttributes != null) {
-            Object senderIdObject = sessionAttributes.get("userId");
-            if (senderIdObject instanceof Long) {
-                senderId = (Long) senderIdObject;
-            } else if (senderIdObject instanceof Integer) {
-                senderId = ((Integer) senderIdObject).longValue();
-            }
-        }
-        if (senderId == null) {
-            throw new RuntimeException("Unauthorized WebSocket session — missing userId");
-        }
-
-        Long receiverId = dto.getReceiver();
+    @MessageMapping("/messages")
+    public void handleMessage(SendMessageDTO dto, Principal principal) {
+        System.out.println("handleMessage called: from " + principal.getName() + " to " + dto.getReceiverId()
+                + " content: " + dto.getContent());
+        Long senderId = Long.parseLong(principal.getName());
+        Long receiverId = dto.getReceiverId();
 
         Connection connection = connectionService
                 .getExistingAcceptedConnection(senderId, receiverId);
@@ -62,6 +55,64 @@ public class WebSocketController {
         messagingTemplate.convertAndSendToUser(receiverId.toString(), "/queue/messages", response);
         messagingTemplate.convertAndSendToUser(senderId.toString(), "/queue/messages", response);
 
+    }
+
+    @Component
+    public class PresenceEventListener {
+
+        @EventListener
+        public void handleSessionConnected(SessionConnectedEvent event) {
+            if (event.getUser() == null || event.getUser().getName() == null) {
+                System.out
+                        .println("WebSocket CONNECTED: User or username is null — connection rejected or unauthorized");
+                return; // skip adding to onlineUsers
+            }
+
+            Principal principal = event.getUser();
+            System.out.println("SessionConnected: Principal name = " + principal.getName());
+            if (principal == null || principal.getName() == null) {
+                System.out.println("WebSocket CONNECTED: user/principal null, skipping");
+                return;
+            }
+            String userId = principal.getName();
+            String sessionId = (String) event.getMessage().getHeaders().get("simpSessionId");
+            onlineUsers.put(userId, sessionId);
+            System.out.println("WebSocket CONNECTED: userId=" + userId + ", sessionId=" + sessionId);
+            broadcastOnlineUsers();
+        }
+
+        @EventListener
+        public void handleSessionDisconnected(SessionDisconnectEvent event) {
+            if (event.getUser() == null || event.getUser().getName() == null) {
+                System.out
+                        .println("WebSocket CONNECTED: User or username is null — connection rejected or unauthorized");
+                return; // skip adding to onlineUsers
+            }
+            Principal principal = event.getUser();
+            if (principal == null || principal.getName() == null) {
+                System.out.println("WebSocket DISCONNECTED: user/principal null, skipping");
+                return;
+            }
+
+            String userId = principal.getName();
+            onlineUsers.remove(userId);
+            System.out.println("WebSocket DISCONNECTED: userId=" + userId);
+            broadcastOnlineUsers();
+        }
+
+        private void broadcastOnlineUsers() {
+            messagingTemplate.convertAndSend("/topic/onlineUsers", onlineUsers);
+        }
+    }
+
+    @MessageMapping("/typing")
+    public void typingIndicator(@Payload TypingStatus typingStatus, Principal principal) {
+        String receiverId = String.valueOf(typingStatus.getReceiverId());
+        if (onlineUsers.containsKey(receiverId)) {
+            messagingTemplate.convertAndSendToUser(receiverId, "/queue/typing", typingStatus);
+        } else {
+            System.out.println("No online user found for userId " + receiverId);
+        }
     }
 
 }

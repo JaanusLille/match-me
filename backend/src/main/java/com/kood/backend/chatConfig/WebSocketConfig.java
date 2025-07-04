@@ -1,20 +1,27 @@
 package com.kood.backend.chatConfig;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.messaging.simp.config.ChannelRegistration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
-import org.springframework.web.servlet.config.annotation.CorsRegistry;
-import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.socket.config.annotation.*;
 import org.springframework.web.socket.server.HandshakeInterceptor;
 
 @Configuration
 @EnableWebSocketMessageBroker
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
+    @Autowired
+    private UniqueUserConnectionInterceptor uniqueUserConnectionInterceptor;
 
     @Autowired(required = false)
     private HandshakeInterceptor jwtHandshakeInterceptor;
+
+    // @Autowired
+    // private RateLimitingChannelInterceptor rateLimitingChannelInterceptor;
+
+    WebSocketConfig(UniqueUserConnectionInterceptor uniqueUserConnectionInterceptor) {
+        this.uniqueUserConnectionInterceptor = uniqueUserConnectionInterceptor;
+    }
 
     @Override
     public void configureMessageBroker(MessageBrokerRegistry config) {
@@ -33,20 +40,11 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
             endpoint.addInterceptors(jwtHandshakeInterceptor);
         }
 
-        endpoint.withSockJS();
     }
 
-    @Bean
-    public WebMvcConfigurer corsConfigurer() {
-        return new WebMvcConfigurer() {
-            @Override
-            public void addCorsMappings(CorsRegistry registry) {
-                registry.addMapping("/**")
-                        .allowedOrigins("*")
-                        .allowedMethods("*")
-                        .allowedHeaders("*");
-            }
-        };
+    @Override
+    public void configureClientInboundChannel(ChannelRegistration registration) {
+        registration.interceptors(uniqueUserConnectionInterceptor);
     }
 
 }

@@ -19,14 +19,14 @@
 .biopage-grid {
   
     display: grid;
-    grid-template-columns: repeat(12, 1fr);
+    grid-template-columns: repeat(13, 1fr);
    grid-template-rows: repeat(6, auto);
     min-height: fit-content;
     width: 100%;
-    gap: 2em;
+    gap: 1em;
     padding: 1em;
     box-sizing: border-box;
-    overflow: visible; 
+    overflow: hidden; 
   }
 
   .selector-container {
@@ -52,9 +52,9 @@
   display: flex;
   gap: 20px;
 
-    justify-content: space-between; /* optional depending on design */
-  align-items: stretch; /* optional */
-  width: 100%; /* <<< ensures full width of grid column is used */
+    justify-content: space-between; 
+  align-items: stretch; 
+  width: 100%; 
 }
 
 .pair-purposes-nationalities {
@@ -92,7 +92,7 @@
 }
 
 .selector-personalities {
-  grid-column: 5 / span 4;
+  grid-column: 5 / span ;
   grid-row: 3 / span 2;
   width: 100%
 }
@@ -158,8 +158,7 @@
 
   .pair-personalities-interests > div,
   .pair-purposes-nationalities > div {
-    flex: 0 0 49%; /*<----------------------------Look here later, 50% too much?*/
-    min-width: 0;
+    flex: 0 0 49%; 
   }
 
   .selector-container {

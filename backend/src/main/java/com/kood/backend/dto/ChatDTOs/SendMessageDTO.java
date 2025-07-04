@@ -4,7 +4,7 @@ import lombok.Data;
 
 @Data
 public class SendMessageDTO {
-    private Long sender;
-    private Long receiver;
+    private Long senderId;
+    private Long receiverId;
     private String content;
 }

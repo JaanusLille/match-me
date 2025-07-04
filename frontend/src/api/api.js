@@ -91,7 +91,7 @@ async function deleteData(url) {
     try {
         return await response.json();
     } catch {
-        return null; // if no JSON body is returned
+        return null; 
     }
 }
 
@@ -104,12 +104,44 @@ async function patchJSON(url, data) {
         },
         body: JSON.stringify(data),
     });
+
     if (!response.ok) {
-        const error = await response.json();
-        throw new Error(error.error || error.message || 'Request failed');
+        let errorMessage = 'Request failed';
+        try {
+            const error = await response.json();
+            errorMessage = error.error || error.message || errorMessage;
+        } catch {
+        }
+        throw new Error(errorMessage);
     }
-    return response.json();
+
+    const contentLength = response.headers.get('Content-Length');
+    if (response.status === 204 || contentLength === '0') {
+        return null;
+    }
+
+    try {
+        return await response.json();
+    } catch {
+        return null;
+    }
 }
+
+// async function patchJSON(url, data) {
+//     const response = await fetch(url, {
+//         method: 'PATCH',
+//         headers: {
+//             'Authorization': getToken(),
+//             'Content-Type': 'application/json',
+//         },
+//         body: JSON.stringify(data),
+//     });
+//     if (!response.ok) {
+//         const error = await response.json();
+//         throw new Error(error.error || error.message || 'Request failed');
+//     }
+//     return response.json();
+// }
 
 export async function loadImageWithToken(url) {
     const response = await fetch(url, {
@@ -176,7 +208,7 @@ const api = {
     fetchFriendConnections: () => fetchJSON(`${API_BASE_URL}/connections/friend-liszt`),
     fetchUserNameById: (userId) => fetchJSON(`${API_BASE_URL}/users/get-username/${userId}`),
     fetchChatHistory: (connectionId, page = 0, size = 20) =>
-        fetchJSON(`${API_BASE_URL}/chat/history?connectionId=${connectionId}&page=${page}&size=${size}`), 
+    fetchJSON(`${API_BASE_URL}/chat/history?connectionId=${connectionId}&page=${page}&size=${size}`), 
     setMessagesAsRead: (connectionId) => patchJSON(`${API_BASE_URL}/chat/read?connectionId=${connectionId}`)
 
 };

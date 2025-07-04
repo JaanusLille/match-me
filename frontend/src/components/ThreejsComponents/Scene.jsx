@@ -1,107 +1,67 @@
-import React, { useEffect, useRef, useState} from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Canvas, useLoader, useThree, useFrame } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
 import { Suspense } from 'react';
 import * as THREE from 'three';
+
 import Heart from './Heart';
 import Ball from './Ball';
 import Pencils from './Pencils';
 import Text from './Text';
-
+import EarthMesh from './EarthMesh'; 
 
 
 const Background = () => {
-    const { scene } = useThree();
-    const texture = useLoader(THREE.TextureLoader, '/textures/image.jpg');
-  
-    useEffect(() => {
-      scene.background = texture;
-    }, [texture, scene]);
-  
-    return null;
-  };
+  const { scene } = useThree();
+  const texture = useLoader(THREE.TextureLoader, '/textures/image.jpg');
 
-  const CameraController = () => {
-    const { camera } = useThree();
-  
-    useEffect(() => {
-      
-      camera.position.set(0, 0, 8.5); // higher and angled
-      camera.lookAt(0, 0, 0); // look at the center of the scene
-    }, [camera]);
-  
-    return null;
-  };
+  useEffect(() => {
+    scene.background = texture;
+  }, [texture, scene]);
 
-  const EarthModel = ({ visible }) => {
-    const texture = useLoader(THREE.TextureLoader, '/textures/2k_earth_daymap.jpg');
-    const earthRef = useRef();
-    const glowRef = useRef();
-
-    // Tilt(23.5 degrees)...
-    useEffect(() => {
-        if (earthRef.current) {
-            earthRef.current.rotation.x = Math.PI / 180 * 23.5; // 23.5 degree tilt
-        }
-        }, []);
-
-    useFrame(() => {
-        if (earthRef.current) {
-          earthRef.current.rotation.y += 0.001; // Adjust speed here
-        }
-      });
-
-    return (
-        <group visible={visible}>
-        {/* Earth  settings*/}
-        <mesh ref={earthRef} position={[3, 0, 0] } scale={[0.7, 0.7, 0.7]}>
-          <icosahedronGeometry args={[2, 12]} />
-          <meshStandardMaterial map={texture} />
-        </mesh>
-  
-        {/* Glow settings, not needed anymore */}
-        <mesh ref={glowRef} position={[3, 0, 0]} scale={[0.7, 0.7, 0.7]}>
-          <icosahedronGeometry args={[2.001, 12]} /> 
-          <meshBasicMaterial 
-            color="#00ffff" 
-            transparent 
-            opacity={0.2} 
-            blending={THREE.AdditiveBlending} 
-            side={THREE.BackSide} 
-          />
-        </mesh>
-      </group>
-    );
-}
+  return null;
+};
 
 
+const CameraController = () => {
+  const { camera } = useThree();
+
+  useEffect(() => {
+    camera.position.set(0, 0, 5.5);
+    camera.lookAt(0, 0, 0);
+  }, [camera]);
+
+  return null;
+};
 
 const Scene = ({ earthVisible, heartVisible, ballVisible, pencilsVisible, textVisible }) => {
-    return (
-      <div style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        width: '100vw',
-        height: '100vh',
-        zIndex: -1,
-      }}>
-        <Canvas>
-          <ambientLight intensity={0.8} />
-          <directionalLight position={[-10, 0.5, 12]} intensity={1.0} />
-          <Suspense fallback={null}>
+  return (
+    <div style={{
+      position: 'fixed',
+      top: 0,
+      left: 0,
+      width: '100vw',
+      height: '100vh',
+      zIndex: -1,
+    }}>
+      <Canvas>
+        <ambientLight intensity={1} />
+        <directionalLight position={[-200, 20, 200]} intensity={1.0} />
+        <Suspense fallback={null}>
           <Heart visible={heartVisible} />
           <Ball visible={ballVisible} />
           <Pencils visible={pencilsVisible} />
           <Text visible={textVisible} />
-          <EarthModel visible={earthVisible} />
-            <Background />
-            <CameraController />
-            <OrbitControls />
-          </Suspense>
-        </Canvas>
-      </div>
-    );
-  };
 
-export default Scene
+          {earthVisible && <EarthMesh />}
+
+          <Background />
+          <CameraController />
+          <OrbitControls />
+        </Suspense>
+      </Canvas>
+    </div>
+  );
+};
+
+export default Scene;

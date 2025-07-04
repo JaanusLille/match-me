@@ -6,7 +6,6 @@ import { useEffect, useState } from 'react';
 import NavLinksWindow from '../components/UiComponents/HeaderUI/NavLinksWindow';
 import Header from '../components/UiComponents/HeaderUI/Header';
 import { useNavigate } from 'react-router-dom';
-import ProfilePictureDataBlock from '../components/UiComponents/ProfilePageUI/ProfilePictureDataBlock';
 import './PagesCSS/ProfilePage.css'
 import Button from '../components/UiComponents/GeneralUI/Button';
 import useProfile from '../hooks/useProfile';
@@ -84,7 +83,7 @@ return (
         <div className="grid-container-wrapper">
           <div className="profile-grid">
             <div className="profile-section pic">
-              {/* <ProfilePictureDataBlock imageUrl={secureImageUrl} size={240} user={user.name} /> */}
+              
             
             <ProfileDataBlock header={user.name} profileImage={secureImageUrl} displayMode="label-value" items={[]} />
             </div>
