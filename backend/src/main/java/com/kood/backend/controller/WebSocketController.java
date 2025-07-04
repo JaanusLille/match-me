@@ -3,6 +3,7 @@ package com.kood.backend.controller;
 import com.kood.backend.dto.ChatDTOs.ChatMessageDTO;
 import com.kood.backend.dto.ChatDTOs.SendMessageDTO;
 import com.kood.backend.dto.ChatDTOs.TypingStatus;
+import com.kood.backend.dto.ConnectionDTOs.OnlineStatusCheck;
 import com.kood.backend.entity.ChatEntities.ChatMessage;
 import com.kood.backend.entity.ConnectionEntities.Connection;
 import com.kood.backend.mapper.ChatMessageMapper;
@@ -14,6 +15,7 @@ import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import java.security.Principal;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -113,6 +115,25 @@ public class WebSocketController {
         } else {
             System.out.println("No online user found for userId " + receiverId);
         }
+    }
+
+    @MessageMapping("/onlineStatus")
+    public void handleOnlineStatusRequest(@Payload OnlineStatusCheck friendIds, Principal principal) {
+        System.out.println("Received online status request for friendIds: " + friendIds);
+
+        Map<String, Boolean> onlineStatusMap = new ConcurrentHashMap<>();
+
+        for (String friendId : friendIds.getFriendIds()) {
+            boolean isOnline = onlineUsers.containsKey(friendId);
+            onlineStatusMap.put(friendId, isOnline);
+        }
+
+        System.out.println("Filtered online status of connected friends: " + onlineStatusMap);
+
+        // Send the filtered online status back to the requesting user
+        String currentUserId = principal.getName();
+        messagingTemplate.convertAndSendToUser(currentUserId, "/queue/onlineStatusResponse", onlineStatusMap);
+
     }
 
 }

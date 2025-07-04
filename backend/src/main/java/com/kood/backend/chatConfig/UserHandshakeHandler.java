@@ -14,10 +14,10 @@ public class UserHandshakeHandler extends DefaultHandshakeHandler {
             Map<String, Object> attributes) {
         Long userId = (Long) attributes.get("userId");
         if (userId == null) {
+            System.out.println("User ID not found in WebSocket handshake");
             return null;
         }
         System.out.println("determineUser: userId in attributes = " + userId);
-        System.out.println("Inside HandshakeHandler JWT WebSocket: userId=" + userId);
         return new Principal() {
             @Override
             public String getName() {

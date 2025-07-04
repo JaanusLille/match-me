@@ -25,15 +25,16 @@ export const StompProvider = ({ children }) => {
 
     client.onConnect = () => {
       console.log('[STOMP] Connected!');
+
       client.subscribe('/user/queue/messages', (msg) => {
         const body = JSON.parse(msg.body);
         setMessages((msgs) => [...msgs, body]);
       });
-
-      client.subscribe('/topic/onlineUsers', (msg) => {
-        const onlineIdsObj = JSON.parse(msg.body);
-        const onlineIds = Object.keys(onlineIdsObj);
-        setOnlineUsers(new Set(onlineIds));
+      
+      client.subscribe('/user/queue/onlineStatusResponse', (msg) => {
+        const onlineStatusMap = JSON.parse(msg.body);
+        console.log("Received filtered online status:", onlineStatusMap);
+        setOnlineUsers(onlineStatusMap); // Update online users state
       });
 
       client.subscribe('/user/queue/typing', (msg) => {
@@ -41,12 +42,12 @@ export const StompProvider = ({ children }) => {
         console.log("Typing event payload:", payload);
 
         if (payload.senderId !== undefined && payload.typing !== undefined) {
-          // Set typing status using senderId and typing
-          setTypingStatus((prev) => ({
-            ...prev,
-            [payload.senderId]: payload.typing,
-          }));
-        }
+            setTypingStatus((prev) => {
+              const newTypingStatus = { ...prev };  // Create a shallow copy of the previous state
+              newTypingStatus[payload.senderId] = payload.typing;
+              return newTypingStatus;
+            });
+          }
          // If the typing status is true, clear the previous timeout and set a new one
           if (payload.typing) {
             if (typingTimeouts.current[payload.senderId]) {
@@ -76,6 +77,14 @@ export const StompProvider = ({ children }) => {
     return () => {
       client.deactivate();
       console.log('[STOMP] Disconnected');
+      if (client && client.connected) {
+        client.unsubscribe('/user/queue/typing');
+      } else {
+        console.warn('[STOMP] Cannot unsubscribe: No active connection');
+      }
+      Object.values(typingTimeouts.current).forEach((timeout) => {
+      clearTimeout(timeout);
+    });
     };
   }, []);
 
@@ -144,8 +153,42 @@ const sendTypingStatus = (senderId, receiverId, isTyping) => {
     }
   };
 
+
+  const sendOnlineStatusRequest = (userId, connections) => {
+    console.log("Connections before filtering:", connections);
+
+
+    const friendIds = connections
+    .map(conn => conn.friendId)  // Extract the friendId from each connection object
+    .filter(friendId => friendId !== undefined && friendId !== null && friendId !== "");  // Filter out invalid values
+
+
+    console.log("Filtered friendIds array:", friendIds);
+
+    if (friendIds.length === 0) {
+        console.warn("No valid friendIds to send.");
+        return;  // Return early if there are no valid friendIds
+    }
+    const client = clientRef.current;
+
+    const payload = {
+    userId,
+    friendIds
+  };
+
+    if (client && client.connected) {
+        client.publish({
+          destination: '/app/onlineStatus',
+          body: JSON.stringify(payload),
+        });
+      console.log("Online status request sent for friendIds:", friendIds);
+    } else {
+      console.warn('STOMP client not connected - cannot request online status');
+    }
+};
+
   return (
-    <StompContext.Provider value={{ messages, onlineUsers, typingStatus, sendMessage, sendTypingStatus }}>
+    <StompContext.Provider value={{ messages, onlineUsers, typingStatus, sendMessage, sendTypingStatus, sendOnlineStatusRequest }}>
       {children}
     </StompContext.Provider>
   );

@@ -10,39 +10,31 @@ import { useStomp } from "./StompProvider";
 import { useDebounce } from '../../../hooks/useDebounce';
 
 const ChatTab = ({ user, matchedUsersList }) => {
-  // State to hold messages for the active chat
   const [messages, setMessages] = useState([]);
   
-  // Currently active friend userId
   const [activeChatUser, setActiveChatUser] = useState(null);
-  // Active connection ID (used for loading messages)
   const [activeConnectionId, setActiveConnectionId] = useState(null);
-  // Pagination: current page for loading older messages
   const [page, setPage] = useState(0);
-  // Boolean flag: are there more messages to load
   const [hasMore, setHasMore] = useState(true);
-  // Toggle navigation links window
   const [showNavLinks, setShowNavLinks] = useState(false);
-  // Track typing users locally for UI
- const [typingUsers, setTypingUsers] = useState(new Set()); // Track who is typing
+  const [typingUsers, setTypingUsers] = useState(new Set());
 
-  // Extract user ID from token
   const rawToken = localStorage.getItem("Authorization");
   const payload = JSON.parse(atob(rawToken.split('.')[1]));
   const viewerId = payload.id;
 
-  // Your friend connections hook
   const {
     connections, unreadCounts,
     setConnections, setUnreadCounts,
   } = useFriendConnections(viewerId);
 
-  // Get global state and send functions from StompProvider context
   const {
     messages: globalMessages,
     typingStatus,
     sendMessage: stompSendMessage,
     sendTypingStatus: stompSendTypingStatus,
+    onlineUsers,
+    sendOnlineStatusRequest,
   } = useStomp();
 
   // Whenever global messages update, filter and set local messages for active chat
@@ -53,17 +45,32 @@ const ChatTab = ({ user, matchedUsersList }) => {
     }
     // Filter messages relevant to this chat
     const filtered = globalMessages
-  .filter(m => m.sender === activeChatUser || m.sender === viewerId)
-  .map(m => ({
-    sender: m.sender,
-    receiver: m.receiver,
-    text: m.content || m.text || '',  // map content or text
-    timestamp: m.timestamp || m.time || '',
-  }));
-setMessages(filtered);
-  }, [globalMessages, activeChatUser, viewerId]);
+    .filter(m => m.sender === activeChatUser || m.sender === viewerId)
+    .map(m => ({
+      sender: m.sender,
+      receiver: m.receiver,
+      text: m.content || m.text || '',  // map content or text
+      timestamp: m.timestamp || m.time || '',
+    }));
+    setMessages(filtered);
+    }, [globalMessages, activeChatUser, viewerId]);
 
-  // Load messages via API (pagination)
+ useEffect(() => {
+
+  if (connections && connections.length > 0) {
+        console.log("Connections:", connections);
+    if (activeChatUser) {
+      const activeConnection = connections.find(conn => conn.friendId === activeChatUser);
+      if (activeConnection) {
+        sendOnlineStatusRequest(viewerId, [activeConnection.friendId]);
+      }
+    } else {
+      sendOnlineStatusRequest(viewerId, connections);
+    }
+  }
+}, [connections, activeChatUser]);
+
+
   const loadMessages = (connectionId, pageIndex = 0) => {
     api.fetchChatHistory(connectionId, pageIndex, 20)
       .then((history) => {
@@ -94,8 +101,8 @@ setMessages(filtered);
               delete updated[connection.friendId];
               return updated;
             });
-
-            api.fetchFriendConnections()
+            let friendList = [];
+            friendList = api.fetchFriendConnections()
               .then(async (conns) => {
                 const withNames = await Promise.all(
                   conns.map(async (conn) => {
@@ -179,8 +186,9 @@ const sendMessage = (text) => {
     stompSendTypingStatus(viewerId, activeChatUser, isTyping);
   };
 
+
   console.log("Typing status for user", activeChatUser, ":", typingStatus[activeChatUser]);
-const debouncedTypingStatus = useDebounce(typingStatus[activeChatUser], 1000);
+  const debouncedTypingStatus = useDebounce(typingStatus[activeChatUser], 1000);
   return (
     <>
       {showNavLinks && <NavLinksWindow />}
@@ -191,7 +199,7 @@ const debouncedTypingStatus = useDebounce(typingStatus[activeChatUser], 1000);
             unreadCounts={unreadCounts}
             activeUserId={activeChatUser}
             onUserClick={openChatWith}
-            // onlineUsers={onlineUsers} // can add if managed globally
+            onlineUsers={onlineUsers}
           />
         </aside>
         <main className="chat-main">

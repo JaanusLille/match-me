@@ -10,7 +10,7 @@ export function createStompClient(token) {
   return new Client({
     brokerURL: `ws://localhost:8080/ws?token=${encodeURIComponent(token)}`,
     connectHeaders: {
-      Authorization: `Bearer ${token}`,  // Add Bearer prefix here
+      Authorization: `Bearer ${token}`, 
     },
     reconnectDelay: 5000,
     debug: (str) => console.log('[STOMP]', str),
