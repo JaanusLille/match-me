@@ -33,8 +33,58 @@ const ChatTab = ({ user, matchedUsersList }) => {
   const payload = JSON.parse(atob(rawToken.split('.')[1]));
   const viewerId = payload.id;
 
-  // Handle selecting or deselecting a friend to chat with
+
+
+
+  // Load connections once on mount
+  useEffect(() => {
+    console.log("activeChatUser changed to:", activeChatUser);
+
+
+    api.fetchFriendConnections()
+      .then(async (conns) => {
+        // Fetch usernames
+        const withNames = await Promise.all(
+          conns.map(async conn => {
+            try {
+              const res = await api.fetchUserNameById(conn.friendId);
+              return { ...conn, friendUsername: res.username };
+            } catch (err) {
+              console.error(`Could not load username for ID ${conn.friendId}: ${err.message}`);
+              return { ...conn, friendUsername: `User #${conn.friendId}` };
+            }
+          })
+        );
+
+        // After adding usernames, build unreadCounts
+        const newUnreadCounts = {};
+        await Promise.all(withNames.map(async (conn) => {
+          try {
+            const history = await api.fetchChatHistory(conn.connectionId, 0, 50);
+            const unreadMessages = history.content.filter(
+              msg => msg.status === 'SENT' && msg.receiver === viewerId
+            );
+            if (unreadMessages.length > 0) {
+              newUnreadCounts[conn.friendId] = unreadMessages.length;
+            }
+          } catch (err) {
+            console.error("Failed to fetch messages for unread count", err);
+          }
+        }));
+
+        // Set enriched connections
+        setConnections(withNames);
+        setUnreadCounts(newUnreadCounts);
+      })
+      .catch(console.error);
+
+
+
+  }, []);
+
   const openChatWith = (userId) => {
+    console.log("openChatWith started");
+    console.trace("openChatWith called with userId:", userId);
     const connection = connections.find(c => c.friendId === userId);
     if (!connection) return;
 
@@ -47,9 +97,11 @@ const ChatTab = ({ user, matchedUsersList }) => {
           .then(history => {
             const formatted = history.content
               .map(msg => ({
-                ...msg,
+                id: msg.id,
                 sender: msg.sender,
+                receiver: msg.receiver,
                 text: msg.content,
+                status: msg.status,
                 timestamp: new Date(msg.timestamp),
               }))
               .reverse();
@@ -60,54 +112,57 @@ const ChatTab = ({ user, matchedUsersList }) => {
             setHasMore(!history.last); // Check if more messages exist
 
             const newestMessage = formatted[formatted.length - 1];
-            console.log("newestMessage: ", newestMessage);
-            console.log("newestMessage.receiver: ", newestMessage.receiver);
-            if (newestMessage && newestMessage.receiver === viewerId) {
+
+            if (newestMessage && newestMessage.receiver === viewerId && !prevId) {
               api.setMessagesAsRead(connection.connectionId).then(() => {
-                api.fetchChatHistory(connection.connectionId, 0, 20)
-                  .then(updatedHistory => {
-                    const updatedFormatted = updatedHistory.content
-                      .map(msg => ({
-                        ...msg,
-                        sender: msg.sender,
-                        text: msg.content,
-                        status: msg.status,
-                        timestamp: new Date(msg.timestamp),
-                      }))
-                      .reverse();
+                setUnreadCounts(prev => {
+                  const newCounts = { ...prev };
+                  delete newCounts[connection.friendId];
+                  return newCounts;
+                });
 
-                    setMessages(updatedFormatted);
 
-                    setUnreadCounts(prev => {
-                      const newCounts = { ...prev };
-                      delete newCounts[connection.friendId];
-                      return newCounts;
-                    });
-
-                    api.fetchFriendConnections()
-                      .then(async (conns) => {
-                        const withNames = await Promise.all(
-                          conns.map(async conn => {
-                            try {
-                              const res = await api.fetchUserNameById(conn.friendId);
-                              return { ...conn, friendUsername: res.username };
-                            } catch (err) {
-                              console.error(`Could not load username for ID ${conn.friendId}: ${err.message}`);
-                              return { ...conn, friendUsername: `User #${conn.friendId}` };
-                            }
-                          })
-                        );
-                        setConnections(withNames);
+                api.fetchFriendConnections()
+                  .then(async (conns) => {
+                    // Fetch usernames
+                    const withNames = await Promise.all(
+                      conns.map(async conn => {
+                        try {
+                          const res = await api.fetchUserNameById(conn.friendId);
+                          return { ...conn, friendUsername: res.username };
+                        } catch (err) {
+                          console.error(`Could not load username for ID ${conn.friendId}: ${err.message}`);
+                          return { ...conn, friendUsername: `User #${conn.friendId}` };
+                        }
                       })
-                      .catch(console.error);
+                    );
 
+                    // After adding usernames, build unreadCounts
+                    const newUnreadCounts = {};
+                    await Promise.all(withNames.map(async (conn) => {
+                      try {
+                        const history = await api.fetchChatHistory(conn.connectionId, 0, 50);
+                        const unreadMessages = history.content.filter(
+                          msg => msg.status === 'SENT' && msg.receiver === viewerId
+                        );
+                        if (unreadMessages.length > 0) {
+                          newUnreadCounts[conn.friendId] = unreadMessages.length;
+                        }
+                      } catch (err) {
+                        console.error("Failed to fetch messages for unread count", err);
+                      }
+                    }));
+
+                    // Set enriched connections
+                    setConnections(withNames);
+                    setUnreadCounts(newUnreadCounts);
                   })
-                  .catch(err => {
-                    console.error("Failed to refresh messages after marking as read:", err);
-                  });
+                  .catch(console.error);
+
+
+
               });
             }
-
           })
           .catch(err => {
             console.error("Failed to fetch chat history:", err);
@@ -132,9 +187,11 @@ const ChatTab = ({ user, matchedUsersList }) => {
       .then(history => {
         const formatted = history.content
           .map(msg => ({
-            ...msg,
+            id: msg.id,
             sender: msg.sender,
+            receiver: msg.receiver,
             text: msg.content,
+            status: msg.status,
             timestamp: new Date(msg.timestamp),
           }))
           .reverse();
@@ -161,56 +218,23 @@ const ChatTab = ({ user, matchedUsersList }) => {
         content: text,
       })
     );
+
+    // Immediately update local messages for sender
+    const newMessage = {
+      id: Date.now(), // temporary local ID
+      sender: viewerId,
+      receiver: activeChatUser,
+      text,
+      status: 'SENT',
+      timestamp: new Date(),
+    };
+    setMessages(prev => [...prev, newMessage]);
   };
 
-  // Filter messages relevant to this chat
   const filteredMessages = messages.filter(
     m => m.sender === activeChatUser || m.sender === viewerId
   );
 
-  // Load friend connections once on mount
-  useEffect(() => {
-    api.fetchFriendConnections()
-      .then(async (conns) => {
-        const withNames = await Promise.all(
-          conns.map(async conn => {
-            try {
-              const res = await api.fetchUserNameById(conn.friendId);
-              return { ...conn, friendUsername: res.username };
-            } catch (err) {
-              console.error(`Could not load username for ID ${conn.friendId}: ${err.message}`);
-              return { ...conn, friendUsername: `User #${conn.friendId}` };
-            }
-          })
-        );
-
-        // Build unread counts
-        const unreadCountsTemp = {};
-
-        await Promise.all(withNames.map(async (conn) => {
-          try {
-            const history = await api.fetchChatHistory(conn.connectionId, 0, 50); // Fetch first 50 for example
-            const unreadMessages = history.content.filter(
-              msg => msg.receiver === viewerId && msg.status === 'SENT'
-            );
-
-            if (unreadMessages.length > 0) {
-              console.log("unreadMessages", unreadMessages);
-              console.log("unreadCountsTemp", unreadCountsTemp);
-              unreadCountsTemp[conn.friendId] = unreadMessages.length;
-            }
-          } catch (err) {
-            console.error("Failed to fetch chat messages for unread count:", err);
-          }
-        }));
-
-        setConnections(withNames);
-        setUnreadCounts(unreadCountsTemp);
-      })
-      .catch(console.error);
-  }, []);
-
-  // Setup WebSocket connection and subscribe to messages
   useEffect(() => {
     const cleanedToken = rawToken?.replace("Bearer ", "");
     const socket = new SockJS(`http://localhost:8080/ws?token=${cleanedToken}`);
@@ -220,24 +244,42 @@ const ChatTab = ({ user, matchedUsersList }) => {
       { Authorization: `${localStorage.getItem("Authorization")}` },
       () => {
         console.log("Connected to WebSocket");
-        setStompClient(client);
         stompClientRef.current = client;
 
-        // Subscribe to personal message queue
-        client.subscribe('/user/queue/messages', (msg) => {
-          console.log("msg: ", msg);
-          const body = JSON.parse(msg.body);
-          console.log("body: ", body);
+        client.subscribe('/user/queue/read-receipts', (msg) => {
+          const messageId = JSON.parse(msg.body);
 
-          if (activeConnectionId) {
-            // Reload latest messages after receiving new one
-            api.fetchChatHistory(activeConnectionId, 0, 20)
+          // Find and update message status in local state
+          setMessages(prev =>
+            prev.map(m =>
+              m.id === messageId ? { ...m, status: 'READ' } : m
+            )
+          );
+        });
+
+        client.subscribe('/user/queue/messages', (msg) => {
+          console.log("WebSocket message received");
+          const body = JSON.parse(msg.body);
+
+          if (activeChatUser === body.sender && body.receiver === viewerId) {
+            api.setMessagesAsRead(body.connectionId).then(() => {
+              setUnreadCounts(prev => {
+                const newCounts = { ...prev };
+                delete newCounts[body.friendId];
+                return newCounts;
+              });
+            });
+
+
+            api.fetchChatHistory(body.connectionId, 0, 20)
               .then(history => {
                 const formatted = history.content
                   .map(msg => ({
-                    ...msg,
+                    id: msg.id,
                     sender: msg.sender,
+                    receiver: msg.receiver,
                     text: msg.content,
+                    status: msg.status,
                     timestamp: new Date(msg.timestamp),
                   }))
                   .reverse();
@@ -246,9 +288,56 @@ const ChatTab = ({ user, matchedUsersList }) => {
                 setHasMore(!history.last);
               })
               .catch(err => {
-                console.error("Failed to fetch chat history after new message:", err);
+                console.error("Failed to fetch chat after new message:", err);
               });
+
+
+          } else if (body.receiver === viewerId && activeChatUser === body.sender) {
+            setUnreadCounts(prev => ({
+              ...prev,
+              [body.sender]: (prev[body.sender] || 0) + 1
+            }));
           }
+
+
+          api.fetchFriendConnections()
+            .then(async (conns) => {
+              // Fetch usernames
+              const withNames = await Promise.all(
+                conns.map(async conn => {
+                  try {
+                    const res = await api.fetchUserNameById(conn.friendId);
+                    return { ...conn, friendUsername: res.username };
+                  } catch (err) {
+                    console.error(`Could not load username for ID ${conn.friendId}: ${err.message}`);
+                    return { ...conn, friendUsername: `User #${conn.friendId}` };
+                  }
+                })
+              );
+
+              // After adding usernames, build unreadCounts
+              const newUnreadCounts = {};
+              await Promise.all(withNames.map(async (conn) => {
+                try {
+                  const history = await api.fetchChatHistory(conn.connectionId, 0, 50);
+                  const unreadMessages = history.content.filter(
+                    msg => msg.status === 'SENT' && msg.receiver === viewerId
+                  );
+                  if (unreadMessages.length > 0) {
+                    newUnreadCounts[conn.friendId] = unreadMessages.length;
+                  }
+                } catch (err) {
+                  console.error("Failed to fetch messages for unread count", err);
+                }
+              }));
+
+              // Set enriched connections
+              setConnections(withNames);
+              setUnreadCounts(newUnreadCounts);
+            })
+            .catch(console.error);
+
+
         });
       },
       (error) => {
@@ -261,7 +350,7 @@ const ChatTab = ({ user, matchedUsersList }) => {
         client.disconnect();
       }
     };
-  }, [activeConnectionId, rawToken]);
+  }, [activeChatUser, rawToken]);
 
   return (
     <>
