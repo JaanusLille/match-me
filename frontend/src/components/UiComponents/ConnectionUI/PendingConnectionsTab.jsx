@@ -46,7 +46,7 @@ useEffect(() => {
     console.log("Removing user with ID:", userId);
     setUsers(prev => prev.filter(user => user.id !== userId));
   };
-  console.log(users)
+
 
 
     if (loading) return <div className='pending-connections-tab-container'>Loading pending connections...</div>;

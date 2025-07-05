@@ -4,15 +4,25 @@ import ProfileModal from "./ProfileModal";
 const UserGrid = ({ users = [], classPrefix, onUserRemoved }) => {
   const [selectedUser, setSelectedUser] = useState(null);
 
+  const [removingIds, setRemovingIds] = useState([]);
+
+const handleRemove = (userId) => {
+  setRemovingIds(prev => [...prev, userId]);
+  setTimeout(() => {
+    onUserRemoved(userId);
+    setRemovingIds(prev => prev.filter(id => id !== userId));
+  }, 300); // match CSS animation duration
+};
+
   return (
     <div className={`${classPrefix}-container`}>
       <div className={`${classPrefix}-grid-container`}>
         {users.map((user) => (
-          <div
-            key={user.id}
-            className={`${classPrefix}-profile-card`}
-            onClick={() => setSelectedUser(user)}
-          >
+            <div
+              key={user.id}
+              className={`${classPrefix}-profile-card ${removingIds.includes(user.id) ? 'removing' : ''}`}
+              onClick={() => setSelectedUser(user)}
+            >
             <h2 className={`${classPrefix}-profile-name`}>{user.username}</h2>
             <p>{user.bio.gender}, {user.bio.age}</p>
             <p>Purpose: {user.bio.purpose}</p>
@@ -37,7 +47,7 @@ const UserGrid = ({ users = [], classPrefix, onUserRemoved }) => {
         user={selectedUser}
         onClose={() => setSelectedUser(null)}
         classPrefix={classPrefix}
-        onUserRemoved={onUserRemoved}
+        onUserRemoved={handleRemove}
       />
     </div>
   );

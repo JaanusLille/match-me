@@ -140,3 +140,10 @@
     font-size: 1rem;
   }
 }
+/* removal animation test */
+
+.pending-connections-tab-profile-card.removing {
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}

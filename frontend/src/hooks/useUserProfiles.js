@@ -29,7 +29,7 @@ export function useUserProfiles({ userIds = null, fetchFromRecommendations = tru
 
         let isMounted = true;
 
-        async function fetchData() {
+        const fetchData = async () => {
             setLoading(true);
             setError(null);
 
