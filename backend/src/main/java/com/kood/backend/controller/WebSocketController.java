@@ -45,6 +45,8 @@ public class WebSocketController {
         Connection connection = connectionService
                 .getExistingAcceptedConnection(senderId, receiverId);
 
+        connection.setNumberOfMessages(connection.getNumberOfMessages() + 1);
+
         ChatMessage messageEntity = new ChatMessage();
         messageEntity.setSender(senderId);
         messageEntity.setReceiver(receiverId);

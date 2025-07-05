@@ -4,18 +4,15 @@ import NavLinksWindow from "../HeaderUI/NavLinksWindow";
 import api from "../../../api/api";
 import './ChatTab.css';
 import ChatUsersGrid from "./ChatUsersGrid";
-import useFriendConnections from "../../../hooks/useFriendsConnections";
+import useFriendConnections from "../../../hooks/useFriendConnections";
 import { formatMessages } from "../../../handlers/formatMessages";
 import { useStomp } from "./StompProvider";
 import { useDebounce } from '../../../hooks/useDebounce';
+import { useActiveChat } from "../../../hooks/useActiveChat";
+
 
 const ChatTab = ({ user, matchedUsersList }) => {
-  const [messages, setMessages] = useState([]);
-  
-  const [activeChatUser, setActiveChatUser] = useState(null);
-  const [activeConnectionId, setActiveConnectionId] = useState(null);
-  const [page, setPage] = useState(0);
-  const [hasMore, setHasMore] = useState(true);
+
   const [showNavLinks, setShowNavLinks] = useState(false);
   const [typingUsers, setTypingUsers] = useState(new Set());
 
@@ -23,52 +20,133 @@ const ChatTab = ({ user, matchedUsersList }) => {
   const payload = JSON.parse(atob(rawToken.split('.')[1]));
   const viewerId = payload.id;
 
+  // -----------------------------------------------------------------------------
+
+  // Hook to load connections and unread counts
   const {
-    connections, unreadCounts,
-    setConnections, setUnreadCounts,
+    connections,
+    unreadCounts: connectionUnreadCounts,
+    setConnections,
+    setUnreadCounts,
   } = useFriendConnections(viewerId);
 
+  // -----------------------------------------------------------------------------
+
+  // We use this react element to Stomp the WebSocket connections into the ChatTab component, whether it likes it or not
+  // At least that's what the documentation said
   const {
     messages: globalMessages,
+    onlineUsers,
     typingStatus,
+    unreadCounts: stompUnreadCounts,
     sendMessage: stompSendMessage,
     sendTypingStatus: stompSendTypingStatus,
-    onlineUsers,
     sendOnlineStatusRequest,
   } = useStomp();
 
-  // Whenever global messages update, filter and set local messages for active chat
+  // -----------------------------------------------------------------------------
+
+  // Hook to manage active chat logic
+  const {
+    activeChatUser,
+    activeConnectionId,
+    messages,
+    setMessages,
+    page,
+    setPage,
+    hasMore,
+    setHasMore,
+    openChatWith
+  } = useActiveChat({
+    connections,
+    viewerId,
+    setConnections,
+    setUnreadCounts
+  });
+
+  // -----------------------------------------------------------------------------
+
+  // This updates unread messages 
+
   useEffect(() => {
-    if (!activeChatUser) {
-      setMessages([]);
-      return;
+    if (!globalMessages.length) return;
+
+    const lastMessage = globalMessages[globalMessages.length - 1];
+
+    if (lastMessage.receiver === viewerId && activeChatUser !== lastMessage.sender) {
+      setUnreadCounts(prev => ({
+        ...prev,
+        [lastMessage.sender]: (prev[lastMessage.sender] || 0) + 1
+      }));
     }
-    // Filter messages relevant to this chat
-    const filtered = globalMessages
-    .filter(m => m.sender === activeChatUser || m.sender === viewerId)
-    .map(m => ({
-      sender: m.sender,
-      receiver: m.receiver,
-      text: m.content || m.text || '',  // map content or text
-      timestamp: m.timestamp || m.time || '',
-    }));
-    setMessages(filtered);
-    }, [globalMessages, activeChatUser, viewerId]);
+  }, [globalMessages]);
 
- useEffect(() => {
+  // -----------------------------------------------------------------------------
 
-  if (connections && connections.length > 0) {
-        console.log("Connections:", connections);
-    if (activeChatUser) {
-      const activeConnection = connections.find(conn => conn.friendId === activeChatUser);
-      if (activeConnection) {
-        sendOnlineStatusRequest(viewerId, [activeConnection.friendId]);
+  // This adds new messages to the loggged-in users open chat
+
+  useEffect(() => {
+    if (!globalMessages.length || !activeChatUser) return;
+
+    const lastMessage = globalMessages[globalMessages.length - 1];
+
+    if (
+      (lastMessage.senderId === activeChatUser && lastMessage.receiverId === viewerId) ||
+      (lastMessage.senderId === viewerId && lastMessage.receiverId === activeChatUser)
+    ) {
+      setMessages((prev) => {
+        // Prevent exact duplicates by checking id
+        if (prev.some(m => m.id === lastMessage.id)) {
+          return prev;
+        }
+        return [...prev, {
+          sender: lastMessage.senderId,
+          receiver: lastMessage.receiverId,
+          text: lastMessage.content || lastMessage.text || '',
+          timestamp: lastMessage.timestamp || lastMessage.time || '',
+          id: lastMessage.id
+        }];
+      });
+    }
+  }, [globalMessages, activeChatUser, viewerId]);
+
+  // -----------------------------------------------------------------------------
+
+
+
+  useEffect(() => {
+    const newMessage = globalMessages[globalMessages.length - 1];
+    if (!newMessage) return;
+
+    // Only append if the message is for this active chat
+    const isRelevant =
+      (newMessage.sender === activeChatUser && newMessage.receiver === viewerId) ||
+      (newMessage.sender === viewerId && newMessage.receiver === activeChatUser);
+
+    if (isRelevant) {
+      setMessages(prev => [...prev, {
+        sender: newMessage.sender,
+        receiver: newMessage.receiver,
+        text: newMessage.content || newMessage.text || '',
+        timestamp: newMessage.timestamp || newMessage.time || '',
+      }]);
+    }
+  }, [globalMessages]);
+
+
+  useEffect(() => {
+
+    if (connections && connections.length > 0) {
+      if (activeChatUser) {
+        const activeConnection = connections.find(conn => conn.friendId === activeChatUser);
+        if (activeConnection) {
+          sendOnlineStatusRequest(viewerId, [activeConnection.friendId]);
+        }
+      } else {
+        sendOnlineStatusRequest(viewerId, connections);
       }
-    } else {
-      sendOnlineStatusRequest(viewerId, connections);
     }
-  }
-}, [connections, activeChatUser]);
+  }, [connections, activeChatUser]);
 
 
   const loadMessages = (connectionId, pageIndex = 0) => {
@@ -80,55 +158,6 @@ const ChatTab = ({ user, matchedUsersList }) => {
         setHasMore(!history.last);
       })
       .catch((err) => console.error("Failed to fetch messages:", err));
-  };
-
-  // Handle chat user selection
-  const openChatWith = (userId) => {
-    const connection = connections.find((c) => c.friendId === userId);
-    if (!connection) return;
-
-    setActiveChatUser((prevId) => {
-      const newId = prevId === userId ? null : userId;
-      if (newId) {
-        setActiveConnectionId(connection.connectionId);
-        loadMessages(connection.connectionId, 0);
-
-        // Mark messages as read and update connections/unread counts
-        api.setMessagesAsRead(connection.connectionId)
-          .then(() => {
-            setUnreadCounts((prev) => {
-              const updated = { ...prev };
-              delete updated[connection.friendId];
-              return updated;
-            });
-            let friendList = [];
-            friendList = api.fetchFriendConnections()
-              .then(async (conns) => {
-                const withNames = await Promise.all(
-                  conns.map(async (conn) => {
-                    try {
-                      const res = await api.fetchUserNameById(conn.friendId);
-                      return { ...conn, friendUsername: res.username };
-                    } catch {
-                      return { ...conn, friendUsername: `User #${conn.friendId}` };
-                    }
-                  })
-                );
-                setConnections(withNames);
-              })
-              .catch(console.error);
-          })
-          .catch((err) => {
-            console.error("Failed to mark messages as read:", err);
-          });
-      } else {
-        setMessages([]);
-        setActiveConnectionId(null);
-        setPage(0);
-        setHasMore(true);
-      }
-      return newId;
-    });
   };
 
   const lastSentRef = useRef(0);
@@ -143,16 +172,23 @@ const ChatTab = ({ user, matchedUsersList }) => {
     if (!activeConnectionId || !hasMore) return;
     loadMessages(activeConnectionId, page);
   };
-  
-
-const sendMessage = (text) => {
-  if (!activeChatUser) return;
-
-  stompSendMessage(viewerId.toString(), activeChatUser.toString(), text);
-};
 
 
-    // Typing timeout handling
+  const sendMessage = (text) => {
+    if (!activeChatUser) return;
+
+
+    console.log("[ChatTab] Sending message:", {
+      sender: viewerId,
+      receiver: activeChatUser,
+      text
+    });
+
+    stompSendMessage(viewerId.toString(), activeChatUser.toString(), text);
+  };
+
+
+  // Typing timeout handling
   const typingTimeouts = useRef({});
 
   const handleTyping = (isTyping) => {
@@ -187,7 +223,6 @@ const sendMessage = (text) => {
   };
 
 
-  console.log("Typing status for user", activeChatUser, ":", typingStatus[activeChatUser]);
   const debouncedTypingStatus = useDebounce(typingStatus[activeChatUser], 1000);
   return (
     <>
@@ -196,14 +231,14 @@ const sendMessage = (text) => {
         <aside className="sidebar">
           <ChatUsersGrid
             connections={connections}
-            unreadCounts={unreadCounts}
+            unreadCounts={connectionUnreadCounts}
             activeUserId={activeChatUser}
             onUserClick={openChatWith}
             onlineUsers={onlineUsers}
           />
         </aside>
         <main className="chat-main">
-          
+
           {activeChatUser && (
             <ChatBox
               messages={messages}

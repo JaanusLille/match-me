@@ -1,12 +1,21 @@
 import React from "react";
 import "./ChatUsersGrid.css";
 
-const ChatUsersGrid = ({ connections, unreadCounts, activeUserId, onUserClick, viewerId, onlineUsers }) => {
+const ChatUsersGrid = ({
+  connections,
+  unreadCounts = {},
+  activeUserId,
+  onUserClick,
+  viewerId,
+  onlineUsers = {}
+}) => {
+
   return (
     <div className="chat-users-grid">
       {connections.length === 0 ? (
         <div>No conversations yet.</div>
       ) : (
+        
         connections.map((conn) => {
           const isActive = conn.friendId === activeUserId;
           const unread = unreadCounts[conn.friendId] && conn.friendId !== viewerId
