@@ -169,41 +169,42 @@ useEffect(() => {
   };
 
   const sendTypingStatus = (senderId, receiverId, isTyping) => {
+  const payload = JSON.stringify({
+    senderId: senderId.toString(),
+    receiverId: receiverId.toString(),
+    typing: isTyping
+  });
 
-    const payload = JSON.stringify({
-      senderId: senderId.toString(),
-      receiverId: receiverId.toString(),
-      typing: isTyping
+  const client = clientRef.current;
+
+  if (client && client.connected) {
+    client.publish({
+      destination: '/app/typing',
+      headers: {},
+      body: payload
     });
+  } else {
+    console.warn('STOMP client not connected or send missing - cannot send typing status');
+  }
 
-    const client = clientRef.current;
-
-    if (client && client.connected) {
-      client.publish({
-        destination: '/app/typing',
-        headers: {},
-        body: payload
-      });
-    } else {
-      console.warn('STOMP client not connected or send missing - cannot send typing status');
+  if (isTyping) {
+    // Clear any existing timeout for this user, ensuring we don't send multiple "true" messages
+    if (typingTimeouts.current[senderId]) {
+      clearTimeout(typingTimeouts.current[senderId]);
     }
-    if (isTyping) {
-      // Clear any existing timeout for this user
-      if (typingTimeouts.current[senderId]) {
-        clearTimeout(typingTimeouts.current[senderId]);
-      }
 
-      // Set a new timeout to send 'false' after 2 seconds of inactivity
-      typingTimeouts.current[senderId] = setTimeout(() => {
-        sendTypingStatus(senderId, receiverId, false); // Set typing to false after inactivity
-      }, 2000); // 2 seconds of inactivity
-    } else {
-      // If typing is false, clear timeout if any
-      if (typingTimeouts.current[senderId]) {
-        clearTimeout(typingTimeouts.current[senderId]);
-      }
+    // Set a new timeout to send 'false' after 2 seconds of inactivity
+    typingTimeouts.current[senderId] = setTimeout(() => {
+      sendTypingStatus(senderId, receiverId, false); // Set typing to false after inactivity
+    }, 2000); // 2 seconds of inactivity
+  } else {
+    // If typing is false, clear timeout if any (we do this to reset the timer)
+    if (typingTimeouts.current[senderId]) {
+      clearTimeout(typingTimeouts.current[senderId]);
     }
-  };
+  }
+};
+
 
 
   const sendOnlineStatusRequest = (userId, connections) => {

@@ -61,13 +61,16 @@ const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId
     });
   };
 
-  const handleSend = () => {
-    const trimmed = input.trim();
-    if (!trimmed) return;
-    onSendMessage(trimmed);
-    setInput('');
-    if (onTyping) onTyping(false);
-  };
+const handleSend = () => {
+  const trimmed = input.trim();
+  if (!trimmed) return;
+  
+  onSendMessage(trimmed);
+
+  setInput('');
+
+  if (onTyping) onTyping(false);
+};
 
   const handleKeyDown = (e) => {
     if (e.key === 'Enter' && !e.shiftKey) {
@@ -76,29 +79,14 @@ const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId
     }
   };
 const handleTyping = (e) => {
-  const value = e.target.value;
-  setInput(value);
+    const value = e.target.value;
+    setInput(value);
 
-  // Log the value of isTyping to see if it's updating correctly
-  console.log(`[handleTyping] isTyping: ${isTyping}, Typing: ${value}`);
-
-  // If the user is not already typing, send typing state as true
-  if (!isTyping && onTyping) {
-    console.log("[handleTyping] User is typing... Sending 'true'");
-    onTyping(true);
-  }
-
-  // Clear the previous timeout to reset inactivity period
-  clearTimeout(typingTimeoutRef.current);
-
-  // Set a timeout to change typing status back to false after 2 seconds
-  typingTimeoutRef.current = setTimeout(() => {
-    console.log("[handleTyping] 2 seconds of inactivity, sending 'false'");
-    if (onTyping) {
-      onTyping(false);
+    // Immediately send typing state as true
+    if (onTyping && !isTyping) {
+      onTyping(true);
     }
-  }, 2000); // After 2 seconds of inactivity, set typing status to false
-};
+  };
 
   return (
     <div className="chatbox">

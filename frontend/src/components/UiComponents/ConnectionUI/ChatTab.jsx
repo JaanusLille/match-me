@@ -7,7 +7,6 @@ import ChatUsersGrid from "./ChatUsersGrid";
 import useFriendConnections from "../../../hooks/useFriendConnections";
 import { formatMessages } from "../../../handlers/formatMessages";
 import { useStomp } from "./StompProvider";
-import { useDebounce } from '../../../hooks/useDebounce';
 import { useActiveChat } from "../../../hooks/useActiveChat";
 
 
@@ -231,14 +230,12 @@ const ChatTab = ({ user, matchedUsersList }) => {
         updated.delete(activeChatUser);
         return updated;
       });
-    }, 2000);
+    }, 3000);
 
     // Send the typing status to the server
     stompSendTypingStatus(viewerId, activeChatUser, isTyping);
   };
 
-
-  const debouncedTypingStatus = useDebounce(typingStatus[activeChatUser], 1000);
   return (
     <>
       {showNavLinks && <NavLinksWindow />}
@@ -262,7 +259,7 @@ const ChatTab = ({ user, matchedUsersList }) => {
               viewerId={viewerId}
               onLoadMore={loadOlderMessages}
               onTyping={handleTyping}
-              isTyping={debouncedTypingStatus}
+              isTyping={typingStatus[activeChatUser]}
               connections={connections}
             />
           )}
