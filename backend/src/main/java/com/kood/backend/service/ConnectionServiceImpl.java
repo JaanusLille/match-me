@@ -13,7 +13,9 @@ import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Service
 @RequiredArgsConstructor
@@ -63,7 +65,7 @@ public class ConnectionServiceImpl implements ConnectionService {
     // Regardless of status
 
     @Override
-    public List<Connection> getAllConnections(Long userId) {
+    public ArrayList<Long> getAllConnections(Long userId) {
         // Fetch all where user is the sender
         List<Connection> sent = connectionRepository.findAllBySender(userId);
         // Fetch all where user is the receiver
@@ -77,7 +79,24 @@ public class ConnectionServiceImpl implements ConnectionService {
         // Sort by createdAt ascending (oldest first)
         all.sort(Comparator.comparing(Connection::getCreatedAt));
 
-        return all;
+        List<Long> otherUserIds = new ArrayList<>();
+
+        // Iterate through all connections
+        for (Connection connection : all) {
+            // Exclude the userId and add the other user (either sender or receiver)
+            if (connection.getSender() != userId) {
+                otherUserIds.add(connection.getSender());
+            }
+            if (connection.getReceiver() != userId) {
+                otherUserIds.add(connection.getReceiver());
+            }
+        }
+
+        // Remove duplicates if necessary
+        Set<Long> uniqueUserIds = new HashSet<>(otherUserIds);
+
+        // Return the unique user IDs
+        return new ArrayList<>(uniqueUserIds);
     }
 
     // Get all connections of logged-in user, that have specified status

@@ -1,6 +1,5 @@
 package com.kood.backend.service.matching;
 
-import com.kood.backend.entity.ConnectionEntities.Connection;
 import com.kood.backend.entity.Entities.Interest;
 import com.kood.backend.entity.Entities.Personality;
 import com.kood.backend.entity.UserEntities.MatchingFilter;
@@ -98,13 +97,9 @@ public class Algorithm {
         // ---------------------------------------------------------------------------------------------------------------------------------------
         // ---------------------------------------------------------------------------------------------------------------------------------------
 
-        private Set<Long> getConnectedUserIds(User viewer) {
-                List<Connection> viewerConnections = connectionService.getAllConnections(viewer.getId());
-
-                return viewerConnections.stream()
-                                .map(conn -> conn.getSender().equals(viewer.getId()) ? conn.getReceiver()
-                                                : conn.getSender())
-                                .collect(Collectors.toSet());
+        private List<Long> getConnectedUserIds(User viewer) {
+                List<Long> viewerConnections = connectionService.getAllConnections(viewer.getId());
+                return viewerConnections;
         }
 
         // ---------------------------------------------------------------------------------------------------------------------------------------
@@ -122,7 +117,7 @@ public class Algorithm {
                         Integer lowestAge,
                         Integer radius) {
 
-                Set<Long> connectedUserIds = getConnectedUserIds(viewer);
+                List<Long> connectedUserIds = getConnectedUserIds(viewer);
 
                 return userRepository.findAll().stream()
                                 .filter(candidate -> !candidate.getId().equals(viewer.getId()))
@@ -278,7 +273,7 @@ public class Algorithm {
                         Integer lowestAge,
                         Integer radius) {
 
-                Set<Long> connectedUserIds = getConnectedUserIds(viewer);
+                List<Long> connectedUserIds = getConnectedUserIds(viewer);
 
                 return userRepository.findAll().stream()
                                 .filter(candidate -> !candidate.getId().equals(viewer.getId()))

@@ -14,7 +14,7 @@ public interface ConnectionService {
     Connection createConnection(Long senderId, Long receiverId);
 
     // Retrieve all connections (any status) that involve the given user
-    List<Connection> getAllConnections(Long userId);
+    List<Long> getAllConnections(Long userId);
 
     // Retrieve all connections with a specific status (e.g., PENDING, ACCEPTED) for
     // the given user

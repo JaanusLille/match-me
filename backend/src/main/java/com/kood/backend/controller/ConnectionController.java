@@ -46,8 +46,8 @@ public class ConnectionController {
 
     // Get all connections involving the logged-in user
     // This is the equivalent of a friendship liszt
-    @GetMapping("/all")
-    public ResponseEntity<List<Connection>> getAll(@AuthenticationPrincipal UserDetailsImpl user) {
+    @GetMapping
+    public ResponseEntity<List<Long>> getAll(@AuthenticationPrincipal UserDetailsImpl user) {
         return ResponseEntity.ok(connectionService.getAllConnections(user.getId()));
     }
 
