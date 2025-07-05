@@ -10,10 +10,9 @@ import org.springframework.web.socket.WebSocketHandler;
 import org.springframework.web.socket.server.HandshakeInterceptor;
 import org.springframework.stereotype.Component;
 
+import java.net.URI;
 import java.util.Map;
 import com.kood.backend.security.jwtconfig.JwtUtils;
-
-import jakarta.servlet.http.HttpServletRequest;
 
 @Component
 public class JwtHandshakeInterceptor implements HandshakeInterceptor {
@@ -29,17 +28,25 @@ public class JwtHandshakeInterceptor implements HandshakeInterceptor {
             throws Exception {
 
         if (request instanceof ServletServerHttpRequest servletRequest) {
-            HttpServletRequest servlet = servletRequest.getServletRequest();
-            String token = servlet.getParameter("token");
+            URI uri = servletRequest.getURI();
+            String query = uri.getQuery();
 
-            if (token != null && jwtUtils.validateJwtToken(token)) {
-                Long userId = jwtUtils.getUserIdFromJwtToken(token);
-                attributes.put("userId", userId);
-                System.out.println("Inside HandshakeInterceptor JWT WebSocket: userId=" + userId);
-                return true;
+            if (query != null) {
+                String[] params = query.split("&");
+                for (String param : params) {
+                    if (param.startsWith("token=")) {
+                        String token = param.substring("token=".length());
+                        if (jwtUtils.validateJwtToken(token)) {
+                            Long userId = jwtUtils.getUserIdFromJwtToken(token);
+                            attributes.put("userId", userId);
+                            System.out.println(
+                                    "HandshakeInterceptor JWT extracted from query string: userId=" + userId);
+                            return true;
+                        }
+                    }
+                }
             }
         }
-
         response.setStatusCode(HttpStatus.UNAUTHORIZED);
         return false;
     }

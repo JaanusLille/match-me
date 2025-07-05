@@ -5,22 +5,21 @@ import api from '../api/api';
 const useFriendConnections = (viewerId) => {
     const [connections, setConnections] = useState([]);
     const [unreadCounts, setUnreadCounts] = useState({});
-
-
+    const [loading, setLoading] = useState(true);
 useEffect(() => {
         const fetchConnections = async () => {
               try {
-                const conns = await api.fetchFriendConnections();
-                const withNames = await Promise.all(
-                conns.map(async (conn) => {
-                    try {
-                        const res = await api.fetchUserNameById(conn.friendId);
-                        return { ...conn, friendUsername: res.username};
-                    } catch (err) {
-                        console.error(`Failed to fetch username for ID ${conn.friendId}`, err);
-                        return { ...conn, friendUsername: `User #${conn.friendId}` };
-                    }
-                })
+                    const conns = await api.fetchFriendConnections();
+                    const withNames = await Promise.all(
+                    conns.map(async (conn) => {
+                        try {
+                            const res = await api.fetchUserNameById(conn.friendId);
+                            return { ...conn, friendUsername: res.username};
+                        } catch (err) {
+                            console.error(`Failed to fetch username for ID ${conn.friendId}`, err);
+                            return { ...conn, friendUsername: `User #${conn.friendId}` };
+                        }
+                    })
             );
 
             const unreadCountsTemp = {};
@@ -38,15 +37,20 @@ useEffect(() => {
                     console.error("Failed to get unread messages: ", err);
                 }
             }));
-
             setConnections(withNames);
             setUnreadCounts(unreadCountsTemp);
         } catch (err) {
             console.error('Error loading connections: ', err);
+        } finally {
+            setLoading(false); // Stop loading
         }
     };
 
-    fetchConnections();
+        if (viewerId) {
+            setLoading(true); // Set loading to true before starting the fetch
+            fetchConnections();
+        }
+
     }, [viewerId]);
 
     return {connections, unreadCounts, setConnections, setUnreadCounts};

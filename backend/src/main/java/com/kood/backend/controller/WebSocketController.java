@@ -15,10 +15,10 @@ import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import java.security.Principal;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Controller;
@@ -105,6 +105,7 @@ public class WebSocketController {
         }
 
         private void broadcastOnlineUsers() {
+            System.out.println("Broadcasting online users to all clients...");
             messagingTemplate.convertAndSend("/topic/onlineUsers", onlineUsers);
         }
     }
@@ -125,6 +126,10 @@ public class WebSocketController {
 
         Map<String, Boolean> onlineStatusMap = new ConcurrentHashMap<>();
 
+        if (friendIds.getFriendIds() == null || friendIds.getFriendIds().isEmpty()) {
+            System.out.println("Error: No friend IDs to check!");
+            return; // Handle empty list gracefully
+        }
         for (String friendId : friendIds.getFriendIds()) {
             boolean isOnline = onlineUsers.containsKey(friendId);
             onlineStatusMap.put(friendId, isOnline);

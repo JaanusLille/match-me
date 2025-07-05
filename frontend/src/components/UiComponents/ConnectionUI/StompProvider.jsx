@@ -1,24 +1,45 @@
 import React, { createContext, useContext, useEffect, useState, useRef } from 'react';
 import { createStompClient } from '../../../hooks/stompClient';
+import  useFriendConnections from '../../../hooks/useFriendConnections';
 
 const StompContext = createContext();
 
 export const StompProvider = ({ children }) => {
   const clientRef = useRef(null);
 
+  const [userId, setUserId] = useState(null);
+  const [token, setToken] = useState(null);
   const [messages, setMessages] = useState([]);
   const [onlineUsers, setOnlineUsers] = useState(new Set());
   const [typingStatus, setTypingStatus] = useState({}); // userId -> boolean
   const typingTimeouts = useRef({}); // Keeps track of timeouts for each user
+  const { connections, loading } = useFriendConnections(userId);
+  const [pendingOnlineUsers, setPendingOnlineUsers] = useState(null);
 
-  useEffect(() => {
+    useEffect(() => {
 
     const storedToken = localStorage.getItem('Authorization');
-    const token = storedToken ? storedToken.replace(/^Bearer\s+/i, '') : null;
-    if (!token) {
-      console.warn('No token found in localStorage — STOMP client will not connect');
-      return;  // stop here if no token
-    }
+  if (!storedToken) {
+    console.warn('No token found in localStorage — STOMP client will not connect');
+    return;
+  }
+  
+  const token = storedToken.trim().replace(/^Bearer\s+/i, '');
+  setToken(token); // Store token in state
+      try {
+          const payload = JSON.parse(atob(token.split('.')[1]));
+          // Decodes the payload (the middle part) using atob(), which is a built-in JavaScript function that decodes a base64-encoded string
+          if (payload && payload.id) {
+            setUserId(payload.id);
+          } else {
+            console.error('No user id found in the token payload');
+          }
+        } catch (error) {
+          console.error('Failed to decode or parse token:', error);
+        }
+  }, []);
+
+  useEffect(() => {
 
     clientRef.current = createStompClient(token);
     const client = clientRef.current;
@@ -42,11 +63,26 @@ export const StompProvider = ({ children }) => {
         );
       });
 
+      client.subscribe('/topic/onlineUsers', (msg) => {
+        const onlineUsersList = JSON.parse(msg.body);
+        console.log("Online users broadcast received:", onlineUsersList);
+
+        // Store the online users temporarily until connections are ready
+        setPendingOnlineUsers(onlineUsersList);
+        console.log("Pending online users set:", onlineUsersList);
+      });
+
 
       client.subscribe('/user/queue/onlineStatusResponse', (msg) => {
         const onlineStatusMap = JSON.parse(msg.body);
-        // console.log("Received filtered online status:", onlineStatusMap);
-        setOnlineUsers(onlineStatusMap); // Update online users state
+        console.log("[WS] Online status received:", onlineStatusMap);
+
+    // Update state immediately after receiving new online status
+    setOnlineUsers((prevOnlineUsers) => {
+      const updatedOnlineUsers = { ...prevOnlineUsers, ...onlineStatusMap };
+      console.log("[Updated Online Status]", updatedOnlineUsers);
+      return updatedOnlineUsers;
+    });
       });
 
       client.subscribe('/user/queue/typing', (msg) => {
@@ -102,7 +138,17 @@ export const StompProvider = ({ children }) => {
     };
   }, []);
 
-  // sending functions unchanged
+
+useEffect(() => {
+  if (connections.length > 0 && pendingOnlineUsers !== null) {
+    console.log('Connections are available, calling sendOnlineStatusRequest...');
+    sendOnlineStatusRequest(userId, connections);
+    setPendingOnlineUsers(null);  // Clear pending users once the request is sent
+  } else {
+    console.log('Waiting for connections or online users data...');
+  }
+}, [connections, pendingOnlineUsers]);
+
 
   const sendMessage = (senderId, receiverId, content) => {
     const payload = JSON.stringify({
