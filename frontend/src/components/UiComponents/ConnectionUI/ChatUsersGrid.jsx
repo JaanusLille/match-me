@@ -9,18 +9,42 @@ const ChatUsersGrid = ({
   viewerId,
   onlineUsers = {}
 }) => {
+const sortedConnections = connections
+    .map((conn) => {
+      const lastMessageTimestamp = conn.lastMessageTimestamp || 0;
+      const isOnline = onlineUsers[conn.friendId] === true;
+      const unread = unreadCounts[conn.friendId] && conn.friendId !== viewerId
+        ? unreadCounts[conn.friendId]
+        : 0;
 
+      return {
+        ...conn,
+        lastMessageTimestamp,
+        isOnline,
+        unread
+      };
+    })
+
+    .sort((a, b) => {
+      // Sort by online status (online users first)
+      if (a.isOnline !== b.isOnline) {
+        return a.isOnline ? -1 : 1;
+      }
+
+      // Then sort by last message timestamp (most recent first)
+      return b.lastMessageTimestamp - a.lastMessageTimestamp;
+    });
+    
   return (
     <div className="chat-users-grid">
       {connections.length === 0 ? (
         <div>No conversations yet.</div>
       ) : (
         
-        connections.map((conn) => {
+        
+        sortedConnections.map((conn) => {
           const isActive = conn.friendId === activeUserId;
-          const unread = unreadCounts[conn.friendId] && conn.friendId !== viewerId
-            ? unreadCounts[conn.friendId]
-            : 0;
+          const unread = conn.unread;
 
           // Check if friend is online
           const isOnline = onlineUsers[conn.friendId] === true;
