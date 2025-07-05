@@ -1,5 +1,6 @@
 import React from "react";
 import "./ChatUsersGrid.css";
+import './aMobile.css';
 
 const ChatUsersGrid = ({
   connections,

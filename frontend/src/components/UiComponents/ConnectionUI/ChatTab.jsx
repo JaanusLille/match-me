@@ -8,6 +8,7 @@ import useFriendConnections from "../../../hooks/useFriendConnections";
 import { formatMessages } from "../../../handlers/formatMessages";
 import { useStomp } from "./StompProvider";
 import { useActiveChat } from "../../../hooks/useActiveChat";
+import './aMobile.css';
 
 
 const ChatTab = ({ user, matchedUsersList }) => {

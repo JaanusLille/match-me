@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react';
 import './ChatBox.css';
+import './aMobile.css';
 
 const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId, onTyping, isTyping, connections }) => {
 

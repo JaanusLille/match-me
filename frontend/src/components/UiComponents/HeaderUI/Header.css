@@ -296,3 +296,9 @@
   }
 
 }
+@media (max-width: 420px) {
+  .multicolor-logo {
+    display: none !important;
+  }
+}
+
