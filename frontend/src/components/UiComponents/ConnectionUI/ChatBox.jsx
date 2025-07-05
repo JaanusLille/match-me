@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import './ChatBox.css';
 
-const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId, onTyping, isTyping }) => {
+const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId, onTyping, isTyping, connections }) => {
 
   const [newMessage, setNewMessage] = useState("");
   const typingTimeoutRef = useRef(null);
@@ -11,7 +11,7 @@ const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId
   const messagesEndRef = useRef(null);
   const textareaRef = useRef(null);
 
-  const emojiList = ['😀', '😂', '😍', '👍', '🙏', '😢', '🔥', '💯', '🎉', '😎'];
+  const emojiList = ['😀', '😂', '😍', '👍', '🙏', '😢', '🔥', '💯', '🎉', '😎']; //Maybe will use them later..
 
   // Track whether we should auto-scroll (only when at bottom)
   const shouldAutoScrollRef = useRef(true);
@@ -28,6 +28,12 @@ const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId
     shouldAutoScrollRef.current = isAtBottom;
   };
   
+  const getUsernameById = (id) => {
+    if (id === viewerId) return 'You';
+    const user = connections?.find(c => c.friendId === id);
+    return user?.friendUsername || `User #${id}`;
+  };
+
   // Scroll to bottom when new messages arrive if user was at bottom before
   useEffect(() => {
     if (shouldAutoScrollRef.current && messagesEndRef.current) {
@@ -43,7 +49,8 @@ const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId
     }
   }, [input]);
 
-  const formatDate = (date) => {
+  const formatDate = (timestamp) => {
+    const date = new Date(timestamp);
     return date.toLocaleString('en-US', {
       month: 'numeric',
       day: 'numeric',
@@ -103,10 +110,9 @@ const handleTyping = (e) => {
         {messages.map((msg, i) => (
           <div key={i} className={`chat-message ${msg.sender === viewerId ? 'user' : 'bot'}`}>
 
-            <div className="chat-meta">
-              {msg.sender === viewerId ? 'You' : `User #${msg.sender}`} — {formatDate(msg.timestamp)}
-              {/* {msg.sender === viewerId && <span> • {msg.status}</span>} */}
-            </div>
+        <div className="chat-meta">
+        {getUsernameById(msg.sender)} — {formatDate(msg.timestamp)}
+      </div>
 
             <div className="chat-text">{msg.text}</div>
 

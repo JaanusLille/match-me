@@ -263,6 +263,7 @@ const ChatTab = ({ user, matchedUsersList }) => {
               onLoadMore={loadOlderMessages}
               onTyping={handleTyping}
               isTyping={debouncedTypingStatus}
+              connections={connections}
             />
           )}
         </main>
