@@ -24,7 +24,7 @@ const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId
       }
     }
 
-    const isAtBottom = e.target.scrollHeight - e.target.scrollTop === e.target.clientHeight;
+    const isAtBottom = Math.abs(e.target.scrollHeight - e.target.scrollTop - e.target.clientHeight) < 5;
     shouldAutoScrollRef.current = isAtBottom;
   };
   
@@ -33,7 +33,7 @@ const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId
     if (shouldAutoScrollRef.current && messagesEndRef.current) {
       messagesEndRef.current.scrollIntoView({ behavior: 'auto' });
     }
-  }, [messages]);
+  }, [messages, isTyping]);
 
   // Auto-resize textarea as user types
   useEffect(() => {

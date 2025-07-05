@@ -90,6 +90,21 @@ const ChatTab = ({ user, matchedUsersList }) => {
 
     const lastMessage = globalMessages[globalMessages.length - 1];
 
+
+    if (
+      lastMessage.sender === activeChatUser &&
+      lastMessage.receiver === viewerId
+    ) {
+      api.setMessagesAsRead(lastMessage.connectionId).then(() => {
+        setUnreadCounts(prev => {
+          const newCounts = { ...prev };
+          delete newCounts[activeChatUser];
+          return newCounts;
+        });
+      });
+    }
+
+
     if (
       (lastMessage.senderId === activeChatUser && lastMessage.receiverId === viewerId) ||
       (lastMessage.senderId === viewerId && lastMessage.receiverId === activeChatUser)
