@@ -9,9 +9,10 @@ import { formatMessages } from "../../../handlers/formatMessages";
 import { useStomp } from "./StompProvider";
 import { useActiveChat } from "../../../hooks/useActiveChat";
 import './aMobile.css';
+import { useUserProfiles } from "../../../hooks/useUserProfiles";
 
 
-const ChatTab = ({ user, matchedUsersList }) => {
+const ChatTab = () => {
 
   const [showNavLinks, setShowNavLinks] = useState(false);
   const [typingUsers, setTypingUsers] = useState(new Set());
@@ -22,14 +23,19 @@ const ChatTab = ({ user, matchedUsersList }) => {
 
   // -----------------------------------------------------------------------------
 
-  // Hook to load connections and unread counts
+  // Hook to load connections and unread counts 
+
   const {
     connections,
     unreadCounts: connectionUnreadCounts,
     setConnections,
     setUnreadCounts,
   } = useFriendConnections(viewerId);
-
+console.log("-----Connections--------------------1", connections)
+const friendIds = connections.map(conn => conn.friendId);
+console.log("-----FriendIDs--------------------2", friendIds)
+const { users: userProfiles, loading: profilesLoading, error: profilesError } = useUserProfiles({ userIds: friendIds });
+console.log("-----UserProfiles--------------------3",userProfiles)
   // -----------------------------------------------------------------------------
 
   // We use this react element to Stomp the WebSocket connections into the ChatTab component, whether it likes it or not
@@ -248,6 +254,7 @@ const ChatTab = ({ user, matchedUsersList }) => {
             activeUserId={activeChatUser}
             onUserClick={openChatWith}
             onlineUsers={onlineUsers}
+            userProfiles={userProfiles}
           />
         </aside>
         <main className="chat-main">

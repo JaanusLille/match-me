@@ -2,6 +2,9 @@ import React from "react";
 import "./ProfileModal.css";
 import { useSecureImage } from '../../../hooks/useSecureImage';
 import api from '../../../api/api';
+import ChatTab from "./ChatTab";
+
+
 
 const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
     if (!user) return null;
@@ -19,7 +22,7 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
                 }
                 onUserRemoved?.(user.id);
             } catch (error) {
-                console.error("Error accepting connection:", error.message);
+                console.error("Error accepting(matching) connection:", error.message);
             }finally {
                 onClose();
             }
@@ -28,17 +31,35 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
         const handleReject = async () => {
             try {if (isPendingTab) {
                     await api.deleteConnection(user.id);
-                    console.log("Canceled pending connection to", user.username);
+                    console.log("Canceled pending connection to ", user.username);
                 } else if(isIncomingTab ) {
                     await api.rejectConnection(user.id);
-                    console.log("Rejected incoming connection from", user.username);
+                    console.log("Rejected incoming connection from ", user.username);
+                } else if(isIncomingTab) {
+                    await api.blockConnection(user.id);
+                    console.log("Blocked connection with ", user.username);
                 } else {
                     await api.rejectConnection(user.id);
-                    console.log("Blocked user", user.username);
+                    console.log("Blocked reccommended user ", user.username);
+                }
+                if(!isChatTab){
+                onUserRemoved?.(user.id);
+                }
+            } catch (error) {
+                console.error("Error rejecting(blocking) connection:", error.message);
+            } finally {
+                onClose();
+            }
+        };
+
+         const handleDelete = async () => {
+            try {if (isChatTab) {
+                    await api.deleteConnection(user.id);
+                    console.log("Deleted user connection with ", user.username);
                 }
                 onUserRemoved?.(user.id);
             } catch (error) {
-                console.error("Error rejecting connection:", error.message);
+                console.error("Error deleting connection:", error.message);
             } finally {
                 onClose();
             }
@@ -46,10 +67,11 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
 
         const isIncomingTab = classPrefix === "incoming-connections-tab";
         const isPendingTab = classPrefix === "pending-connections-tab";
+        const isChatTab = classPrefix === "chat-tab"; //also includes about-me for user profile in chat
 
 
     
-
+        //connections tab profile modal is used on all 4 tabs now. So tabs should be changed to page for clarity
     return (
         <div className="connections-tab-profile-modal-overlay" onClick={onClose}>
             <div className="connections-tab-profile-modal-content" onClick={(e)=> e.stopPropagation()}>
@@ -60,6 +82,12 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
                         alt={user.name}
                         className="connections-tab-profile-modal-image"
                     />
+                        {isChatTab && (
+                            <div className="connections-tab-profile-about-me">
+                                <h3>About Me</h3>
+                                <p>{user.aboutMe || "No description provided."}</p>
+                            </div>
+                        )}
                     </div>
                         <h2>{user.username}</h2>
                         <p><strong>Sex:</strong> {user.bio.gender}</p>
@@ -74,15 +102,23 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
                         <p><strong>{"⭐".repeat(user.bio.score > 9 ? 3 : user.bio.score > 4 ? 2 : 1)} Matching score:</strong> {user.bio.score}.</p>
 
                         <div className="connections-tab-profile-modal-actions">
-                        {!isPendingTab && (
+                        {!isPendingTab && !isChatTab && (
                         <button className="connections-tab-match-button" onClick={handleMatch}>
                         Match ✅
                         </button>
                         )}
                         
                         <button className="connections-tab-reject-button" onClick={handleReject}>
-                        {isPendingTab ? "Cancel ❌" : "Reject ❌"}
+                        {isChatTab ? "Block ❌" : isPendingTab ? "Cancel ❌" : "Reject ❌"}
                         </button>
+                        {isChatTab && (
+                            <button
+                                className="connections-tab-delete-button"
+                                onClick={handleDelete}
+                            >
+                                Delete 🗑️
+                            </button>
+                        )}
                         
                         </div>
             </div>

@@ -26,8 +26,21 @@
 .connections-tab-profile-modal-image-container {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+  gap: 1rem;
   margin-bottom: 1rem;
+  flex-wrap: wrap; /* for responsiveness */
+}
+
+.connections-tab-profile-about-me {
+  flex: 1;
+  min-width: 200px;
+  max-width: 400px;
+  background-color: rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  padding: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
 }
 
 .connections-tab-profile-modal-image {
@@ -83,4 +96,20 @@
 
 .connections-tab-reject-button:hover {
   background-color: #d32f2f;
+}
+
+.connections-tab-delete-button {
+  background-color: #b71c1c; /* dark red */
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.2s ease;
+  margin-left: 10px;
+}
+
+.connections-tab-delete-button:hover {
+  background-color: #7f0000;
 }
