@@ -126,10 +126,14 @@ npm run dev
 
 ```
 match-me-web/
-├── frontend/         # React frontend
-├── backend/         # Spring Boot backend
-├── docker/postgres            # SQL schema for docker
-├── README.md
+├── backend/              # Spring Boot backend
+├── docker/
+│   └── postgres/         # SQL schema for Docker
+├── frontend/             # React frontend
+├── media/                # Stores profile images
+├── docker-compose.yml    # For starting Docker
+└── README.md
+
 ```
 
 ---
@@ -146,7 +150,7 @@ How to setup PostgreSQL Database for Backend
 1. Install PostgreSQL with Postgis Extension and remember the username and password you chose
 2. Enter in psql with your postgre user via terminal - default user is postgres
 
-< psql -U <yourusernamehere> -h localhost -p 5432> --> this will prompt your postgre user password, enter it
+< psql -U <yourPostgreSQLusernamehere> -h localhost -p 5432> --> this will prompt your postgre user password, enter it
 
 3. When you are succesfully logged in, check what databases are available to you already by using the command < \l >
 4. If no <match-me> exists, proceed to create it by writing <CREATE DATABASE "match-me";> it will return <CREATE DATABASE> if successful

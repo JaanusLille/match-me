@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 import com.kood.backend.dto.UserDTOs.UserBioDTO;
 import com.kood.backend.dto.UserDTOs.UserDTO;
 import com.kood.backend.dto.UserDTOs.UserFullDTO;
+import com.kood.backend.dto.UserDTOs.UserMeProfileDTO;
 import com.kood.backend.dto.UserDTOs.UserProfileDTO;
 import com.kood.backend.dto.UserDTOs.UserSmallDTO;
 import com.kood.backend.entity.Entities.Interest;
@@ -59,6 +60,15 @@ public class UserMapperImpl implements UserMapper {
         return UserProfileDTO.builder()
                 .id(user.getId())
                 .userDescription(user.getUserDescription())
+                .build();
+    }
+
+    @Override
+    public UserMeProfileDTO toMeProfileDTO(User user) {
+        return UserMeProfileDTO.builder()
+                .id(user.getId())
+                .userDescription(user.getUserDescription())
+                .email(user.getEmail())
                 .build();
     }
 

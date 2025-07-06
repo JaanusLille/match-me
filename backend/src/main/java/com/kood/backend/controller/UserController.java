@@ -14,6 +14,7 @@ import com.kood.backend.dto.LocationDTOs.UserLocationDTO;
 import com.kood.backend.dto.UserDTOs.UserBioDTO;
 import com.kood.backend.dto.UserDTOs.UserDTO;
 import com.kood.backend.dto.UserDTOs.UserFullDTO;
+import com.kood.backend.dto.UserDTOs.UserMeProfileDTO;
 import com.kood.backend.dto.UserDTOs.UserProfileDTO;
 import com.kood.backend.dto.UserDTOs.UserSmallDTO;
 import com.kood.backend.entity.UserEntities.User;
@@ -146,7 +147,8 @@ public class UserController {
         @GetMapping("/me/profile")
         public ResponseEntity<Map<String, Object>> getMeProfile(
                         @AuthenticationPrincipal UserDetailsImpl userDetails) {
-                UserProfileDTO retrievedUser = userMapper.toProfileDTO(userService.getUserById(userDetails.getId()));
+                UserMeProfileDTO retrievedUser = userMapper
+                                .toMeProfileDTO(userService.getUserById(userDetails.getId()));
                 Map<String, Object> response = new HashMap<>();
 
                 if (retrievedUser == null) {
