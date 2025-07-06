@@ -139,9 +139,92 @@ match-me-web/
 - PostgreSQL DB (locally or hosted)
 - Using Docker
 
+  To run the project on docker, first activate Docker and once it is ready, write `docker info` and verify.
+  Once docker is running, `docker-compose up` will activate docker to use our compose file to successfully start the project.
+
 ---
 
-## How to setup PostgreSQL Database for Backend manually in case you decide not to use Docker
+# EXTRA - Installing Docker
+
+Follow the steps below to install Docker on your system.
+
+---
+
+## 🐧 Linux (Ubuntu, Debian, Fedora, CentOS, and more)
+
+The easiest way to install Docker on most Linux distributions is to use Docker's official convenience script.
+
+**Run this single command in your terminal:**
+
+````bash
+curl -fsSL https://get.docker.com | sudo sh
+
+---
+
+## 🍎 macOS (Intel or Apple Silicon)
+
+1. Download Docker Desktop from the official website:
+   https://www.docker.com/products/docker-desktop/
+
+2. Open the `.dmg` file and drag Docker to your Applications folder.
+
+3. Launch Docker Desktop and follow the setup instructions.
+
+4. Verify installation:
+
+```bash
+docker --version
+````
+
+---
+
+## 🪟 Windows 10/11 (Pro, Enterprise, Education)
+
+1. Download Docker Desktop for Windows:
+   https://www.docker.com/products/docker-desktop/
+
+2. Run the installer and follow the prompts. WSL 2 is required (installer will guide you if it's missing).
+
+3. Reboot your machine if needed.
+
+4. Start Docker Desktop from the Start menu.
+
+5. Verify installation:
+
+```powershell
+docker --version
+```
+
+---
+
+## 🧪 Test Docker with Hello World
+
+Once installed, you can test Docker with:
+
+```bash
+docker run hello-world
+```
+
+You should see a message confirming that Docker is working correctly.
+
+---
+
+## 📦 Additional Setup (Optional)
+
+- To run Docker without `sudo` on Linux:
+
+```bash
+sudo usermod -aG docker $USER
+newgrp docker
+```
+
+---
+
+## 🔗 Resources
+
+- [Official Docker Install Docs](https://docs.docker.com/get-docker/)
+
+# EXTRA - How to setup PostgreSQL Database for Backend manually in case you decide not to use Docker
 
 1. Install PostgreSQL with Postgis Extension and remember the username and password you chose
 2. Enter in psql with your postgre user via terminal - default user is postgres

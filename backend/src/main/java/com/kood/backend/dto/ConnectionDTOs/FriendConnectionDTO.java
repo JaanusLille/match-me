@@ -12,6 +12,7 @@ public class FriendConnectionDTO {
     private Long connectionId;
     private Long myId;
     private Long friendId;
+    private boolean isReceiver;
     private Instant createdAt;
     private Instant lastMessageTimestamp;
     private int numberOfMessages;
@@ -24,6 +25,7 @@ public class FriendConnectionDTO {
         this.friendId = connection.getSender().equals(loggedInUserId)
                 ? connection.getReceiver()
                 : connection.getSender();
+        this.isReceiver = connection.getSender().equals(loggedInUserId) ? false : true;
         this.createdAt = connection.getCreatedAt();
         this.lastMessageTimestamp = connection.getLastMessageTimestamp();
         this.numberOfMessages = connection.getNumberOfMessages();
