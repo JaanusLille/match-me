@@ -17,27 +17,16 @@ const ChatUsersGrid = ({
   console.log("-----Connections--------------------2", connections)
 
 
-
-  // const connections = connections.map(conn => {
-  //   const profile = profileMap.get(conn.friendId);
-  //   return {
-  //     ...conn,
-  //     bio: profile?.bio || null,
-  //     profilePicture: profile?.profilePicture || null,
-  //   };
-  // });
-
-  // console.log("----connection from grid: ", connections)
   const handleRemove = (userId) => {
     setRemovingIds(prev => [...prev, userId]);
     setTimeout(() => {
       onUserRemoved(userId);
       setRemovingIds(prev => prev.filter(id => id !== userId));
-    }, 300); // match CSS animation duration
+    }, 300);
   };
 
 
-  const sortedConnections = connections
+  let sortedConnections = connections
     .map((conn) => {
       const lastMessageTimestamp = conn.lastMessageTimestamp || 0;
       const isOnline = onlineUsers[conn.friendId] === true;
@@ -52,12 +41,9 @@ const ChatUsersGrid = ({
         unread
       };
     })
-    .sort((a, b) => {
-      if (a.isOnline !== b.isOnline) {
-        return a.isOnline ? -1 : 1;
-      }
-      return b.lastMessageTimestamp - a.lastMessageTimestamp;
-    });
+  sortedConnections = connections.sort((a, b) => {
+  return new Date(b.lastMessageTimestamp) - new Date(a.lastMessageTimestamp);
+});
 
   return (
     <>
