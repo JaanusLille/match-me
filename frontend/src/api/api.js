@@ -198,6 +198,8 @@ const api = {
 
     createConnection: (userId) => postJSON(`${API_BASE_URL}/connections/create/${userId}`),
     blockConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/block`),
+    unblockConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/unblock`),
+
     acceptConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/accept`),
     rejectConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/reject`),
     deleteConnection: (userId) => deleteData(`${API_BASE_URL}/connections/${userId}/delete`),
@@ -206,6 +208,10 @@ const api = {
     fetchIncomingPendingConnections: () => fetchJSON(`${API_BASE_URL}/connections/incoming`),
 
     fetchFriendConnections: () => fetchJSON(`${API_BASE_URL}/connections/friend-liszt`),
+    fetchUserConnections: () => fetchJSON(`${API_BASE_URL}/connections`),
+    fetchConnectionDataByUserId: (userId) => fetchJSON(`${API_BASE_URL}/connections/${userId}`),
+
+
     fetchUserNameById: (userId) => fetchJSON(`${API_BASE_URL}/users/get-username/${userId}`),
     fetchChatHistory: (connectionId, page = 0, size = 20) =>
     fetchJSON(`${API_BASE_URL}/chat/history?connectionId=${connectionId}&page=${page}&size=${size}`), 

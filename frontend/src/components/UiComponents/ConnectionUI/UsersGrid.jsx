@@ -4,7 +4,7 @@ import ProfileModal from "./ProfileModal";
 const UserGrid = ({ users = [], classPrefix, onUserRemoved }) => {
   const [selectedUser, setSelectedUser] = useState(null);
 
-  const [removingIds, setRemovingIds] = useState([]);
+  const [removingIds, setRemovingIds] = useState([]); //for removing id from list (before reloading)
 
 const handleRemove = (userId) => {
   setRemovingIds(prev => [...prev, userId]);

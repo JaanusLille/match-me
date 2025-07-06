@@ -60,9 +60,9 @@
     align-items: center;
     justify-content: center;
     border-left: 1px solid black;
-    border-right: 1px solid black; /* or any color you prefer */
+    border-right: 1px solid black; 
     padding: 8px;
-    border-radius: 0px; /* optional for rounded corners */
+    border-radius: 0px; 
   }
 
   .user-info:hover {
@@ -121,7 +121,7 @@
     transition: all 0.2s;
     background-color: rgba(0, 0, 0, 0.3);
 
-    z-index: 1; /* Ensure button content stays on top */
+    z-index: 1; 
   }
 
   
@@ -137,7 +137,7 @@
     position: absolute;
     inset: 0;
     border-radius: 0.5rem;
-    z-index: -1; /* Place behind the button */
+    z-index: -1; 
     padding: 2px;
     background-image: conic-gradient(
       from var(--angle),
@@ -199,32 +199,32 @@
      2px  2px 0 #000;
 }
 
-.c1 { color: #FF6B00; } /* vivid orange */
-.c2 { color: #FF9248; } /* light orange */
-.c3 { color: #FFA94D; } /* soft apricot */
-.c4 { color: #FFB347; } /* warm peach */
-.c5 { color: #FF7F11; } /* tangerine */
-.c6 { color: #FFAE42; } /* gold-ish */
-.c7 { color: #FFC66E; } /* pastel orange */
-.c8 { color: #FF8C42; } /* burnt orange */
+.c1 { color: #FF6B00; } 
+.c2 { color: #FF9248; } 
+.c3 { color: #FFA94D; } 
+.c4 { color: #FFB347; }  
+.c5 { color: #FF7F11; } 
+.c6 { color: #FFAE42; } 
+.c7 { color: #FFC66E; } 
+.c8 { color: #FF8C42; } 
 
-/* Always show small logo */
+
 .small-logo {
   height: 50px;
   width: auto;
   object-fit: contain;
 }
 
-/* Adjust logo container flex and spacing */
+
 .logo-container .logo-link {
   display: flex;
   align-items: center;
   gap: 0.5rem;
 }
 
-/* Text logo default size */
+
 .multicolor-logo {
-  font-size: 1.8rem; /* example normal size */
+  font-size: 1.8rem; 
 }
 
 /* Mobile styles */
@@ -246,11 +246,11 @@
     padding: 0.4rem 0.8rem;
     font-size: 0.9rem;
   }
-  /* Make text logo much smaller */
+  
   .multicolor-logo {
     font-size: 0.9rem; /* smaller font on mobile */
   }
-  /* Optionally reduce small logo size slightly on mobile */
+
   .small-logo {
     height: 25px;
   }
@@ -263,7 +263,7 @@
     max-width: 220px;
     display: flex;
     align-items: center;
-    gap: 20px;              /* a bit more space between pic and name */
+    gap: 20px;             
     flex-shrink: 0;
     flex-wrap: nowrap;
     background: rgba(255, 255, 255, 0.1);
@@ -276,9 +276,9 @@
     height: 28px !important;
     min-width: 28px !important;
     min-height: 28px !important;
-    /* border-radius: 50%; */
+    /* border-radius: 50%;  no img radius for this here i guess*/ 
     flex-shrink: 0;
-    display: block;          /* avoid inline-gap issues */
+    display: block;          
   }
 
   .user-name {

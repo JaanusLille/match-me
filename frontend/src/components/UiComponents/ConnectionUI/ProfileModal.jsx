@@ -35,9 +35,9 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
                 } else if(isIncomingTab ) {
                     await api.rejectConnection(user.id);
                     console.log("Rejected incoming connection from ", user.username);
-                } else if(isIncomingTab) {
-                    await api.blockConnection(user.id);
-                    console.log("Blocked connection with ", user.username);
+                } else if(isChatTab) {
+                    await api.rejectConnection(user.id);
+                    console.log("Deleted connection with ", user.username);
                 } else {
                     await api.rejectConnection(user.id);
                     console.log("Blocked reccommended user ", user.username);
@@ -52,13 +52,16 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
             }
         };
 
-         const handleDelete = async () => {
-            try {if (isChatTab) {
-                    await api.deleteConnection(user.id);
-                    console.log("Deleted user connection with ", user.username);
+         const handleBlock = async () => {
+            try {if (isChatTab && !isBlockedByMe) {
+                    await api.blockConnection(user.friendId);
+                    console.log("Blocked user connection with ", user.username);
+                }else{
+                    await api.unblockConnection(user.friendId);
+                    console.log("Unblocked user connection with ", user.username);
                 }
-                onUserRemoved?.(user.id);
             } catch (error) {
+                console.log("User id for deletion: ",user.username)
                 console.error("Error deleting connection:", error.message);
             } finally {
                 onClose();
@@ -68,6 +71,8 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
         const isIncomingTab = classPrefix === "incoming-connections-tab";
         const isPendingTab = classPrefix === "pending-connections-tab";
         const isChatTab = classPrefix === "chat-tab"; //also includes about-me for user profile in chat
+
+        const isBlockedByMe = user.receiverStatus === "BLOCKED";
 
 
     
@@ -108,13 +113,13 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
                         </button>
                         )}
                         
-                        <button className="connections-tab-reject-button" onClick={handleReject}>
-                        {isChatTab ? "Block ❌" : isPendingTab ? "Cancel ❌" : "Reject ❌"}
+                       <button className="connections-tab-reject-button" onClick={handleBlock}>
+                        {isChatTab ? (isBlockedByMe ? "Unblock 🔓" : "Block ❌") : isPendingTab ? "Cancel ❌" : "Reject ❌"}
                         </button>
                         {isChatTab && (
                             <button
                                 className="connections-tab-delete-button"
-                                onClick={handleDelete}
+                                onClick={handleReject}
                             >
                                 Delete 🗑️
                             </button>

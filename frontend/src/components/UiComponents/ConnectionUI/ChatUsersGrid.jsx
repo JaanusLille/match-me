@@ -10,24 +10,24 @@ const ChatUsersGrid = ({
   onUserClick,
   viewerId,
   onlineUsers = {},
-  userProfiles
+
 }) => {
   const [profileUser, setProfileUser] = useState(null);
   const [removingIds, setRemovingIds] = useState([]);
-  console.log(userProfiles);
+  console.log("-----Connections--------------------2", connections)
 
-  const profileMap = new Map(userProfiles.map(profile => [profile.id, profile]));
 
-  const enrichedConnections = connections.map(conn => {
-    const profile = profileMap.get(conn.friendId);
-    return {
-      ...conn,
-      bio: profile?.bio || null,
-      profilePicture: profile?.profilePicture || null,
-    };
-  });
 
-  console.log("----connection from grid: ", connections)
+  // const connections = connections.map(conn => {
+  //   const profile = profileMap.get(conn.friendId);
+  //   return {
+  //     ...conn,
+  //     bio: profile?.bio || null,
+  //     profilePicture: profile?.profilePicture || null,
+  //   };
+  // });
+
+  // console.log("----connection from grid: ", connections)
   const handleRemove = (userId) => {
     setRemovingIds(prev => [...prev, userId]);
     setTimeout(() => {
@@ -37,7 +37,7 @@ const ChatUsersGrid = ({
   };
 
 
-  const sortedConnections = enrichedConnections
+  const sortedConnections = connections
     .map((conn) => {
       const lastMessageTimestamp = conn.lastMessageTimestamp || 0;
       const isOnline = onlineUsers[conn.friendId] === true;
@@ -79,7 +79,7 @@ const ChatUsersGrid = ({
                     className={`online-indicator ${conn.isOnline ? "online" : "offline"}`}
                     title={conn.isOnline ? "Online" : "Offline"}
                   />
-                  {conn.friendUsername || `User #${conn.friendId}`}
+                  {conn.username || `User #${conn.friendId}`}
                 </div>
 
                 <div className="chat-subline">

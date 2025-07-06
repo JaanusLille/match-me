@@ -1,62 +1,124 @@
 import { useEffect, useState } from 'react';
 import api from '../api/api';
+import useOptions from './useOptions'; // ← Required for name lookups
 
+const findNameById = (list, id) => list?.find(item => item.id === id)?.name || 'Unknown';
 
 const useFriendConnections = (viewerId) => {
-    const [connections, setConnections] = useState([]);
-    const [unreadCounts, setUnreadCounts] = useState({});
-    const [loading, setLoading] = useState(true);
-useEffect(() => {
-        const fetchConnections = async () => {
-              try {
-                    const conns = await api.fetchFriendConnections();
-                    const withNames = await Promise.all(
-                    conns.map(async (conn) => {
-                        try {
-                            const res = await api.fetchUserNameById(conn.friendId);
-                            return { ...conn, friendUsername: res.username};
-                        } catch (err) {
-                            console.error(`Failed to fetch username for ID ${conn.friendId}`, err);
-                            return { ...conn, friendUsername: `User #${conn.friendId}` };
-                        }
-                    })
-            );
+  const [connections, setConnections] = useState([]);
+  const [unreadCounts, setUnreadCounts] = useState({});
+  const [loading, setLoading] = useState(true);
 
-            const unreadCountsTemp = {};
-            await Promise.all(withNames.map(async(conn) => {
-                try {
-                    const history = await api.fetchChatHistory(conn.connectionId, 0, 50);
-                    const unreadMessages = history.content.filter(
-                        msg => msg.receiver === viewerId && msg.status === 'SENT'
-                    );
+  const {
+    purposes,
+    genders,
+    nationalities,
+    interests,
+    personalities,
+    loading: optionsLoading,
+  } = useOptions();
 
-                    if (unreadMessages.length > 0 ){
-                        unreadCountsTemp[conn.friendId] = unreadMessages.length;
-                    }
-                } catch (err) {
-                    console.error("Failed to get unread messages: ", err);
-                }
-            }));
-            setConnections(withNames);
-            setUnreadCounts(unreadCountsTemp);
-        } catch (err) {
-            console.error('Error loading connections: ', err);
-        } finally {
-            setLoading(false); // Stop loading
-        }
+  const getPurposeName = (id) => findNameById(purposes, id);
+  const getGenderName = (id) => findNameById(genders, id);
+  const getNationalityName = (id) => findNameById(nationalities, id);
+  const getInterestNames = (ids) => ids?.map(id => findNameById(interests, id)) || [];
+  const getPersonalityNames = (ids) => ids?.map(id => findNameById(personalities, id)) || [];
+
+  useEffect(() => {
+    if (optionsLoading || !viewerId) return;
+
+    const fetchConnections = async () => {
+      setLoading(true);
+
+      try {
+        const friendIds = await api.fetchUserConnections();
+
+        const enrichedConnections = await Promise.all(
+          friendIds.map(async (conn) => {
+            const friendId = conn;
+
+            try {
+              const [userConnData, userData, userBio, userProfile, matchInfo] = await Promise.all([
+                api.fetchConnectionDataByUserId(friendId),
+                api.fetchUserById(friendId),
+                api.fetchUserBioById(friendId),
+                api.fetchUserProfileById(friendId),
+                api.fetchUsersMatchingInfoById(friendId),
+              ]);
+
+              const bio = userBio.profile;
+
+              function calculateAge(birthDateStringOrDate) {
+                if (!birthDateStringOrDate) return null;
+                const birthDate = new Date(birthDateStringOrDate);
+                if (isNaN(birthDate)) return null;
+                const today = new Date();
+                let age = today.getFullYear() - birthDate.getFullYear();
+                const monthDiff = today.getMonth() - birthDate.getMonth();
+                const dayDiff = today.getDate() - birthDate.getDate();
+                if (monthDiff < 0 || (monthDiff === 0 && dayDiff < 0)) age--;
+                return age;
+              }
+
+              return {
+                ...conn,
+                ...userConnData,
+                ...userData.user,
+                profilePicture: userData.user.profileImageName,
+                aboutMe: userProfile.profile.userDescription,
+                bio: {
+                  gender: getGenderName(bio.genderId),
+                  age: calculateAge(bio.birthDate),
+                  purpose: getPurposeName(bio.purposeId),
+                  nationality: getNationalityName(bio.nationalityId),
+                  interests: getInterestNames(bio.interestIds),
+                  personalities: getPersonalityNames(bio.personalityIds),
+                  sharedInterests: matchInfo.matchInfo.sharedInterests,
+                  sharedPersonalities: matchInfo.matchInfo.sharedPersonalities,
+                  distance: matchInfo.matchInfo.distance,
+                  score: matchInfo.matchInfo.score,
+                },
+              };
+            } catch (err) {
+              console.error(`Failed to fetch full data for ID ${friendId}`, err);
+              return {
+                ...conn,
+                profilePicture: null,
+                bio: null,
+                aboutMe: '',
+              };
+            }
+          })
+        );
+
+        const unreadCountsTemp = {};
+        await Promise.all(
+          enrichedConnections.map(async (conn) => {
+            try {
+              const history = await api.fetchChatHistory(conn.connectionId, 0, 50);
+              const unread = history.content.filter(
+                (msg) => msg.receiver === viewerId && msg.status === 'SENT'
+              );
+              if (unread.length > 0) unreadCountsTemp[conn.friendId] = unread.length;
+            } catch (err) {
+              console.error('Failed to get unread messages: ', err);
+            }
+          })
+        );
+
+        setConnections(enrichedConnections);
+        setUnreadCounts(unreadCountsTemp);
+      } catch (err) {
+        console.error('Error loading connections: ', err);
+      } finally {
+        setLoading(false);
+      }
     };
 
-        if (viewerId) {
-            setLoading(true); // Set loading to true before starting the fetch
-            fetchConnections();
-        }
+    fetchConnections();
+  }, [viewerId, optionsLoading]);
 
-    }, [viewerId]);
-
-    return {connections, unreadCounts, setConnections, setUnreadCounts};
+  return { connections, unreadCounts, setConnections, setUnreadCounts, loading };
 };
-
-
-
 
 export default useFriendConnections;

@@ -31,11 +31,11 @@ const ChatTab = () => {
     setConnections,
     setUnreadCounts,
   } = useFriendConnections(viewerId);
-console.log("-----Connections--------------------1", connections)
-const friendIds = connections.map(conn => conn.friendId);
-console.log("-----FriendIDs--------------------2", friendIds)
-const { users: userProfiles, loading: profilesLoading, error: profilesError } = useUserProfiles({ userIds: friendIds });
-console.log("-----UserProfiles--------------------3",userProfiles)
+    console.log("-----Connections--------------------1", connections)
+    // const friendIds = connections.map(conn => conn.friendId);
+    // console.log("-----FriendIDs--------------------2", friendIds)
+    // const { users: userProfiles, loading: profilesLoading, error: profilesError } = useUserProfiles({ userIds: friendIds });
+    // console.log("-----UserProfiles--------------------3",userProfiles)
   // -----------------------------------------------------------------------------
 
   // We use this react element to Stomp the WebSocket connections into the ChatTab component, whether it likes it or not
@@ -254,7 +254,7 @@ console.log("-----UserProfiles--------------------3",userProfiles)
             activeUserId={activeChatUser}
             onUserClick={openChatWith}
             onlineUsers={onlineUsers}
-            userProfiles={userProfiles}
+            
           />
         </aside>
         <main className="chat-main">
