@@ -32,7 +32,7 @@ const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId
   const getUsernameById = (id) => {
     if (id === viewerId) return 'You';
     const user = connections?.find(c => c.friendId === id);
-    return user?.friendUsername || `User #${id}`;
+    return user?.username || `User #${id}`;
   };
 
   // Scroll to bottom when new messages arrive if user was at bottom before
