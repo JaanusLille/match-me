@@ -44,8 +44,7 @@ public class ConnectionController {
 
     // GET:
 
-    // Get all connections involving the logged-in user
-    // This is the equivalent of a friendship liszt
+    // Get all connections involving the logged-in user regardless of status
     @GetMapping
     public ResponseEntity<List<Long>> getAll(@AuthenticationPrincipal UserDetailsImpl user) {
         return ResponseEntity.ok(connectionService.getAllConnections(user.getId()));
@@ -122,6 +121,14 @@ public class ConnectionController {
     public ResponseEntity<Connection> block(@AuthenticationPrincipal UserDetailsImpl user,
             @PathVariable Long userId) {
         return ResponseEntity.ok(connectionService.blockConnection(user.getId(), userId));
+    }
+
+    // Unblock the current user by setting their side to ACCEPTED, the other remains
+    // whatever it was before
+    @PostMapping("/{userId}/unblock")
+    public ResponseEntity<Connection> unblock(@AuthenticationPrincipal UserDetailsImpl user,
+            @PathVariable Long userId) {
+        return ResponseEntity.ok(connectionService.unblockConnection(user.getId(), userId));
     }
 
     // Reject a user in a connection if the logged-in user is part of that

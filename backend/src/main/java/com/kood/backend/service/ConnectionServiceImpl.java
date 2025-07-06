@@ -138,7 +138,8 @@ public class ConnectionServiceImpl implements ConnectionService {
     public Connection acceptConnection(Long receiverId, Long senderId) {
         // Find the connection or throw if not found.
         Connection connection = connectionRepository.findBySenderAndReceiver(senderId, receiverId)
-                .orElseThrow(EntityNotFoundException::new);
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "No connection found where the user is receiver and pending"));
 
         // Only the receiver can accept this request.
         if (!connection.getReceiver().equals(receiverId)) {
@@ -148,6 +149,21 @@ public class ConnectionServiceImpl implements ConnectionService {
         // Update status to accepted and save.
         connection.setSenderStatus(ConnectionStatus.ACCEPTED);
         connection.setReceiverStatus(ConnectionStatus.ACCEPTED);
+        return connectionRepository.save(connection);
+    }
+
+    @Override
+    public Connection unblockConnection(Long meId, Long userId) {
+        Connection connection = connectionRepository.findBySenderAndReceiver(meId, userId)
+                .or(() -> connectionRepository.findBySenderAndReceiver(userId, meId))
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Connection does not exist between these users, unable to proceed."));
+
+        if (connection.getSender().equals(meId)) {
+            connection.setSenderStatus(ConnectionStatus.ACCEPTED);
+        } else if (connection.getReceiver().equals(meId)) {
+            connection.setReceiverStatus(ConnectionStatus.ACCEPTED);
+        }
         return connectionRepository.save(connection);
     }
 
@@ -191,10 +207,12 @@ public class ConnectionServiceImpl implements ConnectionService {
     }
 
     @Override
-    public void deleteConnectionIfNoMessages(Long userId, Long candidateId) {
+    public void deleteConnectionIfNoMessages(Long meId, Long userId) {
         // Get the connection.
-        Connection connection = connectionRepository.findBySenderAndReceiver(userId, candidateId)
-                .orElseThrow(EntityNotFoundException::new);
+        Connection connection = connectionRepository.findBySenderAndReceiver(meId, userId)
+                .or(() -> connectionRepository.findBySenderAndReceiver(userId, meId))
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Connection does not exist between these users, unable to proceed."));
 
         // Ensure the user is either requester or receiver.
         if (!isUserInConnection(userId, connection)) {

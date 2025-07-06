@@ -28,6 +28,8 @@ public interface ConnectionService {
 
     Connection blockConnection(Long userId, Long candidateId);
 
+    Connection unblockConnection(Long userId, Long candidateId);
+
     Connection rejectConnection(Long userId, Long candidateId);
 
     // Delete the connection only if it has no associated messages
