@@ -77,12 +77,12 @@ export const StompProvider = ({ children }) => {
         const onlineStatusMap = JSON.parse(msg.body);
         console.log("[WS] Online status received:", onlineStatusMap);
 
-    // Update state immediately after receiving new online status
-    setOnlineUsers((prevOnlineUsers) => {
-      const updatedOnlineUsers = { ...prevOnlineUsers, ...onlineStatusMap };
-      console.log("[Updated Online Status]", updatedOnlineUsers);
-      return updatedOnlineUsers;
-    });
+        // Update state immediately after receiving new online status
+        setOnlineUsers((prevOnlineUsers) => {
+          const updatedOnlineUsers = { ...prevOnlineUsers, ...onlineStatusMap };
+          console.log("[Updated Online Status]", updatedOnlineUsers);
+          return updatedOnlineUsers;
+          });
       });
 
       client.subscribe('/user/queue/typing', (msg) => {

@@ -18,7 +18,7 @@
 
   - Biographical data (min. 5 fields) & “About Me” section
   - Interests, preferences, and what the user is looking for
-  - Profile picture upload (with default placeholder 👤)
+  - Profile picture upload (with default picture provided on registration)
   - Editable at any time
 
 - **Location Awareness**
@@ -74,10 +74,6 @@
 ## 🧪 Data Seeding
 
 - Load 100+ mock users with diverse bios and interests
-- Script available to:
-  - Drop the database
-  - Reload users from seed file
-- Supports demo scenarios: empty state, few users, many users
 
 ---
 
@@ -145,7 +141,7 @@ match-me-web/
 
 ---
 
-How to setup PostgreSQL Database for Backend
+## How to setup PostgreSQL Database for Backend manually in case you decide not to use Docker
 
 1. Install PostgreSQL with Postgis Extension and remember the username and password you chose
 2. Enter in psql with your postgre user via terminal - default user is postgres
