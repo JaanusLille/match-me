@@ -16,6 +16,10 @@ public interface ConnectionService {
     // Retrieve all connections (any status) that involve the given user
     List<Long> getAllConnections(Long userId);
 
+    List<Long> getConnections(Long userId);
+
+    Connection getConnection(Long meId, Long userId);
+
     // Retrieve all connections with a specific status (e.g., PENDING, ACCEPTED) for
     // the given user
     List<Connection> getConnectionsByStatus(Long userId, ConnectionStatus status, boolean acceptedView);

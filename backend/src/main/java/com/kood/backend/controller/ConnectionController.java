@@ -43,11 +43,24 @@ public class ConnectionController {
     // --------------------------------------------------------------------------------------------------------------
 
     // GET:
-
-    // Get all connections involving the logged-in user regardless of status
-    @GetMapping
+    @GetMapping("/all")
     public ResponseEntity<List<Long>> getAll(@AuthenticationPrincipal UserDetailsImpl user) {
         return ResponseEntity.ok(connectionService.getAllConnections(user.getId()));
+    }
+
+    // Get connection involving the logged-in user regardless of status
+    @GetMapping("/{userId}")
+    public ResponseEntity<FriendConnectionDTO> getFriendConnection(
+            @AuthenticationPrincipal UserDetailsImpl user,
+            @PathVariable Long userId) {
+        Connection connection = connectionService.getConnection(user.getId(), userId);
+        FriendConnectionDTO connectionDTO = new FriendConnectionDTO(connection, user.getId());
+        return ResponseEntity.ok(connectionDTO);
+    }
+
+    @GetMapping
+    public ResponseEntity<List<Long>> getConnections(@AuthenticationPrincipal UserDetailsImpl user) {
+        return ResponseEntity.ok(connectionService.getConnections(user.getId()));
     }
 
     // A Liszt to return Friends for Chat window

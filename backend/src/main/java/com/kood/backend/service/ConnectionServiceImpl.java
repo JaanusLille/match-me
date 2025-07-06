@@ -8,6 +8,7 @@ import com.kood.backend.repository.ConnectionRepository;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
+
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
@@ -60,7 +61,15 @@ public class ConnectionServiceImpl implements ConnectionService {
 
     // --------------------------------------------------------------------------------------------------------------
     // GET
+    @Override
+    public Connection getConnection(Long meId, Long userId) {
+        Connection connection = connectionRepository.findBySenderAndReceiver(meId, userId)
+                .or(() -> connectionRepository.findBySenderAndReceiver(userId, meId))
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Connection does not exist between these users, unable to proceed."));
 
+        return connection;
+    }
     // Get all connections of logged-in user
     // Regardless of status
 
@@ -99,7 +108,28 @@ public class ConnectionServiceImpl implements ConnectionService {
         return new ArrayList<>(uniqueUserIds);
     }
 
-    // Get all connections of logged-in user, that have specified status
+    @Override
+    public ArrayList<Long> getConnections(Long userId) {
+        // Get all connections of logged-in user, that have specified status
+        List<Connection> acceptedConnections = getConnectionsByStatus(userId,
+                ConnectionStatus.ACCEPTED, true);
+        List<Connection> blockedConnections = getConnectionsByStatus(userId,
+                ConnectionStatus.BLOCKED, true);
+        List<Connection> connections = new ArrayList<>();
+        connections.addAll(acceptedConnections);
+        connections.addAll(blockedConnections);
+
+        ArrayList<Long> otherUserIdsList = new ArrayList<>();
+
+        for (Connection conn : connections) {
+            if (conn.getReceiver().equals(userId)) {
+                otherUserIdsList.add(conn.getSender());
+            } else if (conn.getSender().equals(userId)) {
+                otherUserIdsList.add(conn.getReceiver());
+            }
+        }
+        return otherUserIdsList;
+    }
 
     @Override
     public List<Connection> getConnectionsByStatus(Long userId, ConnectionStatus status, boolean acceptedView) {
