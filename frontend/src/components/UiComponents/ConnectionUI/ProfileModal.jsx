@@ -83,28 +83,29 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved, updateConnecti
             }
         };
 
-        const handleBlock = async () => {
-            console.log("user.id:", user.id);
-            console.log("user.friendId:", user.friendId);
-            try {if (isChatTab && !isBlockedByMe) {
-                    await api.blockConnection(user.friendId);
-                    console.log("Blocked user connection with ", user.username);
-                    console.log("Sending connection status update:", user.myId, user.friendId);
-                    sendConnectionStatusUpdate(user.myId, user.friendId);
-                
-                }else{
-                    await api.unblockConnection(user.friendId);
-                    console.log("Unblocked user connection with ", user.username);
-                    console.log("Sending connection status update:", user.myId, user.friendId);
-                    sendConnectionStatusUpdate(user.myId, user.friendId);
-                }
-            } catch (error) {
-                console.log("User id for deletion: ",user.username)
-                console.error("Error deleting connection:", error.message);
-            } finally {
-                onClose();
-            }
-        };
+const handleBlock = async () => {
+    try {
+        if (isChatTab && !isBlockedByMe) {
+            await api.blockConnection(user.friendId);
+            console.log("Blocked user connection with ", user.username);
+            sendConnectionStatusUpdate(user.myId, user.friendId);
+
+            const statusKey = user.userIsReceiver ? 'receiverStatus' : 'senderStatus';
+            updateConnectionStatus?.(user.friendId, { [statusKey]: 'BLOCKED' });
+        } else {
+            await api.unblockConnection(user.friendId);
+            console.log("Unblocked user connection with ", user.username);
+            sendConnectionStatusUpdate(user.myId, user.friendId);
+
+            const statusKey = user.userIsReceiver ? 'receiverStatus' : 'senderStatus';
+            updateConnectionStatus?.(user.friendId, { [statusKey]: 'ACCEPTED' }); // or whatever the fallback should be
+        }
+    } catch (error) {
+        console.error("Error blocking/unblocking connection:", error.message);
+    } finally {
+        onClose();
+    }
+};
 
 
     

@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import api from '../api/api';
-import useOptions from './useOptions'; // ← Required for name lookups
+import useOptions from './useOptions'; 
+import { useStomp } from '../components/UiComponents/ConnectionUI/StompProvider';
 
 const findNameById = (list, id) => list?.find(item => item.id === id)?.name || 'Unknown';
 
@@ -8,6 +9,10 @@ const useFriendConnections = (viewerId) => {
   const [connections, setConnections] = useState([]);
   const [unreadCounts, setUnreadCounts] = useState({});
   const [loading, setLoading] = useState(true);
+
+  
+  const { setRefreshConnectionStatusFn } = useStomp();
+  
 
   const {
     purposes,
@@ -24,8 +29,8 @@ const useFriendConnections = (viewerId) => {
   const getInterestNames = (ids) => ids?.map(id => findNameById(interests, id)) || [];
   const getPersonalityNames = (ids) => ids?.map(id => findNameById(personalities, id)) || [];
 
-    const removeChatConnection = (userId) => { //used when matched user is deleted by user from their friends list in chat. 
-        // console.log("[Hook] removeChatConnection called with userId:", userId);
+    const removeChatConnection = (userId) => {
+         console.log("[Hook] removeChatConnection called with userId:", userId);
         setConnections((prev) => prev.filter((conn) => conn.friendId !== userId));
         setUnreadCounts((prev) => {
             const updated = { ...prev };
@@ -34,27 +39,34 @@ const useFriendConnections = (viewerId) => {
         });
     };
 
-  let updateConnectionStatus = (userId, updatedFields) => {
-    console.log("updating id : ", userId, updatedFields)
-    setConnections(prev =>
-      prev.map(conn =>
-        conn.friendId === userId ? { ...conn, ...updatedFields } : conn
-      )
-    );
-  };
+const updateConnectionStatus = useCallback((userId, updatedFields) => { //Call back to avoid infinite loops, used when truly necessary.. (profile modal block)
+  console.log("updating id : ", userId, updatedFields);
+  setConnections(prev =>
+    prev.map(conn =>
+      conn.friendId === userId ? { ...conn, ...updatedFields } : conn
+    )
+  );
+}, [setConnections]);
 
-  const refreshConnectionStatus = async (friendId) => {
-    try {
-      const updatedConnectionData = await api.fetchConnectionDataByUserId(friendId);
+  
+  const refreshConnectionStatus = useCallback(async (friendId) => { //(socket)
+  console.log("pump!:", friendId);
+  try {
+    const updatedConnectionData = await api.fetchConnectionDataByUserId(friendId);
 
-      updateConnectionStatus(friendId, {
-        senderStatus: updatedConnectionData.senderStatus,
-        receiverStatus: updatedConnectionData.receiverStatus,
-      });
-    } catch (err) {
-      console.error("Failed to refresh connection status:", err);
-    }
-  };
+    updateConnectionStatus(friendId, {
+      senderStatus: updatedConnectionData.senderStatus,
+      receiverStatus: updatedConnectionData.receiverStatus,
+    });
+  } catch (err) {
+    console.error("Failed to refresh connection status:", err);
+  }
+}, [updateConnectionStatus]);
+
+  useEffect(() => {
+  setRefreshConnectionStatusFn(() => refreshConnectionStatus);
+  }, [refreshConnectionStatus]);
+
 
   useEffect(() => {
     if (optionsLoading || !viewerId) return;
@@ -151,7 +163,7 @@ const useFriendConnections = (viewerId) => {
     fetchConnections();
   }, [viewerId, optionsLoading]);
 
-  return { connections, unreadCounts, setConnections, setUnreadCounts, loading, removeChatConnection, updateConnectionStatus,  };
+  return { connections, unreadCounts, setConnections, setUnreadCounts, loading, removeChatConnection, updateConnectionStatus };
 };
 
 export default useFriendConnections;

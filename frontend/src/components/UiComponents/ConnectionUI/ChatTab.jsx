@@ -9,7 +9,6 @@ import { formatMessages } from "../../../handlers/formatMessages";
 import { useStomp } from "./StompProvider";
 import { useActiveChat } from "../../../hooks/useActiveChat";
 import './aMobile.css';
-import { useUserProfiles } from "../../../hooks/useUserProfiles";
 
 
 const ChatTab = () => {
@@ -20,6 +19,7 @@ const ChatTab = () => {
   const rawToken = localStorage.getItem("Authorization");
   const payload = JSON.parse(atob(rawToken.split('.')[1]));
   const viewerId = payload.id;
+  
 
   // -----------------------------------------------------------------------------
 
@@ -34,6 +34,9 @@ const ChatTab = () => {
     updateConnectionStatus,
   } = useFriendConnections(viewerId);
 console.log("CONNECTIONS FROM useFriendConnections", connections)
+
+
+
   // -----------------------------------------------------------------------------
 
   // We use this react element to Stomp the WebSocket connections into the ChatTab component, whether it likes it or not
@@ -69,7 +72,9 @@ console.log("CONNECTIONS FROM useFriendConnections", connections)
   });
 
   // -----------------------------------------------------------------------------
-
+  
+  // to disable chat--------------------------------------
+  const activeConnection = connections.find(conn => conn.friendId === activeChatUser);
   // This updates unread messages 
 
   useEffect(() => {
@@ -270,6 +275,7 @@ console.log("CONNECTIONS FROM useFriendConnections", connections)
               onTyping={handleTyping}
               isTyping={typingStatus[activeChatUser]}
               connections={connections}
+              activeConnection={activeConnection}
             />
           )}
         </main>

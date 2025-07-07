@@ -2,7 +2,7 @@ import React, { useRef, useState, useEffect } from 'react';
 import './ChatBox.css';
 import './aMobile.css';
 
-const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId, onTyping, isTyping, connections }) => {
+const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId, onTyping, isTyping, connections, activeConnection  }) => {
 
   const [newMessage, setNewMessage] = useState("");
   const typingTimeoutRef = useRef(null);
@@ -11,7 +11,7 @@ const ChatBox = ({ messages, onSendMessage, onLoadMore, activeChatUser, viewerId
   const messagesContainerRef = useRef(null);
   const messagesEndRef = useRef(null);
   const textareaRef = useRef(null);
-
+  const isBlocked = activeConnection?.senderStatus === 'BLOCKED' || activeConnection?.receiverStatus === 'BLOCKED';
   const emojiList = ['😀', '😂', '😍', '👍', '🙏', '😢', '🔥', '💯', '🎉', '😎']; //Maybe will use them later..
 
   // Track whether we should auto-scroll (only when at bottom)
@@ -123,7 +123,8 @@ const handleTyping = (e) => {
           value={input}
           onChange={handleTyping}
           onKeyDown={handleKeyDown}
-          placeholder="Type your message..."
+          placeholder={isBlocked ? "You can't message this user." : "Type your message..."}
+          disabled={isBlocked}
           rows={1}
         />
         <button onClick={handleSend}>Send</button>

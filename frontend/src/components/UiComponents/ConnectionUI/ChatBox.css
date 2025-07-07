@@ -119,5 +119,15 @@
   border-radius: 8px;
   display: inline-block;
 }
+/* Disabled chat setting */
 
+.chatbox-input textarea:disabled {
+  background-color: #f2dede;
+  cursor: not-allowed;
+}
+
+.chatbox-input button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
 
