@@ -8,11 +8,37 @@ import { useStomp } from './StompProvider';
 
 
 
-const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
+const ProfileModal = ({user, onClose, classPrefix, onUserRemoved, updateConnectionStatus }) => {
     if (!user) return null;
 
     const { sendConnectionStatusUpdate } = useStomp();
     const profileSecureImageUrl = useSecureImage(user.profilePicture);
+
+    const isIncomingTab = classPrefix === "incoming-connections-tab";
+    const isPendingTab = classPrefix === "pending-connections-tab";
+    const isChatTab = classPrefix === "chat-tab"; //also includes about-me for user profile in chat
+    const isBlockedByMe = user.userIsReceiver
+                                ? user.receiverStatus === "BLOCKED"
+                                : user.senderStatus === "BLOCKED";
+
+
+    const isSender = !user.userIsReceiver;
+    const myStatus = isSender ? user.senderStatus : user.receiverStatus;
+    const theirStatus = isSender ? user.receiverStatus : user.senderStatus;
+
+    // True if one side blocked and the other rejected (show only Delete)
+    const isDeletedConnection = isChatTab && (
+    (myStatus === "BLOCKED" && theirStatus === "REJECTED") ||
+    (myStatus === "REJECTED" && theirStatus === "BLOCKED")
+    );
+
+    // True if connection is active (both accepted or neither rejected/blocked)
+        const acceptedStatuses = ["ACCEPTED", "ACTIVE"];
+
+        const bothAccepted = isChatTab && 
+        acceptedStatuses.includes(myStatus) && 
+        acceptedStatuses.includes(theirStatus);
+
 
         const handleMatch = async () => {
             try {
@@ -23,7 +49,7 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
                     await api.createConnection(user.id);
                     console.log("Matched with", user.username);
                 }
-                onUserRemoved?.(user.id);
+                onUserRemoved?.(user.friendId ?? user.id);
             } catch (error) {
                 console.error("Error accepting(matching) connection:", error.message);
             }finally {
@@ -35,18 +61,18 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
             try {if (isPendingTab) {
                     await api.deleteConnection(user.id);
                     console.log("Canceled pending connection to ", user.username);
+                    onUserRemoved?.(user.id);
                 } else if(isIncomingTab ) {
                     await api.rejectConnection(user.id);
                     console.log("Rejected incoming connection from ", user.username);
+                    onUserRemoved?.(user.id);
                 } else if(isChatTab) {
                     await api.rejectConnection(user.id);
                     console.log("Deleted connection with ", user.username);
+                    onUserRemoved?.(user.id);
                 } else {
                     await api.rejectConnection(user.id);
                     console.log("Blocked reccommended user ", user.username);
-                }
-                if(!isChatTab){
-                onUserRemoved?.(user.id);
                 }
             } catch (error) {
                 console.error("Error rejecting(blocking) connection:", error.message);
@@ -77,12 +103,6 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
                 onClose();
             }
         };
-
-        const isIncomingTab = classPrefix === "incoming-connections-tab";
-        const isPendingTab = classPrefix === "pending-connections-tab";
-        const isChatTab = classPrefix === "chat-tab"; //also includes about-me for user profile in chat
-
-        const isBlockedByMe = user.receiverStatus === "BLOCKED";
 
 
     
@@ -119,20 +139,51 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
                         <div className="connections-tab-profile-modal-actions">
                         {!isPendingTab && !isChatTab && (
                         <button className="connections-tab-match-button" onClick={handleMatch}>
-                        Match ✅
+                            Match ✅
                         </button>
                         )}
+
                         
-                       <button className="connections-tab-reject-button" onClick={handleBlock}>
-                        {isChatTab ? (isBlockedByMe ? "Unblock 🔓" : "Block ❌") : isPendingTab ? "Cancel ❌" : "Reject ❌"}
+                        {isChatTab && isDeletedConnection && (
+                        <button
+                            className="connections-tab-delete-button"
+                            onClick={handleReject}
+                        >
+                            Delete 🗑️
                         </button>
-                        {isChatTab && (
-                            <button
-                                className="connections-tab-delete-button"
-                                onClick={handleReject}
-                            >
-                                Delete 🗑️
+                        )}
+
+                        {isChatTab && bothAccepted && (
+                        <>
+                            <button className="connections-tab-reject-button" onClick={handleBlock}>
+                            {isBlockedByMe ? "Unblock 🔓" : "Block ❌"}
                             </button>
+                            <button
+                            className="connections-tab-delete-button"
+                            onClick={handleReject}
+                            >
+                            Delete 🗑️
+                            </button>
+                        </>
+                        )}
+
+                        
+                        {isChatTab && !isDeletedConnection && !bothAccepted && (
+                        <button className="connections-tab-reject-button" onClick={handleBlock}>
+                            {isBlockedByMe ? "Unblock 🔓" : "Block ❌"}
+                        </button>
+                        )}
+
+                        {isPendingTab && (
+                        <button className="connections-tab-reject-button" onClick={handleBlock}>
+                            Cancel ❌
+                        </button>
+                        )}
+
+                        {!isPendingTab && !isChatTab && (
+                        <button className="connections-tab-reject-button" onClick={handleBlock}>
+                            Reject ❌
+                        </button>
                         )}
                         
                         </div>

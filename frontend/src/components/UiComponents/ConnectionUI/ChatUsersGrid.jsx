@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import "./ChatUsersGrid.css";
 import './aMobile.css';
 import ProfileModal from "./ProfileModal";
@@ -61,11 +61,12 @@ const sortedConnections = enrichedConnections.sort((a, b) => {
         ) : (
           sortedConnections.map((conn) => {
             const isActive = conn.friendId === activeUserId;
+            const isBlocked = conn.senderStatus === "BLOCKED" || conn.receiverStatus === "BLOCKED";
 
             return (
               <div
                 key={conn.connectionId}
-                className={`chat-user-box ${isActive ? "active" : ""}`}
+                className={`chat-user-box ${isActive ? "active" : ""} ${isBlocked ? "blocked" : ""}`}
                 onClick={() => onUserClick(conn.friendId)}
               >
                 <div className="chat-username">
@@ -79,14 +80,14 @@ const sortedConnections = enrichedConnections.sort((a, b) => {
                 <div className="chat-subline">
                   Last message: {conn.lastMessageTimestamp
                     ? new Date(conn.lastMessageTimestamp).toLocaleString()
-                    : "N/A"}
+                    : " No history..."}
                 </div>
 
-                <div>
+                {/* <div>
                   {conn.unread > 0
-                    ? `${conn.unread} unread message${conn.unread > 1 ? 's' : ''}`
+                    ? `${conn.unread} unread message${conn.unread > 1 ? 's' : ''}` //Not really needed if we have badge for that 
                     : "No unread messages"}
-                </div>
+                </div> */}
 
                 {conn.unread > 0 && (
                   <div className="unread-badge">{conn.unread}</div>
@@ -114,6 +115,7 @@ const sortedConnections = enrichedConnections.sort((a, b) => {
           onClose={() => setProfileUser(null)}
           classPrefix={"chat-tab"}
           onUserRemoved={handleRemove}
+          updateConnectionStatus={updateConnectionStatus}
         />
       )}
     </>
