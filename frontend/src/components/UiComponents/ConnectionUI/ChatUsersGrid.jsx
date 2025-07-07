@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import "./ChatUsersGrid.css";
 import './aMobile.css';
 import ProfileModal from "./ProfileModal"; // make sure to import this if needed
@@ -10,7 +10,8 @@ const ChatUsersGrid = ({
   onUserClick,
   viewerId,
   onlineUsers = {},
-
+  onUserRemoved,
+  updateConnectionStatus,
 }) => {
   const [profileUser, setProfileUser] = useState(null);
   const [removingIds, setRemovingIds] = useState([]);
@@ -26,24 +27,25 @@ const ChatUsersGrid = ({
   };
 
 
-  let sortedConnections = connections
-    .map((conn) => {
-      const lastMessageTimestamp = conn.lastMessageTimestamp || 0;
-      const isOnline = onlineUsers[conn.friendId] === true;
-      const unread = unreadCounts[conn.friendId] && conn.friendId !== viewerId
-        ? unreadCounts[conn.friendId]
-        : 0;
+  const sortedConnections = useMemo(() => {
+    return connections
+      .map((conn) => {
+        const lastMessageTimestamp = conn.lastMessageTimestamp || 0;
+        const isOnline = onlineUsers[conn.friendId] === true;
+        const unread = unreadCounts[conn.friendId] && conn.friendId !== viewerId
+          ? unreadCounts[conn.friendId]
+          : 0;
 
-      return {
-        ...conn,
-        lastMessageTimestamp,
-        isOnline,
-        unread
-      };
-    })
-  sortedConnections = connections.sort((a, b) => {
-  return new Date(b.lastMessageTimestamp) - new Date(a.lastMessageTimestamp);
-});
+        return {
+          ...conn,
+          lastMessageTimestamp,
+          isOnline,
+          unread
+        };
+      })
+      .sort((a, b) => new Date(b.lastMessageTimestamp) - new Date(a.lastMessageTimestamp));
+  }, [connections, unreadCounts, onlineUsers, viewerId]);
+
 
   return (
     <>
@@ -53,11 +55,12 @@ const ChatUsersGrid = ({
         ) : (
           sortedConnections.map((conn) => {
             const isActive = conn.friendId === activeUserId;
+            const isBlocked = conn.senderStatus === "BLOCKED" || conn.receiverStatus === "BLOCKED";
 
             return (
               <div
                 key={conn.connectionId}
-                className={`chat-user-box ${isActive ? "active" : ""}`}
+                className={`chat-user-box ${isActive ? "active" : ""} ${isBlocked ? "blocked" : ""}`}
                 onClick={() => onUserClick(conn.friendId)}
               >
                 <div className="chat-username">
@@ -71,14 +74,14 @@ const ChatUsersGrid = ({
                 <div className="chat-subline">
                   Last message: {conn.lastMessageTimestamp
                     ? new Date(conn.lastMessageTimestamp).toLocaleString()
-                    : "N/A"}
+                    : " No history..."}
                 </div>
 
-                <div>
+                {/* <div>
                   {conn.unread > 0
-                    ? `${conn.unread} unread message${conn.unread > 1 ? 's' : ''}`
+                    ? `${conn.unread} unread message${conn.unread > 1 ? 's' : ''}` //Not really needed if we have badge for that 
                     : "No unread messages"}
-                </div>
+                </div> */}
 
                 {conn.unread > 0 && (
                   <div className="unread-badge">{conn.unread}</div>
@@ -106,6 +109,7 @@ const ChatUsersGrid = ({
           onClose={() => setProfileUser(null)}
           classPrefix={"chat-tab"}
           onUserRemoved={handleRemove}
+          updateConnectionStatus={updateConnectionStatus}
         />
       )}
     </>

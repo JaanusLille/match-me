@@ -30,6 +30,8 @@ const ChatTab = () => {
     unreadCounts: connectionUnreadCounts,
     setConnections,
     setUnreadCounts,
+    removeChatConnection,
+    updateConnectionStatus,
   } = useFriendConnections(viewerId);
     console.log("-----Connections--------------------1", connections)
 
@@ -251,7 +253,10 @@ const ChatTab = () => {
             activeUserId={activeChatUser}
             onUserClick={openChatWith}
             onlineUsers={onlineUsers}
-            
+            onUserRemoved={(id) => {
+            removeChatConnection(id);
+            }}
+            updateConnectionStatus={updateConnectionStatus}
           />
         </aside>
         <main className="chat-main">

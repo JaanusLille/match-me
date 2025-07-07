@@ -99,12 +99,23 @@
   transition: background-color 0.2s ease;
 }
 
+.chat-user-box .chat-subline {
+  font-size: 10px; /* Smaller than username */
+  color: #666; /* Optional: lighter color for subline */
+  margin-top: 4px;
+}
+
 .chat-user-box:hover {
   background-color: #e0e0e0;
 }
 
 .chat-user-box.active {
   background-color: #cce4ff;
+}
+
+.chat-user-box.blocked {
+  background-color: #f18181; 
+
 }
 
 .chat-username {

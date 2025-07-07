@@ -24,6 +24,25 @@ const useFriendConnections = (viewerId) => {
   const getInterestNames = (ids) => ids?.map(id => findNameById(interests, id)) || [];
   const getPersonalityNames = (ids) => ids?.map(id => findNameById(personalities, id)) || [];
 
+    const removeChatConnection = (userId) => { //used when matched user is deleted by user from their friends list in chat. 
+        // console.log("[Hook] removeChatConnection called with userId:", userId);
+        setConnections((prev) => prev.filter((conn) => conn.friendId !== userId));
+        setUnreadCounts((prev) => {
+            const updated = { ...prev };
+            delete updated[userId];
+            return updated;
+        });
+    };
+
+  let updateConnectionStatus = (userId, updatedFields) => {
+    console.log("updating id : ", userId, updatedFields)
+    setConnections(prev =>
+      prev.map(conn =>
+        conn.friendId === userId ? { ...conn, ...updatedFields } : conn
+      )
+    );
+  };
+
   useEffect(() => {
     if (optionsLoading || !viewerId) return;
 
@@ -106,6 +125,7 @@ const useFriendConnections = (viewerId) => {
           })
         );
 
+
         setConnections(enrichedConnections);
         setUnreadCounts(unreadCountsTemp);
       } catch (err) {
@@ -118,7 +138,7 @@ const useFriendConnections = (viewerId) => {
     fetchConnections();
   }, [viewerId, optionsLoading]);
 
-  return { connections, unreadCounts, setConnections, setUnreadCounts, loading };
+  return { connections, unreadCounts, setConnections, setUnreadCounts, loading, removeChatConnection, updateConnectionStatus, };
 };
 
 export default useFriendConnections;
