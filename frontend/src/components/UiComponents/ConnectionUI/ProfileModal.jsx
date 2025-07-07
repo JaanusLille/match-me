@@ -68,6 +68,8 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved, updateConnecti
                     console.log("Deleted connection with ", user.username);
                     onUserRemoved?.(user.id);
                 } else {
+                    await api.createConnection(user.id);
+                     console.log("Created reccommended user ", user.username);
                     await api.rejectConnection(user.id);
                     console.log("Blocked reccommended user ", user.username);
                 }
@@ -84,11 +86,12 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved, updateConnecti
             const statusKey = isSender ? 'senderStatus' : 'receiverStatus';
             const newStatus = isBlockedByMe ? 'ACTIVE' : 'BLOCKED';
             if (isBlockedByMe) {
-            await api.unblockConnection(user.friendId);
-            console.log("Unblocked user:", user.friendId);
+            console.log("Unblocked user:", user.id);
+            await api.unblockConnection(user.id);
             } else {
-            await api.blockConnection(user.friendId);
-            console.log("Blocked user:", user.friendId);
+            console.log("Blocked user:", user.id);
+            await api.blockConnection(user.id);
+ 
             }
 
             updateConnectionStatus?.(user.friendId, { [statusKey]: newStatus });
@@ -177,7 +180,7 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved, updateConnecti
                         )}
 
                         {!isPendingTab && !isChatTab && (
-                        <button className="connections-tab-reject-button" onClick={handleBlock}>
+                        <button className="connections-tab-reject-button" onClick={handleReject}>
                             Reject ❌
                         </button>
                         )}

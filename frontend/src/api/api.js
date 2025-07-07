@@ -197,6 +197,7 @@ const api = {
     createUserLocation: (data) => postJSON(`${API_BASE_URL}/users/me/profile/createUserLocation`, data),
 
     createConnection: (userId) => postJSON(`${API_BASE_URL}/connections/create/${userId}`),
+    
     blockConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/block`),
     unblockConnection: (userId) => postJSON(`${API_BASE_URL}/connections/${userId}/unblock`),
 

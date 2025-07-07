@@ -43,6 +43,19 @@ const useFriendConnections = (viewerId) => {
     );
   };
 
+  const refreshConnectionStatus = async (friendId) => {
+    try {
+      const updatedConnectionData = await api.fetchConnectionDataByUserId(friendId);
+
+      updateConnectionStatus(friendId, {
+        senderStatus: updatedConnectionData.senderStatus,
+        receiverStatus: updatedConnectionData.receiverStatus,
+      });
+    } catch (err) {
+      console.error("Failed to refresh connection status:", err);
+    }
+  };
+
   useEffect(() => {
     if (optionsLoading || !viewerId) return;
 
@@ -138,7 +151,7 @@ const useFriendConnections = (viewerId) => {
     fetchConnections();
   }, [viewerId, optionsLoading]);
 
-  return { connections, unreadCounts, setConnections, setUnreadCounts, loading, removeChatConnection, updateConnectionStatus, };
+  return { connections, unreadCounts, setConnections, setUnreadCounts, loading, removeChatConnection, updateConnectionStatus,  };
 };
 
 export default useFriendConnections;
