@@ -3,10 +3,15 @@ package com.kood.backend.controller;
 import com.kood.backend.dto.ChatDTOs.ChatMessageDTO;
 import com.kood.backend.dto.ChatDTOs.SendMessageDTO;
 import com.kood.backend.dto.ChatDTOs.TypingStatus;
+import com.kood.backend.dto.ConnectionDTOs.ConnectionDTO;
+import com.kood.backend.dto.ConnectionDTOs.ConnectionUpdateNotification;
 import com.kood.backend.dto.ConnectionDTOs.OnlineStatusCheck;
+import com.kood.backend.dto.ConnectionDTOs.UserStatusCheck;
 import com.kood.backend.entity.ChatEntities.ChatMessage;
 import com.kood.backend.entity.ConnectionEntities.Connection;
+import com.kood.backend.exceptions.NotFoundException;
 import com.kood.backend.mapper.ChatMessageMapper;
+import com.kood.backend.mapper.ConnectionMapper;
 import com.kood.backend.service.ChatMessageService;
 import com.kood.backend.service.ConnectionService;
 import lombok.RequiredArgsConstructor;
@@ -20,6 +25,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.event.EventListener;
+import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.socket.messaging.SessionConnectedEvent;
@@ -79,9 +85,9 @@ public class WebSocketController {
                 return;
             }
             String userId = principal.getName();
-            String sessionId = (String) event.getMessage().getHeaders().get("simpSessionId");
-            onlineUsers.put(userId, sessionId);
-            System.out.println("WebSocket CONNECTED: userId=" + userId + ", sessionId=" + sessionId);
+            String isOnline = "true";
+            onlineUsers.put(userId, isOnline);
+            System.out.println("WebSocket CONNECTED: userId=" + userId);
             broadcastOnlineUsers();
         }
 
@@ -124,22 +130,44 @@ public class WebSocketController {
     public void handleOnlineStatusRequest(@Payload OnlineStatusCheck friendIds, Principal principal) {
         System.out.println("Received online status request for friendIds: " + friendIds);
 
-        Map<String, Boolean> onlineStatusMap = new ConcurrentHashMap<>();
+        Map<String, String> onlineStatusMap = new ConcurrentHashMap<>();
 
         if (friendIds.getFriendIds() == null || friendIds.getFriendIds().isEmpty()) {
             System.out.println("Error: No friend IDs to check!");
             return; // Handle empty list gracefully
         }
-        for (String friendId : friendIds.getFriendIds()) {
-            boolean isOnline = onlineUsers.containsKey(friendId);
-            onlineStatusMap.put(friendId, isOnline);
-        }
+        onlineUsers.keySet().forEach(userId -> onlineStatusMap.put(userId, "true"));
 
         System.out.println("Filtered online status of connected friends: " + onlineStatusMap);
 
         // Send the filtered online status back to the requesting user
         String currentUserId = principal.getName();
         messagingTemplate.convertAndSendToUser(currentUserId, "/queue/onlineStatusResponse", onlineStatusMap);
+
+    }
+
+    @MessageMapping("/connection-status-update-request")
+    public void handleUserStatusRequest(@Payload UserStatusCheck check, Principal principal) {
+
+        System.out.println("Received user status update request for me/friend: " + check.getMeId() + check.getUserId());
+        if (check.getMeId() == check.getUserId()) {
+            throw new DuplicateKeyException(
+                    "Cannot send update check between two equal ids:" + check.getMeId() + " / " + check.getUserId());
+        }
+        if (check.getMeId() == null || check.getUserId() == null) {
+            System.out.println("Error: No IDs to check!");
+            return; // Handle empty list gracefully
+        }
+        Connection connection = connectionService.getConnection(check.getMeId(), check.getUserId());
+
+        if (connection == null) {
+            throw new NotFoundException(
+                    "Connection not found between users: " + check.getMeId() + " and " + check.getUserId());
+        }
+
+        ConnectionUpdateNotification update = ConnectionMapper.toUpdateNotification(check);
+        messagingTemplate.convertAndSendToUser(check.getUserId().toString(), "/queue/connection-status-update",
+                update);
 
     }
 

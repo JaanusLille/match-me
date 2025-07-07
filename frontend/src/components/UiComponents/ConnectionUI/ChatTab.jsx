@@ -31,8 +31,7 @@ const ChatTab = () => {
     setConnections,
     setUnreadCounts,
   } = useFriendConnections(viewerId);
-    console.log("-----Connections--------------------1", connections)
-
+console.log("CONNECTIONS FROM useFriendConnections", connections)
   // -----------------------------------------------------------------------------
 
   // We use this react element to Stomp the WebSocket connections into the ChatTab component, whether it likes it or not
@@ -158,10 +157,10 @@ const ChatTab = () => {
       if (activeChatUser) {
         const activeConnection = connections.find(conn => conn.friendId === activeChatUser);
         if (activeConnection) {
-          sendOnlineStatusRequest(viewerId, [activeConnection.friendId]);
+          sendOnlineStatusRequest(viewerId, connections.map(c => c.friendId));
         }
       } else {
-        sendOnlineStatusRequest(viewerId, connections);
+        sendOnlineStatusRequest(viewerId, connections.map(c => c.friendId));
       }
     }
   }, [connections, activeChatUser]);

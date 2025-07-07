@@ -2,6 +2,8 @@ package com.kood.backend.mapper;
 
 import com.kood.backend.dto.ConnectionDTOs.ConnectionDTO;
 import com.kood.backend.dto.ConnectionDTOs.ConnectionDetailedDTO;
+import com.kood.backend.dto.ConnectionDTOs.ConnectionUpdateNotification;
+import com.kood.backend.dto.ConnectionDTOs.UserStatusCheck;
 import com.kood.backend.entity.ConnectionEntities.Connection;
 
 public class ConnectionMapper {
@@ -41,6 +43,16 @@ public class ConnectionMapper {
         connection.setReceiverStatus((connectionDTO.getReceiverStatus()));
         connection.setCreatedAt(connectionDTO.getCreatedAt());
         return connection;
+    }
+
+    public static ConnectionUpdateNotification toUpdateNotification(UserStatusCheck payload) {
+        if (payload == null) {
+            return null;
+        }
+
+        return ConnectionUpdateNotification.builder()
+                .userId(payload.getMeId())
+                .build();
     }
 
 }

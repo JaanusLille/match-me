@@ -3,12 +3,15 @@ import "./ProfileModal.css";
 import { useSecureImage } from '../../../hooks/useSecureImage';
 import api from '../../../api/api';
 import ChatTab from "./ChatTab";
+import { useStomp } from './StompProvider';
+
 
 
 
 const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
     if (!user) return null;
 
+    const { sendConnectionStatusUpdate } = useStomp();
     const profileSecureImageUrl = useSecureImage(user.profilePicture);
 
         const handleMatch = async () => {
@@ -52,13 +55,20 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved}) => {
             }
         };
 
-         const handleBlock = async () => {
+        const handleBlock = async () => {
+            console.log("user.id:", user.id);
+            console.log("user.friendId:", user.friendId);
             try {if (isChatTab && !isBlockedByMe) {
                     await api.blockConnection(user.friendId);
                     console.log("Blocked user connection with ", user.username);
+                    console.log("Sending connection status update:", user.myId, user.friendId);
+                    sendConnectionStatusUpdate(user.myId, user.friendId);
+                
                 }else{
                     await api.unblockConnection(user.friendId);
                     console.log("Unblocked user connection with ", user.username);
+                    console.log("Sending connection status update:", user.myId, user.friendId);
+                    sendConnectionStatusUpdate(user.myId, user.friendId);
                 }
             } catch (error) {
                 console.log("User id for deletion: ",user.username)
