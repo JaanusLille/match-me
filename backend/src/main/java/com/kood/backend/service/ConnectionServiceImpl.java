@@ -164,21 +164,6 @@ public class ConnectionServiceImpl implements ConnectionService {
         return connectionRepository.save(connection);
     }
 
-    @Override
-    public Connection unblockConnection(Long meId, Long userId) {
-        Connection connection = connectionRepository.findBySenderAndReceiver(meId, userId)
-                .or(() -> connectionRepository.findBySenderAndReceiver(userId, meId))
-                .orElseThrow(() -> new EntityNotFoundException(
-                        "Connection does not exist between these users, unable to proceed."));
-
-        if (connection.getSender().equals(meId)) {
-            connection.setSenderStatus(ConnectionStatus.ACCEPTED);
-        } else if (connection.getReceiver().equals(meId)) {
-            connection.setReceiverStatus(ConnectionStatus.ACCEPTED);
-        }
-        return connectionRepository.save(connection);
-    }
-
     public Connection rejectConnection(Long meId, Long userId) {
 
         Connection connection = connectionRepository.findBySenderAndReceiver(meId, userId)
@@ -226,6 +211,21 @@ public class ConnectionServiceImpl implements ConnectionService {
             }
         }
 
+        return connectionRepository.save(connection);
+    }
+
+    @Override
+    public Connection unblockConnection(Long meId, Long userId) {
+        Connection connection = connectionRepository.findBySenderAndReceiver(meId, userId)
+                .or(() -> connectionRepository.findBySenderAndReceiver(userId, meId))
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "Connection does not exist between these users, unable to proceed."));
+
+        if (connection.getSender().equals(meId)) {
+            connection.setSenderStatus(ConnectionStatus.ACCEPTED);
+        } else if (connection.getReceiver().equals(meId)) {
+            connection.setReceiverStatus(ConnectionStatus.ACCEPTED);
+        }
         return connectionRepository.save(connection);
     }
 

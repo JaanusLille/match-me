@@ -10,7 +10,7 @@ export const StompProvider = ({ children }) => {
   const [userId, setUserId] = useState(null);
   const [token, setToken] = useState(null);
   const [messages, setMessages] = useState([]);
-  const [onlineUsers, setOnlineUsers] = useState(new Set());
+  const [onlineUsers, setOnlineUsers] = useState({});
   const [typingStatus, setTypingStatus] = useState({}); // userId -> boolean
   const typingTimeouts = useRef({}); // Keeps track of timeouts for each user
   const { connections, loading } = useFriendConnections(userId);
@@ -54,8 +54,6 @@ export const StompProvider = ({ children }) => {
         setMessages((prev) => [...prev, body]);
       });
 
-
-      // Subscribe for read-receipts
       client.subscribe('/user/queue/read-receipts', (msg) => {
         const messageId = JSON.parse(msg.body);
         setMessages(prev =>
@@ -67,9 +65,8 @@ export const StompProvider = ({ children }) => {
         const onlineUsersList = JSON.parse(msg.body);
         console.log("Online users broadcast received:", onlineUsersList);
 
-        // Store the online users temporarily until connections are ready
-        setPendingOnlineUsers(onlineUsersList);
-        console.log("Pending online users set:", onlineUsersList);
+        setOnlineUsers(onlineUsersList);
+        console.log("Updated Online users", onlineUsersList);
       });
 
 
@@ -109,8 +106,23 @@ export const StompProvider = ({ children }) => {
         }
       });
 
+      client.subscribe(`/user/queue/connection-status-update`, (message) => {
+        const payload = JSON.parse(message.body);
+        const otherUserId = payload.userId;
 
-    };
+        console.log("Received update signal from userID: " + otherUserId);
+        // if (otherUserId === activeChatUser.id) {
+        //   // Trigger whatever logic you need, e.g., re-fetch connection status or update UI
+        //   fetchConnectionStatus(currentUser.id, otherUserId)
+        //     .then(status => {
+        //       setIsBlocked(status.isBlocked);
+        //     })
+        //     .catch(err => {
+        //       console.error("Failed to fetch connection status", err);
+        //     });
+        // }
+    });
+    }
 
     client.onWebSocketError = (error) => {
       console.error('[STOMP] WebSocket error:', error);
@@ -120,10 +132,7 @@ export const StompProvider = ({ children }) => {
       console.error('[STOMP] Broker reported error:', frame.headers['message']);
     };
 
-    // console.log('Activating STOMP client...');
     client.activate();
-    // console.log('STOMP client activated');
-
     return () => {
       client.deactivate();
       console.log('[STOMP] Disconnected');
@@ -138,16 +147,15 @@ export const StompProvider = ({ children }) => {
     };
   }, []);
 
-
-useEffect(() => {
-  if (connections.length > 0 && pendingOnlineUsers !== null) {
-    console.log('Connections are available, calling sendOnlineStatusRequest...');
-    sendOnlineStatusRequest(userId, connections);
-    setPendingOnlineUsers(null);  // Clear pending users once the request is sent
-  } else {
-    console.log('Waiting for connections or online users data...');
-  }
-}, [connections, pendingOnlineUsers]);
+// useEffect(() => {
+//   if (connections.length > 0 && pendingOnlineUsers !== null) {
+//     console.log('Connections are available, calling sendOnlineStatusRequest...');
+//     sendOnlineStatusRequest(userId, connections);
+//     setPendingOnlineUsers(null);  // Clear pending users once the request is sent
+//   } else {
+//     console.log('Waiting for connections or online users data...');
+//   }
+// }, [connections, pendingOnlineUsers]);
 
 
   const sendMessage = (senderId, receiverId, content) => {
@@ -212,9 +220,6 @@ useEffect(() => {
 
 
     const friendIds = connections
-      .map(conn => conn.friendId)  // Extract the friendId from each connection object
-      .filter(friendId => friendId !== undefined && friendId !== null && friendId !== "");  // Filter out invalid values
-
 
     // console.log("Filtered friendIds array:", friendIds);
 
@@ -240,8 +245,21 @@ useEffect(() => {
     }
   };
 
+  const sendConnectionStatusUpdate = (meId, userId) => {
+      const client = clientRef.current;
+      if (client && client.connected) {
+      client.publish({
+      destination: "/app/connection-status-update-request",
+      headers: {},
+      body: JSON.stringify({ meId, userId }),
+  });
+  } else {
+    console.warn('STOMP client not connected - cannot send connection status update');
+  }
+  };
+
   return (
-    <StompContext.Provider value={{ messages, onlineUsers, typingStatus, sendMessage, sendTypingStatus, sendOnlineStatusRequest }}>
+    <StompContext.Provider value={{ messages, onlineUsers, typingStatus, sendMessage, sendTypingStatus, sendOnlineStatusRequest, sendConnectionStatusUpdate }}>
       {children}
     </StompContext.Provider>
   );

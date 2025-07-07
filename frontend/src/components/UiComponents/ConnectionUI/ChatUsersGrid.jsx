@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from "react";
 import "./ChatUsersGrid.css";
 import './aMobile.css';
-import ProfileModal from "./ProfileModal"; // make sure to import this if needed
+import ProfileModal from "./ProfileModal";
+import { useStomp } from './StompProvider';
 
 const ChatUsersGrid = ({
   connections,
@@ -9,13 +10,10 @@ const ChatUsersGrid = ({
   activeUserId,
   onUserClick,
   viewerId,
-  onlineUsers = {},
-  onUserRemoved,
-  updateConnectionStatus,
+
 }) => {
   const [profileUser, setProfileUser] = useState(null);
   const [removingIds, setRemovingIds] = useState([]);
-  console.log("-----Connections--------------------2", connections)
 
 
   const handleRemove = (userId) => {
@@ -26,26 +24,34 @@ const ChatUsersGrid = ({
     }, 300);
   };
 
+  const { onlineUsers } = useStomp();
 
-  const sortedConnections = useMemo(() => {
-    return connections
-      .map((conn) => {
-        const lastMessageTimestamp = conn.lastMessageTimestamp || 0;
-        const isOnline = onlineUsers[conn.friendId] === true;
-        const unread = unreadCounts[conn.friendId] && conn.friendId !== viewerId
-          ? unreadCounts[conn.friendId]
-          : 0;
+const normalizedConnections = connections.map(conn => {
+  if (typeof conn === 'object') {
+    return conn;
+  }
+  return { friendId: conn, lastMessageTimestamp: 0 };
+});
 
-        return {
-          ...conn,
-          lastMessageTimestamp,
-          isOnline,
-          unread
-        };
-      })
-      .sort((a, b) => new Date(b.lastMessageTimestamp) - new Date(a.lastMessageTimestamp));
-  }, [connections, unreadCounts, onlineUsers, viewerId]);
+// Add online status and unread count to each connection
+const enrichedConnections = normalizedConnections.map(conn => {
+  const isOnline = onlineUsers[String(conn.friendId)] === "true";
+  const unread = unreadCounts[conn.friendId] && conn.friendId !== viewerId
+    ? unreadCounts[conn.friendId]
+    : 0;
 
+  return {
+    ...conn,
+    isOnline,
+    unread,
+    lastMessageTimestamp: conn.lastMessageTimestamp || 0,
+  };
+});
+
+// Sort connections by lastMessageTimestamp, newest first
+const sortedConnections = enrichedConnections.sort((a, b) => {
+  return new Date(b.lastMessageTimestamp) - new Date(a.lastMessageTimestamp);
+});
 
   return (
     <>

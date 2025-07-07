@@ -2,6 +2,8 @@ import React from "react";
 import "./ProfileModal.css";
 import { useSecureImage } from '../../../hooks/useSecureImage';
 import api from '../../../api/api';
+import ChatTab from "./ChatTab";
+import { useStomp } from './StompProvider';
 
 
 
@@ -9,6 +11,7 @@ import api from '../../../api/api';
 const ProfileModal = ({user, onClose, classPrefix, onUserRemoved, updateConnectionStatus }) => {
     if (!user) return null;
 
+    const { sendConnectionStatusUpdate } = useStomp();
     const profileSecureImageUrl = useSecureImage(user.profilePicture);
 
     const isIncomingTab = classPrefix === "incoming-connections-tab";
@@ -81,26 +84,26 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved, updateConnecti
         };
 
         const handleBlock = async () => {
-        try {
-            const isSender = !user.userIsReceiver;
-            const statusKey = isSender ? 'senderStatus' : 'receiverStatus';
-            const newStatus = isBlockedByMe ? 'ACTIVE' : 'BLOCKED';
-            if (isBlockedByMe) {
-            console.log("Unblocked user:", user.id);
-            await api.unblockConnection(user.id);
-            } else {
-            console.log("Blocked user:", user.id);
-            await api.blockConnection(user.id);
- 
+            console.log("user.id:", user.id);
+            console.log("user.friendId:", user.friendId);
+            try {if (isChatTab && !isBlockedByMe) {
+                    await api.blockConnection(user.friendId);
+                    console.log("Blocked user connection with ", user.username);
+                    console.log("Sending connection status update:", user.myId, user.friendId);
+                    sendConnectionStatusUpdate(user.myId, user.friendId);
+                
+                }else{
+                    await api.unblockConnection(user.friendId);
+                    console.log("Unblocked user connection with ", user.username);
+                    console.log("Sending connection status update:", user.myId, user.friendId);
+                    sendConnectionStatusUpdate(user.myId, user.friendId);
+                }
+            } catch (error) {
+                console.log("User id for deletion: ",user.username)
+                console.error("Error deleting connection:", error.message);
+            } finally {
+                onClose();
             }
-
-            updateConnectionStatus?.(user.friendId, { [statusKey]: newStatus });
-
-        } catch (error) {
-            console.log("Error blocking/unblocking user:", error.message);
-        } finally {
-            onClose();
-        }
         };
 
 
