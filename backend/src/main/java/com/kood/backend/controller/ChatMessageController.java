@@ -25,8 +25,6 @@ public class ChatMessageController {
         private final ChatMessageService chatMessageService;
         private final ConnectionService connectionService;
 
-        // Get chat history for a given connection (paginated)
-
         @GetMapping("/history")
         public Page<ChatMessageDTO> getChatHistory(
                         @AuthenticationPrincipal UserDetailsImpl userDetails,
@@ -41,9 +39,9 @@ public class ChatMessageController {
                 return messagesPage.map(ChatMessageMapper::toDTO);
         }
 
-        // Mark all messages in a conversation as read
         @PatchMapping("/read")
-        public ResponseEntity<Map<String, String>> markMessagesAsRead(@AuthenticationPrincipal UserDetailsImpl userDetails, @RequestParam Long connectionId) {
+        public ResponseEntity<Map<String, String>> markMessagesAsRead(
+                        @AuthenticationPrincipal UserDetailsImpl userDetails, @RequestParam Long connectionId) {
                 Connection connection = connectionService.getConnectionById(connectionId);
                 chatMessageService.markMessagesAsRead(connection, userDetails.getId());
 

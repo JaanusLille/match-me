@@ -47,8 +47,7 @@ public class User {
     private String email;
 
     @Column(name = "birthDate")
-    // at the moment this only applies to all previous entries, not new ones as far
-    // as I can tell, ideally it should apply immediately upon creation
+
     private Instant birthDate;
 
     @Column(name = "lastSeen")
@@ -62,8 +61,6 @@ public class User {
     @JoinColumn(name = "nationality_id")
     private Nationality nationality;
 
-    // @Setter(AccessLevel.NONE) --- cant be used, we need to be able to set to
-    // convert to and from DTOs
     @Column(nullable = false)
     private String passwordHash;
 

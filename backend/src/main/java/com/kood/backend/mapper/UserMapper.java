@@ -22,6 +22,4 @@ public interface UserMapper {
     UserMeProfileDTO toMeProfileDTO(User user);
 
     UserFullDTO toFullDTO(User user);
-    // These are like the rules of using this mapper, if these three methods do not
-    // exist it will not compile and it must be exactly and only these methods
 }

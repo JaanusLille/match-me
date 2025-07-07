@@ -1,10 +1,6 @@
 package com.kood.backend.entity.ConnectionEntities;
 
 public enum ConnectionStatus {
-    // ACCEPTED,
-    // REJECTED,
-    // PENDING,
-    // BLOCKED
 
     ACCEPTED("accepted"),
     REJECTED("rejected"),

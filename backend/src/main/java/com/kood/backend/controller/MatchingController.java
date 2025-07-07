@@ -89,8 +89,6 @@ public class MatchingController {
                                 .body(response);
         }
 
-        // This is the endpoint, that the instructions asked for
-
         @GetMapping("/recommendations")
         public ResponseEntity<Map<String, Object>> getRecommendations(
                         @AuthenticationPrincipal UserDetailsImpl userDetails) {
@@ -139,9 +137,6 @@ public class MatchingController {
                                         .body(response);
                 }
 
-                // NamedLocation currentUserLocation = currentUser.getLocation();
-                // NamedLocation candidateLocation = candidate.getLocation();
-
                 UserLocation currentUserLocation = currentUser.getLocation();
                 UserLocation candidateLocation = candidate.getLocation();
 
@@ -160,9 +155,6 @@ public class MatchingController {
                 return ResponseEntity.status(HttpStatus.OK)
                                 .body(response);
         }
-
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-        // ---------------------------------------------------------------------------------------------------------------------------------------
 
         @GetMapping("/filter")
         public ResponseEntity<Map<String, Object>> getUserMatchingFilter(
@@ -189,9 +181,6 @@ public class MatchingController {
                 return ResponseEntity.status(HttpStatus.OK)
                                 .body(response);
         }
-
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-        // ---------------------------------------------------------------------------------------------------------------------------------------
 
         @GetMapping("/getAllPersonalities")
         public ResponseEntity<Map<String, Object>> getAllPersonalities(

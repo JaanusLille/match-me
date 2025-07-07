@@ -13,9 +13,6 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Autowired(required = false)
     private HandshakeInterceptor jwtHandshakeInterceptor;
 
-    // @Autowired
-    // private RateLimitingChannelInterceptor rateLimitingChannelInterceptor;
-
     @Override
     public void configureMessageBroker(MessageBrokerRegistry config) {
         config.enableSimpleBroker("/queue", "/topic");

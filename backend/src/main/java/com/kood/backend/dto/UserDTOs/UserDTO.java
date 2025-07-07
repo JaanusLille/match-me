@@ -13,9 +13,7 @@ import lombok.Data;
 @Data
 @AllArgsConstructor
 public class UserDTO {
-    // Builder for other DTOs that might have more fields for ease of use?
-    // Seems neat to use
-    // Putting here only the fields that the user themselves can update
+
     private Long id;
 
     private String username;
@@ -43,8 +41,7 @@ public class UserDTO {
 
     private String profileImageName;
 
-    @Builder.Default // This sets a default value of newHashSet incase it isn't called when building,
-                     // IF you do not use Builder.default then, if it is missing it will be null
+    @Builder.Default
     private Set<Long> personalityIds = new HashSet<>();
 
     @Builder.Default

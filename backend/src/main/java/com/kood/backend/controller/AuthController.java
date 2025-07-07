@@ -52,8 +52,6 @@ public class AuthController {
             String jwt = jwtUtils.generateJwtToken(authentication);
 
             UserDetailsImpl userDetails = (UserDetailsImpl) authentication.getPrincipal();
-            // You can also create a response object here that includes roles, id, email,
-            // etc.
             return ResponseEntity.ok(Map.of(
                     "token", jwt,
                     "username", userDetails.getUsername()));

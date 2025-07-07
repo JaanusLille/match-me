@@ -4,7 +4,6 @@ import com.kood.backend.dto.EntityDTOs.PersonalityDTO;
 import com.kood.backend.entity.Entities.Personality;
 
 public interface PersonalityMapper {
-    // static because there will be only one of these methods
     public static PersonalityDTO toDTO(Personality Personality) {
         if (Personality == null) {
             return null;

@@ -3,7 +3,6 @@ package com.kood.backend.controller;
 import com.kood.backend.dto.ChatDTOs.ChatMessageDTO;
 import com.kood.backend.dto.ChatDTOs.SendMessageDTO;
 import com.kood.backend.dto.ChatDTOs.TypingStatus;
-import com.kood.backend.dto.ConnectionDTOs.ConnectionDTO;
 import com.kood.backend.dto.ConnectionDTOs.ConnectionUpdateNotification;
 import com.kood.backend.dto.ConnectionDTOs.OnlineStatusCheck;
 import com.kood.backend.dto.ConnectionDTOs.UserStatusCheck;
@@ -23,7 +22,6 @@ import java.security.Principal;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.event.EventListener;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Component;
@@ -140,7 +138,6 @@ public class WebSocketController {
 
         System.out.println("Filtered online status of connected friends: " + onlineStatusMap);
 
-        // Send the filtered online status back to the requesting user
         String currentUserId = principal.getName();
         messagingTemplate.convertAndSendToUser(currentUserId, "/queue/onlineStatusResponse", onlineStatusMap);
 

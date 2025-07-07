@@ -4,7 +4,6 @@ import com.kood.backend.dto.EntityDTOs.PurposeDTO;
 import com.kood.backend.entity.Entities.Purpose;
 
 public interface PurposeMapper {
-    // static because there will be only one of these methods
     public static PurposeDTO toDTO(Purpose purpose) {
         if (purpose == null) {
             return null;

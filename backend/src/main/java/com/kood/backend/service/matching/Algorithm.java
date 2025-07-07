@@ -36,9 +36,6 @@ public class Algorithm {
         private final LocationRepository locationRepository;
         private final UserMatchingFilterMapperImpl userMatchingFilterMapperImpl;
 
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-
         private boolean matchesGenderPreference(User candidate, String genderPreference) {
                 if (candidate.getGender() == null) {
                         System.err.println("Skipping candidate with ID " + candidate.getId() + ": gender is null.");
@@ -54,9 +51,6 @@ public class Algorithm {
                 };
         }
 
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-
         private boolean ageMatches(Instant birthDate, Integer highestAge, Integer lowestAge) {
                 if (birthDate == null)
                         return false;
@@ -70,9 +64,6 @@ public class Algorithm {
 
                 return true;
         }
-
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-        // ---------------------------------------------------------------------------------------------------------------------------------------
 
         private boolean radiusMatches(User candidate, User viewer, Integer radius) {
                 if (radius == null)
@@ -94,16 +85,10 @@ public class Algorithm {
                 return (distanceInMeters / 1000.0) <= radius;
         }
 
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-
         private List<Long> getConnectedUserIds(User viewer) {
                 List<Long> viewerConnections = connectionService.getAllConnections(viewer.getId());
                 return viewerConnections;
         }
-
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-        // ---------------------------------------------------------------------------------------------------------------------------------------
 
         public List<Long> getTopMatchingUsersIDs(
                         User viewer,
@@ -180,9 +165,6 @@ public class Algorithm {
                                 .collect(Collectors.toList());
         }
 
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-
         public UserMatchDetailDTO getDetailedMatchInfo(
                         UserLocation currentUserLocation,
                         UserLocation candidateLocation,
@@ -232,9 +214,6 @@ public class Algorithm {
                                 sharedPersonalities.size());
         }
 
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-
         public UserMatchingFilterDTO updateMatchingFilter(User user, UserMatchingFilterDTO points) {
                 MatchingFilter filter = user.getMatchingFilter();
 
@@ -257,9 +236,6 @@ public class Algorithm {
                 userRepository.save(user);
                 return userMatchingFilterMapperImpl.toDTO(filter);
         }
-
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-        // ---------------------------------------------------------------------------------------------------------------------------------------
 
         public List<UserMatchDetailDTO> getTopMatchingUserDetails(
                         User viewer,
@@ -335,6 +311,4 @@ public class Algorithm {
                                 .limit(match_limit)
                                 .collect(Collectors.toList());
         }
-        // ---------------------------------------------------------------------------------------------------------------------------------------
-        // ---------------------------------------------------------------------------------------------------------------------------------------
 }

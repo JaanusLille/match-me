@@ -33,5 +33,5 @@ public class ChatMessage {
     private Instant timestamp;
 
     @Enumerated(EnumType.STRING)
-    private MessageStatus status; // PENDING, SENT, DELIVERED, READ, FAILED, DELETED
+    private MessageStatus status;
 }

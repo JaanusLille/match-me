@@ -210,12 +210,4 @@ public class UserController {
                                 .body(response);
         }
 
-        // @DeleteMapping("/deleteEntity/{id}")
-        // public ResponseEntity<Object> deleteEntityById(
-        // @AuthenticationPrincipal UserDetailsImpl userDetails,
-        // @PathVariable Long id) {
-        // chatMessageService.deleteChatMessageById(id);
-        // return ResponseEntity.status(HttpStatus.OK).body("Successfully deleted entity
-        // with id: " + id);
-        // }
 }
