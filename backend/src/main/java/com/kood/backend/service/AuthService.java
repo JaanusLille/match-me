@@ -27,7 +27,6 @@ public class AuthService {
     private final AuthRepository authRepository;
     private final GenderRepository genderRepository;
 
-    // public User registerUser(String email, String username, String rawPassword) {
     public User registerUser(RegisterDTO userData) {
         if (userRepository.existsByEmail(userData.getEmail())) {
             throw new EmailAlreadyExistsException("This email is already registered.");
@@ -36,7 +35,6 @@ public class AuthService {
         String hashedPassword = passwordEncoder.encode(userData.getPassword());
         User user = new User();
 
-        // ------------ RegisterDTO fields: -------------------------
         user.setEmail(userData.getEmail());
         user.setUsername(userData.getUsername());
         user.setPasswordHash(hashedPassword);
@@ -72,7 +70,7 @@ public class AuthService {
         filter.setPurposeScore(1);
         filter.setHighestAge(100);
         filter.setLowestAge(0);
-        filter.setRadius(10000); // 10000 km infinite
+        filter.setRadius(10000);
 
         return userRepository.save(user);
     }

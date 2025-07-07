@@ -14,9 +14,6 @@ import lombok.Data;
 @Data
 @AllArgsConstructor
 public class UserBioDTO {
-    // Builder for other DTOs that might have more fields for ease of use?
-    // Seems neat to use
-    // Putting here only the fields that the user themselves can update
     private Long id;
 
     @JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd", timezone = "UTC")
@@ -29,11 +26,9 @@ public class UserBioDTO {
     private Long purposeId;
 
     private Long locationId;
-    // unsure where to keep this as a transportation vehicle
     private Long namedLocationId;
 
-    @Builder.Default // This sets a default value of newHashSet incase it isn't called when building,
-                     // IF you do not use Builder.default then, if it is missing it will be null
+    @Builder.Default
     private Set<Long> personalityIds = new HashSet<>();
 
     @Builder.Default

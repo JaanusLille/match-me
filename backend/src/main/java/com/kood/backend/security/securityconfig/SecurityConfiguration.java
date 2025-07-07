@@ -39,8 +39,6 @@ public class SecurityConfiguration {
     private AuthEntryPointJwt unauthorizedHandler;
 
     private static final String[] WHITE_LIST_URL = { "/api/auth/**", "/api/test/**", "/media/public" };
-    // private static final String[] WHITE_LIST_URL = { "/api/auth/**",
-    // "/api/test/**", "/api/matching/**", "/media/public" };
 
     // These are the endpoints that are
     // accessible by anyone (** means every endpoint in auth route is accessible)
@@ -120,8 +118,8 @@ public class SecurityConfiguration {
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration corsConfig = new CorsConfiguration();
         corsConfig.setAllowedOriginPatterns(List.of("http://localhost:5173"));
-        corsConfig.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH")); // Allowed methods
-        corsConfig.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type")); // Allowed headers
+        corsConfig.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "PATCH"));
+        corsConfig.setAllowedHeaders(Arrays.asList("Authorization", "Content-Type"));
         corsConfig.setAllowCredentials(true);
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", corsConfig);

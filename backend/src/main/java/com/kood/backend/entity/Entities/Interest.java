@@ -22,7 +22,7 @@ public class Interest {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(unique = true) // Ensures each interest topic is unique
+    @Column(unique = true)
     private String name;
 
     @ManyToMany(mappedBy = "interests")

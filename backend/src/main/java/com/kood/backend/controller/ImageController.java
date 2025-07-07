@@ -121,10 +121,8 @@ public class ImageController {
             response.put("imageName", createdImageName);
             return ResponseEntity.ok(response);
         } catch (IllegalArgumentException e) {
-            // For known errors like validation
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
         } catch (Exception e) {
-            // Log unexpected errors with full stacktrace
             System.err.println(("Failed to update image for user " + userDetails.getId()));
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                     .body(Map.of("error", "An unexpected error occurred during image upload."));

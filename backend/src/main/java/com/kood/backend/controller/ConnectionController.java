@@ -28,19 +28,13 @@ public class ConnectionController {
 
     private final ConnectionService connectionService;
 
-    // --------------------------------------------------------------------------------------------------------------
-
     // CREATE:
 
-    // Endpoint to create a new connection (friend request) from the logged-in user
-    // to a receiver
     @PostMapping("/create/{receiverId}")
     public ResponseEntity<Connection> create(@AuthenticationPrincipal UserDetailsImpl sender,
             @PathVariable Long receiverId) {
         return ResponseEntity.ok(connectionService.createConnection(sender.getId(), receiverId));
     }
-
-    // --------------------------------------------------------------------------------------------------------------
 
     // GET:
     @GetMapping("/all")
@@ -105,21 +99,15 @@ public class ConnectionController {
                 .ok(connectionService.getConnectionsByStatus(user.getId(), ConnectionStatus.REJECTED, false));
     }
 
-    // INCOMING
     @GetMapping("/incoming")
     public ResponseEntity<List<Connection>> getAllIncoming(@AuthenticationPrincipal UserDetailsImpl user) {
         return ResponseEntity.ok(connectionService.getAllIncomingConnections(user.getId()));
     }
 
-    // OUTGOING
     @GetMapping("/outgoing")
     public ResponseEntity<List<Connection>> getAllOutgoing(@AuthenticationPrincipal UserDetailsImpl user) {
         return ResponseEntity.ok(connectionService.getAllOutgoingConnections(user.getId()));
     }
-
-    // --------------------------------------------------------------------------------------------------------------
-
-    // POST:
 
     // Accept a friend request if the logged-in user is the receiver of the
     // connection
@@ -152,8 +140,6 @@ public class ConnectionController {
         return ResponseEntity.ok(connectionService.rejectConnection(user.getId(), userId));
     }
 
-    // --------------------------------------------------------------------------------------------------------------
-
     // Delete a connection only if there are no associated messages
     @DeleteMapping("/{userId}/delete")
     public ResponseEntity<?> deleteIfNoMessages(@AuthenticationPrincipal UserDetailsImpl user,
@@ -170,5 +156,4 @@ public class ConnectionController {
         return ResponseEntity.noContent().build();
     }
 
-    // --------------------------------------------------------------------------------------------------------------
 }

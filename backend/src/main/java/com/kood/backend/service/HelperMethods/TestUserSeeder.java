@@ -86,7 +86,6 @@ public class TestUserSeeder implements CommandLineRunner {
             System.err.println("Database already has at least 100 users, skipping seeding");
             return;
         } else if (usersToCreate > 99) {
-            // Check if any interests exist, to prevent errors when creating mock users
             long existingInterestCount = interestRepository.count();
             if (existingInterestCount < 5) {
                 throw new DatabaseNotReadyException(
@@ -96,8 +95,6 @@ public class TestUserSeeder implements CommandLineRunner {
 
         String defaultImageName = ("default-user.jpg");
 
-        // Generate 100 users with random data with fields varying between lower and
-        // upper limits
         for (int i = 0; i < 100; i++) {
             User user = new User();
             user.setUsername(faker.name().username());
@@ -125,7 +122,7 @@ public class TestUserSeeder implements CommandLineRunner {
             filter.setPurposeScore(1);
             filter.setHighestAge(100);
             filter.setLowestAge(0);
-            filter.setRadius(1000);// 1000 km
+            filter.setRadius(1000);
 
             userRepository.save(user);
             String locationFlag = "default";
@@ -187,9 +184,8 @@ public class TestUserSeeder implements CommandLineRunner {
     }
 
     public Instant getRandomBirthDate(int fromYear, int toYear) {
-        // This will be in the exact format the user entity is expected to have
-        LocalDate start = LocalDate.of(fromYear, 1, 1); // From January 1st of this year
-        LocalDate end = LocalDate.of(toYear, 12, 31); // To December 31st of this year
+        LocalDate start = LocalDate.of(fromYear, 1, 1);
+        LocalDate end = LocalDate.of(toYear, 12, 31);
 
         long startDay = start.toEpochDay(); // Convert to a number before or after January 1st 1970
         long endDay = end.toEpochDay();
@@ -207,11 +203,10 @@ public class TestUserSeeder implements CommandLineRunner {
             throw new IllegalArgumentException("fromDate must be before or equal to toDate");
         }
 
-        long startDay = fromDate.toEpochDay(); // Convert to a number before or after January 1st 1970
+        long startDay = fromDate.toEpochDay();
         long endDay = toDate.toEpochDay();
 
-        long randomDay = random.nextLong(startDay, endDay + 1); // Random number between these two + 1 to include the
-                                                                // last day as well
+        long randomDay = random.nextLong(startDay, endDay + 1);
 
         LocalDate randomDate = LocalDate.ofEpochDay(randomDay);
 
@@ -285,8 +280,7 @@ public class TestUserSeeder implements CommandLineRunner {
         if (allGenders.isEmpty()) {
             throw new DatabaseNotReadyException("Database is not ready = no <Gender> available in database");
         }
-        return allGenders.get(random.nextInt(allGenders.size())); // This returns one gender from the list of all
-                                                                  // available ones
+        return allGenders.get(random.nextInt(allGenders.size()));
     }
 
     public Nationality getRandomNationality() {

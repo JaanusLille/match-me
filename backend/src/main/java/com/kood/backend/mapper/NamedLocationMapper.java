@@ -9,7 +9,6 @@ import com.kood.backend.dto.LocationDTOs.NamedLocationDTO;
 import com.kood.backend.entity.LocationEntities.NamedLocation;
 
 public interface NamedLocationMapper {
-    // static because there will be only one of these methods
     public static NamedLocationDTO toDTO(NamedLocation entity) {
         if (entity == null) {
             return null;

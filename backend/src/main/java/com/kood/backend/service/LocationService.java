@@ -105,9 +105,8 @@ public class LocationService {
             if (newBinding.getUser() == null) {
                 newBinding.setUser(dataBaseUser);
             }
-            newBinding.setLocation(foundLocation.get()); // Take existing location and bind it
+            newBinding.setLocation(foundLocation.get());
             userLocationRepository.save(newBinding);
-            // bind the new UserLocationData to the actual user as well
             dataBaseUser.setLocation(newBinding);
             userRepository.save(dataBaseUser);
 
@@ -117,9 +116,8 @@ public class LocationService {
             if (newBinding.getUser() == null) {
                 newBinding.setUser(dataBaseUser);
             }
-            newBinding.setLocation(createdLocation); // Take new location and bind it
+            newBinding.setLocation(createdLocation);
             userLocationRepository.save(newBinding);
-            // bind the new UserLocationData to the actual user as well
             dataBaseUser.setLocation(newBinding);
             userRepository.save(dataBaseUser);
             return userLocationMapper.toDTO(newBinding);
@@ -152,14 +150,13 @@ public class LocationService {
 
         if (foundLocation.isPresent()) {
             if (!oldBinding.getLocation().equals(foundLocation.get())) {
-                oldBinding.setLocation(foundLocation.get()); // Take existing location and bind it
+                oldBinding.setLocation(foundLocation.get());
             }
         } else {
             oldBinding.setLocation(createLocation(location));
         }
 
         userLocationRepository.save(oldBinding);
-        // bind the new UserLocationData to the actual user as well
         dataBaseUser.setLocation(oldBinding);
         userRepository.save(dataBaseUser);
 
@@ -193,7 +190,6 @@ public class LocationService {
             newBinding.setUser(dataBaseUser);
             newBinding.setLocation(foundLocation.get());
             userLocationRepository.save(newBinding);
-            // bind the new UserLocation to the actual user as well
             dataBaseUser.setLocation(newBinding);
             userRepository.save(dataBaseUser);
         } else {
@@ -207,7 +203,6 @@ public class LocationService {
             newBinding.setUser(dataBaseUser);
             newBinding.setLocation(createdLocation);
             userLocationRepository.save(newBinding);
-            // bind the new UserLocationData to the actual user as well
             dataBaseUser.setLocation(newBinding);
             userRepository.save(dataBaseUser);
         }
@@ -288,9 +283,5 @@ public class LocationService {
             throw new NotFoundException("No Location found with the id: " + id);
         }
     }
-
-    // public convertToJSONObject(){
-
-    // }
 
 }

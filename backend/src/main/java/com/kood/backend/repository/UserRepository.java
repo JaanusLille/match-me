@@ -14,7 +14,7 @@ public interface UserRepository extends JpaRepository<User, Long> {
     @NonNull
     Optional<User> findById(Long id);
 
-    User findUserByEmail(String email); // This is used only by the algorithm
+    User findUserByEmail(String email); // This is used only by the algorithm --- needs to be verified
 
     boolean existsByEmail(String email);
 

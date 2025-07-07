@@ -33,8 +33,7 @@ public class InterestService {
 
             if (existingInterest.isPresent()) {
                 Interest existing = existingInterest.get();
-                throw new DuplicateResourceException( // I want to add an error collector so if a massive list is added,
-                                                      // each error is shown together, not by one by one
+                throw new DuplicateResourceException(
                         "Interest " + existing.getName() + " already exists with the id: " + existing.getId());
             }
             InterestRepository.save(createdInterest);

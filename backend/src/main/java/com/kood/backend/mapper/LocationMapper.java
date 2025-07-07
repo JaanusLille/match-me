@@ -9,7 +9,6 @@ import com.kood.backend.dto.LocationDTOs.LocationPoint;
 import com.kood.backend.entity.LocationEntities.Location;
 
 public interface LocationMapper {
-    // static because there will be only one of these methods
     public static LocationDTO toDTO(Location entity) {
         if (entity == null) {
             return null;

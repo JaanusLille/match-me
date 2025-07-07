@@ -17,10 +17,7 @@ public class ChatMessageMapper {
                 .build();
     }
 
-    public static ChatMessage toEntity(ChatMessageDTO chatMessageDTO) { //////////////////// This needs to be changed to
-                                                                        //////////////////// something completely
-                                                                        //////////////////// different I assume, doesn't
-                                                                        //////////////////// seem right
+    public static ChatMessage toEntity(ChatMessageDTO chatMessageDTO) {
         if (chatMessageDTO == null) {
             return null;
         }

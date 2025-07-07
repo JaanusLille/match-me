@@ -26,8 +26,6 @@ public class ConnectionServiceImpl implements ConnectionService {
     private final ConnectionRepository connectionRepository;
     private final ChatMessageRepository chatMessageRepository;
 
-    // --------------------------------------------------------------------------------------------------------------
-
     // CREATE
 
     @Override
@@ -56,7 +54,6 @@ public class ConnectionServiceImpl implements ConnectionService {
         return saved;
     }
 
-    // --------------------------------------------------------------------------------------------------------------
     // GET
     @Override
     public Connection getConnection(Long meId, Long userId) {
@@ -67,8 +64,6 @@ public class ConnectionServiceImpl implements ConnectionService {
 
         return connection;
     }
-    // Get all connections of logged-in user
-    // Regardless of status
 
     @Override
     public ArrayList<Long> getAllConnections(Long userId) {
@@ -144,10 +139,6 @@ public class ConnectionServiceImpl implements ConnectionService {
         List<Connection> A1 = connectionRepository.findBySenderAndSenderStatus(userId, ConnectionStatus.PENDING);
         return A1;
     }
-
-    // :GET
-
-    // --------------------------------------------------------------------------------------------------------------
 
     @Override
     public Connection acceptConnection(Long receiverId, Long senderId) {
@@ -258,10 +249,8 @@ public class ConnectionServiceImpl implements ConnectionService {
             throw new SecurityException("User not authorized to delete this connection");
         }
 
-        chatMessageRepository.deleteAllByConnection(existingConnection); // this will delete
-        // all messages in this connection
-
-        connectionRepository.delete(existingConnection); // this will delete the connection itself
+        chatMessageRepository.deleteAllByConnection(existingConnection);
+        connectionRepository.delete(existingConnection);
     }
 
     @Override

@@ -13,14 +13,11 @@ import java.util.Optional;
 
 public interface ChatMessageRepository extends JpaRepository<ChatMessage, Long> {
 
-    // Paginated chat history for a connection
     Page<ChatMessage> findByConnectionOrderByTimestampDesc(Connection connection, Pageable pageable);
 
-    // All unread messages for a user in a connection
     List<ChatMessage> findByConnectionAndReceiverAndStatus(Connection connection, Long receiverId,
             MessageStatus status);
 
-    // Count of unread messages in all chats for a user
     Long countByReceiverAndStatus(Long receiverId, MessageStatus status);
 
     Optional<ChatMessage> findTopByConnectionIdOrderByTimestampDesc(Long connectionId);

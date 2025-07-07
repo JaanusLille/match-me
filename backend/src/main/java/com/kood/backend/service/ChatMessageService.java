@@ -60,7 +60,6 @@ public class ChatMessageService {
         throw new BadRequestException("ChatMessage with the id: " + id + "not found.");
     }
 
-    // This method delievers chat history to frontend chat Tab
     public Page<ChatMessage> getChatHistory(Connection connection, int page, int size) {
         Pageable pageable = PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "timestamp"));
         return chatMessageRepository.findByConnection(connection, pageable);
@@ -100,7 +99,6 @@ public class ChatMessageService {
     public ChatMessage sendMessage(ChatMessage message) {
         message.setTimestamp(Instant.now());
         message.setStatus(MessageStatus.SENT);
-        // THIS MUST BE TWEAKED, WHEN WE CAN BETTER DETERMINE THE MESSAGE STATUS
 
         Connection connection = message.getConnection();
         connection.setLastMessageTimestamp(message.getTimestamp());
@@ -124,7 +122,6 @@ public class ChatMessageService {
             msg.setStatus(MessageStatus.READ);
         });
 
-        // unreadMessages.forEach(msg -> msg.setStatus(MessageStatus.READ));
         chatMessageRepository.saveAll(unreadMessages);
     }
 
@@ -136,9 +133,8 @@ public class ChatMessageService {
         return chatMessageRepository.findTopByConnectionIdOrderByTimestampDesc(connectionId)
                 .map(message -> {
                     boolean sentByCurrentUser = message.getSender().equals(currentUserId);
-                    String prefix = sentByCurrentUser ? "You: " : "Them: "; // or use usernames if you have access
-                    return prefix + message.getContent(); // probably good to have a character limit as well for
-                                                          // frontend
+                    String prefix = sentByCurrentUser ? "You: " : "Them: ";
+                    return prefix + message.getContent();
                 })
                 .orElse("No messages yet");
     }

@@ -23,12 +23,10 @@ public class DateUtilities {
             System.out.println("Received Instant: " + birthDate);
             System.out.println("Converted LocalDate: " + convertToLocalDate(birthDate));
 
-            // Check if the birthdate is in the future
             if (convertedDate.isAfter(LocalDate.now())) {
                 throw new IllegalArgumentException("Birthdate cannot be in the future.");
             }
 
-            // Check if the year is within a reasonable range
             if (convertedDate.getYear() <= 1900) {
                 throw new IllegalArgumentException("Birthdate year must be after 1900.");
             }
@@ -40,7 +38,6 @@ public class DateUtilities {
     }
 
     public static LocalDate convertToLocalDate(Instant birthDate) {
-        // These still need error and validation checks
         LocalDate date = birthDate.atZone(ZoneId.systemDefault()).toLocalDate();
         return date;
     }
