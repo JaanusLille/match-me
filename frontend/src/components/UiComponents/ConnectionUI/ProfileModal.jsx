@@ -2,7 +2,6 @@ import React from "react";
 import "./ProfileModal.css";
 import { useSecureImage } from '../../../hooks/useSecureImage';
 import api from '../../../api/api';
-import ChatTab from "./ChatTab";
 import { useStomp } from './StompProvider';
 
 

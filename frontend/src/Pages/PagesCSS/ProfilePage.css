@@ -45,7 +45,10 @@
 }
 .pic {
   grid-area: pic;
-  padding-top: 1.8em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  
 }
 .abo {
   grid-area: abo;

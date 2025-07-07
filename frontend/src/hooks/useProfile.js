@@ -28,14 +28,16 @@ export default function useProfile(authToken) {
 
         // console.log('1. userData:', userData);
         // console.log('2. bioData:', bioData);
-        // console.log('3. profileData:', profileData);
+         console.log('3. profileData:', profileData);
 
         setProfile({
           ...bioData,
           username: userData.username,
           profileImageName: userData.profileImageName,
           aboutMeText: profileData.userDescription,
+          email: profileData.email,
         });
+        
       } catch (err) {
         setError(err);
       } finally {

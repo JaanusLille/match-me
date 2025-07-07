@@ -58,16 +58,27 @@
   .user-info {
     display: flex;
     align-items: center;
+    max-width: 240px; 
+    min-width: 180px;
     justify-content: center;
     border-left: 1px solid black;
     border-right: 1px solid black; 
+    flex-shrink: 0;
     padding: 8px;
     border-radius: 0px; 
   }
+  .user-info img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 50%; /* Makes it circular */
+  flex-shrink: 0;
+}
 
   .user-info:hover {
     background: rgba(255, 255, 255, 0.3);
   }
+  
 
   /* Hamburger menu icon */
   .hamburger {

@@ -10,25 +10,45 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  border: 2px solid orange;
+  background: rgba(255, 255, 255, 0.3);
+  
+  border-radius: 12px;
+  border: 1px solid orange;
   text-align: center;
   max-width: 100%;
   width: 100%;
 }
 .profile-data-block-header-inside-image {
   font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-  font-weight: 600–700;
+  font-weight: 500–700;
   letter-spacing: 0.5px;
-  font-size: clamp(1.25rem, 10vw, 3rem);
-  margin-bottom: 5rem;
+  font-size: clamp(1.0rem, 10vw, 2rem);
+
+  margin: 1rem;
+    margin-bottom: 2rem;
   white-space: normal;
+  text-overflow: ellipsis;
+  overflow: hidden;
   word-wrap: break-word;
+  
   overflow-wrap: break-word;
 }
 
+.profile-data-block-truncated {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px; 
+  display: inline-block;
+  vertical-align: bottom;
+}
 
 
 .profile-data-block-image {
   width: 100%;
+  margin-top: 2rem;
+  margin: 1rem;
   max-width: 350px;
   height: 350px;
   object-fit: cover;
