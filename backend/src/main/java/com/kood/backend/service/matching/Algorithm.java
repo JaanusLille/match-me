@@ -158,7 +158,7 @@ public class Algorithm {
 
                                         return new AbstractMap.SimpleEntry<>(candidate.getId(), score);
                                 })
-                                .filter(entry -> entry.getValue() >= 0)
+                                .filter(entry -> entry.getValue() >= 3)
                                 .sorted((a, b) -> Integer.compare(b.getValue(), a.getValue()))
                                 .limit(match_limit)
                                 .map(Map.Entry::getKey)
@@ -172,6 +172,7 @@ public class Algorithm {
                         User candidate,
                         Integer interestScore,
                         Integer personalityScore,
+                        Integer nationalityScore,
                         Integer purposeScore) {
                 Set<String> viewerInterests = viewer.getInterests().stream()
                                 .map(Interest::getName).collect(Collectors.toSet());
@@ -189,6 +190,13 @@ public class Algorithm {
                 Set<String> sharedPersonalities = new HashSet<>(viewerPersonalities);
                 sharedPersonalities.retainAll(candidatePersonalities);
 
+                int sharedNationalityScore = 0;
+                if (viewer.getNationality() != null && candidate.getNationality() != null
+                                && viewer.getNationality().getName().equalsIgnoreCase(
+                                                candidate.getNationality().getName())) {
+                        sharedNationalityScore = nationalityScore;
+                }
+
                 int sharedPurposeScore = 0;
                 if (viewer.getPurpose() != null && candidate.getPurpose() != null
                                 && viewer.getPurpose().getName().equalsIgnoreCase(candidate.getPurpose().getName())) {
@@ -204,7 +212,7 @@ public class Algorithm {
 
                 int score = (sharedInterests.size() * interestScore) +
                                 (sharedPersonalities.size() * personalityScore) +
-                                sharedPurposeScore;
+                                sharedPurposeScore + sharedNationalityScore;
 
                 return new UserMatchDetailDTO(
                                 candidate.getId(),
