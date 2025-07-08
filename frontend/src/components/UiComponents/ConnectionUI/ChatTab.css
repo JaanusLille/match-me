@@ -17,13 +17,13 @@
 /* ChatBox container */
 
 .dashboard-content {
-  padding-top: 108px; /* Space for Header (58) + SubHeader (50) */
+  padding-top: 108px; 
   height: calc(100vh);
   overflow: hidden;
 }
 
 .page-wrapper {
-  height: calc(100vh); /* Adjust if header is taller */
+  height: calc(100vh); 
   display: flex;
   flex-direction: column;
 }
@@ -31,7 +31,7 @@
 .page-grid {
   display: grid;
   grid-template-columns: 1.1fr 4fr;
-  height: 100%; /* Take full height of .dashboard-content */
+  height: 100%; 
   width: 100vw;
   box-sizing: border-box;
   padding: 1rem;
@@ -40,13 +40,11 @@
 
 
 .page-grid > div:first-child {
-  /* LEFT column */
   height: auto; 
   overflow-y: disabled;
 }
 
 .page-grid > div:last-child {
-  /* RIGHT column - ChatBox */
   height: 100%;
   display: flex;
   width: 90;

@@ -86,55 +86,55 @@
 
 @media (max-width: 600px) {
   .connections-tab-grid-container {
-    grid-template-columns: 1fr;  /* Single column layout */
-    grid-template-rows: auto;    /* Let rows auto-size */
-    gap: 20px;                   /* Reduce gap on mobile */
-    padding: 20px;               /* Less padding on smaller screens */
+    grid-template-columns: 1fr;  
+    grid-template-rows: auto;    
+    gap: 20px;                   
+    padding: 20px;               
   }
 
   .connections-tab-profile-card {
-    max-width: 100%;             /* Let card take full width */
-    min-width: auto;             /* Remove fixed min-width */
-    width: 100%;                 /* Full width inside grid column */
-    padding: 12px;               /* Slightly smaller padding */
+    max-width: 100%;             
+    min-width: auto;             
+    width: 100%;                 
+    padding: 12px;               
   }
 
   .connections-tab-profile-image {
-    height: 140px;               /* Slightly smaller images */
+    height: 140px;               
     margin-bottom: 10px;
   }
 
   .connections-tab-profile-name {
-    font-size: 16px;             /* Slightly smaller font */
-    white-space: normal;         /* Allow name to wrap if needed */
+    font-size: 16px;             
+    white-space: normal;         
   }
 
   .connections-tab-match-info {
-    font-size: 14px;             /* Smaller text for match info */
+    font-size: 14px;             
     margin-top: 6px;
   }
 
   .connections-tab-container-message {
-    min-height: 200px;           /* Slightly smaller height for messages */
+    min-height: 200px;           
     padding: 10px;
     font-size: 1rem;
   }
 
   .connections-tab-container {
-  overflow-y: auto; /* enable vertical scroll if content overflows */
-  -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+  overflow-y: auto; 
+  -webkit-overflow-scrolling: touch; 
 }
 
 .connections-tab-container {
   padding: 0px;
   font-family: Arial, sans-serif;
-  height: 100vh;               /* full viewport height */
-  max-height: 100vh;           /* limit max height */
-  overflow-y: auto;            /* enable vertical scroll */
-  -webkit-overflow-scrolling: touch; /* smooth scrolling on iOS */
+  height: 100vh;               
+  max-height: 100vh;           
+  overflow-y: auto;            
+  -webkit-overflow-scrolling: touch; 
 }
 
   .connections-tab-grid-container {
-    padding: 20px 20px 140px 20px; /*  */
+    padding: 20px 20px 140px 20px; 
   }
 }

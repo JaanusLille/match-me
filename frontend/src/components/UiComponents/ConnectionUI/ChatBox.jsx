@@ -83,7 +83,7 @@ const handleTyping = (e) => {
     const value = e.target.value;
     setInput(value);
 
-    // Immediately send typing state as true
+    
     if (onTyping && !isTyping) {
       onTyping(true);
     }

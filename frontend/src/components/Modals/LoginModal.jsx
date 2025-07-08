@@ -21,7 +21,7 @@ function LoginModal({onClose}) {
 
                 localStorage.setItem('Authorization', "Bearer " + data.token);
 
-                console.log('Login success:', data);
+                // console.log('Login success:', data);
                 onClose();
                 navigate('/connections');
             } catch (error) {

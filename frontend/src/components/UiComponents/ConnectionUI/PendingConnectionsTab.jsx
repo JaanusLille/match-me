@@ -15,10 +15,8 @@ const PendingConnectionsTab = () => {
     async function fetchOutgoing() {
         try {
         const data = await api.fetchOutgoingPendingConnections();
-        
-        console.log("Fetched outgoing connections:", data);
-
         const ids = data.map(conn => conn.receiver);
+        
         setOutgoingIds(ids);
       } catch (err) {
         console.error("Failed to fetch outgoing connections", err);
@@ -42,7 +40,6 @@ useEffect(() => {
 }, [pendingUsersList]);
 
   const removeUserFromList = (userId) => {
-    console.log("Removing user with ID:", userId);
     setUsers(prev => prev.filter(user => user.id !== userId));
   };
 

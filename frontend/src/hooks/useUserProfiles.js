@@ -119,7 +119,7 @@ export function useUserProfiles({ userIds = null, fetchFromRecommendations = tru
           })
         );
 
-        const filteredUsers = usersData.filter(Boolean); // Remove null entries
+        const filteredUsers = usersData.filter(Boolean); // Remove null entries?
 
         if (isMounted) {
           setUsers(filteredUsers );

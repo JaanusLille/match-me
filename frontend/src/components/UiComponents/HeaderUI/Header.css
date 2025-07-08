@@ -287,7 +287,7 @@
     height: 28px !important;
     min-width: 28px !important;
     min-height: 28px !important;
-    /* border-radius: 50%;  no img radius for this here i guess*/ 
+  
     flex-shrink: 0;
     display: block;          
   }

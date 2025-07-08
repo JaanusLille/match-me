@@ -11,7 +11,7 @@ import { useActiveChat } from "../../../hooks/useActiveChat";
 import './aMobile.css';
 
 
-const ChatTab = () => { //Renders users grid and chatbox
+const ChatTab = () => { //Renders usersgrid and chatbox
 
   const [showNavLinks, setShowNavLinks] = useState(false);
   const [typingUsers, setTypingUsers] = useState(new Set());
@@ -33,7 +33,7 @@ const ChatTab = () => { //Renders users grid and chatbox
     removeChatConnection,
     updateConnectionStatus,
   } = useFriendConnections(viewerId);
-console.log("CONNECTIONS FROM useFriendConnections", connections)
+// console.log("CONNECTIONS FROM useFriendConnections", connections)
 
 
 
@@ -75,24 +75,7 @@ console.log("CONNECTIONS FROM useFriendConnections", connections)
   
   // to disable chat--------------------------------------
   const activeConnection = connections.find(conn => conn.friendId === activeChatUser);
-  // This updates unread messages 
 
-  // useEffect(() => {
-  //   if (!globalMessages.length) return;
-
-  //   const lastMessage = globalMessages[globalMessages.length - 1];
-
-  //   if (lastMessage.receiver === viewerId && activeChatUser !== lastMessage.sender) {
-  //     setUnreadCounts(prev => ({
-  //       ...prev,
-  //       [lastMessage.sender]: (prev[lastMessage.sender] || 0) + 1
-  //     }));
-  //   }
-  // }, [globalMessages]);
-
-  // -----------------------------------------------------------------------------
-
-  // This adds new messages to the loggged-in users open chat
 
 useEffect(() => {
   const lastMessage = globalMessages[globalMessages.length - 1];
@@ -126,7 +109,7 @@ useEffect(() => {
       ];
     });
 
-    // Mark as read if it's from someone else
+    // Mark as read if its from someone else
     if (senderId !== viewerId) {
       api.setMessagesAsRead(lastMessage.connectionId).then(() => {
         setUnreadCounts((prev) => {
@@ -137,7 +120,6 @@ useEffect(() => {
       });
     }
   } else {
-    // If not active chat, increase unread
     if (receiverId === viewerId) {
       setUnreadCounts((prev) => ({
         ...prev,
@@ -148,28 +130,6 @@ useEffect(() => {
 }, [globalMessages]);
 
   // -----------------------------------------------------------------------------
-
-
-
-  // useEffect(() => {
-  //   const newMessage = globalMessages[globalMessages.length - 1];
-  //   if (!newMessage) return;
-
-  //   // Only append if the message is for this active chat
-  //   const isRelevant =
-  //     (newMessage.sender === activeChatUser && newMessage.receiver === viewerId) ||
-  //     (newMessage.sender === viewerId && newMessage.receiver === activeChatUser);
-
-  //   if (isRelevant) {
-  //     setMessages(prev => [...prev, {
-  //       sender: newMessage.sender,
-  //       receiver: newMessage.receiver,
-  //       text: newMessage.content || newMessage.text || '',
-  //       timestamp: newMessage.timestamp || newMessage.time || '',
-  //     }]);
-  //   }
-  // }, [globalMessages]);
-
 
   useEffect(() => {
 
@@ -199,7 +159,7 @@ useEffect(() => {
 
   const lastSentRef = useRef(0);
 
-  // Load older messages when scrolling to top
+
   const loadOlderMessages = () => {
     const now = Date.now();
     if (now - lastSentRef.current < 500) {

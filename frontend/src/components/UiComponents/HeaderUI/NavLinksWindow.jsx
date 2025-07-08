@@ -2,7 +2,6 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import "./NavLinksWindow.css"
 
-//Part of HamburgerWindow.jsx
 const NavLinksWindow = () => {
 
     const navigate = useNavigate();

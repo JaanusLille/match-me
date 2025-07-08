@@ -31,7 +31,7 @@ export function useSecureImage(imagePath) {
                     if (isMounted) setImageUrl(null);
                 });
             }
-            console.log(imagePath)
+            // console.log(imagePath)
         }
 
         return () => {

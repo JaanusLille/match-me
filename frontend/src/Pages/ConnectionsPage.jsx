@@ -86,7 +86,7 @@ const ConnectionsPage = () => {
     );
   }
 
-  console.log(profile)
+  // console.log(profile)
 
     return (
        <StompProvider>

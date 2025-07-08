@@ -26,7 +26,7 @@ export default function FilterTab({onChange}) {
             lowestAge: filter.lowestAge ?? 18,
             radius: filter.radius ?? 20000,
         };
-        console.log(filter)
+        
         setFilterData(filled);
         if (onChange) onChange(filled);
         } catch (err) {

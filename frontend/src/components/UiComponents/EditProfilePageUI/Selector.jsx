@@ -149,9 +149,7 @@ z
                     className="selector-button reset-button"
                     type="button"
                     onClick={onResetPicture}
-                >
-                    Reset to Default Picture
-                </button>
+                >Reset to Default Picture</button>
                 )}
             </div>
             )}
@@ -205,15 +203,11 @@ z
                     <button 
                         className={`toggle-button ${locationMode === 'geo' ? 'active' : ''}`}
                         onClick={() => setLocationMode('geo')}
-                    >
-                        📍 Use My Location
-                    </button>
+                    >   📍 Use My Location</button>
                     <button 
                         className={`toggle-button ${locationMode === 'list' ? 'active' : ''}`}
                         onClick={() => setLocationMode('list')}
-                    >
-                        📂 Choose from List
-                    </button>
+                    >    📂 Choose from List</button>
                     </div>
 
                     {locationMode === 'geo' && (

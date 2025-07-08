@@ -12,9 +12,9 @@ export default function useProfile(authToken, frontPage = false) {
       setLoading(false);
       return;
     }
-    console.log("fetching")
+    // console.log("fetching")
     async function fetchProfile() {
-      console.log("fetching profile...")
+      // console.log("fetching profile...")
       try {
         const [userDataResponse, bioDataResponse, profileDataResponse] = await Promise.all([
           api.fetchMeById(),

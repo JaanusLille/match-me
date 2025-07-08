@@ -1,5 +1,5 @@
 import React from 'react';
-import './Button.css'; // Assuming the CSS is in Button.css
+import './Button.css'; 
 
 const Button = ({ onClick, children, text, className = '' }) => {
   return (

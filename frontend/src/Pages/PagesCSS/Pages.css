@@ -14,7 +14,6 @@ body {
   width: 100vw;
 
   background: radial-gradient(circle, #dcdcdc 0%, #a58686 80%);
-  /* background: radial-gradient(circle at center, white 0%, #f0f0f0 50%, #cccccc 80%, rgb(215, 207, 207) 100%); */
   background-size: 100% 100%;
 }
 
@@ -28,18 +27,18 @@ body.front-mode {
   width: 100%;
 }
 
-/* Hide Scrollbar */
+
 body::-webkit-scrollbar {
   display: none;
 }
 
 body {
-  scrollbar-width: none; /* Firefox */
-  overflow-x: hidden; /* Optional: prevent horizontal scroll */
+  scrollbar-width: none; 
+  overflow-x: hidden; 
 }
 
 
-/* Connections page */
+
   .main-container {
   display: flex;
   flex-direction: row;
@@ -49,7 +48,7 @@ body {
   padding: 1rem;
 }
 
-/* Sidebar styles */
+
 .sidebar {
   width: 400px;
   height: 90vh; 
@@ -74,7 +73,7 @@ body {
   flex-grow: 1;
 }
 
-/* Optional: Adjust layout within sidebar */
+
 .sidebar .recommendation-grid,
 .sidebar .x-buttons-grid {
   margin-bottom: 2rem;
@@ -82,7 +81,7 @@ body {
 
 .incomplete-profile-container {
   display: flex;
-  flex-direction: column; /* Stack elements vertically */
+  flex-direction: column; 
   justify-content: center;
   align-items: center;
   height: 100%;
@@ -93,13 +92,13 @@ body {
 }
 
 .incomplete-profile-container h2 {
-  font-size: 1.8rem; /* Make the header a bit bigger */
-  margin-bottom: 10px; /* Add spacing below the header */
+  font-size: 1.8rem; 
+  margin-bottom: 10px; 
 }
 
 .incomplete-profile-container p {
   font-size: 1rem;
-  color: #555; /* Optional: softer color for the countdown message */
+  color: #555; 
 }
 
 .incomplete-profile-container {

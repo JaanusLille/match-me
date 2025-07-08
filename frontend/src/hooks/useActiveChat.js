@@ -78,7 +78,7 @@ export const useActiveChat = ({
                   return newCounts;
                 });
 
-                // ✅ Only refresh this connection
+                
                 await refreshSingleConnectionData(connection.friendId);
                 await refreshUnreadCountFor(connection);
               });
@@ -88,7 +88,6 @@ export const useActiveChat = ({
             console.error("Failed to fetch chat history:", err);
           });
       } else {
-        // Clear messages when deselecting
         setMessages([]);
         setActiveConnectionId(null);
         setPage(0);

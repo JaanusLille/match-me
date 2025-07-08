@@ -8,7 +8,6 @@
   object-fit: cover;
 }
 
-/* Image inside profile picture */
 .header-profile-picture img {
   width: 100%;
   height: 100%;

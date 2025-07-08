@@ -127,22 +127,6 @@ async function patchJSON(url, data) {
     }
 }
 
-// async function patchJSON(url, data) {
-//     const response = await fetch(url, {
-//         method: 'PATCH',
-//         headers: {
-//             'Authorization': getToken(),
-//             'Content-Type': 'application/json',
-//         },
-//         body: JSON.stringify(data),
-//     });
-//     if (!response.ok) {
-//         const error = await response.json();
-//         throw new Error(error.error || error.message || 'Request failed');
-//     }
-//     return response.json();
-// }
-
 export async function loadImageWithToken(url) {
     const response = await fetch(url, {
         headers: {

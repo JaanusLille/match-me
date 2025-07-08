@@ -40,7 +40,7 @@ const useFriendConnections = (viewerId) => {
     };
 
 const updateConnectionStatus = useCallback((userId, updatedFields) => { //Call back to avoid infinite loops, used when truly necessary.. (profile modal block)
-  console.log("updating id : ", userId, updatedFields);
+  // console.log("updating id : ", userId, updatedFields);
   setConnections(prev =>
     prev.map(conn =>
       conn.friendId === userId ? { ...conn, ...updatedFields } : conn
@@ -50,7 +50,7 @@ const updateConnectionStatus = useCallback((userId, updatedFields) => { //Call b
 
   
   const refreshConnectionStatus = useCallback(async (friendId) => { //(socket)
-  console.log("pump!:", friendId);
+  // console.log("pump!:", friendId);
   try {
     const updatedConnectionData = await api.fetchConnectionDataByUserId(friendId);
 

@@ -71,7 +71,7 @@ const findNameById = (list, id) => {
             aboutMeText: profile.aboutMeText ? [profile.aboutMeText] : [],
             email: profile.email || null
         };
-        console.log(user)
+        // console.log(user)
 
 return (
     <>

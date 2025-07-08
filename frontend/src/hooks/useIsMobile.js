@@ -6,7 +6,7 @@ export default function useIsMobile(breakpoint = 1354) {
   useEffect(() => {
     const handleResize = () => {
       const newIsMobile = window.innerWidth < breakpoint;
-      console.log(`[useIsMobile] width: ${window.innerWidth}, isMobile: ${newIsMobile}`);
+    //   console.log(`[useIsMobile] width: ${window.innerWidth}, isMobile: ${newIsMobile}`);
       setIsMobile(newIsMobile);
     };
 

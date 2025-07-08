@@ -34,7 +34,7 @@ export async function handleProfileSubmit({
     interestIds: interests.map(i => i.id),
     userDescription: aboutMeText || null,
   };
-console.log(payload)
+// console.log(payload)
 
   const locationPayload =
   location?.point
@@ -42,7 +42,7 @@ console.log(payload)
     : (location?.id ? { locationId: location.id } : null);
 
 
-console.log("Location payload",locationPayload)
+// console.log("Location payload",locationPayload)
 
 
   if (isNewProfile || idName !== originalData.username) changedFields.username = payload.username;
@@ -78,14 +78,14 @@ console.log("Location payload",locationPayload)
 
   // Handle profile picture upload
   let uploadedPicUrl = profilePic;
-  console.log(uploadedPicUrl)
+  // console.log(uploadedPicUrl)
   if (profilePic instanceof File) {
     const formData = new FormData();
     formData.append('file', profilePic);
-      console.log(formData)
+      // console.log(formData)
     try {
       const result = await api.uploadProfilePicture(formData);
-        console.log(result)
+        // console.log(result)
       uploadedPicUrl = result.imageUrl;
       changedFields.profileImageURL = uploadedPicUrl;
     } catch (err) {
@@ -98,7 +98,7 @@ console.log("Location payload",locationPayload)
     changedFields.profileImageURL = null;
   }
 
-console.log("Final profile payload:", changedFields);
+// console.log("Final profile payload:", changedFields);
 
 if (isNewProfile) {
     await api.createProfile(changedFields);

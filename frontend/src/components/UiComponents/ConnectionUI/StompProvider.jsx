@@ -96,7 +96,7 @@ export const StompProvider = ({ children }) => {
     client.subscribe(`/user/queue/connection-status-update`, (message) => {
       const payload = JSON.parse(message.body);
       const otherUserId = payload.userId;
-      console.log("Received update signal from userID: " + otherUserId);
+      // console.log("Received update signal from userID: " + otherUserId);
       refreshConnectionStatusFn?.(otherUserId);
     });
     };
@@ -128,7 +128,7 @@ export const StompProvider = ({ children }) => {
     };
   }, [token]);
 
-  // Optional: Example usage of isConnected to send online status
+  
   /*
   useEffect(() => {
     if (isConnected && userId && connections.length > 0) {

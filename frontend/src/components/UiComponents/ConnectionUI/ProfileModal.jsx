@@ -43,10 +43,10 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved, updateConnecti
             try {
                 if (isIncomingTab) {
                     await api.acceptConnection(user.id);
-                    console.log("Accepted connection from", user.username);
+                    // console.log("Accepted connection from", user.username);
                 } else {
                     await api.createConnection(user.id);
-                    console.log("Matched with", user.username);
+                    // console.log("Matched with", user.username);
                 }
                 onUserRemoved?.(user.friendId ?? user.id);
             } catch (error) {
@@ -59,23 +59,23 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved, updateConnecti
         const handleReject = async () => {
             try {if (isPendingTab) {
                     await api.deleteConnection(user.id);
-                    console.log("Canceled pending connection to ", user.username);
+                    // console.log("Canceled pending connection to ", user.username);
                     onUserRemoved?.(user.id);
                 } else if(isIncomingTab ) {
                     await api.rejectConnection(user.id);
-                    console.log("Rejected incoming connection from ", user.username);
+                    // console.log("Rejected incoming connection from ", user.username);
                     onUserRemoved?.(user.id);
                     sendConnectionStatusUpdate(user.myId, user.id);
                 } else if(isChatTab) {
                     await api.rejectConnection(user.id);
-                    console.log("Deleted connection with ", user.username);
+                    // console.log("Deleted connection with ", user.username);
                     onUserRemoved?.(user.id);
                     sendConnectionStatusUpdate(user.myId, user.id);
                 } else {
                     await api.createConnection(user.id);
-                     console.log("Created reccommended user ", user.username);
+                    //  console.log("Created reccommended user ", user.username);
                     await api.rejectConnection(user.id);
-                    console.log("Blocked reccommended user ", user.username);
+                    // console.log("Blocked reccommended user ", user.username);
                 }
             } catch (error) {
                 console.error("Error rejecting(blocking) connection:", error.message);
@@ -88,14 +88,14 @@ const handleBlock = async () => {
     try {
         if (isChatTab && !isBlockedByMe) {
             await api.blockConnection(user.id);
-            console.log("Blocked user connection with ", user.username);
+            // console.log("Blocked user connection with ", user.username);
             sendConnectionStatusUpdate(user.myId, user.id);
 
             const statusKey = user.userIsReceiver ? 'receiverStatus' : 'senderStatus';
             updateConnectionStatus?.(user.id, { [statusKey]: 'BLOCKED' });
         } else {
             await api.unblockConnection(user.id);
-            console.log("Unblocked user connection with ", user.username);
+            // console.log("Unblocked user connection with ", user.username);
             sendConnectionStatusUpdate(user.myId, user.id);
 
             const statusKey = user.userIsReceiver ? 'receiverStatus' : 'senderStatus';
@@ -111,7 +111,7 @@ const handleBlock = async () => {
 const handleCancel = async () => {
     try {
         await api.deleteConnection(user.id);
-        console.log("Canceled/deleted user connection with ", user.id);
+        // console.log("Canceled/deleted user connection with ", user.id);
         onUserRemoved?.(user.id);
     } catch (error) {
         console.error("Error canceling pending match:", error.message);
