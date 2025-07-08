@@ -95,8 +95,7 @@ function Frontpage() {
       
 <Scene    earthVisible={currentPage === 3}
           heartVisible={currentPage === 0}
-          ballVisible={currentPage === 1}
-          pencilsVisible={currentPage === 1}
+          orbitGroupVisible={currentPage === 1}
           textVisible={currentPage === 2}
           connectTextVisible={currentPage === 4}
           /> 

@@ -50,6 +50,7 @@
   object-fit: cover;
   border-radius: 10px;
   margin-bottom: 1rem;
+  border-radius: 50%;
 }
 
 .connections-tab-profile-modal-close {

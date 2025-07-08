@@ -2,12 +2,13 @@ import React, { useRef, useEffect } from 'react';
 import { useGLTF } from '@react-three/drei';
 import { a, useSpring } from '@react-spring/three';
 
-const ConnectTextMesh = ({ visible = true, ...props }) => {
+const ConnectTextMesh = ({ visible = true,isMobile = false , ...props }) => {
   const connectText = useGLTF('/meshes/ConnectText.glb');
   const connectRef = useRef();
 
-  const { position, opacity } = useSpring({
-    position: visible ? [2, -1.7, 0] : [20, -1.7, 0], // slide in from right (x=3 visible, x=20 offscreen)
+  const { position, opacity, scale } = useSpring({
+     position: visible ? (isMobile ? [-1, -2, 0] : [2, 0, 0]) : [25, -10, -0],
+     scale: visible ? (isMobile ? [0.8, 0.8, 0.8] : [1.2, 1.2, 1.2]) : [0, 0, 0],
     opacity: visible ? 1 : 0,
     config: { mass: 1, tension: 200, friction: 30 },
   });
@@ -24,7 +25,7 @@ const ConnectTextMesh = ({ visible = true, ...props }) => {
       object={connectText.scene}
       ref={connectRef}
       position={position}
-      scale={[1.2, 1.2, 1.2]}
+      scale={scale}
       style={{ opacity }}
       {...props}
     />
