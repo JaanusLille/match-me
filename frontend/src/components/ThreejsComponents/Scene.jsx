@@ -10,11 +10,14 @@ import Pencils from './Pencils';
 import Text from './Text';
 import EarthMesh from './EarthMesh'; 
 import ConnectTextMesh from './ConnectText';
+import OrbitingGroup from './OrbitingGroup';
+import useIsMobile from '../../hooks/useIsMobile';
 
 
 const Background = () => {
   const { scene } = useThree();
   const texture = useLoader(THREE.TextureLoader, '/textures/image.jpg');
+  const isMobile = useIsMobile();
 
   useEffect(() => {
     scene.background = texture;
@@ -35,7 +38,11 @@ const CameraController = () => {
   return null;
 };
 
-const Scene = ({ earthVisible, heartVisible, ballVisible, pencilsVisible, textVisible, connectTextVisible }) => {
+const Scene = ({ earthVisible, heartVisible, orbitGroupVisible, textVisible, connectTextVisible }) => {
+
+   const isMobile = useIsMobile(); 
+  
+
   return (
     <div style={{
       position: 'fixed',
@@ -47,15 +54,14 @@ const Scene = ({ earthVisible, heartVisible, ballVisible, pencilsVisible, textVi
     }}>
       <Canvas>
         <ambientLight intensity={2} />
-        <directionalLight position={[-200, 20, 200]} intensity={1.0} />
+        <directionalLight position={[-200, 20, 200]} intensity={1.0}  />
         <Suspense fallback={null}>
-          <Heart visible={heartVisible} />
-          <Ball visible={ballVisible} />
-          <Pencils visible={pencilsVisible} />
-          <Text visible={textVisible} />
-          <ConnectTextMesh visible={connectTextVisible}/>
+          <Heart visible={heartVisible} isMobile={isMobile}/>
+          <OrbitingGroup visible={orbitGroupVisible} isMobile={isMobile} />
+          <Text visible={textVisible} isMobile={isMobile} />
+          <ConnectTextMesh visible={connectTextVisible} isMobile={isMobile}/>
 
-          <EarthMesh visible={earthVisible} />
+          <EarthMesh visible={earthVisible} isMobile={isMobile} />
 
           <Background />
           <CameraController />

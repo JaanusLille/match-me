@@ -69,7 +69,9 @@ const findNameById = (list, id) => {
             personalities: (profile.personalityIds || []).map(id => findNameById(allPersonalities, id)),
             nationality: [findNameById(allNationalities, profile.nationalityId)],
             aboutMeText: profile.aboutMeText ? [profile.aboutMeText] : [],
+            email: profile.email || null
         };
+        console.log(user)
 
 return (
     <>
@@ -85,7 +87,7 @@ return (
             <div className="profile-section pic">
               
             
-            <ProfileDataBlock header={user.name} profileImage={secureImageUrl} displayMode="label-value" items={[]} />
+            <ProfileDataBlock header={user.name} email={user.email} profileImage={secureImageUrl} displayMode="label-value" items={[]} />
             </div>
 
             <div className="profile-section abo">

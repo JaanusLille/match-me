@@ -10,7 +10,8 @@ const ChatUsersGrid = ({
   activeUserId,
   onUserClick,
   viewerId,
-  updateConnectionStatus
+  updateConnectionStatus,
+  onUserRemoved 
 }) => {
   const [profileUser, setProfileUser] = useState(null);
   const [removingIds, setRemovingIds] = useState([]);

@@ -4,6 +4,7 @@ import './ProfileDataBlock.css';
 
 const ProfileDataBlock = ({
         header = "",
+        email = '',
         items,
         displayMode = "list", // "list", "inline", "label-value"
         profileImage = null,   
@@ -62,6 +63,7 @@ const renderContent = () => {
       {profileImage && (
         <div className="profile-data-block-image-wrapper">
           {header && <div className="profile-data-block-header-inside-image">{header}</div>}
+          {email}
           <img
             src={profileImage}
             alt={`${header || 'Profile'} picture`}

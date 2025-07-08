@@ -104,7 +104,7 @@ z
                     value={selectedValues || ''}
                     placeholder="Enter your name"
                     onChange={(e) => handleSingleSelect(e.target.value)} 
-                    maxLength={100}
+                    maxLength={20}
                     />
                 </div>
             )}

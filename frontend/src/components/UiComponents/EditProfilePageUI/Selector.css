@@ -5,6 +5,7 @@
     
 }
 .selector-container h2 {
+  min-height: 45px;
   margin-bottom: 12px; /* space below header */
 }
 
@@ -28,8 +29,6 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-    
-
 }
 
 .selector-tag {

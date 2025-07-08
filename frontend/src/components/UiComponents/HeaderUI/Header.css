@@ -58,16 +58,27 @@
   .user-info {
     display: flex;
     align-items: center;
-    justify-content: center;
+    max-width: 240px; 
+    min-width: 180px;
+    /* justify-content: center; */
     border-left: 1px solid black;
     border-right: 1px solid black; 
+    flex-shrink: 0;
     padding: 8px;
     border-radius: 0px; 
   }
+  .user-info img {
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
 
   .user-info:hover {
     background: rgba(255, 255, 255, 0.3);
   }
+  
 
   /* Hamburger menu icon */
   .hamburger {
@@ -283,14 +294,14 @@
 
   .user-name {
     font-size: 0.95rem;
-    line-height: 28px;       /* match image height for vertical centering */
+    line-height: 28px;       
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     flex-grow: 1;
     min-width: 0;
-    font-weight: 600;        /* optional: better text weight */
-    color: black;             /* optional: improve contrast */
+    font-weight: 600;        
+    color: black;             
      transform: none;
      margin-left: 2px;
   }

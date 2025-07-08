@@ -97,6 +97,8 @@
   cursor: pointer;
   position: relative;
   transition: background-color 0.2s ease;
+    border: 1px rgba(222, 170, 48, 0.588) solid;
+  box-shadow:  4.0px 8.0px 8.0px rgba(252, 181, 17, 0.493);
 }
 
 .chat-user-box .chat-subline {
@@ -110,11 +112,13 @@
 }
 
 .chat-user-box.active {
-  background-color: #cce4ff;
+  background: linear-gradient(170deg, #FF6B6B, #FFD93D);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 }
 
 .chat-user-box.blocked {
   background-color: #f18181; 
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
 
 }
 

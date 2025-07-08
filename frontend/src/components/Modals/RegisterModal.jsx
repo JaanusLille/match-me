@@ -66,7 +66,7 @@ localStorage.setItem('Authorization', 'Bearer ' + data.token);
                     <input  type='password' name='confirmPassword' placeholder='Confirm password'
                             value={formData.confirmPassword} onChange={handleChange} required />
                     <input  type='text' name='username' placeholder='Username'
-                            value={formData.username} onChange={handleChange} required />
+                            value={formData.username} onChange={handleChange} required maxLength={20} />
                     {error && <div className="error-text">{error}</div>}
                     <button type='submit' disabled = {loading}>
                             {loading ? 'Registering...' : 'Register'}

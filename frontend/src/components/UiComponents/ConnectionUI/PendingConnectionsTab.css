@@ -122,6 +122,7 @@
   .pending-connections-tab-profile-image {
     height: 140px;
     margin-bottom: 10px;
+    border-radius: 50%;
   }
 
   .pending-connections-tab-profile-name {

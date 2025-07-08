@@ -9,17 +9,17 @@ const Pencils = ({ visible = true, ...props }) => {
 
   // Spring animation
   const { position, opacity } = useSpring({
-    position: visible ? [4.5, 0, 0] : [20, 0, 0], // animate in/out from right
+    position: visible ? [4.5, 0, 0] : [20, -10.0, 0], // animate in/out from right
     opacity: visible ? 1 : 0,
     config: { mass: 1, tension: 200, friction: 30 },
   });
 
   
-  useFrame(() => {
-    if (pencilsRef.current) {
-      pencilsRef.current.rotation.y += 0.002; 
-    }
-  });
+  // useFrame(() => {
+  //   if (pencilsRef.current) {
+  //     pencilsRef.current.rotation.y += 0.002; 
+  //   }
+  // });
 
   return (
     <a.primitive

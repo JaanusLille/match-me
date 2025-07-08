@@ -2,15 +2,16 @@ import React from 'react';
 import { Text } from '@react-three/drei';
 import { a, useSpring } from '@react-spring/three';
 
-const SceneText = ({ visible = true }) => {
-  const { position, opacity } = useSpring({
-    position: visible ? [1, 0, 0] : [20, 0, 0], //can adjust original group pos here 
+const SceneText = ({ visible = true, isMobile= false }) => {
+  const { position, opacity, scale } = useSpring({
+    position: visible ? (isMobile ? [-1.7, -1, 0] : [0, 0, 0]) : [25, -10, 0],
+    scale: visible ? (isMobile ? [0.7, 0.7, 0.7] : [1.2, 1.2, 1.2]) : [0, 0, 0],
     opacity: visible ? 1 : 0,
     config: { mass: 1, tension: 200, friction: 30 },
   });
 
   return (
-    <a.group position={position} style={{ opacity }}>
+    <a.group position={position} style={{ opacity }} scale={scale}>
       <Text position={[0, 2.5, 0]} fontSize={0.36} color="#cc7a00" anchorX="center" anchorY="middle">
         Energetic?
       </Text>

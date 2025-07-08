@@ -3,13 +3,14 @@ import { useFrame } from '@react-three/fiber';
 import { useGLTF } from '@react-three/drei';
 import { a, useSpring } from '@react-spring/three';
 
-const EarthMesh = ({visible ,...props}) => {
+const EarthMesh = ({visible, isMobile = false ,...props}) => {
     const earthmesh = useGLTF('/meshes/earthmesh.glb')
     const earthRef = useRef();
 
-    const { position, opacity } = useSpring({
-    position: visible ? [4.5, 0, -2] : [20, 0, -2], // move off screen right
+    const { position, opacity, scale } = useSpring({
+    position: visible ? (isMobile ? [0, -2, 0] : [4, 0, 0]) : [25, -10, 0],
     opacity: visible ? 1 : 0,
+    scale: visible ? (isMobile ? [0.8, 0.8, 0.8] : [1.2, 1.2, 1.2]) : [0, 0, 0],
     config: { mass: 1, tension: 200, friction: 30 },
   });
 
@@ -24,7 +25,7 @@ const EarthMesh = ({visible ,...props}) => {
         object={earthmesh.scene}
         ref={earthRef}
         position={position}
-        scale={[2, 2, 2]}
+        scale={scale}
         {...props}
     />
     );
