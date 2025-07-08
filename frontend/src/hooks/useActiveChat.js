@@ -68,8 +68,7 @@ export const useActiveChat = ({
 
             const newestMessage = formatted[formatted.length - 1];
             const isUnreadMessage = newestMessage &&
-              newestMessage.receiver === viewerId &&
-              !prevId;
+              newestMessage.receiver === viewerId;
 
             if (isUnreadMessage) {
               api.setMessagesAsRead(connection.connectionId).then(async () => {

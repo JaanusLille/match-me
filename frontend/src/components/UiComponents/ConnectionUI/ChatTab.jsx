@@ -77,18 +77,18 @@ console.log("CONNECTIONS FROM useFriendConnections", connections)
   const activeConnection = connections.find(conn => conn.friendId === activeChatUser);
   // This updates unread messages 
 
-  useEffect(() => {
-    if (!globalMessages.length) return;
+  // useEffect(() => {
+  //   if (!globalMessages.length) return;
 
-    const lastMessage = globalMessages[globalMessages.length - 1];
+  //   const lastMessage = globalMessages[globalMessages.length - 1];
 
-    if (lastMessage.receiver === viewerId && activeChatUser !== lastMessage.sender) {
-      setUnreadCounts(prev => ({
-        ...prev,
-        [lastMessage.sender]: (prev[lastMessage.sender] || 0) + 1
-      }));
-    }
-  }, [globalMessages]);
+  //   if (lastMessage.receiver === viewerId && activeChatUser !== lastMessage.sender) {
+  //     setUnreadCounts(prev => ({
+  //       ...prev,
+  //       [lastMessage.sender]: (prev[lastMessage.sender] || 0) + 1
+  //     }));
+  //   }
+  // }, [globalMessages]);
 
   // -----------------------------------------------------------------------------
 
@@ -151,24 +151,24 @@ useEffect(() => {
 
 
 
-  useEffect(() => {
-    const newMessage = globalMessages[globalMessages.length - 1];
-    if (!newMessage) return;
+  // useEffect(() => {
+  //   const newMessage = globalMessages[globalMessages.length - 1];
+  //   if (!newMessage) return;
 
-    // Only append if the message is for this active chat
-    const isRelevant =
-      (newMessage.sender === activeChatUser && newMessage.receiver === viewerId) ||
-      (newMessage.sender === viewerId && newMessage.receiver === activeChatUser);
+  //   // Only append if the message is for this active chat
+  //   const isRelevant =
+  //     (newMessage.sender === activeChatUser && newMessage.receiver === viewerId) ||
+  //     (newMessage.sender === viewerId && newMessage.receiver === activeChatUser);
 
-    if (isRelevant) {
-      setMessages(prev => [...prev, {
-        sender: newMessage.sender,
-        receiver: newMessage.receiver,
-        text: newMessage.content || newMessage.text || '',
-        timestamp: newMessage.timestamp || newMessage.time || '',
-      }]);
-    }
-  }, [globalMessages]);
+  //   if (isRelevant) {
+  //     setMessages(prev => [...prev, {
+  //       sender: newMessage.sender,
+  //       receiver: newMessage.receiver,
+  //       text: newMessage.content || newMessage.text || '',
+  //       timestamp: newMessage.timestamp || newMessage.time || '',
+  //     }]);
+  //   }
+  // }, [globalMessages]);
 
 
   useEffect(() => {

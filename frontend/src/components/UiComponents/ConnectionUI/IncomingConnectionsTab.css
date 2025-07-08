@@ -1,5 +1,5 @@
 .incoming-connections-tab-connections-container {
-  height: calc(100vh); /* Adjust based on header + subheader height */
+  height: calc(100vh); 
   display: flex;
   justify-content: center;
   align-items: center;
