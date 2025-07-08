@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
 import api from '../api/api';
 
-export default function useProfile(authToken) {
+export default function useProfile(authToken, frontPage = false) {
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    // if (!authToken) {
-    //   setLoading(false); 
-    //   setError(new Error("Missing auth token")); // Optional: to show a user-friendly error
-    //   return;
-    // }
-
+    console.log("token?")
+    if (!authToken && frontPage) {
+      setLoading(false);
+      return;
+    }
+    console.log("fetching")
     async function fetchProfile() {
       console.log("fetching profile...")
       try {
@@ -25,10 +25,6 @@ export default function useProfile(authToken) {
         const userData = userDataResponse.bio || {}; 
         const bioData = bioDataResponse.bio || bioDataResponse;
         const profileData = profileDataResponse.profile || profileDataResponse
-
-        // console.log('1. userData:', userData);
-        // console.log('2. bioData:', bioData);
-         console.log('3. profileData:', profileData);
 
         setProfile({
           ...bioData,

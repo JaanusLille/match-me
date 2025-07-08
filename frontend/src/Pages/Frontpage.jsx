@@ -25,12 +25,14 @@ function Frontpage() {
   const [showNavLinks, setShowNavLinks] = useState(false);
   const [authToken, setAuthToken] = useState(null);
 
+  const frontPage = true //makeshift fix for frontPage profile fetch errors without token xD
+
   useEffect(() => {
     const token = localStorage.getItem('authToken');
     setAuthToken(token);
   }, []);
 
-  const { profile, loading, error } = useProfile(authToken); 
+  const { profile, loading, error } = useProfile(authToken, frontPage); 
 
   const secureImageUrl = useSecureImage(profile?.profileImageName);
 
