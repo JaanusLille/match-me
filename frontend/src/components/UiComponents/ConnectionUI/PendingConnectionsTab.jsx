@@ -13,10 +13,9 @@ const PendingConnectionsTab = () => {
  
   useEffect(() => {
     async function fetchOutgoing() {
-      try {
+        try {
         const data = await api.fetchOutgoingPendingConnections();
-        const currentUserId = JSON.parse(localStorage.getItem('user'))?.id;
-        console.log("Current user ID (from auth):", currentUserId);
+        
         console.log("Fetched outgoing connections:", data);
 
         const ids = data.map(conn => conn.receiver);

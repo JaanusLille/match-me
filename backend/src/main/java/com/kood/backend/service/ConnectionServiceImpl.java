@@ -230,6 +230,26 @@ public class ConnectionServiceImpl implements ConnectionService {
         if (!isUserInConnection(userId, connection)) {
             throw new SecurityException("User not authorized to delete this connection");
         }
+
+        boolean allowed = (connection.getSenderStatus() == ConnectionStatus.REJECTED
+                && connection.getReceiverStatus() == ConnectionStatus.REJECTED) ||
+                (connection.getSenderStatus() == ConnectionStatus.BLOCKED
+                        && connection.getReceiverStatus() == ConnectionStatus.BLOCKED)
+                ||
+                (connection.getSenderStatus() == ConnectionStatus.REJECTED
+                        && connection.getReceiverStatus() == ConnectionStatus.BLOCKED)
+                ||
+                (connection.getSenderStatus() == ConnectionStatus.BLOCKED
+                        && connection.getReceiverStatus() == ConnectionStatus.REJECTED)
+                ||
+                (connection.getSenderStatus() == ConnectionStatus.PENDING
+                        && connection.getReceiverStatus() == ConnectionStatus.PENDING);
+
+        if (!allowed) {
+            throw new IllegalStateException(
+                    "Cannot delete unless both parties have rejected, blocked, or are still pending.");
+        }
+
         int messageCount = connection.getNumberOfMessages();
         if (messageCount == 0) {
             connectionRepository.delete(connection);

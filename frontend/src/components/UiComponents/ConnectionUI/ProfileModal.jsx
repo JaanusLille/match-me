@@ -66,10 +66,12 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved, updateConnecti
                     await api.rejectConnection(user.id);
                     console.log("Rejected incoming connection from ", user.username);
                     onUserRemoved?.(user.id);
+                    sendConnectionStatusUpdate(user.myId, user.id);
                 } else if(isChatTab) {
                     await api.rejectConnection(user.id);
                     console.log("Deleted connection with ", user.username);
                     onUserRemoved?.(user.id);
+                    sendConnectionStatusUpdate(user.myId, user.id);
                 } else {
                     await api.createConnection(user.id);
                      console.log("Created reccommended user ", user.username);
@@ -86,22 +88,34 @@ const ProfileModal = ({user, onClose, classPrefix, onUserRemoved, updateConnecti
 const handleBlock = async () => {
     try {
         if (isChatTab && !isBlockedByMe) {
-            await api.blockConnection(user.friendId);
+            await api.blockConnection(user.id);
             console.log("Blocked user connection with ", user.username);
-            sendConnectionStatusUpdate(user.myId, user.friendId);
+            sendConnectionStatusUpdate(user.myId, user.id);
 
             const statusKey = user.userIsReceiver ? 'receiverStatus' : 'senderStatus';
-            updateConnectionStatus?.(user.friendId, { [statusKey]: 'BLOCKED' });
+            updateConnectionStatus?.(user.id, { [statusKey]: 'BLOCKED' });
         } else {
-            await api.unblockConnection(user.friendId);
+            await api.unblockConnection(user.id);
             console.log("Unblocked user connection with ", user.username);
-            sendConnectionStatusUpdate(user.myId, user.friendId);
+            sendConnectionStatusUpdate(user.myId, user.id);
 
             const statusKey = user.userIsReceiver ? 'receiverStatus' : 'senderStatus';
-            updateConnectionStatus?.(user.friendId, { [statusKey]: 'ACCEPTED' }); // or whatever the fallback should be
+            updateConnectionStatus?.(user.id, { [statusKey]: 'ACCEPTED' }); // or whatever the fallback should be
         }
     } catch (error) {
         console.error("Error blocking/unblocking connection:", error.message);
+    } finally {
+        onClose();
+    }
+};
+
+const handleCancel = async () => {
+    try {
+        await api.deleteConnection(user.id);
+        console.log("Canceled/deleted user connection with ", user.id);
+        onUserRemoved?.(user.id);
+    } catch (error) {
+        console.error("Error canceling pending match:", error.message);
     } finally {
         onClose();
     }
@@ -178,7 +192,7 @@ const handleBlock = async () => {
                         )}
 
                         {isPendingTab && (
-                        <button className="connections-tab-reject-button" onClick={handleBlock}>
+                        <button className="connections-tab-reject-button" onClick={handleCancel}>
                             Cancel ❌
                         </button>
                         )}
