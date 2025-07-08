@@ -59,36 +59,6 @@ public class MatchingController {
         @Autowired
         Algorithm algorithm;
 
-        @GetMapping("/recommendationsTestDetails")
-        public ResponseEntity<Map<String, Object>> getMatchDetails(
-                        @AuthenticationPrincipal UserDetailsImpl userDetails) {
-                User viewer = userService.getUserById(userDetails.getId());
-                MatchingFilter filter = viewer.getMatchingFilter();
-                Map<String, Object> response = new HashMap<>();
-                if (filter == null) {
-                        response.put("error",
-                                        "Matching filter not found for this user with id: " + userDetails.getId());
-                        return ResponseEntity.status(HttpStatus.OK)
-                                        .body(response);
-                }
-                List<UserMatchDetailDTO> matches = algorithm.getTopMatchingUserDetails(
-                                viewer,
-                                filter.getMatch_limit(),
-                                filter.getGenderPreference(),
-                                filter.getNationalityScore(),
-                                filter.getInterestScore(),
-                                filter.getPersonalityScore(),
-                                filter.getPurposeScore(),
-                                filter.getHighestAge(),
-                                filter.getLowestAge(),
-                                filter.getRadius());
-
-                response.put("matches", matches);
-                response.put("message", "Successfully all matches for user with ID: " + userDetails.getId());
-                return ResponseEntity.status(HttpStatus.OK)
-                                .body(response);
-        }
-
         @GetMapping("/recommendations")
         public ResponseEntity<Map<String, Object>> getRecommendations(
                         @AuthenticationPrincipal UserDetailsImpl userDetails) {
@@ -147,6 +117,7 @@ public class MatchingController {
                                 candidate,
                                 filter.getInterestScore(),
                                 filter.getPersonalityScore(),
+                                filter.getNationalityScore(),
                                 filter.getPurposeScore());
 
                 response.put("matchInfo", matchDetail);
