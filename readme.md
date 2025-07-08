@@ -224,6 +224,10 @@ newgrp docker
 
 - [Official Docker Install Docs](https://docs.docker.com/get-docker/)
 
+# EXTRA - Postman colletion for endpoint testing
+
+Inside backendfolder/testing - we have provided for anyone interested in testing endpoints a postman collection JSON that contains all the endpoints we used for testing internally.
+
 # EXTRA - How to setup PostgreSQL Database for Backend manually in case you decide not to use Docker
 
 1. Install PostgreSQL with Postgis Extension and remember the username and password you chose
