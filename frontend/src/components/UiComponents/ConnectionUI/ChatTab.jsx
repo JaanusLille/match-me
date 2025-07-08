@@ -11,7 +11,7 @@ import { useActiveChat } from "../../../hooks/useActiveChat";
 import './aMobile.css';
 
 
-const ChatTab = () => {
+const ChatTab = () => { //Renders users grid and chatbox
 
   const [showNavLinks, setShowNavLinks] = useState(false);
   const [typingUsers, setTypingUsers] = useState(new Set());
@@ -94,45 +94,58 @@ console.log("CONNECTIONS FROM useFriendConnections", connections)
 
   // This adds new messages to the loggged-in users open chat
 
-  useEffect(() => {
-    if (!globalMessages.length || !activeChatUser) return;
+useEffect(() => {
+  const lastMessage = globalMessages[globalMessages.length - 1];
+  if (!lastMessage) return;
 
-    const lastMessage = globalMessages[globalMessages.length - 1];
+  const senderId = lastMessage.senderId || lastMessage.sender;
+  const receiverId = lastMessage.receiverId || lastMessage.receiver;
 
+  // Update timestamp regardless of whether it's the active chat
+  const friendId = senderId === viewerId ? receiverId : senderId;
+  const timestamp = lastMessage.timestamp || lastMessage.time || new Date().toISOString();
 
-    if (
-      lastMessage.sender === activeChatUser &&
-      lastMessage.receiver === viewerId
-    ) {
+  updateLastMessageTimestamp(friendId, timestamp);
+
+  // If this is the active chat, add the message to the chat view
+  if (
+    (senderId === activeChatUser && receiverId === viewerId) ||
+    (senderId === viewerId && receiverId === activeChatUser)
+  ) {
+    setMessages((prev) => {
+      if (prev.some((m) => m.id === lastMessage.id)) return prev;
+      return [
+        ...prev,
+        {
+          sender: senderId,
+          receiver: receiverId,
+          text: lastMessage.content || lastMessage.text || "",
+          timestamp,
+          id: lastMessage.id
+        }
+      ];
+    });
+
+    // Mark as read if it's from someone else
+    if (senderId !== viewerId) {
       api.setMessagesAsRead(lastMessage.connectionId).then(() => {
-        setUnreadCounts(prev => {
+        setUnreadCounts((prev) => {
           const newCounts = { ...prev };
-          delete newCounts[activeChatUser];
+          delete newCounts[senderId];
           return newCounts;
         });
       });
     }
-
-
-    if (
-      (lastMessage.senderId === activeChatUser && lastMessage.receiverId === viewerId) ||
-      (lastMessage.senderId === viewerId && lastMessage.receiverId === activeChatUser)
-    ) {
-      setMessages((prev) => {
-        // Prevent exact duplicates by checking id
-        if (prev.some(m => m.id === lastMessage.id)) {
-          return prev;
-        }
-        return [...prev, {
-          sender: lastMessage.senderId,
-          receiver: lastMessage.receiverId,
-          text: lastMessage.content || lastMessage.text || '',
-          timestamp: lastMessage.timestamp || lastMessage.time || '',
-          id: lastMessage.id
-        }];
-      });
+  } else {
+    // If not active chat, increase unread
+    if (receiverId === viewerId) {
+      setUnreadCounts((prev) => ({
+        ...prev,
+        [senderId]: (prev[senderId] || 0) + 1
+      }));
     }
-  }, [globalMessages, activeChatUser, viewerId]);
+  }
+}, [globalMessages]);
 
   // -----------------------------------------------------------------------------
 
@@ -209,8 +222,19 @@ console.log("CONNECTIONS FROM useFriendConnections", connections)
     });
 
     stompSendMessage(viewerId.toString(), activeChatUser.toString(), text);
+
+    updateLastMessageTimestamp(activeChatUser, new Date().toISOString());
   };
 
+  const updateLastMessageTimestamp = (friendId, timestamp) => {
+  setConnections(prev => 
+    prev.map(conn => 
+      conn.friendId === friendId
+        ? { ...conn, lastMessageTimestamp: timestamp }
+        : conn
+    )
+  );
+};
 
   // Typing timeout handling
   const typingTimeouts = useRef({});

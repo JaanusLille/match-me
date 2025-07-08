@@ -27,32 +27,32 @@ const ChatUsersGrid = ({
 
   const { onlineUsers } = useStomp();
 
-const normalizedConnections = connections.map(conn => {
-  if (typeof conn === 'object') {
-    return conn;
-  }
-  return { friendId: conn, lastMessageTimestamp: 0 };
-});
-
-// Add online status and unread count to each connection
-const enrichedConnections = normalizedConnections.map(conn => {
-  const isOnline = onlineUsers[String(conn.friendId)] === "true";
-  const unread = unreadCounts[conn.friendId] && conn.friendId !== viewerId
-    ? unreadCounts[conn.friendId]
-    : 0;
-
-  return {
-    ...conn,
-    isOnline,
-    unread,
-    lastMessageTimestamp: conn.lastMessageTimestamp || 0,
-  };
-});
 
 // Sort connections by lastMessageTimestamp, newest first
-const sortedConnections = enrichedConnections.sort((a, b) => {
-  return new Date(b.lastMessageTimestamp) - new Date(a.lastMessageTimestamp);
-});
+  const sortedConnections = useMemo(() => {
+    const normalizedConnections = connections.map(conn => {
+      if (typeof conn === 'object') {
+        return conn;
+      }
+      return { friendId: conn, lastMessageTimestamp: 0 };
+    });
+
+    const enriched = normalizedConnections.map(conn => {
+      const isOnline = onlineUsers[String(conn.friendId)] === "true";
+      const unread = unreadCounts[conn.friendId] && conn.friendId !== viewerId
+        ? unreadCounts[conn.friendId]
+        : 0;
+
+      return {
+        ...conn,
+        isOnline,
+        unread,
+        lastMessageTimestamp: conn.lastMessageTimestamp || 0,
+      };
+    });
+
+    return enriched.sort((a, b) => new Date(b.lastMessageTimestamp) - new Date(a.lastMessageTimestamp));
+  }, [connections, onlineUsers, unreadCounts, viewerId]);
 
   return (
     <>

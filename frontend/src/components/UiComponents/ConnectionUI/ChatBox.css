@@ -41,15 +41,15 @@
 
 .chat-message.bot {
   align-self: flex-start;
-  background-color: #40444B;
-  color: #DCDDDE;
+  background: linear-gradient(170deg, rgb(253, 255, 107), #0ef8d9);
+  color: black;
   font-weight: 600;
   font-family: 'Segoe UI', 'Helvetica Neue', sans-serif;
 }
 
 .chat-meta {
   font-size: 0.8em;
-  color: #666;
+  color: black;
   margin-bottom: 2px;
 }
 
@@ -107,7 +107,7 @@
 
 .typing-indicator {
   font-style: italic;
-  color: #666;
+  color: orange;
   padding: 5px 10px;
   height: 20px;
   /* maybe add a small animation or different color */
